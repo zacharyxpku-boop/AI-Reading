@@ -1,6 +1,6 @@
 # Zhongcheng Wenshang Evidence Intake Status Report
 
-Generated at: 2026-06-23T22:18:48.914Z
+Generated at: 2026-06-23T22:23:30.210Z
 
 Conclusion: INTAKE_EVIDENCE_MISSING
 
@@ -8,10 +8,10 @@ This report is generated from `outputs/zhongcheng-wenshang-evidence-intake-check
 
 ## Summary
 
-- Total intake items: 37
-- Missing intake items: 37
+- Total intake items: 49
+- Missing intake items: 49
 - Completed intake items: 0
-- Owner with most missing items: Technical (17)
+- Owner with most missing items: Technical (29)
 - Current readiness label remains `NOT_READY_FOR_REAL_PILOT` until all hard gates pass.
 
 ## Owner Status
@@ -19,7 +19,7 @@ This report is generated from `outputs/zhongcheng-wenshang-evidence-intake-check
 | Owner | Total | Missing | Completed |
 |---|---:|---:|---:|
 | Business Owner | 5 | 5 | 0 |
-| Technical | 17 | 17 | 0 |
+| Technical | 29 | 29 | 0 |
 | Operations | 7 | 7 | 0 |
 | Legal And Compliance | 8 | 8 | 0 |
 
@@ -48,6 +48,18 @@ This report is generated from `outputs/zhongcheng-wenshang-evidence-intake-check
 | Technical | WeChat Pay boundary | Business/legal decision note and platform evidence. | node .\scripts\verify-wechat-platform-evidence.mjs |
 | Technical | Dev login disabled | Smoke gate report. | npm.cmd run verify:trial-smoke |
 | Technical | Repository mode | Smoke gate report. | npm.cmd run verify:trial-smoke |
+| Technical | Backup policy | Redacted backup policy note. | node .\scripts\verify-data-protection-evidence.mjs |
+| Technical | Backup retention | Redacted platform or owner note. | node .\scripts\verify-data-protection-evidence.mjs |
+| Technical | Restore drill | Redacted restore drill log. | node .\scripts\verify-data-protection-evidence.mjs |
+| Technical | RTO/RPO | Written decision note. | node .\scripts\verify-data-protection-evidence.mjs |
+| Technical | Monitoring owner | Owner note with private contact redacted. | node .\scripts\verify-data-protection-evidence.mjs |
+| Technical | API health/error monitoring | Redacted monitoring note or dashboard reference. | node .\scripts\verify-data-protection-evidence.mjs |
+| Technical | Audit log retention | Legal/technical retention note. | node .\scripts\verify-data-protection-evidence.mjs |
+| Technical | PII export tracking | Process note aligned with PII access workflow. | node .\scripts\verify-data-protection-evidence.mjs |
+| Technical | PII expiry/revocation | Approval note. | node .\scripts\verify-data-protection-evidence.mjs |
+| Technical | Data deletion/correction process | Process note and owner assignment. | node .\scripts\verify-data-protection-evidence.mjs |
+| Technical | Incident escalation | Redacted escalation note. | node .\scripts\verify-data-protection-evidence.mjs |
+| Technical | Redaction review | Review note. | node .\scripts\verify-data-protection-evidence.mjs |
 | Technical | WeChat evidence package | `outputs/zhongcheng-wenshang-wechat-trial-evidence.md`. | node .\scripts\verify-wechat-evidence.mjs |
 | Operations | First event topic | Event brief. | Review packet / owner sign-off |
 | Operations | Venue and host | Event plan note. | Review packet / owner sign-off |
@@ -74,11 +86,12 @@ This report is generated from `outputs/zhongcheng-wenshang-evidence-intake-check
 | TRIAL_API_SMOKE_READY | Production HTTPS API URL, Approved CORS origin, Dev login disabled, Repository mode | API: npm.cmd run verify:trial-smoke |
 | TRIAL_ENVIRONMENT_READY | WeChat Mini Program AppID ownership, Miniapp production config, Production HTTPS API URL | Miniapp: node .\scripts\verify-trial-environment.mjs |
 | TECHNICAL_DEPLOYMENT_EVIDENCE_READY | Production HTTPS API URL, Approved CORS origin, PostgreSQL database, Production runtime config, WeChat login credentials, JWT secret, Miniapp production config, WeChat Mini Program AppID ownership, TRIAL_BACKEND_READY, TRIAL_API_SMOKE_READY, TRIAL_ENVIRONMENT_READY | Miniapp: node .\scripts\verify-technical-deployment-evidence.mjs |
+| DATA_PROTECTION_EVIDENCE_READY | Backup policy, Backup retention, Restore drill, RTO/RPO, Monitoring owner, API health/error monitoring, Audit log retention, PII export tracking, PII expiry/revocation, Data deletion/correction process, Incident escalation, Redaction review, TRIAL_BACKEND_READY, TRIAL_API_SMOKE_READY, TECHNICAL_DEPLOYMENT_EVIDENCE_READY, LEGAL_PRIVACY_SIGNOFF_READY | Miniapp: node .\scripts\verify-data-protection-evidence.mjs |
 | WECHAT_EVIDENCE_READY | WeChat evidence package, Miniapp production config, First event topic, Venue and host, Check-in SOP, Follow-up SOP | Miniapp: node .\scripts\verify-wechat-evidence.mjs |
 | WECHAT_PLATFORM_EVIDENCE_READY | WeChat Mini Program AppID ownership, Mini Program category, WeChat legal domain, ICP/domain/HTTPS evidence, WeChat privacy guide, User agreement, Privacy policy, Developer/tester roles, Upload version, WeChat Pay boundary, BUSINESS_DECISION_READY, TRIAL_ENVIRONMENT_READY, WECHAT_EVIDENCE_READY, LEGAL_PRIVACY_SIGNOFF_READY | Miniapp: node .\scripts\verify-wechat-platform-evidence.mjs |
 | OPERATIONS_FIRST_EVENT_READY | First event topic, Venue and host, Seed owner list, Invitation script, Check-in SOP, Follow-up SOP, Organizer candidate criteria | Miniapp: node .\scripts\verify-operations-first-event.mjs |
 | LEGAL_PRIVACY_SIGNOFF_READY | Privacy policy, User agreement, Organizer agreement, PII access process, Member benefit wording, Points/contribution wording | Miniapp: node .\scripts\verify-legal-privacy-signoff.mjs |
-| READY_FOR_CONTROLLED_WECHAT_TRIAL | First trial city, Pilot success criteria, Privacy policy, User agreement, Organizer agreement, PII access process, TRIAL_BACKEND_READY, TRIAL_API_SMOKE_READY, TRIAL_ENVIRONMENT_READY, WECHAT_EVIDENCE_READY, WECHAT_PLATFORM_EVIDENCE_READY | Miniapp: node .\scripts\trial-readiness-audit.mjs |
+| READY_FOR_CONTROLLED_WECHAT_TRIAL | First trial city, Pilot success criteria, Privacy policy, User agreement, Organizer agreement, PII access process, TRIAL_BACKEND_READY, TRIAL_API_SMOKE_READY, TRIAL_ENVIRONMENT_READY, WECHAT_EVIDENCE_READY, WECHAT_PLATFORM_EVIDENCE_READY, DATA_PROTECTION_EVIDENCE_READY | Miniapp: node .\scripts\trial-readiness-audit.mjs |
 
 ## Next Control Move
 

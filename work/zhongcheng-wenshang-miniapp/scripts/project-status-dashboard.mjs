@@ -37,6 +37,7 @@ const smokeGate = readOutput("zhongcheng-wenshang-trial-api-smoke-gate.md");
 const configTemplateGate = readOutput("zhongcheng-wenshang-trial-config-template-gate.md");
 const wechatEvidenceGate = readOutput("zhongcheng-wenshang-wechat-evidence-gate.md");
 const wechatPlatformEvidenceGate = readOutput("zhongcheng-wenshang-wechat-platform-evidence-gate.md");
+const dataProtectionEvidenceGate = readOutput("zhongcheng-wenshang-data-protection-evidence-gate.md");
 const businessDecisionGate = readOutput("zhongcheng-wenshang-business-decision-gate.md");
 const technicalDeploymentEvidenceGate = readOutput("zhongcheng-wenshang-technical-deployment-evidence-gate.md");
 const operationsFirstEventGate = readOutput("zhongcheng-wenshang-operations-first-event-gate.md");
@@ -89,6 +90,11 @@ const gates = [
     name: "WeChat platform evidence",
     status: gateStatus(wechatPlatformEvidenceGate),
     evidence: "outputs/zhongcheng-wenshang-wechat-platform-evidence-gate.md",
+  },
+  {
+    name: "Data protection evidence",
+    status: gateStatus(dataProtectionEvidenceGate),
+    evidence: "outputs/zhongcheng-wenshang-data-protection-evidence-gate.md",
   },
   {
     name: "Business decision",
@@ -160,6 +166,8 @@ const supportFiles = [
   ["Remote repository evidence template", "zhongcheng-wenshang-remote-repository-evidence-template.md"],
   ["WeChat platform evidence gate", "zhongcheng-wenshang-wechat-platform-evidence-gate.md"],
   ["WeChat platform evidence template", "zhongcheng-wenshang-wechat-platform-evidence-template.md"],
+  ["Data protection evidence gate", "zhongcheng-wenshang-data-protection-evidence-gate.md"],
+  ["Data protection evidence template", "zhongcheng-wenshang-data-protection-evidence-template.md"],
   ["CI workflow readiness gate", "zhongcheng-wenshang-ci-readiness-gate.md"],
   ["Business decision gate", "zhongcheng-wenshang-business-decision-gate.md"],
   ["Business decision evidence template", "zhongcheng-wenshang-business-decision-evidence-template.md"],
@@ -190,6 +198,8 @@ const hardBlockers = [
   ["Technical Gate", "Fill and approve the technical deployment evidence file, then rerun the technical deployment evidence gate."],
   ["WeChat Platform", "Provide AppID ownership, service category, legal domains, ICP/domain/HTTPS proof, privacy guide, legal text URLs, tester/developer roles, upload version, and payment boundary evidence."],
   ["WeChat Platform Gate", "Fill and approve the WeChat platform evidence file, then rerun the WeChat platform evidence gate."],
+  ["Data Protection", "Provide backup policy, restore drill, RTO/RPO, monitoring, audit retention, PII export tracking, PII expiry/revocation, deletion/correction, and incident escalation evidence."],
+  ["Data Protection Gate", "Fill and approve the data protection evidence file, then rerun the data protection evidence gate before collecting real owner personal data."],
   ["Source Control", "Provide a clean git commit and shareable remote repository for technical handoff provenance."],
   ["Remote Repository Evidence", "Fill the remote repository evidence file with origin URL, remote commit, access, branch rule, CI run URL, and readiness artifacts."],
   ["CI", "Push to the approved remote repository and attach a successful CI run URL to technical evidence."],

@@ -1,6 +1,6 @@
 # Zhongcheng Wenshang Source Control Readiness Gate
 
-Generated at: 2026-06-23T22:18:49.917Z
+Generated at: 2026-06-23T22:23:31.224Z
 
 Conclusion: SOURCE_CONTROL_NOT_READY
 
@@ -11,9 +11,9 @@ This gate protects technical handoff provenance. A local generated folder is not
 | ID | Check | Status | Evidence |
 |---|---|---|---|
 | git-root | Git repository root exists | PASS | Git root: C:/Users/86136/Documents/Codex/2026-06-23/ai-ai |
-| commit | Release commit exists | PASS | HEAD: 0c91516e666d57142b315c6aadd49cbbfb261400 |
+| commit | Release commit exists | PASS | HEAD: 29ceaa99b1053ed77209e6297a313b9c9f002412 |
 | branch | Named branch exists | PASS | Branch: main |
-| clean-working-tree | Handoff source tree is clean except regenerated gate outputs | PASS | No uncommitted source changes outside outputs/. Regenerated output reports: 16. |
+| clean-working-tree | Handoff source tree is clean except regenerated gate outputs | FAIL | Uncommitted or untracked non-output changes exist, or git status failed: scripts/verify.ps1, work/zhongcheng-wenshang-miniapp/scripts/evidence-intake-status.mjs, work/zhongcheng-wenshang-miniapp/scripts/handoff-artifact-manifest.mjs, work/zhongcheng-wenshang-miniapp/scripts/project-status-dashboard.mjs, work/zhongcheng-wenshang-miniapp/scripts/run-trial-gates.mjs, work/zhongcheng-wenshang-miniapp/scripts/trial-readiness-audit.mjs, work/zhongcheng-wenshang-miniapp/scripts/verify-miniapp.mjs, work/zhongcheng-wenshang-miniapp/scripts/verify-data-protection-evidence.mjs |
 | origin-remote | Origin remote exists | FAIL | No remote origin URL is configured. |
 | origin-remote-url | Origin remote is a shareable URL | FAIL | origin remote is missing or does not look like a shareable remote URL. |
 | miniapp-tracked | Miniapp handoff files are tracked | PASS | Miniapp app.json is tracked by git. |

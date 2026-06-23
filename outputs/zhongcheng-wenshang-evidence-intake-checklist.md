@@ -62,6 +62,18 @@ Business owner must not provide:
 | WeChat Pay boundary | Confirm WeChat Pay is disabled for first release or separately approved. | Business/legal decision note and platform evidence. | `node .\scripts\verify-wechat-platform-evidence.mjs` | Missing |
 | Dev login disabled | `/auth/dev-login` does not return usable token. | Smoke gate report. | `npm.cmd run verify:trial-smoke` | Missing |
 | Repository mode | `/health` reports `repositoryMode=postgres`. | Smoke gate report. | `npm.cmd run verify:trial-smoke` | Missing |
+| Backup policy | Trial database backup policy and owner. | Redacted backup policy note. | `node .\scripts\verify-data-protection-evidence.mjs` | Missing |
+| Backup retention | Backup schedule and retention period. | Redacted platform or owner note. | `node .\scripts\verify-data-protection-evidence.mjs` | Missing |
+| Restore drill | Restore drill completed on non-production database. | Redacted restore drill log. | `node .\scripts\verify-data-protection-evidence.mjs` | Missing |
+| RTO/RPO | Business and technical owners accept recovery objectives. | Written decision note. | `node .\scripts\verify-data-protection-evidence.mjs` | Missing |
+| Monitoring owner | Monitoring and alert owner assigned. | Owner note with private contact redacted. | `node .\scripts\verify-data-protection-evidence.mjs` | Missing |
+| API health/error monitoring | API health and error monitoring configured. | Redacted monitoring note or dashboard reference. | `node .\scripts\verify-data-protection-evidence.mjs` | Missing |
+| Audit log retention | Audit log retention period approved. | Legal/technical retention note. | `node .\scripts\verify-data-protection-evidence.mjs` | Missing |
+| PII export tracking | PII export/download tracking process approved. | Process note aligned with PII access workflow. | `node .\scripts\verify-data-protection-evidence.mjs` | Missing |
+| PII expiry/revocation | PII access expiry and role revocation process approved. | Approval note. | `node .\scripts\verify-data-protection-evidence.mjs` | Missing |
+| Data deletion/correction process | Owner request handling for deletion or correction. | Process note and owner assignment. | `node .\scripts\verify-data-protection-evidence.mjs` | Missing |
+| Incident escalation | Incident response contact and escalation path. | Redacted escalation note. | `node .\scripts\verify-data-protection-evidence.mjs` | Missing |
+| Redaction review | Evidence package redaction review completed. | Review note. | `node .\scripts\verify-data-protection-evidence.mjs` | Missing |
 | WeChat evidence package | Filled DevTools or phone evidence file. | `outputs/zhongcheng-wenshang-wechat-trial-evidence.md`. | `node .\scripts\verify-wechat-evidence.mjs` | Missing |
 
 Technical owner must not provide:
@@ -122,6 +134,9 @@ Fill or update these files after evidence is collected:
 - `outputs/zhongcheng-wenshang-accepted-evidence-template-pack.md`
 - `outputs/zhongcheng-wenshang-business-decision-evidence-template.md`
 - `outputs/zhongcheng-wenshang-technical-deployment-evidence-template.md`
+- `outputs/zhongcheng-wenshang-data-protection-evidence-template.md`
+- `outputs/zhongcheng-wenshang-data-protection-evidence.md`
+- `outputs/zhongcheng-wenshang-data-protection-evidence-gate.md`
 - `outputs/zhongcheng-wenshang-wechat-platform-evidence-template.md`
 - `outputs/zhongcheng-wenshang-wechat-platform-evidence.md`
 - `outputs/zhongcheng-wenshang-wechat-platform-evidence-gate.md`
@@ -146,7 +161,8 @@ Run in this order:
 5. Miniapp: `node .\scripts\verify-trial-environment.mjs`
 6. WeChat evidence: `node .\scripts\verify-wechat-evidence.mjs`
 7. WeChat platform evidence: `node .\scripts\verify-wechat-platform-evidence.mjs`
-8. Final audit: `node .\scripts\trial-readiness-audit.mjs`
+8. Data protection evidence: `node .\scripts\verify-data-protection-evidence.mjs`
+9. Final audit: `node .\scripts\trial-readiness-audit.mjs`
 
 Required pass labels:
 
@@ -155,6 +171,7 @@ Required pass labels:
 - `TRIAL_ENVIRONMENT_READY`
 - `WECHAT_EVIDENCE_READY`
 - `WECHAT_PLATFORM_EVIDENCE_READY`
+- `DATA_PROTECTION_EVIDENCE_READY`
 - `READY_FOR_CONTROLLED_WECHAT_TRIAL`
 
 ## Intake Completion Rule

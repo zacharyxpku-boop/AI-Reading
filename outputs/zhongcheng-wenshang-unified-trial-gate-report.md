@@ -1,6 +1,6 @@
 # Zhongcheng Wenshang Unified Trial Gate Report
 
-Generated at: 2026-06-23T22:18:50.759Z
+Generated at: 2026-06-23T22:23:32.079Z
 
 Conclusion: NOT_READY_FOR_REAL_PILOT
 
@@ -18,6 +18,7 @@ This report runs the current API, miniapp, evidence, dashboard, and readiness ga
 | Miniapp trial environment gate | 0 | `C:\Program Files\nodejs\node.exe scripts/verify-trial-environment.mjs` |
 | WeChat evidence gate | 0 | `C:\Program Files\nodejs\node.exe scripts/verify-wechat-evidence.mjs` |
 | WeChat platform evidence gate | 0 | `C:\Program Files\nodejs\node.exe scripts/verify-wechat-platform-evidence.mjs` |
+| Data protection evidence gate | 0 | `C:\Program Files\nodejs\node.exe scripts/verify-data-protection-evidence.mjs` |
 | Evidence intake status | 0 | `C:\Program Files\nodejs\node.exe scripts/evidence-intake-status.mjs` |
 | Business decision gate | 0 | `C:\Program Files\nodejs\node.exe scripts/verify-business-decision-evidence.mjs` |
 | Technical deployment evidence gate | 0 | `C:\Program Files\nodejs\node.exe scripts/verify-technical-deployment-evidence.mjs` |
@@ -41,6 +42,7 @@ This report runs the current API, miniapp, evidence, dashboard, and readiness ga
 | Miniapp trial environment | TRIAL_ENVIRONMENT_NOT_READY | outputs/zhongcheng-wenshang-trial-environment-gate.md |
 | WeChat evidence | WECHAT_EVIDENCE_NOT_READY | outputs/zhongcheng-wenshang-wechat-evidence-gate.md |
 | WeChat platform evidence | WECHAT_PLATFORM_EVIDENCE_NOT_READY | outputs/zhongcheng-wenshang-wechat-platform-evidence-gate.md |
+| Data protection evidence | DATA_PROTECTION_EVIDENCE_NOT_READY | outputs/zhongcheng-wenshang-data-protection-evidence-gate.md |
 | Business decision | BUSINESS_DECISION_NOT_READY | outputs/zhongcheng-wenshang-business-decision-gate.md |
 | Technical deployment evidence | TECHNICAL_DEPLOYMENT_EVIDENCE_NOT_READY | outputs/zhongcheng-wenshang-technical-deployment-evidence-gate.md |
 | Operations first event | OPERATIONS_FIRST_EVENT_NOT_READY | outputs/zhongcheng-wenshang-operations-first-event-gate.md |
@@ -54,8 +56,8 @@ This report runs the current API, miniapp, evidence, dashboard, and readiness ga
 ## Evidence Intake
 
 - Intake conclusion: INTAKE_EVIDENCE_MISSING
-- Completed: 0/37
-- Missing: 37
+- Completed: 0/49
+- Missing: 49
 
 ## Current Blocking Meaning
 
@@ -72,6 +74,7 @@ This report runs the current API, miniapp, evidence, dashboard, and readiness ga
 - WeChat login credentials and server-side code2Session evidence.
 - Filled WeChat DevTools or phone evidence package.
 - Filled WeChat platform setup evidence for AppID ownership, legal domains, privacy guide, user agreement, privacy policy, tester/developer roles, upload version, and payment boundary.
+- Filled data-protection evidence for backup, restore drill, RTO/RPO, monitoring, audit retention, PII access expiry/revocation, data deletion/correction, and incident response.
 - Approved first-city event plan, redacted seed-owner evidence, invitation scripts, check-in SOP, and follow-up SOP.
 - Legal/privacy sign-off for data collection, member wording, organizer wording, and points wording.
 - Passing legal/privacy sign-off gate before collecting real owner personal data.
@@ -177,13 +180,24 @@ Report: C:\Users\86136\Documents\Codex\2026-06-23\ai-ai\outputs\zhongcheng-wensh
 
 ```
 
+### Data protection evidence gate
+
+Exit code: 0
+
+```text
+Data protection evidence status: DATA_PROTECTION_EVIDENCE_NOT_READY
+Report: C:\Users\86136\Documents\Codex\2026-06-23\ai-ai\outputs\zhongcheng-wenshang-data-protection-evidence-gate.md
+
+
+```
+
 ### Evidence intake status
 
 Exit code: 0
 
 ```text
 Evidence intake status: INTAKE_EVIDENCE_MISSING
-Missing items: 37
+Missing items: 49
 Report: C:\Users\86136\Documents\Codex\2026-06-23\ai-ai\outputs\zhongcheng-wenshang-evidence-intake-status-report.md
 
 
@@ -284,7 +298,7 @@ Exit code: 0
 
 ```text
 Project dashboard status: NOT_READY_FOR_REAL_PILOT
-Missing intake items: 37
+Missing intake items: 49
 Report: C:\Users\86136\Documents\Codex\2026-06-23\ai-ai\outputs\zhongcheng-wenshang-current-status-dashboard.md
 
 

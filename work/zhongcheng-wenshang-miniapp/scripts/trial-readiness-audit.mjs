@@ -114,6 +114,7 @@ const goLiveHandoffStatus = outputConclusion("zhongcheng-wenshang-technical-go-l
 const businessDecisionStatus = outputConclusion("zhongcheng-wenshang-business-decision-gate.md");
 const technicalDeploymentEvidenceStatus = outputConclusion("zhongcheng-wenshang-technical-deployment-evidence-gate.md");
 const wechatPlatformEvidenceStatus = outputConclusion("zhongcheng-wenshang-wechat-platform-evidence-gate.md");
+const dataProtectionEvidenceStatus = outputConclusion("zhongcheng-wenshang-data-protection-evidence-gate.md");
 const operationsFirstEventStatus = outputConclusion("zhongcheng-wenshang-operations-first-event-gate.md");
 const legalPrivacyStatus = outputConclusion("zhongcheng-wenshang-legal-privacy-signoff-gate.md");
 const releaseProvenanceReportExists = outputExists("zhongcheng-wenshang-release-provenance-report.md");
@@ -386,6 +387,12 @@ const checks = [
     `outputs/zhongcheng-wenshang-technical-deployment-evidence-gate.md says ${technicalDeploymentEvidenceStatus}.`,
   ),
   check(
+    "data-protection-evidence-gate",
+    "Data protection, restore, monitoring, retention, and incident-response hard gate",
+    dataProtectionEvidenceStatus === "DATA_PROTECTION_EVIDENCE_READY" ? "PASS" : "FAIL",
+    `outputs/zhongcheng-wenshang-data-protection-evidence-gate.md says ${dataProtectionEvidenceStatus}.`,
+  ),
+  check(
     "wechat-platform-evidence-status",
     "WeChat platform setup evidence status",
     wechatPlatformEvidenceStatus === "WECHAT_PLATFORM_EVIDENCE_READY" ? "PASS" : "FAIL",
@@ -509,6 +516,15 @@ const checks = [
     false,
   ),
   check(
+    "data-protection-evidence-template",
+    "Data protection evidence template",
+    outputExists("zhongcheng-wenshang-data-protection-evidence-template.md") ? "PASS" : "FAIL",
+    outputExists("zhongcheng-wenshang-data-protection-evidence-template.md")
+      ? "outputs/zhongcheng-wenshang-data-protection-evidence-template.md exists."
+      : "Missing data protection evidence template.",
+    false,
+  ),
+  check(
     "api-flow-check",
     "Local API closed-loop script",
     apiFlow ? "PASS" : "FAIL",
@@ -576,6 +592,7 @@ const lines = [
   "- HTTPS backend API domain.",
   "- Passing remote API smoke report against the deployed HTTPS backend.",
   "- PostgreSQL or equivalent real database environment.",
+  "- Data protection evidence gate says `DATA_PROTECTION_EVIDENCE_READY` for backup, restore drill, RTO/RPO, monitoring, audit retention, PII access expiry/revocation, data deletion/correction, and incident response.",
   "- WeChat code2Session login chain.",
   "- Filled WeChat DevTools and real-device evidence package.",
   "- WeChat platform evidence gate says `WECHAT_PLATFORM_EVIDENCE_READY` for AppID ownership, service category, legal domains, privacy guide, legal text URLs, tester/developer roles, upload version, and payment boundary.",

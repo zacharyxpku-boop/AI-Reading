@@ -1,6 +1,6 @@
 # Zhongcheng Wenshang Current Status Dashboard
 
-Generated at: 2026-06-23T22:18:50.865Z
+Generated at: 2026-06-23T22:23:32.187Z
 
 Current label: NOT_READY_FOR_REAL_PILOT
 
@@ -9,8 +9,8 @@ This dashboard is generated from existing gate reports and evidence-intake files
 ## Executive Snapshot
 
 - Pilot-ready claim allowed: NO
-- Evidence intake: 0/37 completed, 37 missing
-- Owner with most missing evidence: Technical (17)
+- Evidence intake: 0/49 completed, 49 missing
+- Owner with most missing evidence: Technical (29)
 - Current work is still productization, governance, and readiness preparation.
 - Do not collect real owner PII or run an external pilot until the final readiness gate passes.
 
@@ -26,6 +26,7 @@ This dashboard is generated from existing gate reports and evidence-intake files
 | Trial config template | TRIAL_CONFIG_TEMPLATE_READY | outputs/zhongcheng-wenshang-trial-config-template-gate.md |
 | WeChat evidence | WECHAT_EVIDENCE_NOT_READY | outputs/zhongcheng-wenshang-wechat-evidence-gate.md |
 | WeChat platform evidence | WECHAT_PLATFORM_EVIDENCE_NOT_READY | outputs/zhongcheng-wenshang-wechat-platform-evidence-gate.md |
+| Data protection evidence | DATA_PROTECTION_EVIDENCE_NOT_READY | outputs/zhongcheng-wenshang-data-protection-evidence-gate.md |
 | Business decision | BUSINESS_DECISION_NOT_READY | outputs/zhongcheng-wenshang-business-decision-gate.md |
 | Technical deployment evidence | TECHNICAL_DEPLOYMENT_EVIDENCE_NOT_READY | outputs/zhongcheng-wenshang-technical-deployment-evidence-gate.md |
 | Operations first event | OPERATIONS_FIRST_EVENT_NOT_READY | outputs/zhongcheng-wenshang-operations-first-event-gate.md |
@@ -41,8 +42,8 @@ This dashboard is generated from existing gate reports and evidence-intake files
 
 | Metric | Value |
 |---|---:|
-| Total intake items | 37 |
-| Missing intake items | 37 |
+| Total intake items | 49 |
+| Missing intake items | 49 |
 | Completed intake items | 0 |
 
 ## Support Pack Availability
@@ -56,6 +57,8 @@ This dashboard is generated from existing gate reports and evidence-intake files
 | Remote repository evidence template | YES | outputs/zhongcheng-wenshang-remote-repository-evidence-template.md |
 | WeChat platform evidence gate | YES | outputs/zhongcheng-wenshang-wechat-platform-evidence-gate.md |
 | WeChat platform evidence template | YES | outputs/zhongcheng-wenshang-wechat-platform-evidence-template.md |
+| Data protection evidence gate | YES | outputs/zhongcheng-wenshang-data-protection-evidence-gate.md |
+| Data protection evidence template | YES | outputs/zhongcheng-wenshang-data-protection-evidence-template.md |
 | CI workflow readiness gate | YES | outputs/zhongcheng-wenshang-ci-readiness-gate.md |
 | Business decision gate | YES | outputs/zhongcheng-wenshang-business-decision-gate.md |
 | Business decision evidence template | YES | outputs/zhongcheng-wenshang-business-decision-evidence-template.md |
@@ -88,6 +91,8 @@ This dashboard is generated from existing gate reports and evidence-intake files
 | Technical Gate | Fill and approve the technical deployment evidence file, then rerun the technical deployment evidence gate. |
 | WeChat Platform | Provide AppID ownership, service category, legal domains, ICP/domain/HTTPS proof, privacy guide, legal text URLs, tester/developer roles, upload version, and payment boundary evidence. |
 | WeChat Platform Gate | Fill and approve the WeChat platform evidence file, then rerun the WeChat platform evidence gate. |
+| Data Protection | Provide backup policy, restore drill, RTO/RPO, monitoring, audit retention, PII export tracking, PII expiry/revocation, deletion/correction, and incident escalation evidence. |
+| Data Protection Gate | Fill and approve the data protection evidence file, then rerun the data protection evidence gate before collecting real owner personal data. |
 | Source Control | Provide a clean git commit and shareable remote repository for technical handoff provenance. |
 | Remote Repository Evidence | Fill the remote repository evidence file with origin URL, remote commit, access, branch rule, CI run URL, and readiness artifacts. |
 | CI | Push to the approved remote repository and attach a successful CI run URL to technical evidence. |

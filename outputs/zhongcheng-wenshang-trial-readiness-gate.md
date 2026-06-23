@@ -1,6 +1,6 @@
 # Zhongcheng Wenshang Miniapp Trial Readiness Gate
 
-Generated at: 2026-06-23T22:18:50.735Z
+Generated at: 2026-06-23T22:23:32.056Z
 
 Conclusion: NOT_READY_FOR_REAL_PILOT
 
@@ -35,6 +35,7 @@ This gate is deliberately conservative. Passing local integration, API tests, or
 | technical-go-live-handoff | Technical go-live handoff pack | PASS | outputs/zhongcheng-wenshang-technical-go-live-handoff-gate.md says GO_LIVE_HANDOFF_PACK_READY. |
 | business-decision-gate | Business decision hard gate | FAIL | outputs/zhongcheng-wenshang-business-decision-gate.md says BUSINESS_DECISION_NOT_READY. |
 | technical-deployment-evidence-gate | Technical deployment evidence hard gate | FAIL | outputs/zhongcheng-wenshang-technical-deployment-evidence-gate.md says TECHNICAL_DEPLOYMENT_EVIDENCE_NOT_READY. |
+| data-protection-evidence-gate | Data protection, restore, monitoring, retention, and incident-response hard gate | FAIL | outputs/zhongcheng-wenshang-data-protection-evidence-gate.md says DATA_PROTECTION_EVIDENCE_NOT_READY. |
 | wechat-platform-evidence-status | WeChat platform setup evidence status | FAIL | outputs/zhongcheng-wenshang-wechat-platform-evidence-gate.md says WECHAT_PLATFORM_EVIDENCE_NOT_READY. |
 | operations-first-event-gate | Operations first-event hard gate | FAIL | outputs/zhongcheng-wenshang-operations-first-event-gate.md says OPERATIONS_FIRST_EVENT_NOT_READY. |
 | legal-privacy-signoff-gate | Legal/privacy sign-off hard gate | FAIL | outputs/zhongcheng-wenshang-legal-privacy-signoff-gate.md says LEGAL_PRIVACY_SIGNOFF_NOT_READY. |
@@ -50,6 +51,7 @@ This gate is deliberately conservative. Passing local integration, API tests, or
 | evidence-template | Trial evidence template | PASS | outputs/zhongcheng-wenshang-wechat-trial-evidence-template.md exists. |
 | filled-evidence | Filled WeChat DevTools or real-device evidence package | FAIL | No filled WeChat DevTools or real-device evidence package was found. |
 | wechat-platform-evidence-template | WeChat platform setup evidence template | PASS | outputs/zhongcheng-wenshang-wechat-platform-evidence-template.md exists. |
+| data-protection-evidence-template | Data protection evidence template | PASS | outputs/zhongcheng-wenshang-data-protection-evidence-template.md exists. |
 | api-flow-check | Local API closed-loop script | PASS | scripts/api-flow-check.mjs exists. |
 | privacy-compliance-signoff | Legal privacy, membership rights, and organizer agreement sign-off | FAIL | Legal/privacy gate status is LEGAL_PRIVACY_SIGNOFF_NOT_READY. |
 | payment-disabled | Payment and automatic rebate boundary | PASS | The miniapp does not enable WeChat Pay, automatic settlement, team commission, or multi-level distribution. |
@@ -81,6 +83,7 @@ This gate is deliberately conservative. Passing local integration, API tests, or
 - HTTPS backend API domain.
 - Passing remote API smoke report against the deployed HTTPS backend.
 - PostgreSQL or equivalent real database environment.
+- Data protection evidence gate says `DATA_PROTECTION_EVIDENCE_READY` for backup, restore drill, RTO/RPO, monitoring, audit retention, PII access expiry/revocation, data deletion/correction, and incident response.
 - WeChat code2Session login chain.
 - Filled WeChat DevTools and real-device evidence package.
 - WeChat platform evidence gate says `WECHAT_PLATFORM_EVIDENCE_READY` for AppID ownership, service category, legal domains, privacy guide, legal text URLs, tester/developer roles, upload version, and payment boundary.

@@ -10,7 +10,7 @@ Current label: `NOT_READY_FOR_REAL_PILOT`.
 
 The project has moved beyond a simple H5 prototype and now has product documents, native miniapp scaffold, API scaffold, PostgreSQL migration drafts, role boundaries, privacy-consent gates, PII access workflow, deployment handoff, and automated readiness gates.
 
-It still cannot be used for real external restaurant or hotel owner pilot data because the current evidence shows missing real WeChat AppID, missing production HTTPS API URL, missing deployed PostgreSQL backend proof, missing filled WeChat DevTools or phone evidence, missing WeChat platform/domain/privacy configuration evidence, and missing legal/privacy sign-off.
+It still cannot be used for real external restaurant or hotel owner pilot data because the current evidence shows missing real WeChat AppID, missing production HTTPS API URL, missing deployed PostgreSQL backend proof, missing backup/restore/monitoring/data-protection evidence, missing filled WeChat DevTools or phone evidence, missing WeChat platform/domain/privacy configuration evidence, and missing legal/privacy sign-off.
 
 ## Current Gate Status
 
@@ -24,6 +24,7 @@ It still cannot be used for real external restaurant or hotel owner pilot data b
 | Handoff artifact manifest | `HANDOFF_MANIFEST_READY` | `outputs/zhongcheng-wenshang-handoff-artifact-manifest-gate.md` | Named handoff artifacts exist and can be checksum-verified after regeneration. |
 | Technical go-live handoff | `GO_LIVE_HANDOFF_PACK_READY` | `outputs/zhongcheng-wenshang-technical-go-live-handoff-gate.md` | Technical owner has command order, environment matrix, rollback standard, and evidence rules. |
 | Technical deployment evidence | `TECHNICAL_DEPLOYMENT_EVIDENCE_NOT_READY` | `outputs/zhongcheng-wenshang-technical-deployment-evidence-gate.md` | Real HTTPS API, PostgreSQL, production miniapp config, AppID, gate results, and redacted secret/PII evidence are not yet accepted. |
+| Data protection evidence | `DATA_PROTECTION_EVIDENCE_NOT_READY` | `outputs/zhongcheng-wenshang-data-protection-evidence-gate.md` | Backup policy, restore drill, RTO/RPO, monitoring, audit retention, PII tracking, deletion/correction, and incident escalation are not yet accepted. |
 | Business decision | `BUSINESS_DECISION_NOT_READY` | `outputs/zhongcheng-wenshang-business-decision-gate.md` | First city, AppID ownership, no-payment boundary, organizer boundary, and pilot success criteria are not yet accepted. |
 | Operations first event | `OPERATIONS_FIRST_EVENT_NOT_READY` | `outputs/zhongcheng-wenshang-operations-first-event-gate.md` | First-city event plan, seed-owner evidence, scripts, SOPs, and compliance boundaries are not yet accepted. |
 | Legal/privacy sign-off | `LEGAL_PRIVACY_SIGNOFF_NOT_READY` | `outputs/zhongcheng-wenshang-legal-privacy-signoff-gate.md` | No accountable legal/privacy sign-off file has approved data collection, member wording, organizer wording, points wording, and PII process. |
@@ -55,6 +56,7 @@ It still cannot be used for real external restaurant or hotel owner pilot data b
 - Production miniapp API URL is not configured.
 - API runtime is still local/development by default.
 - PostgreSQL integration is skipped when `DATABASE_URL` is not configured.
+- Backup, restore drill, monitoring, audit retention, PII export tracking, and incident escalation evidence has not been filled.
 - Remote API smoke gate has no `TRIAL_API_BASE_URL`.
 - WeChat DevTools and phone evidence has not been filled.
 - WeChat platform legal domain, privacy guide, legal text URLs, developer/tester roles, upload version, and payment boundary evidence has not been filled.

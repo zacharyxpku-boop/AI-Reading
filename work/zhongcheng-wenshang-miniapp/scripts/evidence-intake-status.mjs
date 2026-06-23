@@ -74,6 +74,28 @@ const hardGateMap = [
     ],
   },
   {
+    gate: "DATA_PROTECTION_EVIDENCE_READY",
+    rerun: "Miniapp: node .\\scripts\\verify-data-protection-evidence.mjs",
+    blockers: [
+      "Backup policy",
+      "Backup retention",
+      "Restore drill",
+      "RTO/RPO",
+      "Monitoring owner",
+      "API health/error monitoring",
+      "Audit log retention",
+      "PII export tracking",
+      "PII expiry/revocation",
+      "Data deletion/correction process",
+      "Incident escalation",
+      "Redaction review",
+      "TRIAL_BACKEND_READY",
+      "TRIAL_API_SMOKE_READY",
+      "TECHNICAL_DEPLOYMENT_EVIDENCE_READY",
+      "LEGAL_PRIVACY_SIGNOFF_READY",
+    ],
+  },
+  {
     gate: "WECHAT_EVIDENCE_READY",
     rerun: "Miniapp: node .\\scripts\\verify-wechat-evidence.mjs",
     blockers: [
@@ -145,6 +167,7 @@ const hardGateMap = [
       "TRIAL_ENVIRONMENT_READY",
       "WECHAT_EVIDENCE_READY",
       "WECHAT_PLATFORM_EVIDENCE_READY",
+      "DATA_PROTECTION_EVIDENCE_READY",
     ],
   },
 ];
