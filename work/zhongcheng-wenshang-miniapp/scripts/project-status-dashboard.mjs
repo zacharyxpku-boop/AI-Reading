@@ -39,6 +39,7 @@ const operationsRehearsalGate = readOutput("zhongcheng-wenshang-operations-rehea
 const complianceCopyGate = readOutput("zhongcheng-wenshang-compliance-copy-gate.md");
 const externalBlockerDependencyMapGate = readOutput("zhongcheng-wenshang-external-blocker-dependency-map-gate.md");
 const firstEventSopPackGate = readOutput("zhongcheng-wenshang-first-event-sop-pack-gate.md");
+const repositorySecretRedactionGate = readOutput("zhongcheng-wenshang-repository-secret-redaction-gate.md");
 const configTemplateGate = readOutput("zhongcheng-wenshang-trial-config-template-gate.md");
 const wechatEvidenceGate = readOutput("zhongcheng-wenshang-wechat-evidence-gate.md");
 const wechatPlatformEvidenceGate = readOutput("zhongcheng-wenshang-wechat-platform-evidence-gate.md");
@@ -105,6 +106,11 @@ const gates = [
     name: "First event SOP pack",
     status: gateStatus(firstEventSopPackGate),
     evidence: "outputs/zhongcheng-wenshang-first-event-sop-pack-gate.md",
+  },
+  {
+    name: "Repository secret redaction guard",
+    status: gateStatus(repositorySecretRedactionGate),
+    evidence: "outputs/zhongcheng-wenshang-repository-secret-redaction-gate.md",
   },
   {
     name: "Trial config template",
@@ -211,6 +217,7 @@ const supportFiles = [
   ["External blocker dependency map", "zhongcheng-wenshang-external-blocker-dependency-map-gate.md"],
   ["First event SOP pack", "zhongcheng-wenshang-first-event-sop-pack.md"],
   ["First event SOP pack gate", "zhongcheng-wenshang-first-event-sop-pack-gate.md"],
+  ["Repository secret redaction guard", "zhongcheng-wenshang-repository-secret-redaction-gate.md"],
   ["Operations first event template", "zhongcheng-wenshang-operations-first-event-evidence-template.md"],
   ["Handoff artifact manifest gate", "zhongcheng-wenshang-handoff-artifact-manifest-gate.md"],
   ["Handoff artifact manifest JSON", "zhongcheng-wenshang-handoff-artifact-manifest.json"],
@@ -235,6 +242,7 @@ const hardBlockers = [
   ["WeChat Platform", "Provide AppID ownership, service category, legal domains, ICP/domain/HTTPS proof, privacy guide, legal text URLs, tester/developer roles, upload version, and payment boundary evidence."],
   ["WeChat Platform Gate", "Fill and approve the WeChat platform evidence file, then rerun the WeChat platform evidence gate."],
   ["Data Protection", "Provide backup policy, restore drill, RTO/RPO, monitoring, audit retention, PII export tracking, PII expiry/revocation, deletion/correction, and incident escalation evidence."],
+  ["Redaction Guard", "Keep real secrets, raw PII, local .env files, and local-only proof out of repository handoff artifacts."],
   ["Data Protection Gate", "Fill and approve the data protection evidence file, then rerun the data protection evidence gate before collecting real owner personal data."],
   ["Source Control", "Provide a clean git commit and shareable remote repository for technical handoff provenance."],
   ["Remote Repository Evidence", "Fill the remote repository evidence file with origin URL, remote commit, access, branch rule, CI run URL, and readiness artifacts."],

@@ -37,6 +37,7 @@ const requiredArtifacts = [
   ["miniapp", "work/zhongcheng-wenshang-miniapp/scripts/verify-compliance-copy-guard.mjs"],
   ["miniapp", "work/zhongcheng-wenshang-miniapp/scripts/verify-external-blocker-dependency-map.mjs"],
   ["miniapp", "work/zhongcheng-wenshang-miniapp/scripts/verify-first-event-sop-pack.mjs"],
+  ["miniapp", "work/zhongcheng-wenshang-miniapp/scripts/verify-repository-secret-redaction-guard.mjs"],
   ["miniapp", "work/zhongcheng-wenshang-miniapp/scripts/run-trial-gates.mjs"],
   ["miniapp", "work/zhongcheng-wenshang-miniapp/scripts/trial-readiness-audit.mjs"],
   ["miniapp", "work/zhongcheng-wenshang-miniapp/scripts/verify-business-decision-evidence.mjs"],
@@ -79,6 +80,7 @@ const requiredArtifacts = [
   ["outputs", "outputs/zhongcheng-wenshang-external-blocker-dependency-map-gate.md"],
   ["outputs", "outputs/zhongcheng-wenshang-first-event-sop-pack.md"],
   ["outputs", "outputs/zhongcheng-wenshang-first-event-sop-pack-gate.md"],
+  ["outputs", "outputs/zhongcheng-wenshang-repository-secret-redaction-gate.md"],
   ["outputs", "outputs/zhongcheng-wenshang-release-review-packet-index.md"],
   ["outputs", "outputs/zhongcheng-wenshang-source-control-readiness-gate.md"],
   ["outputs", "outputs/zhongcheng-wenshang-remote-repository-evidence-template.md"],
@@ -159,6 +161,7 @@ const reportLines = [
   "- Volatile rollup reports, including the unified gate, dashboard, and final readiness gate, are intentionally excluded because they are regenerated during the same command chain.",
   "- Source control readiness, release provenance, WeChat evidence, backend smoke, and legal/privacy sign-off remain separate gates.",
   "- The external blocker dependency map only proves blocker ownership and evidence routing; it does not clear any external blocker.",
+  "- The repository secret redaction guard only proves static handoff hygiene for the current repository artifact; it does not prove real infrastructure readiness.",
   "",
 ];
 

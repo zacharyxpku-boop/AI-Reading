@@ -1,6 +1,6 @@
 # Zhongcheng Wenshang Unified Trial Gate Report
 
-Generated at: 2026-06-23T23:01:15.545Z
+Generated at: 2026-06-23T23:05:37.148Z
 
 Conclusion: NOT_READY_FOR_REAL_PILOT
 
@@ -19,6 +19,7 @@ This report runs the current API, miniapp, evidence, dashboard, and readiness ga
 | Compliance copy guard | 0 | `C:\Program Files\nodejs\node.exe scripts/verify-compliance-copy-guard.mjs` |
 | External blocker dependency map | 0 | `C:\Program Files\nodejs\node.exe scripts/verify-external-blocker-dependency-map.mjs` |
 | First event SOP pack gate | 0 | `C:\Program Files\nodejs\node.exe scripts/verify-first-event-sop-pack.mjs` |
+| Repository secret redaction guard | 0 | `C:\Program Files\nodejs\node.exe scripts/verify-repository-secret-redaction-guard.mjs` |
 | Trial config template gate | 0 | `C:\Program Files\nodejs\node.exe scripts/verify-trial-config-template.mjs` |
 | Miniapp trial environment gate | 0 | `C:\Program Files\nodejs\node.exe scripts/verify-trial-environment.mjs` |
 | WeChat evidence gate | 0 | `C:\Program Files\nodejs\node.exe scripts/verify-wechat-evidence.mjs` |
@@ -48,6 +49,7 @@ This report runs the current API, miniapp, evidence, dashboard, and readiness ga
 | Compliance copy guard | COMPLIANCE_COPY_GUARD_READY | outputs/zhongcheng-wenshang-compliance-copy-gate.md |
 | External blocker dependency map | BLOCKER_DEPENDENCY_MAP_READY | outputs/zhongcheng-wenshang-external-blocker-dependency-map-gate.md |
 | First event SOP pack | FIRST_EVENT_SOP_PACK_READY | outputs/zhongcheng-wenshang-first-event-sop-pack-gate.md |
+| Repository secret redaction guard | REPOSITORY_SECRET_REDACTION_GUARD_READY | outputs/zhongcheng-wenshang-repository-secret-redaction-gate.md |
 | Trial config template | TRIAL_CONFIG_TEMPLATE_READY | outputs/zhongcheng-wenshang-trial-config-template-gate.md |
 | Miniapp trial environment | TRIAL_ENVIRONMENT_NOT_READY | outputs/zhongcheng-wenshang-trial-environment-gate.md |
 | WeChat evidence | WECHAT_EVIDENCE_NOT_READY | outputs/zhongcheng-wenshang-wechat-evidence-gate.md |
@@ -202,6 +204,18 @@ Exit code: 0
 ```text
 First event SOP pack status: FIRST_EVENT_SOP_PACK_READY
 Report: C:\Users\86136\Documents\Codex\2026-06-23\ai-ai\outputs\zhongcheng-wenshang-first-event-sop-pack-gate.md
+
+
+```
+
+### Repository secret redaction guard
+
+Exit code: 0
+
+```text
+Repository secret redaction status: REPOSITORY_SECRET_REDACTION_GUARD_READY
+Scanned text files: 250
+Report: C:\Users\86136\Documents\Codex\2026-06-23\ai-ai\outputs\zhongcheng-wenshang-repository-secret-redaction-gate.md
 
 
 ```

@@ -1,6 +1,6 @@
 # Zhongcheng Wenshang Miniapp Trial Readiness Gate
 
-Generated at: 2026-06-23T23:01:15.522Z
+Generated at: 2026-06-23T23:05:37.126Z
 
 Conclusion: NOT_READY_FOR_REAL_PILOT
 
@@ -44,6 +44,7 @@ This gate is deliberately conservative. Passing local integration, API tests, or
 | compliance-copy-guard | Miniapp compliance copy guard | PASS | outputs/zhongcheng-wenshang-compliance-copy-gate.md says COMPLIANCE_COPY_GUARD_READY. |
 | external-blocker-dependency-map | External blocker dependency map | PASS | outputs/zhongcheng-wenshang-external-blocker-dependency-map-gate.md says BLOCKER_DEPENDENCY_MAP_READY. |
 | first-event-sop-pack | First event SOP pack | PASS | outputs/zhongcheng-wenshang-first-event-sop-pack-gate.md says FIRST_EVENT_SOP_PACK_READY. |
+| repository-secret-redaction-guard | Repository secret redaction guard | PASS | outputs/zhongcheng-wenshang-repository-secret-redaction-gate.md says REPOSITORY_SECRET_REDACTION_GUARD_READY. |
 | legal-privacy-signoff-gate | Legal/privacy sign-off hard gate | FAIL | outputs/zhongcheng-wenshang-legal-privacy-signoff-gate.md says LEGAL_PRIVACY_SIGNOFF_NOT_READY. |
 | source-control-readiness | Source control readiness gate | FAIL | outputs/zhongcheng-wenshang-source-control-readiness-gate.md says SOURCE_CONTROL_NOT_READY. It must say SOURCE_CONTROL_READY before pilot handoff. |
 | release-provenance-report | Release provenance and handoff artifact snapshot | PASS | outputs/zhongcheng-wenshang-release-provenance-report.md exists and records git/version availability, gate snapshot, and handoff artifact presence. |

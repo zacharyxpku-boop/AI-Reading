@@ -127,6 +127,7 @@ const operationsRehearsalStatus = outputConclusion("zhongcheng-wenshang-operatio
 const complianceCopyStatus = outputConclusion("zhongcheng-wenshang-compliance-copy-gate.md");
 const externalBlockerDependencyMapStatus = outputConclusion("zhongcheng-wenshang-external-blocker-dependency-map-gate.md");
 const firstEventSopPackStatus = outputConclusion("zhongcheng-wenshang-first-event-sop-pack-gate.md");
+const repositorySecretRedactionStatus = outputConclusion("zhongcheng-wenshang-repository-secret-redaction-gate.md");
 const legalPrivacyStatus = outputConclusion("zhongcheng-wenshang-legal-privacy-signoff-gate.md");
 const releaseProvenanceReportExists = outputExists("zhongcheng-wenshang-release-provenance-report.md");
 const sourceControlReadinessReportExists = outputExists("zhongcheng-wenshang-source-control-readiness-gate.md");
@@ -462,6 +463,13 @@ const checks = [
     "First event SOP pack",
     firstEventSopPackStatus === "FIRST_EVENT_SOP_PACK_READY" ? "PASS" : "FAIL",
     `outputs/zhongcheng-wenshang-first-event-sop-pack-gate.md says ${firstEventSopPackStatus}.`,
+    false,
+  ),
+  check(
+    "repository-secret-redaction-guard",
+    "Repository secret redaction guard",
+    repositorySecretRedactionStatus === "REPOSITORY_SECRET_REDACTION_GUARD_READY" ? "PASS" : "FAIL",
+    `outputs/zhongcheng-wenshang-repository-secret-redaction-gate.md says ${repositorySecretRedactionStatus}.`,
     false,
   ),
   check(
