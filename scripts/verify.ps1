@@ -51,6 +51,10 @@ Invoke-Step "Compliance copy guard" $miniappRoot {
   node .\scripts\verify-compliance-copy-guard.mjs
 }
 
+Invoke-Step "External blocker dependency map" $miniappRoot {
+  node .\scripts\verify-external-blocker-dependency-map.mjs
+}
+
 Invoke-Step "Source control readiness gate" $miniappRoot {
   node .\scripts\verify-source-control-readiness.mjs
 }
