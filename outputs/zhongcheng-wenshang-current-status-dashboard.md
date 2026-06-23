@@ -1,6 +1,6 @@
 # Zhongcheng Wenshang Current Status Dashboard
 
-Generated at: 2026-06-23T22:11:37.986Z
+Generated at: 2026-06-23T22:18:01.682Z
 
 Current label: NOT_READY_FOR_REAL_PILOT
 
@@ -9,8 +9,8 @@ This dashboard is generated from existing gate reports and evidence-intake files
 ## Executive Snapshot
 
 - Pilot-ready claim allowed: NO
-- Evidence intake: 0/30 completed, 30 missing
-- Owner with most missing evidence: Technical (10)
+- Evidence intake: 0/37 completed, 37 missing
+- Owner with most missing evidence: Technical (17)
 - Current work is still productization, governance, and readiness preparation.
 - Do not collect real owner PII or run an external pilot until the final readiness gate passes.
 
@@ -25,6 +25,7 @@ This dashboard is generated from existing gate reports and evidence-intake files
 | Remote API smoke | TRIAL_API_SMOKE_NOT_READY | outputs/zhongcheng-wenshang-trial-api-smoke-gate.md |
 | Trial config template | TRIAL_CONFIG_TEMPLATE_READY | outputs/zhongcheng-wenshang-trial-config-template-gate.md |
 | WeChat evidence | WECHAT_EVIDENCE_NOT_READY | outputs/zhongcheng-wenshang-wechat-evidence-gate.md |
+| WeChat platform evidence | WECHAT_PLATFORM_EVIDENCE_NOT_READY | outputs/zhongcheng-wenshang-wechat-platform-evidence-gate.md |
 | Business decision | BUSINESS_DECISION_NOT_READY | outputs/zhongcheng-wenshang-business-decision-gate.md |
 | Technical deployment evidence | TECHNICAL_DEPLOYMENT_EVIDENCE_NOT_READY | outputs/zhongcheng-wenshang-technical-deployment-evidence-gate.md |
 | Operations first event | OPERATIONS_FIRST_EVENT_NOT_READY | outputs/zhongcheng-wenshang-operations-first-event-gate.md |
@@ -40,8 +41,8 @@ This dashboard is generated from existing gate reports and evidence-intake files
 
 | Metric | Value |
 |---|---:|
-| Total intake items | 30 |
-| Missing intake items | 30 |
+| Total intake items | 37 |
+| Missing intake items | 37 |
 | Completed intake items | 0 |
 
 ## Support Pack Availability
@@ -53,6 +54,8 @@ This dashboard is generated from existing gate reports and evidence-intake files
 | Source control readiness gate | YES | outputs/zhongcheng-wenshang-source-control-readiness-gate.md |
 | Remote repository evidence gate | YES | outputs/zhongcheng-wenshang-remote-repository-evidence-gate.md |
 | Remote repository evidence template | YES | outputs/zhongcheng-wenshang-remote-repository-evidence-template.md |
+| WeChat platform evidence gate | YES | outputs/zhongcheng-wenshang-wechat-platform-evidence-gate.md |
+| WeChat platform evidence template | YES | outputs/zhongcheng-wenshang-wechat-platform-evidence-template.md |
 | CI workflow readiness gate | YES | outputs/zhongcheng-wenshang-ci-readiness-gate.md |
 | Business decision gate | YES | outputs/zhongcheng-wenshang-business-decision-gate.md |
 | Business decision evidence template | YES | outputs/zhongcheng-wenshang-business-decision-evidence-template.md |
@@ -83,6 +86,8 @@ This dashboard is generated from existing gate reports and evidence-intake files
 | Business Gate | Fill and approve the business decision evidence file, then rerun the business decision gate. |
 | Technical | Provide HTTPS API, PostgreSQL deployment, WeChat credentials, JWT, production miniapp config, and gate reports. |
 | Technical Gate | Fill and approve the technical deployment evidence file, then rerun the technical deployment evidence gate. |
+| WeChat Platform | Provide AppID ownership, service category, legal domains, ICP/domain/HTTPS proof, privacy guide, legal text URLs, tester/developer roles, upload version, and payment boundary evidence. |
+| WeChat Platform Gate | Fill and approve the WeChat platform evidence file, then rerun the WeChat platform evidence gate. |
 | Source Control | Provide a clean git commit and shareable remote repository for technical handoff provenance. |
 | Remote Repository Evidence | Fill the remote repository evidence file with origin URL, remote commit, access, branch rule, CI run URL, and readiness artifacts. |
 | CI | Push to the approved remote repository and attach a successful CI run URL to technical evidence. |

@@ -36,6 +36,7 @@ const backendGate = readOutput("zhongcheng-wenshang-trial-backend-gate.md");
 const smokeGate = readOutput("zhongcheng-wenshang-trial-api-smoke-gate.md");
 const configTemplateGate = readOutput("zhongcheng-wenshang-trial-config-template-gate.md");
 const wechatEvidenceGate = readOutput("zhongcheng-wenshang-wechat-evidence-gate.md");
+const wechatPlatformEvidenceGate = readOutput("zhongcheng-wenshang-wechat-platform-evidence-gate.md");
 const businessDecisionGate = readOutput("zhongcheng-wenshang-business-decision-gate.md");
 const technicalDeploymentEvidenceGate = readOutput("zhongcheng-wenshang-technical-deployment-evidence-gate.md");
 const operationsFirstEventGate = readOutput("zhongcheng-wenshang-operations-first-event-gate.md");
@@ -83,6 +84,11 @@ const gates = [
     name: "WeChat evidence",
     status: gateStatus(wechatEvidenceGate),
     evidence: "outputs/zhongcheng-wenshang-wechat-evidence-gate.md",
+  },
+  {
+    name: "WeChat platform evidence",
+    status: gateStatus(wechatPlatformEvidenceGate),
+    evidence: "outputs/zhongcheng-wenshang-wechat-platform-evidence-gate.md",
   },
   {
     name: "Business decision",
@@ -152,6 +158,8 @@ const supportFiles = [
   ["Source control readiness gate", "zhongcheng-wenshang-source-control-readiness-gate.md"],
   ["Remote repository evidence gate", "zhongcheng-wenshang-remote-repository-evidence-gate.md"],
   ["Remote repository evidence template", "zhongcheng-wenshang-remote-repository-evidence-template.md"],
+  ["WeChat platform evidence gate", "zhongcheng-wenshang-wechat-platform-evidence-gate.md"],
+  ["WeChat platform evidence template", "zhongcheng-wenshang-wechat-platform-evidence-template.md"],
   ["CI workflow readiness gate", "zhongcheng-wenshang-ci-readiness-gate.md"],
   ["Business decision gate", "zhongcheng-wenshang-business-decision-gate.md"],
   ["Business decision evidence template", "zhongcheng-wenshang-business-decision-evidence-template.md"],
@@ -180,6 +188,8 @@ const hardBlockers = [
   ["Business Gate", "Fill and approve the business decision evidence file, then rerun the business decision gate."],
   ["Technical", "Provide HTTPS API, PostgreSQL deployment, WeChat credentials, JWT, production miniapp config, and gate reports."],
   ["Technical Gate", "Fill and approve the technical deployment evidence file, then rerun the technical deployment evidence gate."],
+  ["WeChat Platform", "Provide AppID ownership, service category, legal domains, ICP/domain/HTTPS proof, privacy guide, legal text URLs, tester/developer roles, upload version, and payment boundary evidence."],
+  ["WeChat Platform Gate", "Fill and approve the WeChat platform evidence file, then rerun the WeChat platform evidence gate."],
   ["Source Control", "Provide a clean git commit and shareable remote repository for technical handoff provenance."],
   ["Remote Repository Evidence", "Fill the remote repository evidence file with origin URL, remote commit, access, branch rule, CI run URL, and readiness artifacts."],
   ["CI", "Push to the approved remote repository and attach a successful CI run URL to technical evidence."],

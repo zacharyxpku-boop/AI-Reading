@@ -1,6 +1,6 @@
 # Zhongcheng Wenshang Evidence Intake Status Report
 
-Generated at: 2026-06-23T22:11:36.028Z
+Generated at: 2026-06-23T22:17:59.729Z
 
 Conclusion: INTAKE_EVIDENCE_MISSING
 
@@ -8,10 +8,10 @@ This report is generated from `outputs/zhongcheng-wenshang-evidence-intake-check
 
 ## Summary
 
-- Total intake items: 30
-- Missing intake items: 30
+- Total intake items: 37
+- Missing intake items: 37
 - Completed intake items: 0
-- Owner with most missing items: Technical (10)
+- Owner with most missing items: Technical (17)
 - Current readiness label remains `NOT_READY_FOR_REAL_PILOT` until all hard gates pass.
 
 ## Owner Status
@@ -19,7 +19,7 @@ This report is generated from `outputs/zhongcheng-wenshang-evidence-intake-check
 | Owner | Total | Missing | Completed |
 |---|---:|---:|---:|
 | Business Owner | 5 | 5 | 0 |
-| Technical | 10 | 10 | 0 |
+| Technical | 17 | 17 | 0 |
 | Operations | 7 | 7 | 0 |
 | Legal And Compliance | 8 | 8 | 0 |
 
@@ -39,6 +39,13 @@ This report is generated from `outputs/zhongcheng-wenshang-evidence-intake-check
 | Technical | WeChat login credentials | Backend gate report and WeChat login evidence, values redacted. | npm.cmd run verify:trial-backend |
 | Technical | JWT secret | Backend gate report, value redacted. | npm.cmd run verify:trial-backend |
 | Technical | Miniapp production config | Environment gate report. | node .\scripts\verify-trial-environment.mjs |
+| Technical | Mini Program category | Redacted platform note or screenshot reference. | node .\scripts\verify-wechat-platform-evidence.mjs |
+| Technical | WeChat legal domain | Redacted WeChat platform domain note. | node .\scripts\verify-wechat-platform-evidence.mjs |
+| Technical | ICP/domain/HTTPS evidence | Redacted domain/ICP/certificate note. | node .\scripts\verify-wechat-platform-evidence.mjs |
+| Technical | WeChat privacy guide | Redacted platform note or screenshot reference. | node .\scripts\verify-wechat-platform-evidence.mjs |
+| Technical | Developer/tester roles | Redacted role list by role name only. | node .\scripts\verify-wechat-platform-evidence.mjs |
+| Technical | Upload version | Version note and redacted upload screenshot reference. | node .\scripts\verify-wechat-platform-evidence.mjs |
+| Technical | WeChat Pay boundary | Business/legal decision note and platform evidence. | node .\scripts\verify-wechat-platform-evidence.mjs |
 | Technical | Dev login disabled | Smoke gate report. | npm.cmd run verify:trial-smoke |
 | Technical | Repository mode | Smoke gate report. | npm.cmd run verify:trial-smoke |
 | Technical | WeChat evidence package | `outputs/zhongcheng-wenshang-wechat-trial-evidence.md`. | node .\scripts\verify-wechat-evidence.mjs |
@@ -68,9 +75,10 @@ This report is generated from `outputs/zhongcheng-wenshang-evidence-intake-check
 | TRIAL_ENVIRONMENT_READY | WeChat Mini Program AppID ownership, Miniapp production config, Production HTTPS API URL | Miniapp: node .\scripts\verify-trial-environment.mjs |
 | TECHNICAL_DEPLOYMENT_EVIDENCE_READY | Production HTTPS API URL, Approved CORS origin, PostgreSQL database, Production runtime config, WeChat login credentials, JWT secret, Miniapp production config, WeChat Mini Program AppID ownership, TRIAL_BACKEND_READY, TRIAL_API_SMOKE_READY, TRIAL_ENVIRONMENT_READY | Miniapp: node .\scripts\verify-technical-deployment-evidence.mjs |
 | WECHAT_EVIDENCE_READY | WeChat evidence package, Miniapp production config, First event topic, Venue and host, Check-in SOP, Follow-up SOP | Miniapp: node .\scripts\verify-wechat-evidence.mjs |
+| WECHAT_PLATFORM_EVIDENCE_READY | WeChat Mini Program AppID ownership, Mini Program category, WeChat legal domain, ICP/domain/HTTPS evidence, WeChat privacy guide, User agreement, Privacy policy, Developer/tester roles, Upload version, WeChat Pay boundary, BUSINESS_DECISION_READY, TRIAL_ENVIRONMENT_READY, WECHAT_EVIDENCE_READY, LEGAL_PRIVACY_SIGNOFF_READY | Miniapp: node .\scripts\verify-wechat-platform-evidence.mjs |
 | OPERATIONS_FIRST_EVENT_READY | First event topic, Venue and host, Seed owner list, Invitation script, Check-in SOP, Follow-up SOP, Organizer candidate criteria | Miniapp: node .\scripts\verify-operations-first-event.mjs |
 | LEGAL_PRIVACY_SIGNOFF_READY | Privacy policy, User agreement, Organizer agreement, PII access process, Member benefit wording, Points/contribution wording | Miniapp: node .\scripts\verify-legal-privacy-signoff.mjs |
-| READY_FOR_CONTROLLED_WECHAT_TRIAL | First trial city, Pilot success criteria, Privacy policy, User agreement, Organizer agreement, PII access process, TRIAL_BACKEND_READY, TRIAL_API_SMOKE_READY, TRIAL_ENVIRONMENT_READY, WECHAT_EVIDENCE_READY | Miniapp: node .\scripts\trial-readiness-audit.mjs |
+| READY_FOR_CONTROLLED_WECHAT_TRIAL | First trial city, Pilot success criteria, Privacy policy, User agreement, Organizer agreement, PII access process, TRIAL_BACKEND_READY, TRIAL_API_SMOKE_READY, TRIAL_ENVIRONMENT_READY, WECHAT_EVIDENCE_READY, WECHAT_PLATFORM_EVIDENCE_READY | Miniapp: node .\scripts\trial-readiness-audit.mjs |
 
 ## Next Control Move
 

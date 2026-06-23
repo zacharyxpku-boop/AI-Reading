@@ -53,6 +53,13 @@ Business owner must not provide:
 | WeChat login credentials | Real `WECHAT_APP_ID` and `WECHAT_APP_SECRET` configured in secret store. | Backend gate report and WeChat login evidence, values redacted. | `npm.cmd run verify:trial-backend` | Missing |
 | JWT secret | Strong `JWT_SECRET` in secret store. | Backend gate report, value redacted. | `npm.cmd run verify:trial-backend` | Missing |
 | Miniapp production config | Real AppID and production HTTPS API selected. | Environment gate report. | `node .\scripts\verify-trial-environment.mjs` | Missing |
+| Mini Program category | Confirm WeChat service category fits the first release business model. | Redacted platform note or screenshot reference. | `node .\scripts\verify-wechat-platform-evidence.mjs` | Missing |
+| WeChat legal domain | Configure production HTTPS API under request legal domain. | Redacted WeChat platform domain note. | `node .\scripts\verify-wechat-platform-evidence.mjs` | Missing |
+| ICP/domain/HTTPS evidence | Confirm domain ownership, ICP requirement/status, and valid HTTPS certificate. | Redacted domain/ICP/certificate note. | `node .\scripts\verify-wechat-platform-evidence.mjs` | Missing |
+| WeChat privacy guide | Configure WeChat privacy protection guide for collected personal data. | Redacted platform note or screenshot reference. | `node .\scripts\verify-wechat-platform-evidence.mjs` | Missing |
+| Developer/tester roles | Add required developer and tester accounts for internal trial. | Redacted role list by role name only. | `node .\scripts\verify-wechat-platform-evidence.mjs` | Missing |
+| Upload version | Record DevTools upload version for review and rollback reference. | Version note and redacted upload screenshot reference. | `node .\scripts\verify-wechat-platform-evidence.mjs` | Missing |
+| WeChat Pay boundary | Confirm WeChat Pay is disabled for first release or separately approved. | Business/legal decision note and platform evidence. | `node .\scripts\verify-wechat-platform-evidence.mjs` | Missing |
 | Dev login disabled | `/auth/dev-login` does not return usable token. | Smoke gate report. | `npm.cmd run verify:trial-smoke` | Missing |
 | Repository mode | `/health` reports `repositoryMode=postgres`. | Smoke gate report. | `npm.cmd run verify:trial-smoke` | Missing |
 | WeChat evidence package | Filled DevTools or phone evidence file. | `outputs/zhongcheng-wenshang-wechat-trial-evidence.md`. | `node .\scripts\verify-wechat-evidence.mjs` | Missing |
@@ -115,6 +122,9 @@ Fill or update these files after evidence is collected:
 - `outputs/zhongcheng-wenshang-accepted-evidence-template-pack.md`
 - `outputs/zhongcheng-wenshang-business-decision-evidence-template.md`
 - `outputs/zhongcheng-wenshang-technical-deployment-evidence-template.md`
+- `outputs/zhongcheng-wenshang-wechat-platform-evidence-template.md`
+- `outputs/zhongcheng-wenshang-wechat-platform-evidence.md`
+- `outputs/zhongcheng-wenshang-wechat-platform-evidence-gate.md`
 - `outputs/zhongcheng-wenshang-operations-first-event-evidence-template.md`
 - `outputs/zhongcheng-wenshang-legal-privacy-signoff-template.md`
 - `outputs/zhongcheng-wenshang-wechat-trial-evidence.md`
@@ -135,7 +145,8 @@ Run in this order:
 4. Miniapp: `node .\scripts\verify-miniapp.mjs`
 5. Miniapp: `node .\scripts\verify-trial-environment.mjs`
 6. WeChat evidence: `node .\scripts\verify-wechat-evidence.mjs`
-7. Final audit: `node .\scripts\trial-readiness-audit.mjs`
+7. WeChat platform evidence: `node .\scripts\verify-wechat-platform-evidence.mjs`
+8. Final audit: `node .\scripts\trial-readiness-audit.mjs`
 
 Required pass labels:
 
@@ -143,6 +154,7 @@ Required pass labels:
 - `TRIAL_API_SMOKE_READY`
 - `TRIAL_ENVIRONMENT_READY`
 - `WECHAT_EVIDENCE_READY`
+- `WECHAT_PLATFORM_EVIDENCE_READY`
 - `READY_FOR_CONTROLLED_WECHAT_TRIAL`
 
 ## Intake Completion Rule

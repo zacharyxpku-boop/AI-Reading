@@ -18,6 +18,7 @@ Current project label remains:
 |---|---|---|
 | Business Owner | `outputs/zhongcheng-wenshang-business-decision-evidence-template.md` | Trial city, AppID ownership, no-payment decision, organizer boundary, pilot success criteria. |
 | Technical | `outputs/zhongcheng-wenshang-technical-deployment-evidence-template.md` | HTTPS API, CORS, PostgreSQL, production runtime, WeChat credentials, JWT, miniapp production config, gate reports. |
+| Technical | `outputs/zhongcheng-wenshang-wechat-platform-evidence-template.md` | WeChat platform AppID ownership, service category, legal domains, privacy guide, legal text URLs, developer/tester roles, upload version, payment boundary. |
 | Operations | `outputs/zhongcheng-wenshang-operations-first-event-evidence-template.md` | First event plan, seed owner list summary, invitation script, check-in SOP, follow-up SOP, organizer candidate criteria. |
 | Legal And Compliance | `outputs/zhongcheng-wenshang-legal-privacy-signoff-template.md` | Privacy policy, user agreement, data scope, member benefit wording, organizer agreement, points wording, PII process. |
 

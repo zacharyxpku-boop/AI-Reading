@@ -47,6 +47,10 @@ Invoke-Step "Remote repository evidence gate" $miniappRoot {
   node .\scripts\verify-remote-repository-evidence.mjs
 }
 
+Invoke-Step "WeChat platform evidence gate" $miniappRoot {
+  node .\scripts\verify-wechat-platform-evidence.mjs
+}
+
 Invoke-Step "CI readiness gate" $miniappRoot {
   node .\scripts\verify-ci-readiness.mjs
 }

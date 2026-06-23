@@ -1,6 +1,6 @@
 # Zhongcheng Wenshang Miniapp Trial Readiness Gate
 
-Generated at: 2026-06-23T22:11:37.861Z
+Generated at: 2026-06-23T22:18:01.551Z
 
 Conclusion: NOT_READY_FOR_REAL_PILOT
 
@@ -23,6 +23,7 @@ This gate is deliberately conservative. Passing local integration, API tests, or
 | trial-config-template | Trial API and miniapp config templates | PASS | API .env.trial.example, miniapp trial config handoff, and template verifier must exist before technical deployment handoff. |
 | trial-config-template-report | Trial config template gate report | PASS | outputs/zhongcheng-wenshang-trial-config-template-gate.md exists. |
 | wechat-evidence-gate | WeChat evidence hard gate | PASS | scripts/verify-wechat-evidence.mjs exists and can enforce filled DevTools/phone evidence, screenshot references, gate results, and PII redaction. |
+| wechat-platform-evidence-gate | WeChat platform setup evidence hard gate | PASS | scripts/verify-wechat-platform-evidence.mjs exists and can enforce AppID ownership, service category, legal domains, privacy guide, legal text URLs, tester/developer roles, upload version, payment boundary, and redaction. |
 | privacy-consent-ui | Miniapp privacy consent UI gates | PASS | Event registration, course lead, and organizer application pages require explicit privacy consent. |
 | privacy-consent-api | API privacy consent persistence | PASS | API rejects missing consent and stores privacy_consent_at for registrations, course leads, and organizer applications. |
 | pii-export-gate | PII export permission gate | PASS | Full-phone CSV export requires includePii=true plus pii:read; default and organizer views are masked. |
@@ -34,6 +35,7 @@ This gate is deliberately conservative. Passing local integration, API tests, or
 | technical-go-live-handoff | Technical go-live handoff pack | PASS | outputs/zhongcheng-wenshang-technical-go-live-handoff-gate.md says GO_LIVE_HANDOFF_PACK_READY. |
 | business-decision-gate | Business decision hard gate | FAIL | outputs/zhongcheng-wenshang-business-decision-gate.md says BUSINESS_DECISION_NOT_READY. |
 | technical-deployment-evidence-gate | Technical deployment evidence hard gate | FAIL | outputs/zhongcheng-wenshang-technical-deployment-evidence-gate.md says TECHNICAL_DEPLOYMENT_EVIDENCE_NOT_READY. |
+| wechat-platform-evidence-status | WeChat platform setup evidence status | FAIL | outputs/zhongcheng-wenshang-wechat-platform-evidence-gate.md says WECHAT_PLATFORM_EVIDENCE_NOT_READY. |
 | operations-first-event-gate | Operations first-event hard gate | FAIL | outputs/zhongcheng-wenshang-operations-first-event-gate.md says OPERATIONS_FIRST_EVENT_NOT_READY. |
 | legal-privacy-signoff-gate | Legal/privacy sign-off hard gate | FAIL | outputs/zhongcheng-wenshang-legal-privacy-signoff-gate.md says LEGAL_PRIVACY_SIGNOFF_NOT_READY. |
 | source-control-readiness | Source control readiness gate | FAIL | outputs/zhongcheng-wenshang-source-control-readiness-gate.md says SOURCE_CONTROL_NOT_READY. It must say SOURCE_CONTROL_READY before pilot handoff. |
@@ -47,6 +49,7 @@ This gate is deliberately conservative. Passing local integration, API tests, or
 | course-follow-up-evidence | Course lead follow-up coverage | PASS | runbook covers follow-up. api-flow-check covers follow-up. checklist mentions follow-up. |
 | evidence-template | Trial evidence template | PASS | outputs/zhongcheng-wenshang-wechat-trial-evidence-template.md exists. |
 | filled-evidence | Filled WeChat DevTools or real-device evidence package | FAIL | No filled WeChat DevTools or real-device evidence package was found. |
+| wechat-platform-evidence-template | WeChat platform setup evidence template | PASS | outputs/zhongcheng-wenshang-wechat-platform-evidence-template.md exists. |
 | api-flow-check | Local API closed-loop script | PASS | scripts/api-flow-check.mjs exists. |
 | privacy-compliance-signoff | Legal privacy, membership rights, and organizer agreement sign-off | FAIL | Legal/privacy gate status is LEGAL_PRIVACY_SIGNOFF_NOT_READY. |
 | payment-disabled | Payment and automatic rebate boundary | PASS | The miniapp does not enable WeChat Pay, automatic settlement, team commission, or multi-level distribution. |
@@ -80,6 +83,7 @@ This gate is deliberately conservative. Passing local integration, API tests, or
 - PostgreSQL or equivalent real database environment.
 - WeChat code2Session login chain.
 - Filled WeChat DevTools and real-device evidence package.
+- WeChat platform evidence gate says `WECHAT_PLATFORM_EVIDENCE_READY` for AppID ownership, service category, legal domains, privacy guide, legal text URLs, tester/developer roles, upload version, and payment boundary.
 - Operations first-event gate says `OPERATIONS_FIRST_EVENT_READY`.
 - Handoff artifact manifest regenerated after final changes.
 - Technical go-live handoff pack reviewed by the technical owner.

@@ -56,6 +56,9 @@ const trialEnvironmentGate = exists("scripts/verify-trial-environment.mjs")
 const wechatEvidenceGate = exists("scripts/verify-wechat-evidence.mjs")
   ? readText("scripts/verify-wechat-evidence.mjs")
   : "";
+const wechatPlatformEvidenceGate = exists("scripts/verify-wechat-platform-evidence.mjs")
+  ? readText("scripts/verify-wechat-platform-evidence.mjs")
+  : "";
 
 const eventsPage = exists("pages/events/index.js") ? readText("pages/events/index.js") : "";
 const coursesPage = exists("pages/courses/index.js") ? readText("pages/courses/index.js") : "";
@@ -110,6 +113,7 @@ const handoffManifestStatus = outputConclusion("zhongcheng-wenshang-handoff-arti
 const goLiveHandoffStatus = outputConclusion("zhongcheng-wenshang-technical-go-live-handoff-gate.md");
 const businessDecisionStatus = outputConclusion("zhongcheng-wenshang-business-decision-gate.md");
 const technicalDeploymentEvidenceStatus = outputConclusion("zhongcheng-wenshang-technical-deployment-evidence-gate.md");
+const wechatPlatformEvidenceStatus = outputConclusion("zhongcheng-wenshang-wechat-platform-evidence-gate.md");
 const operationsFirstEventStatus = outputConclusion("zhongcheng-wenshang-operations-first-event-gate.md");
 const legalPrivacyStatus = outputConclusion("zhongcheng-wenshang-legal-privacy-signoff-gate.md");
 const releaseProvenanceReportExists = outputExists("zhongcheng-wenshang-release-provenance-report.md");
@@ -287,6 +291,15 @@ const checks = [
     false,
   ),
   check(
+    "wechat-platform-evidence-gate",
+    "WeChat platform setup evidence hard gate",
+    wechatPlatformEvidenceGate ? "PASS" : "FAIL",
+    wechatPlatformEvidenceGate
+      ? "scripts/verify-wechat-platform-evidence.mjs exists and can enforce AppID ownership, service category, legal domains, privacy guide, legal text URLs, tester/developer roles, upload version, payment boundary, and redaction."
+      : "Missing scripts/verify-wechat-platform-evidence.mjs.",
+    false,
+  ),
+  check(
     "privacy-consent-ui",
     "Miniapp privacy consent UI gates",
     miniappHasPrivacyConsent ? "PASS" : "FAIL",
@@ -371,6 +384,12 @@ const checks = [
     "Technical deployment evidence hard gate",
     technicalDeploymentEvidenceStatus === "TECHNICAL_DEPLOYMENT_EVIDENCE_READY" ? "PASS" : "FAIL",
     `outputs/zhongcheng-wenshang-technical-deployment-evidence-gate.md says ${technicalDeploymentEvidenceStatus}.`,
+  ),
+  check(
+    "wechat-platform-evidence-status",
+    "WeChat platform setup evidence status",
+    wechatPlatformEvidenceStatus === "WECHAT_PLATFORM_EVIDENCE_READY" ? "PASS" : "FAIL",
+    `outputs/zhongcheng-wenshang-wechat-platform-evidence-gate.md says ${wechatPlatformEvidenceStatus}.`,
   ),
   check(
     "operations-first-event-gate",
@@ -481,6 +500,15 @@ const checks = [
       : "No filled WeChat DevTools or real-device evidence package was found.",
   ),
   check(
+    "wechat-platform-evidence-template",
+    "WeChat platform setup evidence template",
+    outputExists("zhongcheng-wenshang-wechat-platform-evidence-template.md") ? "PASS" : "FAIL",
+    outputExists("zhongcheng-wenshang-wechat-platform-evidence-template.md")
+      ? "outputs/zhongcheng-wenshang-wechat-platform-evidence-template.md exists."
+      : "Missing WeChat platform setup evidence template.",
+    false,
+  ),
+  check(
     "api-flow-check",
     "Local API closed-loop script",
     apiFlow ? "PASS" : "FAIL",
@@ -550,6 +578,7 @@ const lines = [
   "- PostgreSQL or equivalent real database environment.",
   "- WeChat code2Session login chain.",
   "- Filled WeChat DevTools and real-device evidence package.",
+  "- WeChat platform evidence gate says `WECHAT_PLATFORM_EVIDENCE_READY` for AppID ownership, service category, legal domains, privacy guide, legal text URLs, tester/developer roles, upload version, and payment boundary.",
   "- Operations first-event gate says `OPERATIONS_FIRST_EVENT_READY`.",
   "- Handoff artifact manifest regenerated after final changes.",
   "- Technical go-live handoff pack reviewed by the technical owner.",

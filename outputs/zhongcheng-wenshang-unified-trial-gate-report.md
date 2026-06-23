@@ -1,6 +1,6 @@
 # Zhongcheng Wenshang Unified Trial Gate Report
 
-Generated at: 2026-06-23T22:11:37.882Z
+Generated at: 2026-06-23T22:18:01.574Z
 
 Conclusion: NOT_READY_FOR_REAL_PILOT
 
@@ -17,6 +17,7 @@ This report runs the current API, miniapp, evidence, dashboard, and readiness ga
 | Trial config template gate | 0 | `C:\Program Files\nodejs\node.exe scripts/verify-trial-config-template.mjs` |
 | Miniapp trial environment gate | 0 | `C:\Program Files\nodejs\node.exe scripts/verify-trial-environment.mjs` |
 | WeChat evidence gate | 0 | `C:\Program Files\nodejs\node.exe scripts/verify-wechat-evidence.mjs` |
+| WeChat platform evidence gate | 0 | `C:\Program Files\nodejs\node.exe scripts/verify-wechat-platform-evidence.mjs` |
 | Evidence intake status | 0 | `C:\Program Files\nodejs\node.exe scripts/evidence-intake-status.mjs` |
 | Business decision gate | 0 | `C:\Program Files\nodejs\node.exe scripts/verify-business-decision-evidence.mjs` |
 | Technical deployment evidence gate | 0 | `C:\Program Files\nodejs\node.exe scripts/verify-technical-deployment-evidence.mjs` |
@@ -39,6 +40,7 @@ This report runs the current API, miniapp, evidence, dashboard, and readiness ga
 | Trial config template | TRIAL_CONFIG_TEMPLATE_READY | outputs/zhongcheng-wenshang-trial-config-template-gate.md |
 | Miniapp trial environment | TRIAL_ENVIRONMENT_NOT_READY | outputs/zhongcheng-wenshang-trial-environment-gate.md |
 | WeChat evidence | WECHAT_EVIDENCE_NOT_READY | outputs/zhongcheng-wenshang-wechat-evidence-gate.md |
+| WeChat platform evidence | WECHAT_PLATFORM_EVIDENCE_NOT_READY | outputs/zhongcheng-wenshang-wechat-platform-evidence-gate.md |
 | Business decision | BUSINESS_DECISION_NOT_READY | outputs/zhongcheng-wenshang-business-decision-gate.md |
 | Technical deployment evidence | TECHNICAL_DEPLOYMENT_EVIDENCE_NOT_READY | outputs/zhongcheng-wenshang-technical-deployment-evidence-gate.md |
 | Operations first event | OPERATIONS_FIRST_EVENT_NOT_READY | outputs/zhongcheng-wenshang-operations-first-event-gate.md |
@@ -52,8 +54,8 @@ This report runs the current API, miniapp, evidence, dashboard, and readiness ga
 ## Evidence Intake
 
 - Intake conclusion: INTAKE_EVIDENCE_MISSING
-- Completed: 0/30
-- Missing: 30
+- Completed: 0/37
+- Missing: 37
 
 ## Current Blocking Meaning
 
@@ -69,6 +71,7 @@ This report runs the current API, miniapp, evidence, dashboard, and readiness ga
 - Deployed API with production settings and PostgreSQL.
 - WeChat login credentials and server-side code2Session evidence.
 - Filled WeChat DevTools or phone evidence package.
+- Filled WeChat platform setup evidence for AppID ownership, legal domains, privacy guide, user agreement, privacy policy, tester/developer roles, upload version, and payment boundary.
 - Approved first-city event plan, redacted seed-owner evidence, invitation scripts, check-in SOP, and follow-up SOP.
 - Legal/privacy sign-off for data collection, member wording, organizer wording, and points wording.
 - Passing legal/privacy sign-off gate before collecting real owner personal data.
@@ -163,13 +166,24 @@ Report: C:\Users\86136\Documents\Codex\2026-06-23\ai-ai\outputs\zhongcheng-wensh
 
 ```
 
+### WeChat platform evidence gate
+
+Exit code: 0
+
+```text
+WeChat platform evidence status: WECHAT_PLATFORM_EVIDENCE_NOT_READY
+Report: C:\Users\86136\Documents\Codex\2026-06-23\ai-ai\outputs\zhongcheng-wenshang-wechat-platform-evidence-gate.md
+
+
+```
+
 ### Evidence intake status
 
 Exit code: 0
 
 ```text
 Evidence intake status: INTAKE_EVIDENCE_MISSING
-Missing items: 30
+Missing items: 37
 Report: C:\Users\86136\Documents\Codex\2026-06-23\ai-ai\outputs\zhongcheng-wenshang-evidence-intake-status-report.md
 
 
@@ -270,7 +284,7 @@ Exit code: 0
 
 ```text
 Project dashboard status: NOT_READY_FOR_REAL_PILOT
-Missing intake items: 30
+Missing intake items: 37
 Report: C:\Users\86136\Documents\Codex\2026-06-23\ai-ai\outputs\zhongcheng-wenshang-current-status-dashboard.md
 
 

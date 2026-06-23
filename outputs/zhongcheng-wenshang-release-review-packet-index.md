@@ -10,7 +10,7 @@ Current label: `NOT_READY_FOR_REAL_PILOT`.
 
 The project has moved beyond a simple H5 prototype and now has product documents, native miniapp scaffold, API scaffold, PostgreSQL migration drafts, role boundaries, privacy-consent gates, PII access workflow, deployment handoff, and automated readiness gates.
 
-It still cannot be used for real external restaurant or hotel owner pilot data because the current evidence shows missing real WeChat AppID, missing production HTTPS API URL, missing deployed PostgreSQL backend proof, missing filled WeChat DevTools or phone evidence, and missing legal/privacy sign-off.
+It still cannot be used for real external restaurant or hotel owner pilot data because the current evidence shows missing real WeChat AppID, missing production HTTPS API URL, missing deployed PostgreSQL backend proof, missing filled WeChat DevTools or phone evidence, missing WeChat platform/domain/privacy configuration evidence, and missing legal/privacy sign-off.
 
 ## Current Gate Status
 
@@ -34,6 +34,7 @@ It still cannot be used for real external restaurant or hotel owner pilot data b
 | API backend environment | `TRIAL_BACKEND_NOT_READY` | `outputs/zhongcheng-wenshang-trial-backend-gate.md` | Backend is not configured as production/PostgreSQL/WeChat/JWT trial runtime. |
 | Remote API smoke | `TRIAL_API_SMOKE_NOT_READY` | `outputs/zhongcheng-wenshang-trial-api-smoke-gate.md` | No deployed HTTPS backend URL was provided for smoke verification. |
 | WeChat evidence | `WECHAT_EVIDENCE_NOT_READY` | `outputs/zhongcheng-wenshang-wechat-evidence-gate.md` | No filled DevTools or phone evidence package exists. |
+| WeChat platform evidence | `WECHAT_PLATFORM_EVIDENCE_NOT_READY` | `outputs/zhongcheng-wenshang-wechat-platform-evidence-gate.md` | AppID ownership, service category, legal domain, privacy guide, legal text URLs, tester/developer roles, upload version, and payment boundary have not been accepted. |
 
 ## What Is Real Now
 
@@ -56,6 +57,7 @@ It still cannot be used for real external restaurant or hotel owner pilot data b
 - PostgreSQL integration is skipped when `DATABASE_URL` is not configured.
 - Remote API smoke gate has no `TRIAL_API_BASE_URL`.
 - WeChat DevTools and phone evidence has not been filled.
+- WeChat platform legal domain, privacy guide, legal text URLs, developer/tester roles, upload version, and payment boundary evidence has not been filled.
 - Legal/privacy sign-off is not present.
 - Payment, membership fee collection, automatic rebate, and automatic settlement are intentionally not enabled.
 

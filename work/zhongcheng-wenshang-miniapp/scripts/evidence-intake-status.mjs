@@ -86,6 +86,26 @@ const hardGateMap = [
     ],
   },
   {
+    gate: "WECHAT_PLATFORM_EVIDENCE_READY",
+    rerun: "Miniapp: node .\\scripts\\verify-wechat-platform-evidence.mjs",
+    blockers: [
+      "WeChat Mini Program AppID ownership",
+      "Mini Program category",
+      "WeChat legal domain",
+      "ICP/domain/HTTPS evidence",
+      "WeChat privacy guide",
+      "User agreement",
+      "Privacy policy",
+      "Developer/tester roles",
+      "Upload version",
+      "WeChat Pay boundary",
+      "BUSINESS_DECISION_READY",
+      "TRIAL_ENVIRONMENT_READY",
+      "WECHAT_EVIDENCE_READY",
+      "LEGAL_PRIVACY_SIGNOFF_READY",
+    ],
+  },
+  {
     gate: "OPERATIONS_FIRST_EVENT_READY",
     rerun: "Miniapp: node .\\scripts\\verify-operations-first-event.mjs",
     blockers: [
@@ -124,6 +144,7 @@ const hardGateMap = [
       "TRIAL_API_SMOKE_READY",
       "TRIAL_ENVIRONMENT_READY",
       "WECHAT_EVIDENCE_READY",
+      "WECHAT_PLATFORM_EVIDENCE_READY",
     ],
   },
 ];
