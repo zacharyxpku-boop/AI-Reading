@@ -123,6 +123,7 @@ const technicalDeploymentEvidenceStatus = outputConclusion("zhongcheng-wenshang-
 const wechatPlatformEvidenceStatus = outputConclusion("zhongcheng-wenshang-wechat-platform-evidence-gate.md");
 const dataProtectionEvidenceStatus = outputConclusion("zhongcheng-wenshang-data-protection-evidence-gate.md");
 const operationsFirstEventStatus = outputConclusion("zhongcheng-wenshang-operations-first-event-gate.md");
+const operationsRehearsalStatus = outputConclusion("zhongcheng-wenshang-operations-rehearsal-gate.md");
 const legalPrivacyStatus = outputConclusion("zhongcheng-wenshang-legal-privacy-signoff-gate.md");
 const releaseProvenanceReportExists = outputExists("zhongcheng-wenshang-release-provenance-report.md");
 const sourceControlReadinessReportExists = outputExists("zhongcheng-wenshang-source-control-readiness-gate.md");
@@ -431,6 +432,13 @@ const checks = [
     "Operations first-event hard gate",
     operationsFirstEventStatus === "OPERATIONS_FIRST_EVENT_READY" ? "PASS" : "FAIL",
     `outputs/zhongcheng-wenshang-operations-first-event-gate.md says ${operationsFirstEventStatus}.`,
+  ),
+  check(
+    "operations-rehearsal-gate",
+    "Local operations rehearsal gate",
+    operationsRehearsalStatus === "OPERATIONS_REHEARSAL_READY" ? "PASS" : "FAIL",
+    `outputs/zhongcheng-wenshang-operations-rehearsal-gate.md says ${operationsRehearsalStatus}.`,
+    false,
   ),
   check(
     "legal-privacy-signoff-gate",

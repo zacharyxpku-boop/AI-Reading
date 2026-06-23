@@ -43,6 +43,10 @@ Invoke-Step "Miniapp scaffold verification" $miniappRoot {
   node .\scripts\verify-miniapp.mjs
 }
 
+Invoke-Step "Operations rehearsal gate" $miniappRoot {
+  node .\scripts\verify-operations-rehearsal.mjs
+}
+
 Invoke-Step "Source control readiness gate" $miniappRoot {
   node .\scripts\verify-source-control-readiness.mjs
 }

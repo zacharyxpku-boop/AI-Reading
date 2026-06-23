@@ -27,6 +27,7 @@ It still cannot be used for real external restaurant or hotel owner pilot data b
 | Data protection evidence | `DATA_PROTECTION_EVIDENCE_NOT_READY` | `outputs/zhongcheng-wenshang-data-protection-evidence-gate.md` | Backup policy, restore drill, RTO/RPO, monitoring, audit retention, PII tracking, deletion/correction, and incident escalation are not yet accepted. |
 | Business decision | `BUSINESS_DECISION_NOT_READY` | `outputs/zhongcheng-wenshang-business-decision-gate.md` | First city, AppID ownership, no-payment boundary, organizer boundary, and pilot success criteria are not yet accepted. |
 | Operations first event | `OPERATIONS_FIRST_EVENT_NOT_READY` | `outputs/zhongcheng-wenshang-operations-first-event-gate.md` | First-city event plan, seed-owner evidence, scripts, SOPs, and compliance boundaries are not yet accepted. |
+| Operations rehearsal | `OPERATIONS_REHEARSAL_READY` | `outputs/zhongcheng-wenshang-operations-rehearsal-gate.md` | Local API rehearsal runs the MVP operations loop; this does not prove real event, WeChat, phone, or deployed backend readiness. |
 | Legal/privacy sign-off | `LEGAL_PRIVACY_SIGNOFF_NOT_READY` | `outputs/zhongcheng-wenshang-legal-privacy-signoff-gate.md` | No accountable legal/privacy sign-off file has approved data collection, member wording, organizer wording, points wording, and PII process. |
 | Release provenance | `RELEASE_PROVENANCE_INCOMPLETE` | `outputs/zhongcheng-wenshang-release-provenance-report.md` | Handoff files are listed, but formal git/version provenance is missing in this workspace. |
 | API container handoff | `API_CONTAINER_HANDOFF_READY` | `outputs/zhongcheng-wenshang-api-container-handoff-gate.md` | Container packaging handoff exists; this does not prove the image was deployed or smoke-tested. |
@@ -49,6 +50,7 @@ It still cannot be used for real external restaurant or hotel owner pilot data b
 - PII export is masked by default and full PII export is gated.
 - PII access request workflow exists for governance evidence.
 - Trial deployment handoff exists for technical team execution.
+- Local operations rehearsal can run the MVP loop through API contracts.
 - Automated readiness gates exist and currently block real pilot claims.
 
 ## What Is Still Simulated Or Local
@@ -61,6 +63,7 @@ It still cannot be used for real external restaurant or hotel owner pilot data b
 - Backup, restore drill, monitoring, audit retention, PII export tracking, and incident escalation evidence has not been filled.
 - Remote API smoke gate has no `TRIAL_API_BASE_URL`.
 - WeChat DevTools and phone evidence has not been filled.
+- First-event operations evidence is still missing even though local rehearsal passes.
 - WeChat platform legal domain, privacy guide, legal text URLs, developer/tester roles, upload version, and payment boundary evidence has not been filled.
 - Legal/privacy sign-off is not present.
 - Payment, membership fee collection, automatic rebate, and automatic settlement are intentionally not enabled.
@@ -88,6 +91,7 @@ Read these first:
 - `outputs/zhongcheng-wenshang-legal-privacy-signoff-template.md`
 - `outputs/zhongcheng-wenshang-operations-first-event-gate.md`
 - `outputs/zhongcheng-wenshang-operations-first-event-evidence-template.md`
+  - `outputs/zhongcheng-wenshang-operations-rehearsal-gate.md`
 - `outputs/zhongcheng-wenshang-release-provenance-report.md`
 - `outputs/zhongcheng-wenshang-api-container-handoff-gate.md`
 - `outputs/zhongcheng-wenshang-database-handoff-gate.md`
@@ -248,6 +252,7 @@ Must run before any owner-facing pilot:
 - Miniapp: `node .\scripts\verify-business-decision-evidence.mjs`
 - Miniapp: `node .\scripts\verify-legal-privacy-signoff.mjs`
 - Miniapp: `node .\scripts\verify-operations-first-event.mjs`
+- Miniapp: `node .\scripts\verify-operations-rehearsal.mjs`
 - Miniapp: `node .\scripts\handoff-artifact-manifest.mjs`
 - Miniapp: `node .\scripts\verify-source-control-readiness.mjs`
 - Miniapp: `node .\scripts\release-provenance-report.mjs`

@@ -1,6 +1,6 @@
 # Zhongcheng Wenshang Current Status Dashboard
 
-Generated at: 2026-06-23T22:45:42.824Z
+Generated at: 2026-06-23T22:49:20.821Z
 
 Current label: NOT_READY_FOR_REAL_PILOT
 
@@ -24,6 +24,7 @@ This dashboard is generated from existing gate reports and evidence-intake files
 | API database handoff | DATABASE_HANDOFF_READY | outputs/zhongcheng-wenshang-database-handoff-gate.md |
 | API backend environment | TRIAL_BACKEND_NOT_READY | outputs/zhongcheng-wenshang-trial-backend-gate.md |
 | Remote API smoke | TRIAL_API_SMOKE_NOT_READY | outputs/zhongcheng-wenshang-trial-api-smoke-gate.md |
+| Operations rehearsal | OPERATIONS_REHEARSAL_READY | outputs/zhongcheng-wenshang-operations-rehearsal-gate.md |
 | Trial config template | TRIAL_CONFIG_TEMPLATE_READY | outputs/zhongcheng-wenshang-trial-config-template-gate.md |
 | WeChat evidence | WECHAT_EVIDENCE_NOT_READY | outputs/zhongcheng-wenshang-wechat-evidence-gate.md |
 | WeChat platform evidence | WECHAT_PLATFORM_EVIDENCE_NOT_READY | outputs/zhongcheng-wenshang-wechat-platform-evidence-gate.md |
@@ -68,6 +69,7 @@ This dashboard is generated from existing gate reports and evidence-intake files
 | Legal/privacy sign-off gate | YES | outputs/zhongcheng-wenshang-legal-privacy-signoff-gate.md |
 | Legal/privacy sign-off template | YES | outputs/zhongcheng-wenshang-legal-privacy-signoff-template.md |
 | Operations first event gate | YES | outputs/zhongcheng-wenshang-operations-first-event-gate.md |
+| Operations rehearsal gate | YES | outputs/zhongcheng-wenshang-operations-rehearsal-gate.md |
 | Operations first event template | YES | outputs/zhongcheng-wenshang-operations-first-event-evidence-template.md |
 | Handoff artifact manifest gate | YES | outputs/zhongcheng-wenshang-handoff-artifact-manifest-gate.md |
 | Handoff artifact manifest JSON | YES | outputs/zhongcheng-wenshang-handoff-artifact-manifest.json |
