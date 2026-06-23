@@ -30,6 +30,7 @@ It still cannot be used for real external restaurant or hotel owner pilot data b
 | Operations rehearsal | `OPERATIONS_REHEARSAL_READY` | `outputs/zhongcheng-wenshang-operations-rehearsal-gate.md` | Local API rehearsal runs the MVP operations loop; this does not prove real event, WeChat, phone, or deployed backend readiness. |
 | Compliance copy guard | `COMPLIANCE_COPY_GUARD_READY` | `outputs/zhongcheng-wenshang-compliance-copy-gate.md` | User-facing copy preserves no-cash/no-commission/no-guaranteed-income/payment-review boundaries; this does not replace legal sign-off. |
 | Repository secret redaction guard | `REPOSITORY_SECRET_REDACTION_GUARD_READY` | `outputs/zhongcheng-wenshang-repository-secret-redaction-gate.md` | Current repository handoff artifact has a static guard against non-example env files, private keys, platform tokens, and unredacted filled evidence; this does not prove real infrastructure readiness. |
+| Pilot metrics evidence | `PILOT_METRICS_EVIDENCE_NOT_READY` | `outputs/zhongcheng-wenshang-pilot-metrics-evidence-gate.md` | First-city measurement window, denominators, targets, baselines, exclusions, and reviewer evidence are not yet accepted. |
 | Legal/privacy sign-off | `LEGAL_PRIVACY_SIGNOFF_NOT_READY` | `outputs/zhongcheng-wenshang-legal-privacy-signoff-gate.md` | No accountable legal/privacy sign-off file has approved data collection, member wording, organizer wording, points wording, and PII process. |
 | Release provenance | `RELEASE_PROVENANCE_INCOMPLETE` | `outputs/zhongcheng-wenshang-release-provenance-report.md` | Handoff files are listed, but formal git/version provenance is missing in this workspace. |
 | API container handoff | `API_CONTAINER_HANDOFF_READY` | `outputs/zhongcheng-wenshang-api-container-handoff-gate.md` | Container packaging handoff exists; this does not prove the image was deployed or smoke-tested. |
@@ -55,6 +56,7 @@ It still cannot be used for real external restaurant or hotel owner pilot data b
 - Local operations rehearsal can run the MVP loop through API contracts.
 - User-facing miniapp copy has an automated compliance guard for first-release red lines.
 - Repository handoff hygiene now has a static secret and redaction guard.
+- Pilot PMF/metrics evidence now has a structured template and hard gate.
 - Automated readiness gates exist and currently block real pilot claims.
 
 ## What Is Still Simulated Or Local
@@ -99,6 +101,8 @@ Read these first:
   - `outputs/zhongcheng-wenshang-operations-rehearsal-gate.md`
 - `outputs/zhongcheng-wenshang-compliance-copy-gate.md`
 - `outputs/zhongcheng-wenshang-repository-secret-redaction-gate.md`
+- `outputs/zhongcheng-wenshang-pilot-metrics-evidence-template.md`
+- `outputs/zhongcheng-wenshang-pilot-metrics-evidence-gate.md`
 - `outputs/zhongcheng-wenshang-release-provenance-report.md`
 - `outputs/zhongcheng-wenshang-api-container-handoff-gate.md`
 - `outputs/zhongcheng-wenshang-database-handoff-gate.md`
@@ -310,6 +314,7 @@ Required pass conditions:
 - Filled technical deployment evidence file.
 - Passing technical deployment evidence gate.
 - Passing repository secret redaction guard before sharing handoff artifacts.
+- Passing pilot metrics evidence gate before claiming PMF or pilot success.
 - Filled WeChat DevTools or phone evidence file.
 - Passing WeChat evidence gate.
 - Passing business decision gate.
@@ -349,6 +354,7 @@ Do not claim any of the following until the evidence exists:
 |---|---|---|
 | Provide real WeChat Mini Program AppID | Business/Technical | Updated project config and environment gate report. |
 | Fill business decision evidence | Business | `BUSINESS_DECISION_READY` gate report. |
+| Fill pilot metrics evidence | Business/Ops/Technical/Legal | `PILOT_METRICS_EVIDENCE_READY` gate report. |
 | Provide production HTTPS API URL | Technical | Miniapp env config and remote API smoke report. |
 | Provision PostgreSQL trial database | Technical | Migration log and backend gate report. |
 | Configure WeChat code2Session credentials | Technical | Backend gate and WeChat login evidence. |

@@ -128,6 +128,7 @@ const complianceCopyStatus = outputConclusion("zhongcheng-wenshang-compliance-co
 const externalBlockerDependencyMapStatus = outputConclusion("zhongcheng-wenshang-external-blocker-dependency-map-gate.md");
 const firstEventSopPackStatus = outputConclusion("zhongcheng-wenshang-first-event-sop-pack-gate.md");
 const repositorySecretRedactionStatus = outputConclusion("zhongcheng-wenshang-repository-secret-redaction-gate.md");
+const pilotMetricsEvidenceStatus = outputConclusion("zhongcheng-wenshang-pilot-metrics-evidence-gate.md");
 const legalPrivacyStatus = outputConclusion("zhongcheng-wenshang-legal-privacy-signoff-gate.md");
 const releaseProvenanceReportExists = outputExists("zhongcheng-wenshang-release-provenance-report.md");
 const sourceControlReadinessReportExists = outputExists("zhongcheng-wenshang-source-control-readiness-gate.md");
@@ -471,6 +472,13 @@ const checks = [
     repositorySecretRedactionStatus === "REPOSITORY_SECRET_REDACTION_GUARD_READY" ? "PASS" : "FAIL",
     `outputs/zhongcheng-wenshang-repository-secret-redaction-gate.md says ${repositorySecretRedactionStatus}.`,
     false,
+  ),
+  check(
+    "pilot-metrics-evidence-gate",
+    "Pilot metrics evidence gate",
+    pilotMetricsEvidenceStatus === "PILOT_METRICS_EVIDENCE_READY" ? "PASS" : "FAIL",
+    `outputs/zhongcheng-wenshang-pilot-metrics-evidence-gate.md says ${pilotMetricsEvidenceStatus}.`,
+    true,
   ),
   check(
     "legal-privacy-signoff-gate",

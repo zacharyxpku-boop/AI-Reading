@@ -1,6 +1,6 @@
 # Zhongcheng Wenshang Current Status Dashboard
 
-Generated at: 2026-06-23T23:05:37.276Z
+Generated at: 2026-06-23T23:10:02.789Z
 
 Current label: NOT_READY_FOR_REAL_PILOT
 
@@ -29,6 +29,7 @@ This dashboard is generated from existing gate reports and evidence-intake files
 | External blocker dependency map | BLOCKER_DEPENDENCY_MAP_READY | outputs/zhongcheng-wenshang-external-blocker-dependency-map-gate.md |
 | First event SOP pack | FIRST_EVENT_SOP_PACK_READY | outputs/zhongcheng-wenshang-first-event-sop-pack-gate.md |
 | Repository secret redaction guard | REPOSITORY_SECRET_REDACTION_GUARD_READY | outputs/zhongcheng-wenshang-repository-secret-redaction-gate.md |
+| Pilot metrics evidence | PILOT_METRICS_EVIDENCE_NOT_READY | outputs/zhongcheng-wenshang-pilot-metrics-evidence-gate.md |
 | Trial config template | TRIAL_CONFIG_TEMPLATE_READY | outputs/zhongcheng-wenshang-trial-config-template-gate.md |
 | WeChat evidence | WECHAT_EVIDENCE_NOT_READY | outputs/zhongcheng-wenshang-wechat-evidence-gate.md |
 | WeChat platform evidence | WECHAT_PLATFORM_EVIDENCE_NOT_READY | outputs/zhongcheng-wenshang-wechat-platform-evidence-gate.md |
@@ -79,6 +80,8 @@ This dashboard is generated from existing gate reports and evidence-intake files
 | First event SOP pack | YES | outputs/zhongcheng-wenshang-first-event-sop-pack.md |
 | First event SOP pack gate | YES | outputs/zhongcheng-wenshang-first-event-sop-pack-gate.md |
 | Repository secret redaction guard | YES | outputs/zhongcheng-wenshang-repository-secret-redaction-gate.md |
+| Pilot metrics evidence template | YES | outputs/zhongcheng-wenshang-pilot-metrics-evidence-template.md |
+| Pilot metrics evidence gate | YES | outputs/zhongcheng-wenshang-pilot-metrics-evidence-gate.md |
 | Operations first event template | YES | outputs/zhongcheng-wenshang-operations-first-event-evidence-template.md |
 | Handoff artifact manifest gate | YES | outputs/zhongcheng-wenshang-handoff-artifact-manifest-gate.md |
 | Handoff artifact manifest JSON | YES | outputs/zhongcheng-wenshang-handoff-artifact-manifest.json |
@@ -99,6 +102,7 @@ This dashboard is generated from existing gate reports and evidence-intake files
 | Owner | Next Action |
 |---|---|
 | Business | Confirm first city, AppID ownership, no-payment decision, organizer boundary, and success criteria. |
+| Metrics | Fill the pilot metrics evidence file with first-city measurement window, targets, denominators, baselines, and exclusion rules after hard gates pass. |
 | Business Gate | Fill and approve the business decision evidence file, then rerun the business decision gate. |
 | Technical | Provide HTTPS API, PostgreSQL deployment, WeChat credentials, JWT, production miniapp config, and gate reports. |
 | Technical Gate | Fill and approve the technical deployment evidence file, then rerun the technical deployment evidence gate. |

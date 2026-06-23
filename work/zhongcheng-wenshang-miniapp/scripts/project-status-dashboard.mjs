@@ -40,6 +40,7 @@ const complianceCopyGate = readOutput("zhongcheng-wenshang-compliance-copy-gate.
 const externalBlockerDependencyMapGate = readOutput("zhongcheng-wenshang-external-blocker-dependency-map-gate.md");
 const firstEventSopPackGate = readOutput("zhongcheng-wenshang-first-event-sop-pack-gate.md");
 const repositorySecretRedactionGate = readOutput("zhongcheng-wenshang-repository-secret-redaction-gate.md");
+const pilotMetricsEvidenceGate = readOutput("zhongcheng-wenshang-pilot-metrics-evidence-gate.md");
 const configTemplateGate = readOutput("zhongcheng-wenshang-trial-config-template-gate.md");
 const wechatEvidenceGate = readOutput("zhongcheng-wenshang-wechat-evidence-gate.md");
 const wechatPlatformEvidenceGate = readOutput("zhongcheng-wenshang-wechat-platform-evidence-gate.md");
@@ -111,6 +112,11 @@ const gates = [
     name: "Repository secret redaction guard",
     status: gateStatus(repositorySecretRedactionGate),
     evidence: "outputs/zhongcheng-wenshang-repository-secret-redaction-gate.md",
+  },
+  {
+    name: "Pilot metrics evidence",
+    status: gateStatus(pilotMetricsEvidenceGate),
+    evidence: "outputs/zhongcheng-wenshang-pilot-metrics-evidence-gate.md",
   },
   {
     name: "Trial config template",
@@ -218,6 +224,8 @@ const supportFiles = [
   ["First event SOP pack", "zhongcheng-wenshang-first-event-sop-pack.md"],
   ["First event SOP pack gate", "zhongcheng-wenshang-first-event-sop-pack-gate.md"],
   ["Repository secret redaction guard", "zhongcheng-wenshang-repository-secret-redaction-gate.md"],
+  ["Pilot metrics evidence template", "zhongcheng-wenshang-pilot-metrics-evidence-template.md"],
+  ["Pilot metrics evidence gate", "zhongcheng-wenshang-pilot-metrics-evidence-gate.md"],
   ["Operations first event template", "zhongcheng-wenshang-operations-first-event-evidence-template.md"],
   ["Handoff artifact manifest gate", "zhongcheng-wenshang-handoff-artifact-manifest-gate.md"],
   ["Handoff artifact manifest JSON", "zhongcheng-wenshang-handoff-artifact-manifest.json"],
@@ -236,6 +244,7 @@ const supportFiles = [
 
 const hardBlockers = [
   ["Business", "Confirm first city, AppID ownership, no-payment decision, organizer boundary, and success criteria."],
+  ["Metrics", "Fill the pilot metrics evidence file with first-city measurement window, targets, denominators, baselines, and exclusion rules after hard gates pass."],
   ["Business Gate", "Fill and approve the business decision evidence file, then rerun the business decision gate."],
   ["Technical", "Provide HTTPS API, PostgreSQL deployment, WeChat credentials, JWT, production miniapp config, and gate reports."],
   ["Technical Gate", "Fill and approve the technical deployment evidence file, then rerun the technical deployment evidence gate."],

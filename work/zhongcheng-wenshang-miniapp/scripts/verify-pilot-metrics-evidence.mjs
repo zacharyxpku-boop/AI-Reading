@@ -1,0 +1,224 @@
+import fs from "node:fs";
+import path from "node:path";
+import process from "node:process";
+
+const miniappRoot = process.cwd();
+const workspaceRoot = path.resolve(miniappRoot, "..", "..");
+const outputsDir = path.join(workspaceRoot, "outputs");
+const templatePath = path.join(outputsDir, "zhongcheng-wenshang-pilot-metrics-evidence-template.md");
+const evidencePath = path.join(outputsDir, "zhongcheng-wenshang-pilot-metrics-evidence.md");
+const reportPath = path.join(outputsDir, "zhongcheng-wenshang-pilot-metrics-evidence-gate.md");
+const enforce = process.argv.includes("--enforce");
+
+const requiredTemplateSections = [
+  "Submission Metadata",
+  "Metric Definitions",
+  "Required Gate Results",
+  "Required Command Outputs",
+  "Forbidden Evidence",
+  "Decision Boundary",
+];
+
+const requiredMetrics = [
+  "Qualified owner registrations",
+  "Attendance rate",
+  "Course lead rate",
+  "24-hour follow-up completion",
+  "Manual conversion count",
+  "Attribution coverage",
+  "Organizer candidate count",
+  "PMF learning signal",
+];
+
+const requiredGates = [
+  ["Business decision gate", "BUSINESS_DECISION_READY"],
+  ["Technical deployment evidence gate", "TECHNICAL_DEPLOYMENT_EVIDENCE_READY"],
+  ["Operations first-event gate", "OPERATIONS_FIRST_EVENT_READY"],
+  ["Legal/privacy sign-off gate", "LEGAL_PRIVACY_SIGNOFF_READY"],
+  ["Data protection evidence gate", "DATA_PROTECTION_EVIDENCE_READY"],
+];
+
+const requiredCommands = [
+  "node .\\scripts\\verify-business-decision-evidence.mjs",
+  "node .\\scripts\\verify-operations-first-event.mjs",
+  "node .\\scripts\\verify-legal-privacy-signoff.mjs",
+  "node .\\scripts\\verify-data-protection-evidence.mjs",
+  "node .\\scripts\\verify-pilot-metrics-evidence.mjs",
+];
+
+const forbiddenPatterns = [
+  /localhost|127\.0\.0\.1|local mock|mock data|staff-only rehearsal/i,
+  /\b1[3-9]\d{9}\b/,
+  /\b(?:openid|unionid)\s*[:=]\s*[A-Za-z0-9_-]{8,}/i,
+  /\bsession_key\s*[:=]\s*[A-Za-z0-9+/=_-]{8,}/i,
+  /team commission|automatic rebate|regional income|guaranteed conversion|investment return/i,
+  /WeChat Pay screenshot|payment screenshot|paid membership purchase/i,
+];
+
+function readFile(filePath) {
+  return fs.existsSync(filePath) ? fs.readFileSync(filePath, "utf8") : "";
+}
+
+function check(id, label, pass, evidence) {
+  return { id, label, status: pass ? "PASS" : "FAIL", evidence };
+}
+
+function includesAll(text, markers) {
+  return markers.every((marker) => text.includes(marker));
+}
+
+function hasMetadataValue(text, label) {
+  return new RegExp(`^- ${label}:\\s*\\S+`, "im").test(text);
+}
+
+function metricRowReady(text, metric) {
+  const line = text.split(/\r?\n/).find((entry) => entry.startsWith(`| ${metric} |`));
+  if (!line) return false;
+  if (/TODO|Missing/i.test(line)) return false;
+  const cells = line.split("|").slice(1, -1).map((cell) => cell.trim());
+  return cells.length === 8 && cells.every(Boolean) && /Ready/i.test(cells[7]);
+}
+
+function gateActualResult(text, gate, expected) {
+  const line = text.split(/\r?\n/).find((entry) => entry.startsWith(`| ${gate} |`));
+  return Boolean(line && line.includes(`\`${expected}\``) && !/TODO|Missing|UNKNOWN/i.test(line));
+}
+
+function positiveNumberTarget(text, metric) {
+  const line = text.split(/\r?\n/).find((entry) => entry.startsWith(`| ${metric} |`));
+  if (!line || /TODO|Missing/i.test(line)) return false;
+  const cells = line.split("|").slice(1, -1).map((cell) => cell.trim());
+  const target = Number(String(cells[4] || "").replace(/%$/, ""));
+  return Number.isFinite(target) && target > 0;
+}
+
+const template = readFile(templatePath);
+const evidence = readFile(evidencePath);
+
+const templateReady =
+  Boolean(template) &&
+  includesAll(template, requiredTemplateSections) &&
+  includesAll(template, requiredMetrics) &&
+  requiredGates.every(([, expected]) => template.includes(expected)) &&
+  includesAll(template, requiredCommands) &&
+  includesAll(template, ["Local mock data", "Raw phone numbers", "team commission", "Decision Boundary"]);
+const evidenceExists = Boolean(evidence);
+const metadataReady =
+  evidenceExists &&
+  [
+    "Submitted by",
+    "Role",
+    "Date",
+    "Trial city",
+    "Measurement window",
+    "Business owner reviewer",
+    "Operations reviewer",
+    "Technical reviewer",
+    "Legal/privacy reviewer",
+  ].every((label) => hasMetadataValue(evidence, label));
+const metricsReady = evidenceExists && requiredMetrics.every((metric) => metricRowReady(evidence, metric));
+const targetsReady = evidenceExists && requiredMetrics.every((metric) => positiveNumberTarget(evidence, metric));
+const gateResultsReady = evidenceExists && requiredGates.every(([gate, expected]) => gateActualResult(evidence, gate, expected));
+const commandsPresent = evidenceExists && requiredCommands.every((command) => evidence.includes(command));
+const noPlaceholders = evidenceExists && !/TODO|Missing/i.test(evidence);
+const noForbiddenContent = evidenceExists && !forbiddenPatterns.some((pattern) => pattern.test(evidence));
+
+const checks = [
+  check(
+    "template-ready",
+    "Pilot metrics evidence template exists and covers required metric controls",
+    templateReady,
+    templateReady ? "Template covers metadata, metric definitions, required gates, commands, forbidden evidence, and decision boundary." : "Template is missing or incomplete.",
+  ),
+  check(
+    "filled-evidence-exists",
+    "Filled pilot metrics evidence exists",
+    evidenceExists,
+    evidenceExists ? "outputs/zhongcheng-wenshang-pilot-metrics-evidence.md exists." : "Missing outputs/zhongcheng-wenshang-pilot-metrics-evidence.md.",
+  ),
+  check(
+    "metadata-ready",
+    "Submission metadata and reviewers are complete",
+    metadataReady,
+    metadataReady ? "Submitter, city, window, and reviewer fields are present." : "Submission metadata is missing.",
+  ),
+  check(
+    "metrics-ready",
+    "All pilot metrics define source, denominator, target, baseline, exclusions, and status",
+    metricsReady,
+    metricsReady ? "All required metric rows are marked Ready." : "One or more metric rows is missing or not marked Ready.",
+  ),
+  check(
+    "targets-ready",
+    "All pilot metric targets are numeric and positive",
+    targetsReady,
+    targetsReady ? "All metric targets are numeric and positive." : "One or more metric targets is missing, non-numeric, or zero.",
+  ),
+  check(
+    "gate-results-ready",
+    "Required business, technical, operations, legal, and data-protection gates passed",
+    gateResultsReady,
+    gateResultsReady ? "Required gate rows contain the required ready labels." : "One or more required gate rows is missing or not ready.",
+  ),
+  check(
+    "commands-present",
+    "Required verification command summaries are present",
+    commandsPresent,
+    commandsPresent ? "All required command labels are present." : "One or more command output blocks is missing.",
+  ),
+  check(
+    "no-placeholders",
+    "Filled evidence has no TODO or Missing placeholders",
+    noPlaceholders,
+    noPlaceholders ? "No TODO or Missing placeholders found." : "Evidence is absent or still contains TODO/Missing placeholders.",
+  ),
+  check(
+    "no-forbidden-content",
+    "Filled evidence does not use mock, staff-only, raw PII, payment, or prohibited benefit claims",
+    noForbiddenContent,
+    noForbiddenContent ? "No forbidden pilot metric evidence patterns found." : "Forbidden content appears, or evidence is absent.",
+  ),
+];
+
+const failures = checks.filter((entry) => entry.status === "FAIL");
+const status = failures.length === 0 ? "PILOT_METRICS_EVIDENCE_READY" : "PILOT_METRICS_EVIDENCE_NOT_READY";
+const generatedAt = new Date().toISOString();
+
+const lines = [
+  "# Zhongcheng Wenshang Pilot Metrics Evidence Gate",
+  "",
+  `Generated at: ${generatedAt}`,
+  "",
+  `Conclusion: ${status}`,
+  "",
+  "This gate verifies whether a real first-city pilot measurement plan and metric evidence have been accepted. It does not calculate metrics from production systems or approve a pilot by itself.",
+  "",
+  "## Checks",
+  "",
+  "| ID | Check | Status | Evidence |",
+  "|---|---|---|---|",
+  ...checks.map((entry) => `| ${entry.id} | ${entry.label} | ${entry.status} | ${entry.evidence.replaceAll("|", "\\|")} |`),
+  "",
+  "## Required Evidence",
+  "",
+  "- Fill `outputs/zhongcheng-wenshang-pilot-metrics-evidence.md` from the template.",
+  "- Define the first-city measurement window, reviewer owners, metric denominators, targets, baselines, and exclusion rules.",
+  "- Mark every metric row as `Ready` only with accepted business, operations, technical, legal, and data-protection evidence.",
+  "- Record `BUSINESS_DECISION_READY`, `TECHNICAL_DEPLOYMENT_EVIDENCE_READY`, `OPERATIONS_FIRST_EVENT_READY`, `LEGAL_PRIVACY_SIGNOFF_READY`, and `DATA_PROTECTION_EVIDENCE_READY`.",
+  "- Keep local mock data, staff-only rehearsal, raw PII, payment screenshots, and prohibited benefit wording out of the file.",
+  "",
+  "## Boundary",
+  "",
+  "Do not claim PMF, pilot success, paid-course validation, organizer qualification, or production readiness while this gate is `PILOT_METRICS_EVIDENCE_NOT_READY`.",
+  "",
+];
+
+fs.mkdirSync(outputsDir, { recursive: true });
+fs.writeFileSync(reportPath, `${lines.join("\n")}\n`, "utf8");
+
+console.log(`Pilot metrics evidence status: ${status}`);
+console.log(`Report: ${reportPath}`);
+
+if (enforce && failures.length > 0) {
+  process.exitCode = 1;
+}

@@ -63,6 +63,10 @@ Invoke-Step "Repository secret redaction guard" $miniappRoot {
   node .\scripts\verify-repository-secret-redaction-guard.mjs
 }
 
+Invoke-Step "Pilot metrics evidence gate" $miniappRoot {
+  node .\scripts\verify-pilot-metrics-evidence.mjs
+}
+
 Invoke-Step "Source control readiness gate" $miniappRoot {
   node .\scripts\verify-source-control-readiness.mjs
 }
