@@ -38,6 +38,7 @@ const requiredFiles = [
   "scripts/db-migrate.mjs",
   "scripts/db-seed.mjs",
   "scripts/verify-postgres-local.mjs",
+  "scripts/verify-database-handoff.mjs",
   "scripts/verify-container-handoff.mjs",
   "scripts/verify-trial-backend.mjs",
   "scripts/verify-trial-smoke.mjs",
@@ -266,7 +267,7 @@ for (const marker of ["schema_migrations", "applyMigrations", "applySeeds", "BEG
 }
 
 const packageJson = JSON.parse(fs.readFileSync(path.join(root, "package.json"), "utf8"));
-for (const scriptName of ["db:migrate", "db:seed", "verify:postgres", "verify:postgres:local", "verify:trial-backend", "verify:trial-backend:enforce", "verify:trial-smoke", "verify:trial-smoke:enforce"]) {
+for (const scriptName of ["db:migrate", "db:seed", "verify:postgres", "verify:postgres:local", "verify:database-handoff", "verify:database-handoff:enforce", "verify:trial-backend", "verify:trial-backend:enforce", "verify:trial-smoke", "verify:trial-smoke:enforce"]) {
   if (!packageJson.scripts?.[scriptName]) {
     throw new Error(`package.json missing script: ${scriptName}`);
   }
@@ -318,6 +319,13 @@ const localPostgresVerifier = fs.readFileSync(path.join(root, "scripts/verify-po
 for (const marker of ["docker", "compose", "db-migrate.mjs", "db-seed.mjs", "postgresIntegration.test.mjs"]) {
   if (!localPostgresVerifier.includes(marker)) {
     throw new Error(`Local PostgreSQL verifier missing required marker: ${marker}`);
+  }
+}
+
+const databaseHandoffVerifier = fs.readFileSync(path.join(root, "scripts/verify-database-handoff.mjs"), "utf8");
+for (const marker of ["DATABASE_HANDOFF_READY", "schema_migrations", "004_pii_access_grants.sql", "verify:postgres:local", "zhongcheng-wenshang-database-handoff-gate.md"]) {
+  if (!databaseHandoffVerifier.includes(marker)) {
+    throw new Error(`Database handoff verifier missing required marker: ${marker}`);
   }
 }
 

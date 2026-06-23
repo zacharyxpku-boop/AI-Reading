@@ -63,25 +63,28 @@ Run these in order. Do not skip a failed step.
 4. API container handoff:
    `npm.cmd run verify:container-handoff`
 
-5. API backend environment gate on the target environment:
+5. API database migration and seed handoff:
+   `npm.cmd run verify:database-handoff`
+
+6. API backend environment gate on the target environment:
    `npm.cmd run verify:trial-backend`
 
-6. Remote HTTPS API smoke gate from outside the backend process:
+7. Remote HTTPS API smoke gate from outside the backend process:
    `npm.cmd run verify:trial-smoke`
 
-7. Miniapp scaffold verification:
+8. Miniapp scaffold verification:
    `node .\scripts\verify-miniapp.mjs`
 
-8. Miniapp trial environment gate:
+9. Miniapp trial environment gate:
    `node .\scripts\verify-trial-environment.mjs --enforce`
 
-9. WeChat evidence gate after DevTools and phone evidence:
+10. WeChat evidence gate after DevTools and phone evidence:
    `node .\scripts\verify-wechat-evidence.mjs --enforce`
 
-10. Unified trial gate:
+11. Unified trial gate:
     `node .\scripts\run-trial-gates.mjs --enforce`
 
-11. Final readiness audit:
+12. Final readiness audit:
     `node .\scripts\trial-readiness-audit.mjs --enforce`
 
 ## Required Evidence Files
@@ -91,6 +94,7 @@ Run these in order. Do not skip a failed step.
 | `outputs/zhongcheng-wenshang-source-control-readiness-gate.md` | `SOURCE_CONTROL_READY` |
 | `outputs/zhongcheng-wenshang-handoff-artifact-manifest-gate.md` | `HANDOFF_MANIFEST_READY` |
 | `outputs/zhongcheng-wenshang-api-container-handoff-gate.md` | `API_CONTAINER_HANDOFF_READY` |
+| `outputs/zhongcheng-wenshang-database-handoff-gate.md` | `DATABASE_HANDOFF_READY` |
 | `outputs/zhongcheng-wenshang-trial-backend-gate.md` | `TRIAL_BACKEND_READY` |
 | `outputs/zhongcheng-wenshang-trial-api-smoke-gate.md` | `TRIAL_API_SMOKE_READY` |
 | `outputs/zhongcheng-wenshang-trial-environment-gate.md` | `TRIAL_ENVIRONMENT_READY` |

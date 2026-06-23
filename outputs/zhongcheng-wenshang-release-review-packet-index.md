@@ -30,6 +30,7 @@ It still cannot be used for real external restaurant or hotel owner pilot data b
 | Legal/privacy sign-off | `LEGAL_PRIVACY_SIGNOFF_NOT_READY` | `outputs/zhongcheng-wenshang-legal-privacy-signoff-gate.md` | No accountable legal/privacy sign-off file has approved data collection, member wording, organizer wording, points wording, and PII process. |
 | Release provenance | `RELEASE_PROVENANCE_INCOMPLETE` | `outputs/zhongcheng-wenshang-release-provenance-report.md` | Handoff files are listed, but formal git/version provenance is missing in this workspace. |
 | API container handoff | `API_CONTAINER_HANDOFF_READY` | `outputs/zhongcheng-wenshang-api-container-handoff-gate.md` | Container packaging handoff exists; this does not prove the image was deployed or smoke-tested. |
+| API database handoff | `DATABASE_HANDOFF_READY` | `outputs/zhongcheng-wenshang-database-handoff-gate.md` | Migration, seed, and local PostgreSQL verification handoff exists; this does not prove a real cloud database, backup, restore, or monitoring setup. |
 | Trial config template | `TRIAL_CONFIG_TEMPLATE_READY` | `outputs/zhongcheng-wenshang-trial-config-template-gate.md` | Safe placeholder templates exist; this does not prove real secrets or deployed infrastructure. |
 | Miniapp trial environment | `TRIAL_ENVIRONMENT_NOT_READY` | `outputs/zhongcheng-wenshang-trial-environment-gate.md` | Real AppID and production HTTPS API are not configured. |
 | API backend environment | `TRIAL_BACKEND_NOT_READY` | `outputs/zhongcheng-wenshang-trial-backend-gate.md` | Backend is not configured as production/PostgreSQL/WeChat/JWT trial runtime. |
@@ -42,7 +43,7 @@ It still cannot be used for real external restaurant or hotel owner pilot data b
 - Product definition and MVP scope are documented.
 - Native WeChat miniapp scaffold exists with 8 pages.
 - API scaffold exists with authenticated MVP business flow.
-- PostgreSQL schema and migrations exist as implementation drafts.
+- PostgreSQL schema, migrations, migration runner, seed runner, and local database handoff gate exist.
 - Role boundaries exist for member, operator, and city organizer.
 - Privacy consent is enforced for personal-data collection flows.
 - PII export is masked by default and full PII export is gated.
@@ -56,6 +57,7 @@ It still cannot be used for real external restaurant or hotel owner pilot data b
 - Production miniapp API URL is not configured.
 - API runtime is still local/development by default.
 - PostgreSQL integration is skipped when `DATABASE_URL` is not configured.
+- Database handoff readiness is local/repository evidence only; it is not deployed PostgreSQL evidence.
 - Backup, restore drill, monitoring, audit retention, PII export tracking, and incident escalation evidence has not been filled.
 - Remote API smoke gate has no `TRIAL_API_BASE_URL`.
 - WeChat DevTools and phone evidence has not been filled.
@@ -88,6 +90,7 @@ Read these first:
 - `outputs/zhongcheng-wenshang-operations-first-event-evidence-template.md`
 - `outputs/zhongcheng-wenshang-release-provenance-report.md`
 - `outputs/zhongcheng-wenshang-api-container-handoff-gate.md`
+- `outputs/zhongcheng-wenshang-database-handoff-gate.md`
 - `outputs/zhongcheng-wenshang-trial-config-template-gate.md`
 - `outputs/zhongcheng-wenshang-evidence-intake-checklist.md`
 - `outputs/zhongcheng-wenshang-evidence-intake-status-report.md`
@@ -251,6 +254,7 @@ Must run before any owner-facing pilot:
 - Miniapp: `node .\scripts\verify-trial-config-template.mjs`
 - API: `npm.cmd run verify`
 - API: `npm.cmd run verify:container-handoff`
+- API: `npm.cmd run verify:database-handoff`
 - API: `npm.cmd run verify:trial-backend`
 - API: `npm.cmd run verify:trial-smoke`
 - Miniapp: `node .\scripts\verify-miniapp.mjs`

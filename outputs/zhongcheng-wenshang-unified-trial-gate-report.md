@@ -1,6 +1,6 @@
 # Zhongcheng Wenshang Unified Trial Gate Report
 
-Generated at: 2026-06-23T22:39:09.682Z
+Generated at: 2026-06-23T22:44:42.858Z
 
 Conclusion: NOT_READY_FOR_REAL_PILOT
 
@@ -11,6 +11,7 @@ This report runs the current API, miniapp, evidence, dashboard, and readiness ga
 | Step | Exit Code | Command |
 |---|---:|---|
 | API container handoff gate | 0 | `npm.cmd run verify:container-handoff` |
+| API database handoff gate | 0 | `npm.cmd run verify:database-handoff` |
 | API backend environment gate | 0 | `npm.cmd run verify:trial-backend` |
 | Remote API smoke gate | 0 | `npm.cmd run verify:trial-smoke` |
 | Miniapp scaffold verification | 0 | `C:\Program Files\nodejs\node.exe scripts/verify-miniapp.mjs` |
@@ -36,6 +37,7 @@ This report runs the current API, miniapp, evidence, dashboard, and readiness ga
 | Gate | Status | Evidence |
 |---|---|---|
 | API container handoff | API_CONTAINER_HANDOFF_READY | outputs/zhongcheng-wenshang-api-container-handoff-gate.md |
+| API database handoff | DATABASE_HANDOFF_READY | outputs/zhongcheng-wenshang-database-handoff-gate.md |
 | API backend environment | TRIAL_BACKEND_NOT_READY | outputs/zhongcheng-wenshang-trial-backend-gate.md |
 | Remote API smoke | TRIAL_API_SMOKE_NOT_READY | outputs/zhongcheng-wenshang-trial-api-smoke-gate.md |
 | Trial config template | TRIAL_CONFIG_TEMPLATE_READY | outputs/zhongcheng-wenshang-trial-config-template-gate.md |
@@ -94,6 +96,20 @@ Exit code: 0
 
 API container handoff status: API_CONTAINER_HANDOFF_READY
 Report: C:\Users\86136\Documents\Codex\2026-06-23\ai-ai\outputs\zhongcheng-wenshang-api-container-handoff-gate.md
+
+
+```
+
+### API database handoff gate
+
+Exit code: 0
+
+```text
+> zhongcheng-wenshang-api@0.1.0 verify:database-handoff
+> node scripts/verify-database-handoff.mjs
+
+Database handoff status: DATABASE_HANDOFF_READY
+Report: C:\Users\86136\Documents\Codex\2026-06-23\ai-ai\outputs\zhongcheng-wenshang-database-handoff-gate.md
 
 
 ```

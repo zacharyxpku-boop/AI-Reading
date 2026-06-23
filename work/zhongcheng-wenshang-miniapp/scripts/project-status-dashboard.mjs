@@ -32,6 +32,7 @@ function intakeNumber(text, label) {
 const readiness = readOutput("zhongcheng-wenshang-trial-readiness-gate.md");
 const environmentGate = readOutput("zhongcheng-wenshang-trial-environment-gate.md");
 const containerHandoffGate = readOutput("zhongcheng-wenshang-api-container-handoff-gate.md");
+const databaseHandoffGate = readOutput("zhongcheng-wenshang-database-handoff-gate.md");
 const backendGate = readOutput("zhongcheng-wenshang-trial-backend-gate.md");
 const smokeGate = readOutput("zhongcheng-wenshang-trial-api-smoke-gate.md");
 const configTemplateGate = readOutput("zhongcheng-wenshang-trial-config-template-gate.md");
@@ -65,6 +66,11 @@ const gates = [
     name: "API container handoff",
     status: gateStatus(containerHandoffGate),
     evidence: "outputs/zhongcheng-wenshang-api-container-handoff-gate.md",
+  },
+  {
+    name: "API database handoff",
+    status: gateStatus(databaseHandoffGate),
+    evidence: "outputs/zhongcheng-wenshang-database-handoff-gate.md",
   },
   {
     name: "API backend environment",
@@ -182,6 +188,7 @@ const supportFiles = [
   ["Technical go-live handoff pack", "zhongcheng-wenshang-technical-go-live-handoff-pack.md"],
   ["Technical go-live handoff gate", "zhongcheng-wenshang-technical-go-live-handoff-gate.md"],
   ["API container handoff gate", "zhongcheng-wenshang-api-container-handoff-gate.md"],
+  ["API database handoff gate", "zhongcheng-wenshang-database-handoff-gate.md"],
   ["Trial config template gate", "zhongcheng-wenshang-trial-config-template-gate.md"],
   ["Release provenance report", "zhongcheng-wenshang-release-provenance-report.md"],
   ["Evidence intake checklist", "zhongcheng-wenshang-evidence-intake-checklist.md"],

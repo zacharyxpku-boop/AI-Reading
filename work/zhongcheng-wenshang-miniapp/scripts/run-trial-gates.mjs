@@ -55,6 +55,7 @@ function intakeStatus() {
 
 const steps = [
   runStep("API container handoff gate", apiRoot, "npm.cmd", ["run", "verify:container-handoff"]),
+  runStep("API database handoff gate", apiRoot, "npm.cmd", ["run", "verify:database-handoff"]),
   runStep("API backend environment gate", apiRoot, "npm.cmd", ["run", "verify:trial-backend"]),
   runStep("Remote API smoke gate", apiRoot, "npm.cmd", ["run", "verify:trial-smoke"]),
   runStep("Miniapp scaffold verification", miniappRoot, process.execPath, ["scripts/verify-miniapp.mjs"]),
@@ -78,6 +79,7 @@ const steps = [
 
 const gateRows = [
   ["API container handoff", gateStatus("zhongcheng-wenshang-api-container-handoff-gate.md"), "outputs/zhongcheng-wenshang-api-container-handoff-gate.md"],
+  ["API database handoff", gateStatus("zhongcheng-wenshang-database-handoff-gate.md"), "outputs/zhongcheng-wenshang-database-handoff-gate.md"],
   ["API backend environment", gateStatus("zhongcheng-wenshang-trial-backend-gate.md"), "outputs/zhongcheng-wenshang-trial-backend-gate.md"],
   ["Remote API smoke", gateStatus("zhongcheng-wenshang-trial-api-smoke-gate.md"), "outputs/zhongcheng-wenshang-trial-api-smoke-gate.md"],
   ["Trial config template", gateStatus("zhongcheng-wenshang-trial-config-template-gate.md"), "outputs/zhongcheng-wenshang-trial-config-template-gate.md"],

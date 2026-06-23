@@ -35,6 +35,10 @@ Invoke-Step "API container handoff gate" $apiRoot {
   npm.cmd run verify:container-handoff
 }
 
+Invoke-Step "API database handoff gate" $apiRoot {
+  npm.cmd run verify:database-handoff
+}
+
 Invoke-Step "Miniapp scaffold verification" $miniappRoot {
   node .\scripts\verify-miniapp.mjs
 }

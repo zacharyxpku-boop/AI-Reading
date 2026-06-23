@@ -78,6 +78,9 @@ const apiContainerHandoff = exists("docs/container-deployment.md", apiRoot)
 const apiContainerVerifier = exists("scripts/verify-container-handoff.mjs", apiRoot)
   ? readText("scripts/verify-container-handoff.mjs", apiRoot)
   : "";
+const databaseHandoffVerifier = exists("scripts/verify-database-handoff.mjs", apiRoot)
+  ? readText("scripts/verify-database-handoff.mjs", apiRoot)
+  : "";
 const trialBackendGate = exists("scripts/verify-trial-backend.mjs", apiRoot)
   ? readText("scripts/verify-trial-backend.mjs", apiRoot)
   : "";
@@ -109,6 +112,7 @@ const evidenceTemplateExists = outputExists("zhongcheng-wenshang-wechat-trial-ev
 const filledEvidenceExists = outputExists("zhongcheng-wenshang-wechat-trial-evidence.md");
 const trialApiSmokeReportExists = outputExists("zhongcheng-wenshang-trial-api-smoke-gate.md");
 const apiContainerHandoffReportExists = outputExists("zhongcheng-wenshang-api-container-handoff-gate.md");
+const databaseHandoffReportExists = outputExists("zhongcheng-wenshang-database-handoff-gate.md");
 const trialConfigTemplateReportExists = outputExists("zhongcheng-wenshang-trial-config-template-gate.md");
 const releaseReviewPacketExists = outputExists("zhongcheng-wenshang-release-review-packet-index.md");
 const unifiedTrialGateReportExists = outputExists("zhongcheng-wenshang-unified-trial-gate-report.md");
@@ -228,6 +232,26 @@ const checks = [
     apiContainerHandoffReportExists
       ? "outputs/zhongcheng-wenshang-api-container-handoff-gate.md exists."
       : "Missing outputs/zhongcheng-wenshang-api-container-handoff-gate.md.",
+    false,
+  ),
+  check(
+    "database-handoff",
+    "Database migration and seed handoff",
+    includesAll(databaseHandoffVerifier, ["DATABASE_HANDOFF_READY", "schema_migrations", "004_pii_access_grants.sql", "verify:postgres:local"])
+      ? "PASS"
+      : "FAIL",
+    databaseHandoffVerifier
+      ? "API scripts/verify-database-handoff.mjs exists and checks migration order, runner, seed boundary, local PostgreSQL verification, and database handoff docs."
+      : "Missing API scripts/verify-database-handoff.mjs.",
+    false,
+  ),
+  check(
+    "database-handoff-report",
+    "Database handoff gate report",
+    databaseHandoffReportExists ? "PASS" : "FAIL",
+    databaseHandoffReportExists
+      ? "outputs/zhongcheng-wenshang-database-handoff-gate.md exists."
+      : "Missing outputs/zhongcheng-wenshang-database-handoff-gate.md.",
     false,
   ),
   check(

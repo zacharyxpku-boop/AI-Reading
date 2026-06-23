@@ -10,6 +10,8 @@
     "verify": "node --test \"tests/*.test.mjs\" && node scripts/verify-api.mjs",
     "verify:postgres": "node --test tests/postgresIntegration.test.mjs",
     "verify:postgres:local": "node scripts/verify-postgres-local.mjs",
+    "verify:database-handoff": "node scripts/verify-database-handoff.mjs",
+    "verify:database-handoff:enforce": "node scripts/verify-database-handoff.mjs --enforce",
     "verify:trial-backend": "node scripts/verify-trial-backend.mjs",
     "verify:trial-backend:enforce": "node scripts/verify-trial-backend.mjs --enforce",
     "verify:container-handoff": "node scripts/verify-container-handoff.mjs",
