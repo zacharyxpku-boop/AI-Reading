@@ -178,6 +178,15 @@ Use `docs/wechat-devtools-trial-runbook.md` before any real owner pilot. It defi
 
 Save the filled evidence package as `outputs/zhongcheng-wenshang-wechat-trial-evidence.md`.
 
+WeChat platform submission runbook:
+
+```powershell
+node .\scripts\verify-wechat-platform-runbook.mjs
+node .\scripts\verify-wechat-platform-runbook.mjs --enforce
+```
+
+This writes `outputs/zhongcheng-wenshang-wechat-platform-runbook-gate.md` and verifies that `docs/wechat-platform-submission-runbook.md` covers AppID ownership, service category, request legal domain, privacy guide, user agreement, privacy policy, tester/developer roles, upload version, payment boundary, command order, redaction, and hard stops. Passing this gate does not mean the WeChat platform evidence has been filled.
+
 Launch rule:
 
 Do not mark this as pilot-ready or production-ready until `docs/miniapp-readiness-checklist.md` is fully passed with real evidence.

@@ -41,6 +41,7 @@ It still cannot be used for real external restaurant or hotel owner pilot data b
 | API backend environment | `TRIAL_BACKEND_NOT_READY` | `outputs/zhongcheng-wenshang-trial-backend-gate.md` | Backend is not configured as production/PostgreSQL/WeChat/JWT trial runtime. |
 | Remote API smoke | `TRIAL_API_SMOKE_NOT_READY` | `outputs/zhongcheng-wenshang-trial-api-smoke-gate.md` | No deployed HTTPS backend URL was provided for smoke verification. |
 | WeChat evidence | `WECHAT_EVIDENCE_NOT_READY` | `outputs/zhongcheng-wenshang-wechat-evidence-gate.md` | No filled DevTools or phone evidence package exists. |
+| WeChat platform runbook | `WECHAT_PLATFORM_RUNBOOK_READY` | `outputs/zhongcheng-wenshang-wechat-platform-runbook-gate.md` | Submission-preparation procedure exists; this does not prove real AppID, domain, privacy guide, upload version, or platform evidence. |
 | WeChat platform evidence | `WECHAT_PLATFORM_EVIDENCE_NOT_READY` | `outputs/zhongcheng-wenshang-wechat-platform-evidence-gate.md` | AppID ownership, service category, legal domain, privacy guide, legal text URLs, tester/developer roles, upload version, and payment boundary have not been accepted. |
 
 ## What Is Real Now
@@ -59,6 +60,7 @@ It still cannot be used for real external restaurant or hotel owner pilot data b
 - Repository handoff hygiene now has a static secret and redaction guard.
 - Pilot PMF/metrics evidence now has a structured template and hard gate.
 - Data-protection rehearsal now has a runbook and gate.
+- WeChat platform submission preparation now has a runbook and gate.
 - Automated readiness gates exist and currently block real pilot claims.
 
 ## What Is Still Simulated Or Local
@@ -72,6 +74,7 @@ It still cannot be used for real external restaurant or hotel owner pilot data b
 - Remote API smoke gate has no `TRIAL_API_BASE_URL`.
 - WeChat DevTools and phone evidence has not been filled.
 - First-event operations evidence is still missing even though local rehearsal passes.
+- WeChat platform submission runbook is only a procedure, not real platform evidence.
 - WeChat platform legal domain, privacy guide, legal text URLs, developer/tester roles, upload version, and payment boundary evidence has not been filled.
 - Legal/privacy sign-off is not present.
 - Compliance copy guard is not legal approval.
@@ -106,6 +109,7 @@ Read these first:
 - `outputs/zhongcheng-wenshang-pilot-metrics-evidence-template.md`
 - `outputs/zhongcheng-wenshang-pilot-metrics-evidence-gate.md`
 - `outputs/zhongcheng-wenshang-data-protection-runbook-gate.md`
+- `outputs/zhongcheng-wenshang-wechat-platform-runbook-gate.md`
 - `outputs/zhongcheng-wenshang-release-provenance-report.md`
 - `outputs/zhongcheng-wenshang-api-container-handoff-gate.md`
 - `outputs/zhongcheng-wenshang-database-handoff-gate.md`
@@ -280,6 +284,7 @@ Must run before any owner-facing pilot:
 - Miniapp: `node .\scripts\verify-miniapp.mjs`
 - Miniapp: `node .\scripts\verify-trial-environment.mjs`
 - Miniapp: `node .\scripts\verify-wechat-evidence.mjs`
+- Miniapp: `node .\scripts\verify-wechat-platform-runbook.mjs`
 - Miniapp: `node .\scripts\trial-readiness-audit.mjs`
 
 Required pass conditions:
@@ -298,6 +303,7 @@ Required pass conditions:
 - `RELEASE_PROVENANCE_RECORDED`
 - `API_CONTAINER_HANDOFF_READY`
 - `TRIAL_CONFIG_TEMPLATE_READY`
+- `WECHAT_PLATFORM_RUNBOOK_READY`
 - `TRIAL_ENVIRONMENT_READY`
 - `WECHAT_EVIDENCE_READY`
 - `READY_FOR_CONTROLLED_WECHAT_TRIAL`
@@ -319,6 +325,7 @@ Required pass conditions:
 - Passing repository secret redaction guard before sharing handoff artifacts.
 - Passing pilot metrics evidence gate before claiming PMF or pilot success.
 - Passing data-protection runbook gate before attempting backup/restore/monitoring evidence collection.
+- Passing WeChat platform runbook gate before attempting WeChat platform evidence collection.
 - Filled WeChat DevTools or phone evidence file.
 - Passing WeChat evidence gate.
 - Passing business decision gate.

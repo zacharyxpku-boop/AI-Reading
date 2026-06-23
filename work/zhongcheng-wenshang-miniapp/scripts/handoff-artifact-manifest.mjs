@@ -41,6 +41,7 @@ const requiredArtifacts = [
   ["miniapp", "work/zhongcheng-wenshang-miniapp/scripts/verify-repository-secret-redaction-guard.mjs"],
   ["miniapp", "work/zhongcheng-wenshang-miniapp/scripts/verify-pilot-metrics-evidence.mjs"],
   ["miniapp", "work/zhongcheng-wenshang-miniapp/scripts/verify-data-protection-runbook.mjs"],
+  ["miniapp", "work/zhongcheng-wenshang-miniapp/scripts/verify-wechat-platform-runbook.mjs"],
   ["miniapp", "work/zhongcheng-wenshang-miniapp/scripts/run-trial-gates.mjs"],
   ["miniapp", "work/zhongcheng-wenshang-miniapp/scripts/trial-readiness-audit.mjs"],
   ["miniapp", "work/zhongcheng-wenshang-miniapp/scripts/verify-business-decision-evidence.mjs"],
@@ -55,6 +56,7 @@ const requiredArtifacts = [
   ["miniapp", "work/zhongcheng-wenshang-miniapp/scripts/handoff-artifact-manifest.mjs"],
   ["miniapp", "work/zhongcheng-wenshang-miniapp/docs/trial-environment-config.md"],
   ["miniapp", "work/zhongcheng-wenshang-miniapp/docs/wechat-devtools-trial-runbook.md"],
+  ["miniapp", "work/zhongcheng-wenshang-miniapp/docs/wechat-platform-submission-runbook.md"],
   ["outputs", "outputs/zhongcheng-wenshang-final-prd.md"],
   ["outputs", "outputs/zhongcheng-wenshang-user-journeys.md"],
   ["outputs", "outputs/zhongcheng-wenshang-role-permissions.md"],
@@ -87,6 +89,7 @@ const requiredArtifacts = [
   ["outputs", "outputs/zhongcheng-wenshang-pilot-metrics-evidence-template.md"],
   ["outputs", "outputs/zhongcheng-wenshang-pilot-metrics-evidence-gate.md"],
   ["outputs", "outputs/zhongcheng-wenshang-data-protection-runbook-gate.md"],
+  ["outputs", "outputs/zhongcheng-wenshang-wechat-platform-runbook-gate.md"],
   ["outputs", "outputs/zhongcheng-wenshang-release-review-packet-index.md"],
   ["outputs", "outputs/zhongcheng-wenshang-source-control-readiness-gate.md"],
   ["outputs", "outputs/zhongcheng-wenshang-remote-repository-evidence-template.md"],
@@ -170,6 +173,7 @@ const reportLines = [
   "- The repository secret redaction guard only proves static handoff hygiene for the current repository artifact; it does not prove real infrastructure readiness.",
   "- The pilot metrics evidence gate only proves measurement evidence is structured and reviewed; it does not approve PMF or production readiness by itself.",
   "- The data protection runbook gate only proves a rehearsal procedure exists; it does not prove real backup, restore, monitoring, retention, or incident evidence.",
+  "- The WeChat platform runbook gate only proves a submission procedure exists; it does not prove real WeChat AppID, domain, privacy guide, upload, or platform evidence.",
   "",
 ];
 

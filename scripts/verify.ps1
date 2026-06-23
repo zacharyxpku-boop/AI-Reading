@@ -71,6 +71,10 @@ Invoke-Step "Data protection runbook gate" $miniappRoot {
   node .\scripts\verify-data-protection-runbook.mjs
 }
 
+Invoke-Step "WeChat platform runbook gate" $miniappRoot {
+  node .\scripts\verify-wechat-platform-runbook.mjs
+}
+
 Invoke-Step "Source control readiness gate" $miniappRoot {
   node .\scripts\verify-source-control-readiness.mjs
 }

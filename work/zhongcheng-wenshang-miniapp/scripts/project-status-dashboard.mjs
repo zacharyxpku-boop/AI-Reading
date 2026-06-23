@@ -42,6 +42,7 @@ const firstEventSopPackGate = readOutput("zhongcheng-wenshang-first-event-sop-pa
 const repositorySecretRedactionGate = readOutput("zhongcheng-wenshang-repository-secret-redaction-gate.md");
 const pilotMetricsEvidenceGate = readOutput("zhongcheng-wenshang-pilot-metrics-evidence-gate.md");
 const dataProtectionRunbookGate = readOutput("zhongcheng-wenshang-data-protection-runbook-gate.md");
+const wechatPlatformRunbookGate = readOutput("zhongcheng-wenshang-wechat-platform-runbook-gate.md");
 const configTemplateGate = readOutput("zhongcheng-wenshang-trial-config-template-gate.md");
 const wechatEvidenceGate = readOutput("zhongcheng-wenshang-wechat-evidence-gate.md");
 const wechatPlatformEvidenceGate = readOutput("zhongcheng-wenshang-wechat-platform-evidence-gate.md");
@@ -123,6 +124,11 @@ const gates = [
     name: "Data protection runbook",
     status: gateStatus(dataProtectionRunbookGate),
     evidence: "outputs/zhongcheng-wenshang-data-protection-runbook-gate.md",
+  },
+  {
+    name: "WeChat platform runbook",
+    status: gateStatus(wechatPlatformRunbookGate),
+    evidence: "outputs/zhongcheng-wenshang-wechat-platform-runbook-gate.md",
   },
   {
     name: "Trial config template",
@@ -233,6 +239,7 @@ const supportFiles = [
   ["Pilot metrics evidence template", "zhongcheng-wenshang-pilot-metrics-evidence-template.md"],
   ["Pilot metrics evidence gate", "zhongcheng-wenshang-pilot-metrics-evidence-gate.md"],
   ["Data protection runbook gate", "zhongcheng-wenshang-data-protection-runbook-gate.md"],
+  ["WeChat platform submission runbook", "zhongcheng-wenshang-wechat-platform-runbook-gate.md"],
   ["Operations first event template", "zhongcheng-wenshang-operations-first-event-evidence-template.md"],
   ["Handoff artifact manifest gate", "zhongcheng-wenshang-handoff-artifact-manifest-gate.md"],
   ["Handoff artifact manifest JSON", "zhongcheng-wenshang-handoff-artifact-manifest.json"],
@@ -256,6 +263,7 @@ const hardBlockers = [
   ["Technical", "Provide HTTPS API, PostgreSQL deployment, WeChat credentials, JWT, production miniapp config, and gate reports."],
   ["Technical Gate", "Fill and approve the technical deployment evidence file, then rerun the technical deployment evidence gate."],
   ["WeChat Platform", "Provide AppID ownership, service category, legal domains, ICP/domain/HTTPS proof, privacy guide, legal text URLs, tester/developer roles, upload version, and payment boundary evidence."],
+  ["WeChat Platform Runbook", "Use the WeChat platform submission runbook before filling platform evidence; the runbook is not platform readiness evidence by itself."],
   ["WeChat Platform Gate", "Fill and approve the WeChat platform evidence file, then rerun the WeChat platform evidence gate."],
   ["Data Protection", "Provide backup policy, restore drill, RTO/RPO, monitoring, audit retention, PII export tracking, PII expiry/revocation, deletion/correction, and incident escalation evidence."],
   ["Data Protection Runbook", "Use the data-protection trial runbook to rehearse backup, restore, monitoring, audit, PII export, deletion/correction, and incident response before filling evidence."],
