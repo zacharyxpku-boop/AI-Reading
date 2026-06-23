@@ -1,0 +1,20 @@
+services:
+  zhongcheng-postgres:
+    image: postgres:16-alpine
+    container_name: zhongcheng-wenshang-postgres
+    environment:
+      POSTGRES_DB: zhongcheng_wenshang
+      POSTGRES_USER: zhongcheng
+      POSTGRES_PASSWORD: zhongcheng_dev_password
+    ports:
+      - "127.0.0.1:15432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U zhongcheng -d zhongcheng_wenshang"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    volumes:
+      - zhongcheng-postgres-data:/var/lib/postgresql/data
+
+volumes:
+  zhongcheng-postgres-data:

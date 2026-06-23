@@ -1,0 +1,45 @@
+{
+  "pages": [
+    "pages/home/index",
+    "pages/learning/index",
+    "pages/events/index",
+    "pages/courses/index",
+    "pages/mine/index",
+    "pages/organizer/index",
+    "pages/admin/index",
+    "pages/pmf/index"
+  ],
+  "window": {
+    "navigationBarTitleText": "中成文商书院",
+    "navigationBarBackgroundColor": "#1F2937",
+    "navigationBarTextStyle": "white",
+    "backgroundTextStyle": "light",
+    "backgroundColor": "#F6F5F2"
+  },
+  "tabBar": {
+    "color": "#6B7280",
+    "selectedColor": "#B45309",
+    "backgroundColor": "#FFFFFF",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/home/index",
+        "text": "首页"
+      },
+      {
+        "pagePath": "pages/learning/index",
+        "text": "学习"
+      },
+      {
+        "pagePath": "pages/events/index",
+        "text": "活动"
+      },
+      {
+        "pagePath": "pages/mine/index",
+        "text": "我的"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

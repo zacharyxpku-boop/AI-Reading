@@ -1,0 +1,13 @@
+node_modules
+npm-debug.log
+.env
+.env.*
+!.env.local.example
+!.env.trial.example
+coverage
+dist
+build
+.git
+.DS_Store
+*.local
+outputs

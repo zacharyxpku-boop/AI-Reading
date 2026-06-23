@@ -1,0 +1,289 @@
+# Zhongcheng Wenshang Unified Trial Gate Report
+
+Generated at: 2026-06-23T21:57:42.698Z
+
+Conclusion: NOT_READY_FOR_REAL_PILOT
+
+This report runs the current API, miniapp, evidence, dashboard, and readiness gates from one command. It does not replace real WeChat DevTools, phone, deployed-service, database, secret, or legal evidence.
+
+## Command Results
+
+| Step | Exit Code | Command |
+|---|---:|---|
+| API container handoff gate | 0 | `npm.cmd run verify:container-handoff` |
+| API backend environment gate | 0 | `npm.cmd run verify:trial-backend` |
+| Remote API smoke gate | 0 | `npm.cmd run verify:trial-smoke` |
+| Miniapp scaffold verification | 0 | `C:\Program Files\nodejs\node.exe scripts/verify-miniapp.mjs` |
+| Trial config template gate | 0 | `C:\Program Files\nodejs\node.exe scripts/verify-trial-config-template.mjs` |
+| Miniapp trial environment gate | 0 | `C:\Program Files\nodejs\node.exe scripts/verify-trial-environment.mjs` |
+| WeChat evidence gate | 0 | `C:\Program Files\nodejs\node.exe scripts/verify-wechat-evidence.mjs` |
+| Evidence intake status | 0 | `C:\Program Files\nodejs\node.exe scripts/evidence-intake-status.mjs` |
+| Business decision gate | 0 | `C:\Program Files\nodejs\node.exe scripts/verify-business-decision-evidence.mjs` |
+| Technical deployment evidence gate | 0 | `C:\Program Files\nodejs\node.exe scripts/verify-technical-deployment-evidence.mjs` |
+| Operations first-event gate | 0 | `C:\Program Files\nodejs\node.exe scripts/verify-operations-first-event.mjs` |
+| Legal/privacy sign-off gate | 0 | `C:\Program Files\nodejs\node.exe scripts/verify-legal-privacy-signoff.mjs` |
+| Source control readiness gate | 0 | `C:\Program Files\nodejs\node.exe scripts/verify-source-control-readiness.mjs` |
+| Technical go-live handoff gate | 0 | `C:\Program Files\nodejs\node.exe scripts/verify-go-live-handoff-pack.mjs` |
+| Release provenance report | 0 | `C:\Program Files\nodejs\node.exe scripts/release-provenance-report.mjs` |
+| Handoff artifact manifest gate | 0 | `C:\Program Files\nodejs\node.exe scripts/handoff-artifact-manifest.mjs` |
+| Current status dashboard | 0 | `C:\Program Files\nodejs\node.exe scripts/project-status-dashboard.mjs` |
+| Final trial readiness audit | 0 | `C:\Program Files\nodejs\node.exe scripts/trial-readiness-audit.mjs` |
+
+## Gate Conclusions
+
+| Gate | Status | Evidence |
+|---|---|---|
+| API container handoff | API_CONTAINER_HANDOFF_READY | outputs/zhongcheng-wenshang-api-container-handoff-gate.md |
+| API backend environment | TRIAL_BACKEND_NOT_READY | outputs/zhongcheng-wenshang-trial-backend-gate.md |
+| Remote API smoke | TRIAL_API_SMOKE_NOT_READY | outputs/zhongcheng-wenshang-trial-api-smoke-gate.md |
+| Trial config template | TRIAL_CONFIG_TEMPLATE_READY | outputs/zhongcheng-wenshang-trial-config-template-gate.md |
+| Miniapp trial environment | TRIAL_ENVIRONMENT_NOT_READY | outputs/zhongcheng-wenshang-trial-environment-gate.md |
+| WeChat evidence | WECHAT_EVIDENCE_NOT_READY | outputs/zhongcheng-wenshang-wechat-evidence-gate.md |
+| Business decision | BUSINESS_DECISION_NOT_READY | outputs/zhongcheng-wenshang-business-decision-gate.md |
+| Technical deployment evidence | TECHNICAL_DEPLOYMENT_EVIDENCE_NOT_READY | outputs/zhongcheng-wenshang-technical-deployment-evidence-gate.md |
+| Operations first event | OPERATIONS_FIRST_EVENT_NOT_READY | outputs/zhongcheng-wenshang-operations-first-event-gate.md |
+| Legal/privacy sign-off | LEGAL_PRIVACY_SIGNOFF_NOT_READY | outputs/zhongcheng-wenshang-legal-privacy-signoff-gate.md |
+| Source control readiness | SOURCE_CONTROL_NOT_READY | outputs/zhongcheng-wenshang-source-control-readiness-gate.md |
+| Handoff artifact manifest | HANDOFF_MANIFEST_READY | outputs/zhongcheng-wenshang-handoff-artifact-manifest-gate.md |
+| Technical go-live handoff | GO_LIVE_HANDOFF_PACK_READY | outputs/zhongcheng-wenshang-technical-go-live-handoff-gate.md |
+| Release provenance | RELEASE_PROVENANCE_INCOMPLETE | outputs/zhongcheng-wenshang-release-provenance-report.md |
+| Final trial readiness | NOT_READY_FOR_REAL_PILOT | outputs/zhongcheng-wenshang-trial-readiness-gate.md |
+
+## Evidence Intake
+
+- Intake conclusion: INTAKE_EVIDENCE_MISSING
+- Completed: 0/30
+- Missing: 30
+
+## Current Blocking Meaning
+
+- Do not invite real restaurant or hotel owners into an external pilot while the final trial readiness gate is not ready.
+- Do not treat local API, mock fallback, dev login, or Node flow checks as real WeChat pilot evidence.
+- Technical evidence is still required before business or operations can safely run a controlled pilot.
+
+## Next Required Evidence
+
+- Real enterprise WeChat Mini Program AppID.
+- Approved business decision evidence for first city, no-payment boundary, organizer boundary, and pilot success criteria.
+- Production HTTPS API URL configured in the miniapp.
+- Deployed API with production settings and PostgreSQL.
+- WeChat login credentials and server-side code2Session evidence.
+- Filled WeChat DevTools or phone evidence package.
+- Approved first-city event plan, redacted seed-owner evidence, invitation scripts, check-in SOP, and follow-up SOP.
+- Legal/privacy sign-off for data collection, member wording, organizer wording, and points wording.
+- Passing legal/privacy sign-off gate before collecting real owner personal data.
+- Git repository, clean release commit, and shareable remote origin for technical handoff.
+- Handoff artifact manifest with checksums regenerated after final changes.
+- Technical go-live handoff pack with environment matrix, command order, rollback, and evidence rules.
+
+## Raw Output Summary
+
+### API container handoff gate
+
+Exit code: 0
+
+```text
+> zhongcheng-wenshang-api@0.1.0 verify:container-handoff
+> node scripts/verify-container-handoff.mjs
+
+API container handoff status: API_CONTAINER_HANDOFF_READY
+Report: C:\Users\86136\Documents\Codex\2026-06-23\ai-ai\outputs\zhongcheng-wenshang-api-container-handoff-gate.md
+
+
+```
+
+### API backend environment gate
+
+Exit code: 0
+
+```text
+> zhongcheng-wenshang-api@0.1.0 verify:trial-backend
+> node scripts/verify-trial-backend.mjs
+
+Trial backend status: TRIAL_BACKEND_NOT_READY
+Report: C:\Users\86136\Documents\Codex\2026-06-23\ai-ai\outputs\zhongcheng-wenshang-trial-backend-gate.md
+
+
+```
+
+### Remote API smoke gate
+
+Exit code: 0
+
+```text
+> zhongcheng-wenshang-api@0.1.0 verify:trial-smoke
+> node scripts/verify-trial-smoke.mjs
+
+Trial API smoke status: TRIAL_API_SMOKE_NOT_READY
+Report: C:\Users\86136\Documents\Codex\2026-06-23\ai-ai\outputs\zhongcheng-wenshang-trial-api-smoke-gate.md
+
+
+```
+
+### Miniapp scaffold verification
+
+Exit code: 0
+
+```text
+Miniapp scaffold verification passed: 8 pages checked.
+
+
+```
+
+### Trial config template gate
+
+Exit code: 0
+
+```text
+Trial config template status: TRIAL_CONFIG_TEMPLATE_READY
+Report: C:\Users\86136\Documents\Codex\2026-06-23\ai-ai\outputs\zhongcheng-wenshang-trial-config-template-gate.md
+
+
+```
+
+### Miniapp trial environment gate
+
+Exit code: 0
+
+```text
+Trial environment status: TRIAL_ENVIRONMENT_NOT_READY
+Report: C:\Users\86136\Documents\Codex\2026-06-23\ai-ai\outputs\zhongcheng-wenshang-trial-environment-gate.md
+
+
+```
+
+### WeChat evidence gate
+
+Exit code: 0
+
+```text
+WeChat evidence status: WECHAT_EVIDENCE_NOT_READY
+Report: C:\Users\86136\Documents\Codex\2026-06-23\ai-ai\outputs\zhongcheng-wenshang-wechat-evidence-gate.md
+
+
+```
+
+### Evidence intake status
+
+Exit code: 0
+
+```text
+Evidence intake status: INTAKE_EVIDENCE_MISSING
+Missing items: 30
+Report: C:\Users\86136\Documents\Codex\2026-06-23\ai-ai\outputs\zhongcheng-wenshang-evidence-intake-status-report.md
+
+
+```
+
+### Business decision gate
+
+Exit code: 0
+
+```text
+Business decision status: BUSINESS_DECISION_NOT_READY
+Report: C:\Users\86136\Documents\Codex\2026-06-23\ai-ai\outputs\zhongcheng-wenshang-business-decision-gate.md
+
+
+```
+
+### Technical deployment evidence gate
+
+Exit code: 0
+
+```text
+Technical deployment evidence status: TECHNICAL_DEPLOYMENT_EVIDENCE_NOT_READY
+Report: C:\Users\86136\Documents\Codex\2026-06-23\ai-ai\outputs\zhongcheng-wenshang-technical-deployment-evidence-gate.md
+
+
+```
+
+### Operations first-event gate
+
+Exit code: 0
+
+```text
+Operations first-event status: OPERATIONS_FIRST_EVENT_NOT_READY
+Report: C:\Users\86136\Documents\Codex\2026-06-23\ai-ai\outputs\zhongcheng-wenshang-operations-first-event-gate.md
+
+
+```
+
+### Legal/privacy sign-off gate
+
+Exit code: 0
+
+```text
+Legal/privacy sign-off status: LEGAL_PRIVACY_SIGNOFF_NOT_READY
+Report: C:\Users\86136\Documents\Codex\2026-06-23\ai-ai\outputs\zhongcheng-wenshang-legal-privacy-signoff-gate.md
+
+
+```
+
+### Source control readiness gate
+
+Exit code: 0
+
+```text
+Source control readiness status: SOURCE_CONTROL_NOT_READY
+Report: C:\Users\86136\Documents\Codex\2026-06-23\ai-ai\outputs\zhongcheng-wenshang-source-control-readiness-gate.md
+
+
+```
+
+### Technical go-live handoff gate
+
+Exit code: 0
+
+```text
+Technical go-live handoff status: GO_LIVE_HANDOFF_PACK_READY
+Report: C:\Users\86136\Documents\Codex\2026-06-23\ai-ai\outputs\zhongcheng-wenshang-technical-go-live-handoff-gate.md
+
+
+```
+
+### Release provenance report
+
+Exit code: 0
+
+```text
+Release provenance status: RELEASE_PROVENANCE_INCOMPLETE
+Report: C:\Users\86136\Documents\Codex\2026-06-23\ai-ai\outputs\zhongcheng-wenshang-release-provenance-report.md
+
+
+```
+
+### Handoff artifact manifest gate
+
+Exit code: 0
+
+```text
+Handoff artifact manifest status: HANDOFF_MANIFEST_READY
+Manifest: C:\Users\86136\Documents\Codex\2026-06-23\ai-ai\outputs\zhongcheng-wenshang-handoff-artifact-manifest.json
+Report: C:\Users\86136\Documents\Codex\2026-06-23\ai-ai\outputs\zhongcheng-wenshang-handoff-artifact-manifest-gate.md
+
+
+```
+
+### Current status dashboard
+
+Exit code: 0
+
+```text
+Project dashboard status: NOT_READY_FOR_REAL_PILOT
+Missing intake items: 30
+Report: C:\Users\86136\Documents\Codex\2026-06-23\ai-ai\outputs\zhongcheng-wenshang-current-status-dashboard.md
+
+
+```
+
+### Final trial readiness audit
+
+Exit code: 0
+
+```text
+Trial readiness status: NOT_READY_FOR_REAL_PILOT
+Report: C:\Users\86136\Documents\Codex\2026-06-23\ai-ai\outputs\zhongcheng-wenshang-trial-readiness-gate.md
+
+
+```
+

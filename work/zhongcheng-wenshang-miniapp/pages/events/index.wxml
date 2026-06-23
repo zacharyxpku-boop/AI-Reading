@@ -1,0 +1,52 @@
+<view class="page">
+  <view class="panel">
+    <view class="eyebrow">Local Events</view>
+    <view class="title">Registration and check-in</view>
+    <view class="subtitle">Member registrations are written to the backend. Operators check in attendees from the registration list.</view>
+    <view class="list-meta">Data source: {{sourceLabel}}</view>
+    <view class="warning" wx:if="{{sourceWarning}}">{{sourceWarning}}</view>
+  </view>
+
+  <view class="panel">
+    <view class="list-title">Registration info</view>
+    <input class="field" placeholder="Owner name" value="{{form.name}}" bindinput="setName" />
+    <input class="field" placeholder="Phone" value="{{form.phone}}" bindinput="setPhone" />
+    <input class="field" placeholder="Restaurant / hotel name" value="{{form.businessName}}" bindinput="setBusinessName" />
+    <checkbox-group bindchange="setPrivacyConsent">
+      <label class="list-meta">
+        <checkbox value="accepted" checked="{{form.privacyConsent}}" />
+        I agree to submit this information for event registration and follow-up only.
+      </label>
+    </checkbox-group>
+  </view>
+
+  <view class="panel" wx:for="{{activities}}" wx:key="id">
+    <view class="list-title">{{item.title}}</view>
+    <view class="list-meta">{{item.city}} / {{item.venue}}</view>
+    <view class="list-meta">Time: {{item.startsAt}}</view>
+    <view class="list-meta">Seats: {{item.seats}} / Host: {{item.host}}</view>
+    <button class="button-primary" loading="{{isSubmitting}}" data-id="{{item.id}}" bindtap="registerActivity">Submit Registration</button>
+  </view>
+
+  <view class="panel">
+    <view class="list-title">Operator registration list</view>
+    <view class="list-meta" wx:if="{{isLoadingRegistrations}}">Loading registrations...</view>
+    <view class="list-meta" wx:if="{{registrations.length === 0}}">No registrations yet.</view>
+    <view class="list-item" wx:for="{{registrations}}" wx:key="id">
+      <view class="list-title">{{item.name}} / {{item.businessName}}</view>
+      <view class="list-meta">Activity: {{item.activityTitle || item.activityId}}</view>
+      <view class="list-meta">Phone: {{item.phone}}</view>
+      <view class="list-meta">Status: {{item.status}}</view>
+      <button
+        class="button-secondary"
+        wx:if="{{item.status === 'registered'}}"
+        data-id="{{item.id}}"
+        bindtap="checkInRegistration"
+      >
+        Check in
+      </button>
+    </view>
+    <view class="success" wx:if="{{latestRegistration}}">Latest registration: {{latestRegistration.name}}</view>
+    <view class="success" wx:if="{{latestCheckIn}}">Latest check-in: {{latestCheckIn.id}}</view>
+  </view>
+</view>

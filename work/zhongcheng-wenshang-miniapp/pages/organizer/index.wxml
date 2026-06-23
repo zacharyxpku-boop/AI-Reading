@@ -1,0 +1,33 @@
+<view class="page">
+  <view class="panel">
+    <view class="eyebrow">City Organizer</view>
+    <view class="title">Local event desk</view>
+    <view class="subtitle">Shows only the registrations allowed by the organizer city scope. This is for event service and check-in support, not regional income or commission settlement.</view>
+    <view class="list-meta">Data source: {{sourceLabel}}</view>
+    <view class="warning" wx:if="{{sourceWarning}}">{{sourceWarning}}</view>
+    <view class="warning" wx:if="{{errorMessage}}">{{errorMessage}}</view>
+    <button class="button-secondary" loading="{{isLoading}}" bindtap="loadOrganizerRegistrations">Refresh city list</button>
+  </view>
+
+  <view class="panel">
+    <view class="list-title">City registrations</view>
+    <view class="list-meta" wx:if="{{isLoading}}">Loading registrations...</view>
+    <view class="list-meta" wx:if="{{!isLoading && registrations.length === 0}}">No registrations in your city scope.</view>
+    <view class="list-item" wx:for="{{registrations}}" wx:key="id">
+      <view class="list-title">{{item.name}} - {{item.businessName}}</view>
+      <view class="list-meta">Activity: {{item.activityTitle || item.activityId}}</view>
+      <view class="list-meta">City: {{item.city}}</view>
+      <view class="list-meta">Status: {{item.status}}</view>
+      <button
+        class="button-primary"
+        wx:if="{{item.status === 'registered'}}"
+        loading="{{isCheckingIn}}"
+        data-id="{{item.id}}"
+        bindtap="assistCheckInRegistration"
+      >
+        Assist check-in
+      </button>
+    </view>
+    <view class="success" wx:if="{{latestCheckIn}}">Latest check-in: {{latestCheckIn.id}}</view>
+  </view>
+</view>

@@ -1,0 +1,62 @@
+<view class="page">
+  <view class="panel">
+    <view class="eyebrow">Course Leads</view>
+    <view class="title">Interest first, payment later</view>
+    <view class="subtitle">Course purchases are recorded manually by operators. Member discounts, payments, and regional rights still require compliance review before launch.</view>
+    <view class="list-meta">Data source: {{sourceLabel}}</view>
+    <view class="warning" wx:if="{{sourceWarning}}">{{sourceWarning}}</view>
+  </view>
+
+  <view class="panel">
+    <view class="list-title">Submit Course Interest</view>
+    <input class="field" placeholder="Owner name" value="{{lead.name}}" bindinput="setLeadName" />
+    <input class="field" placeholder="Phone" value="{{lead.phone}}" bindinput="setLeadPhone" />
+    <input class="field" placeholder="Restaurant / hotel name" value="{{lead.businessName}}" bindinput="setLeadBusinessName" />
+    <textarea class="field textarea" placeholder="Course need" value="{{lead.note}}" bindinput="setLeadNote" />
+    <checkbox-group bindchange="setLeadPrivacyConsent">
+      <label class="list-meta">
+        <checkbox value="accepted" checked="{{lead.privacyConsent}}" />
+        I agree to submit this information for course consultation follow-up only.
+      </label>
+    </checkbox-group>
+  </view>
+
+  <view class="panel" wx:for="{{courses}}" wx:key="id">
+    <view class="list-title">{{item.title}}</view>
+    <view class="list-meta">{{item.category}} / {{item.format}}</view>
+    <view class="list-meta">Member: {{item.memberPrice || item.member_price}} / Original: {{item.originalPrice || item.original_price}}</view>
+    <view class="list-meta">Teacher: {{item.teacher}}</view>
+    <button class="button-primary" loading="{{isSubmittingLead}}" data-id="{{item.id}}" bindtap="submitLead">Submit Interest</button>
+  </view>
+
+  <view class="panel">
+    <view class="list-title">Operator Lead List</view>
+    <view class="list-meta" wx:if="{{isLoadingLeads}}">Loading course leads...</view>
+    <view class="list-meta" wx:if="{{courseLeads.length === 0}}">No course leads yet.</view>
+    <view class="list-item" wx:for="{{courseLeads}}" wx:key="id">
+      <view class="list-title">{{item.name}} / {{item.businessName}}</view>
+      <view class="list-meta">Course: {{item.courseTitle || item.courseId}}</view>
+      <view class="list-meta">Phone: {{item.phone}}</view>
+      <view class="list-meta">Need: {{item.note}}</view>
+      <view class="list-meta">Status: {{item.status}}</view>
+      <button
+        class="button-secondary"
+        wx:if="{{item.status === 'new'}}"
+        data-id="{{item.id}}"
+        bindtap="markLeadContacted"
+      >
+        Mark Contacted
+      </button>
+      <button
+        class="button-secondary"
+        wx:if="{{item.status !== 'converted'}}"
+        data-id="{{item.id}}"
+        bindtap="recordConversion"
+      >
+        Record Manual Conversion
+      </button>
+    </view>
+    <view class="success" wx:if="{{latestLead}}">Latest lead: {{latestLead.name}}</view>
+    <view class="success" wx:if="{{latestConversion}}">Latest conversion: {{latestConversion.id}}</view>
+  </view>
+</view>

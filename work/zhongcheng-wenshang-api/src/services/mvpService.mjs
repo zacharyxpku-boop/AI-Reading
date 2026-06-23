@@ -1,0 +1,369 @@
+import { requirePermission, roles } from "../domain/permissions.mjs";
+
+const requiredFields = {
+  learningItem: ["title", "scene", "format", "duration", "keyTakeaway", "action"],
+  activity: ["title", "city", "venue", "startsAt", "type", "seats", "host"],
+  registration: ["name", "phone", "businessName"],
+  lead: ["name", "phone", "note"],
+  organizerApplication: ["city", "note"],
+  piiAccessRequest: ["dataset", "fields", "dateRange", "reason"],
+};
+
+const followUpStatuses = new Set(["new", "contacted", "closed"]);
+const piiDatasets = new Set(["registrations", "course-leads"]);
+const piiReviewStatuses = new Set(["approved", "rejected"]);
+
+function assertFields(payload, fields) {
+  for (const field of fields) {
+    if (!payload?.[field]) {
+      const error = new Error(`Missing field: ${field}`);
+      error.statusCode = 400;
+      throw error;
+    }
+  }
+}
+
+function assertPrivacyConsent(payload) {
+  if (payload?.privacyConsent !== true) {
+    const error = new Error("Privacy consent is required before collecting phone or application details.");
+    error.statusCode = 400;
+    throw error;
+  }
+}
+
+function notFound(message) {
+  const error = new Error(message);
+  error.statusCode = 404;
+  return error;
+}
+
+function normalizeExportFilters(filters = {}) {
+  return Object.fromEntries(
+    Object.entries({
+      city: filters.city,
+      status: filters.status,
+      activityId: filters.activityId,
+      courseId: filters.courseId,
+      from: filters.from,
+      to: filters.to,
+    }).filter(([, value]) => value !== undefined && value !== null && String(value).trim() !== ""),
+  );
+}
+
+function shouldIncludePii(filters = {}) {
+  return filters.includePii === true || String(filters.includePii || "").toLowerCase() === "true";
+}
+
+function requirePiiReadIfNeeded(user, includePii) {
+  if (includePii) requirePermission(user, "pii:read");
+}
+
+function maskPhone(phone) {
+  const text = phone === undefined || phone === null ? "" : String(phone);
+  if (text.length < 7) return text ? "***" : "";
+  return `${text.slice(0, 3)}****${text.slice(-4)}`;
+}
+
+function applyExportPrivacy(rows, { includePii = false } = {}) {
+  if (includePii) return rows;
+  return rows.map((row) => ({
+    ...row,
+    phone: maskPhone(row.phone),
+  }));
+}
+
+async function resolveSourcePayload(repositories, payload) {
+  if (!payload?.sourceCode || payload.sourceMemberId) return payload;
+
+  const share = await repositories.shares.findBySourceCode(payload.sourceCode);
+  if (!share) throw notFound("Share source not found");
+  return {
+    ...payload,
+    sourceMemberId: share.memberId,
+  };
+}
+
+export function createMvpService(repositories) {
+  return {
+    async devLogin(role = roles.member) {
+      const user = await repositories.users.findDevUser(role);
+      const token = Buffer.from(JSON.stringify({ userId: user.id, role: user.role })).toString("base64url");
+      return {
+        token,
+        user,
+        warning: "Development token only. Replace with WeChat code2Session before real pilot.",
+      };
+    },
+
+    async wechatLogin({ code, code2SessionClient, tokenService }) {
+      if (!code2SessionClient || !tokenService) {
+        const error = new Error("WeChat login is not configured. Provide WECHAT_APP_ID, WECHAT_APP_SECRET, JWT_SECRET, backend session storage, and privacy policy first.");
+        error.statusCode = 501;
+        throw error;
+      }
+
+      const session = await code2SessionClient.exchange(code);
+      let user = await repositories.users.findByOpenid(session.openid);
+      if (!user) user = await repositories.users.createFromWechatProfile(session);
+      const token = tokenService.issue({
+        userId: user.id,
+        role: user.role,
+        authProvider: "wechat",
+      });
+
+      return {
+        token,
+        user,
+        warning: "WeChat login token issued by backend. Do not expose session_key to the client.",
+      };
+    },
+
+    async homeSummary() {
+      return {
+        northStar: "有效到场并产生课程意向的餐饮/酒店老板数",
+        pmf: await repositories.analytics.pmf(),
+      };
+    },
+
+    async listLearningItems() {
+      return repositories.learning.list();
+    },
+
+    async createLearningItem(user, payload) {
+      requirePermission(user, "content:create");
+      assertFields(payload, requiredFields.learningItem);
+      return repositories.learning.create(user, payload);
+    },
+
+    async completeLearning(user, itemId) {
+      requirePermission(user, "learning:write");
+      const completion = await repositories.learning.complete(user, itemId);
+      if (!completion) throw notFound("Learning item not found");
+      return completion;
+    },
+
+    async createShare(user, payload) {
+      requirePermission(user, "share:write");
+      assertFields(payload, ["targetType", "targetId"]);
+      return repositories.shares.create(user, payload);
+    },
+
+    async resolveShareSource(sourceCode) {
+      const share = await repositories.shares.findBySourceCode(sourceCode);
+      if (!share) throw notFound("Share source not found");
+      return {
+        sourceCode: share.sourceCode,
+        sourceMemberId: share.memberId,
+        targetType: share.targetType,
+        targetId: share.targetId,
+      };
+    },
+
+    async listActivities() {
+      return repositories.activities.list();
+    },
+
+    async createActivity(user, payload) {
+      requirePermission(user, "activity:create");
+      assertFields(payload, requiredFields.activity);
+      return repositories.activities.create(user, payload);
+    },
+
+    async registerActivity(user, activityId, payload) {
+      requirePermission(user, "activity:register");
+      assertFields(payload, requiredFields.registration);
+      assertPrivacyConsent(payload);
+      const sourcedPayload = await resolveSourcePayload(repositories, payload);
+      const registration = await repositories.activities.register(user, activityId, sourcedPayload);
+      if (!registration) throw notFound("Activity not found");
+      return registration;
+    },
+
+    async listRegistrations(user) {
+      requirePermission(user, "activity:checkin");
+      return repositories.activities.listRegistrations();
+    },
+
+    async listOrganizerRegistrations(user) {
+      requirePermission(user, "activity:assist");
+      const rows = await repositories.activities.listRegistrations({ city: user.city });
+      return applyExportPrivacy(rows, { includePii: false });
+    },
+
+    async checkInActivity(user, registrationId) {
+      requirePermission(user, "activity:checkin");
+      const registration = await repositories.activities.checkIn(user, registrationId);
+      if (!registration) throw notFound("Registration not found");
+      return registration;
+    },
+
+    async assistCheckInActivity(user, registrationId) {
+      requirePermission(user, "activity:assist");
+      const registration = await repositories.activities.checkIn(user, registrationId, { city: user.city });
+      if (!registration) throw notFound("Registration not found in organizer city scope");
+      return registration;
+    },
+
+    async listCourses() {
+      return repositories.courses.list();
+    },
+
+    async submitCourseLead(user, courseId, payload) {
+      requirePermission(user, "course:lead");
+      assertFields(payload, requiredFields.lead);
+      assertPrivacyConsent(payload);
+      const sourcedPayload = await resolveSourcePayload(repositories, payload);
+      const lead = await repositories.courses.submitLead(user, courseId, sourcedPayload);
+      if (!lead) throw notFound("Course not found");
+      return lead;
+    },
+
+    async listCourseLeads(user) {
+      requirePermission(user, "course:convert");
+      return repositories.courses.listLeads();
+    },
+
+    async recordConversion(user, leadId, payload) {
+      requirePermission(user, "course:convert");
+      const conversion = await repositories.courses.convert(user, leadId, payload);
+      if (!conversion) throw notFound("Course lead not found");
+      return conversion;
+    },
+
+    async updateCourseLeadStatus(user, leadId, payload) {
+      requirePermission(user, "course:convert");
+      assertFields(payload, ["status"]);
+      if (!followUpStatuses.has(payload.status)) {
+        const error = new Error("status must be new, contacted, or closed");
+        error.statusCode = 400;
+        throw error;
+      }
+      const lead = await repositories.courses.updateStatus(user, leadId, payload);
+      if (!lead) throw notFound("Course lead not found or already converted");
+      return lead;
+    },
+
+    async submitOrganizerApplication(user, payload) {
+      requirePermission(user, "organizer:apply");
+      assertFields(payload, requiredFields.organizerApplication);
+      assertPrivacyConsent(payload);
+      return repositories.organizers.apply(user, payload);
+    },
+
+    async listOrganizerApplications(user) {
+      requirePermission(user, "organizer:review");
+      return repositories.organizers.list();
+    },
+
+    async reviewOrganizerApplication(user, applicationId, payload) {
+      requirePermission(user, "organizer:review");
+      assertFields(payload, ["status"]);
+      if (!["approved", "rejected"].includes(payload.status)) {
+        const error = new Error("status must be approved or rejected");
+        error.statusCode = 400;
+        throw error;
+      }
+      const application = await repositories.organizers.review(user, applicationId, payload);
+      if (!application) throw notFound("Organizer application not found");
+      return application;
+    },
+
+    async createPiiAccessRequest(user, payload) {
+      requirePermission(user, "pii:request");
+      assertFields(payload, requiredFields.piiAccessRequest);
+      if (!piiDatasets.has(payload.dataset)) {
+        const error = new Error("dataset must be registrations or course-leads");
+        error.statusCode = 400;
+        throw error;
+      }
+      if (!Array.isArray(payload.fields) || payload.fields.length === 0) {
+        const error = new Error("fields must be a non-empty array");
+        error.statusCode = 400;
+        throw error;
+      }
+      return repositories.piiAccess.create(user, {
+        dataset: payload.dataset,
+        fields: payload.fields,
+        dateRange: payload.dateRange,
+        reason: payload.reason,
+      });
+    },
+
+    async listPiiAccessRequests(user) {
+      requirePermission(user, "pii:review");
+      return repositories.piiAccess.list();
+    },
+
+    async reviewPiiAccessRequest(user, requestId, payload) {
+      requirePermission(user, "pii:review");
+      assertFields(payload, ["status"]);
+      if (!piiReviewStatuses.has(payload.status)) {
+        const error = new Error("status must be approved or rejected");
+        error.statusCode = 400;
+        throw error;
+      }
+      const existing = (await repositories.piiAccess.list()).find((entry) => entry.id === requestId);
+      if (!existing) throw notFound("PII access request not found");
+      if (existing.requesterId === user.id) {
+        const error = new Error("PII access request cannot be self-reviewed.");
+        error.statusCode = 403;
+        throw error;
+      }
+      const request = await repositories.piiAccess.review(user, requestId, payload);
+      if (!request) throw notFound("PII access request not found");
+      return {
+        ...request,
+        grantsPiiRead: false,
+        warning: "Approval is an operational record only. pii:read is not granted automatically.",
+      };
+    },
+
+    async memberContribution(user) {
+      requirePermission(user, "member:contribution:read");
+      return repositories.analytics.memberContribution(user.id);
+    },
+
+    async pmfMetrics(user) {
+      requirePermission(user, "analytics:read");
+      return repositories.analytics.pmf();
+    },
+
+    async attributionSummary(user) {
+      requirePermission(user, "analytics:read");
+      return repositories.analytics.attributionSummary();
+    },
+
+    async listAuditLogs(user) {
+      requirePermission(user, "audit:read");
+      return repositories.audit.list();
+    },
+
+    async exportRegistrations(user, filters = {}) {
+      requirePermission(user, "ops:export");
+      const normalizedFilters = normalizeExportFilters(filters);
+      const includePii = shouldIncludePii(filters);
+      requirePiiReadIfNeeded(user, includePii);
+      const rows = await repositories.activities.listRegistrations(normalizedFilters);
+      await repositories.audit.append(user, "export.registrations", "export", "registrations", {
+        filters: normalizedFilters,
+        count: rows.length,
+        piiIncluded: includePii,
+      });
+      return applyExportPrivacy(rows, { includePii });
+    },
+
+    async exportCourseLeads(user, filters = {}) {
+      requirePermission(user, "ops:export");
+      const normalizedFilters = normalizeExportFilters(filters);
+      const includePii = shouldIncludePii(filters);
+      requirePiiReadIfNeeded(user, includePii);
+      const rows = await repositories.courses.listLeads(normalizedFilters);
+      await repositories.audit.append(user, "export.courseLeads", "export", "course-leads", {
+        filters: normalizedFilters,
+        count: rows.length,
+        piiIncluded: includePii,
+      });
+      return applyExportPrivacy(rows, { includePii });
+    },
+  };
+}

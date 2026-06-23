@@ -1,0 +1,173 @@
+import { spawnSync } from "node:child_process";
+import fs from "node:fs";
+import path from "node:path";
+import process from "node:process";
+
+const miniappRoot = process.cwd();
+const workspaceRoot = path.resolve(miniappRoot, "..", "..");
+const apiRoot = path.join(workspaceRoot, "work", "zhongcheng-wenshang-api");
+const outputsDir = path.join(workspaceRoot, "outputs");
+const reportPath = path.join(outputsDir, "zhongcheng-wenshang-unified-trial-gate-report.md");
+const enforce = process.argv.includes("--enforce");
+
+function runStep(label, cwd, command, args) {
+  const isWindowsCmd = process.platform === "win32" && command.endsWith(".cmd");
+  const actualCommand = isWindowsCmd ? (process.env.ComSpec || "C:\\Windows\\System32\\cmd.exe") : command;
+  const actualArgs = isWindowsCmd ? ["/d", "/s", "/c", [command, ...args].join(" ")] : args;
+  const result = spawnSync(actualCommand, actualArgs, {
+    cwd,
+    encoding: "utf8",
+    shell: false,
+  });
+
+  return {
+    label,
+    command: [command, ...args].join(" "),
+    status: result.status ?? 1,
+    stdout: (result.stdout || "").trim(),
+    stderr: (result.stderr || "").trim(),
+    error: result.error?.message || "",
+  };
+}
+
+function readOutput(fileName) {
+  const filePath = path.join(outputsDir, fileName);
+  return fs.existsSync(filePath) ? fs.readFileSync(filePath, "utf8") : "";
+}
+
+function matchOne(text, pattern, fallback = "UNKNOWN") {
+  return text.match(pattern)?.[1]?.trim() ?? fallback;
+}
+
+function gateStatus(fileName) {
+  return matchOne(readOutput(fileName), /^Conclusion:\s*([A-Z0-9_]+)/m);
+}
+
+function intakeStatus() {
+  const report = readOutput("zhongcheng-wenshang-evidence-intake-status-report.md");
+  return {
+    conclusion: matchOne(report, /^Conclusion:\s*([A-Z0-9_]+)/m, "INTAKE_STATUS_UNKNOWN"),
+    total: matchOne(report, /^- Total intake items:\s*(\d+)/m, "0"),
+    missing: matchOne(report, /^- Missing intake items:\s*(\d+)/m, "0"),
+    completed: matchOne(report, /^- Completed intake items:\s*(\d+)/m, "0"),
+  };
+}
+
+const steps = [
+  runStep("API container handoff gate", apiRoot, "npm.cmd", ["run", "verify:container-handoff"]),
+  runStep("API backend environment gate", apiRoot, "npm.cmd", ["run", "verify:trial-backend"]),
+  runStep("Remote API smoke gate", apiRoot, "npm.cmd", ["run", "verify:trial-smoke"]),
+  runStep("Miniapp scaffold verification", miniappRoot, process.execPath, ["scripts/verify-miniapp.mjs"]),
+  runStep("Trial config template gate", miniappRoot, process.execPath, ["scripts/verify-trial-config-template.mjs"]),
+  runStep("Miniapp trial environment gate", miniappRoot, process.execPath, ["scripts/verify-trial-environment.mjs"]),
+  runStep("WeChat evidence gate", miniappRoot, process.execPath, ["scripts/verify-wechat-evidence.mjs"]),
+  runStep("Evidence intake status", miniappRoot, process.execPath, ["scripts/evidence-intake-status.mjs"]),
+  runStep("Business decision gate", miniappRoot, process.execPath, ["scripts/verify-business-decision-evidence.mjs"]),
+  runStep("Technical deployment evidence gate", miniappRoot, process.execPath, ["scripts/verify-technical-deployment-evidence.mjs"]),
+  runStep("Operations first-event gate", miniappRoot, process.execPath, ["scripts/verify-operations-first-event.mjs"]),
+  runStep("Legal/privacy sign-off gate", miniappRoot, process.execPath, ["scripts/verify-legal-privacy-signoff.mjs"]),
+  runStep("Source control readiness gate", miniappRoot, process.execPath, ["scripts/verify-source-control-readiness.mjs"]),
+  runStep("Technical go-live handoff gate", miniappRoot, process.execPath, ["scripts/verify-go-live-handoff-pack.mjs"]),
+  runStep("Release provenance report", miniappRoot, process.execPath, ["scripts/release-provenance-report.mjs"]),
+  runStep("Handoff artifact manifest gate", miniappRoot, process.execPath, ["scripts/handoff-artifact-manifest.mjs"]),
+  runStep("Current status dashboard", miniappRoot, process.execPath, ["scripts/project-status-dashboard.mjs"]),
+  runStep("Final trial readiness audit", miniappRoot, process.execPath, ["scripts/trial-readiness-audit.mjs"]),
+];
+
+const gateRows = [
+  ["API container handoff", gateStatus("zhongcheng-wenshang-api-container-handoff-gate.md"), "outputs/zhongcheng-wenshang-api-container-handoff-gate.md"],
+  ["API backend environment", gateStatus("zhongcheng-wenshang-trial-backend-gate.md"), "outputs/zhongcheng-wenshang-trial-backend-gate.md"],
+  ["Remote API smoke", gateStatus("zhongcheng-wenshang-trial-api-smoke-gate.md"), "outputs/zhongcheng-wenshang-trial-api-smoke-gate.md"],
+  ["Trial config template", gateStatus("zhongcheng-wenshang-trial-config-template-gate.md"), "outputs/zhongcheng-wenshang-trial-config-template-gate.md"],
+  ["Miniapp trial environment", gateStatus("zhongcheng-wenshang-trial-environment-gate.md"), "outputs/zhongcheng-wenshang-trial-environment-gate.md"],
+  ["WeChat evidence", gateStatus("zhongcheng-wenshang-wechat-evidence-gate.md"), "outputs/zhongcheng-wenshang-wechat-evidence-gate.md"],
+  ["Business decision", gateStatus("zhongcheng-wenshang-business-decision-gate.md"), "outputs/zhongcheng-wenshang-business-decision-gate.md"],
+  ["Technical deployment evidence", gateStatus("zhongcheng-wenshang-technical-deployment-evidence-gate.md"), "outputs/zhongcheng-wenshang-technical-deployment-evidence-gate.md"],
+  ["Operations first event", gateStatus("zhongcheng-wenshang-operations-first-event-gate.md"), "outputs/zhongcheng-wenshang-operations-first-event-gate.md"],
+  ["Legal/privacy sign-off", gateStatus("zhongcheng-wenshang-legal-privacy-signoff-gate.md"), "outputs/zhongcheng-wenshang-legal-privacy-signoff-gate.md"],
+  ["Source control readiness", gateStatus("zhongcheng-wenshang-source-control-readiness-gate.md"), "outputs/zhongcheng-wenshang-source-control-readiness-gate.md"],
+  ["Handoff artifact manifest", gateStatus("zhongcheng-wenshang-handoff-artifact-manifest-gate.md"), "outputs/zhongcheng-wenshang-handoff-artifact-manifest-gate.md"],
+  ["Technical go-live handoff", gateStatus("zhongcheng-wenshang-technical-go-live-handoff-gate.md"), "outputs/zhongcheng-wenshang-technical-go-live-handoff-gate.md"],
+  ["Release provenance", gateStatus("zhongcheng-wenshang-release-provenance-report.md"), "outputs/zhongcheng-wenshang-release-provenance-report.md"],
+  ["Final trial readiness", gateStatus("zhongcheng-wenshang-trial-readiness-gate.md"), "outputs/zhongcheng-wenshang-trial-readiness-gate.md"],
+];
+
+const intake = intakeStatus();
+const finalStatus = gateStatus("zhongcheng-wenshang-trial-readiness-gate.md");
+const commandFailures = steps.filter((step) => step.status !== 0);
+const ready = finalStatus === "READY_FOR_CONTROLLED_WECHAT_TRIAL" && commandFailures.length === 0;
+const generatedAt = new Date().toISOString();
+
+const lines = [
+  "# Zhongcheng Wenshang Unified Trial Gate Report",
+  "",
+  `Generated at: ${generatedAt}`,
+  "",
+  `Conclusion: ${ready ? "READY_FOR_CONTROLLED_WECHAT_TRIAL" : "NOT_READY_FOR_REAL_PILOT"}`,
+  "",
+  "This report runs the current API, miniapp, evidence, dashboard, and readiness gates from one command. It does not replace real WeChat DevTools, phone, deployed-service, database, secret, or legal evidence.",
+  "",
+  "## Command Results",
+  "",
+  "| Step | Exit Code | Command |",
+  "|---|---:|---|",
+  ...steps.map((step) => `| ${step.label} | ${step.status} | \`${step.command}\` |`),
+  "",
+  "## Gate Conclusions",
+  "",
+  "| Gate | Status | Evidence |",
+  "|---|---|---|",
+  ...gateRows.map(([gate, status, evidence]) => `| ${gate} | ${status} | ${evidence} |`),
+  "",
+  "## Evidence Intake",
+  "",
+  `- Intake conclusion: ${intake.conclusion}`,
+  `- Completed: ${intake.completed}/${intake.total}`,
+  `- Missing: ${intake.missing}`,
+  "",
+  "## Current Blocking Meaning",
+  "",
+  "- Do not invite real restaurant or hotel owners into an external pilot while the final trial readiness gate is not ready.",
+  "- Do not treat local API, mock fallback, dev login, or Node flow checks as real WeChat pilot evidence.",
+  "- Technical evidence is still required before business or operations can safely run a controlled pilot.",
+  "",
+  "## Next Required Evidence",
+  "",
+  "- Real enterprise WeChat Mini Program AppID.",
+  "- Approved business decision evidence for first city, no-payment boundary, organizer boundary, and pilot success criteria.",
+  "- Production HTTPS API URL configured in the miniapp.",
+  "- Deployed API with production settings and PostgreSQL.",
+  "- WeChat login credentials and server-side code2Session evidence.",
+  "- Filled WeChat DevTools or phone evidence package.",
+  "- Approved first-city event plan, redacted seed-owner evidence, invitation scripts, check-in SOP, and follow-up SOP.",
+  "- Legal/privacy sign-off for data collection, member wording, organizer wording, and points wording.",
+  "- Passing legal/privacy sign-off gate before collecting real owner personal data.",
+  "- Git repository, clean release commit, and shareable remote origin for technical handoff.",
+  "- Handoff artifact manifest with checksums regenerated after final changes.",
+  "- Technical go-live handoff pack with environment matrix, command order, rollback, and evidence rules.",
+  "",
+  "## Raw Output Summary",
+  "",
+  ...steps.flatMap((step) => [
+    `### ${step.label}`,
+    "",
+    `Exit code: ${step.status}`,
+    "",
+    "```text",
+    step.stdout || "(no stdout)",
+    step.stderr ? `\nSTDERR:\n${step.stderr}` : "",
+    step.error ? `\nSPAWN ERROR:\n${step.error}` : "",
+    "```",
+    "",
+  ]),
+];
+
+fs.mkdirSync(outputsDir, { recursive: true });
+fs.writeFileSync(reportPath, `${lines.join("\n")}\n`, "utf8");
+
+console.log(`Unified trial gate status: ${ready ? "READY_FOR_CONTROLLED_WECHAT_TRIAL" : "NOT_READY_FOR_REAL_PILOT"}`);
+console.log(`Report: ${reportPath}`);
+
+if (enforce && !ready) {
+  process.exitCode = 1;
+}

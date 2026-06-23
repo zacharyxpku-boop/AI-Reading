@@ -1,0 +1,36 @@
+<view class="page">
+  <view class="panel">
+    <view class="eyebrow">MVP 工程骨架</view>
+    <view class="title">中成文商书院</view>
+    <view class="subtitle">面向餐饮/酒店老板的会员学习、同城活动、课程意向、来源归因和共创官运营小程序。</view>
+    <view class="list-meta">数据源：{{sourceLabel}}</view>
+    <view class="warning" wx:if="{{sourceWarning}}">{{sourceWarning}}</view>
+    <view class="warning">{{summary.warning}}</view>
+  </view>
+
+  <view class="panel">
+    <view class="eyebrow">北极星指标</view>
+    <view class="subtitle">{{summary.northStar}}</view>
+    <view class="metric-row">
+      <view class="metric">
+        <view class="metric-value">{{summary.checkIns}}</view>
+        <view class="metric-label">到场老板</view>
+      </view>
+      <view class="metric">
+        <view class="metric-value">{{summary.leads}}</view>
+        <view class="metric-label">课程意向</view>
+      </view>
+      <view class="metric">
+        <view class="metric-value">{{summary.conversions}}</view>
+        <view class="metric-label">人工成交</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="panel">
+    <view class="list-title">下一步真实化</view>
+    <view class="list-meta">1. 接微信登录并换取后端 token</view>
+    <view class="list-meta">2. 使用 PostgreSQL 或云数据库保存真实试点数据</view>
+    <view class="list-meta">3. 按角色控制运营后台入口和城市数据范围</view>
+  </view>
+</view>

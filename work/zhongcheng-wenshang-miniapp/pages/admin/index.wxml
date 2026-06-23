@@ -1,0 +1,115 @@
+<view class="page">
+  <view class="panel">
+    <view class="eyebrow">HQ Operations</view>
+    <view class="title">Pilot operations desk</view>
+    <view class="subtitle">Content, events, attribution, audit logs, organizer review, and PII governance evidence.</view>
+    <view class="list-meta">Data source: {{sourceLabel}}</view>
+    <view class="warning" wx:if="{{sourceWarning}}">{{sourceWarning}}</view>
+  </view>
+
+  <view class="panel">
+    <view class="list-title">Publish learning content</view>
+    <input class="field" data-field="title" value="{{learningForm.title}}" bindinput="setLearningField" placeholder="Title" />
+    <input class="field" data-field="scene" value="{{learningForm.scene}}" bindinput="setLearningField" placeholder="Scene" />
+    <input class="field" data-field="format" value="{{learningForm.format}}" bindinput="setLearningField" placeholder="Format" />
+    <input class="field" data-field="duration" value="{{learningForm.duration}}" bindinput="setLearningField" placeholder="Duration" />
+    <textarea class="field textarea" data-field="keyTakeaway" value="{{learningForm.keyTakeaway}}" bindinput="setLearningField" placeholder="Key takeaway" />
+    <textarea class="field textarea" data-field="action" value="{{learningForm.action}}" bindinput="setLearningField" placeholder="Action" />
+    <button class="button-primary" loading="{{isSubmittingLearning}}" bindtap="createLearningItem">Publish content</button>
+    <view class="success" wx:if="{{createdLearning}}">Published: {{createdLearning.title}}</view>
+  </view>
+
+  <view class="panel">
+    <view class="list-title">Publish offline activity</view>
+    <input class="field" data-field="title" value="{{activityForm.title}}" bindinput="setActivityField" placeholder="Activity title" />
+    <input class="field" data-field="city" value="{{activityForm.city}}" bindinput="setActivityField" placeholder="City" />
+    <input class="field" data-field="venue" value="{{activityForm.venue}}" bindinput="setActivityField" placeholder="Venue" />
+    <input class="field" data-field="startsAt" value="{{activityForm.startsAt}}" bindinput="setActivityField" placeholder="Start time" />
+    <input class="field" data-field="type" value="{{activityForm.type}}" bindinput="setActivityField" placeholder="Type" />
+    <input class="field" data-field="seats" value="{{activityForm.seats}}" bindinput="setActivityField" type="number" placeholder="Seats" />
+    <input class="field" data-field="host" value="{{activityForm.host}}" bindinput="setActivityField" placeholder="Host" />
+    <button class="button-primary" loading="{{isSubmittingActivity}}" bindtap="createActivity">Publish activity</button>
+    <view class="success" wx:if="{{createdActivity}}">Published: {{createdActivity.title}}</view>
+  </view>
+
+  <view class="panel">
+    <view class="list-title">Today operations</view>
+    <view class="list-meta">Registrations: {{summary.registrations}}</view>
+    <view class="list-meta">Pending check-ins: {{summary.registrations - summary.checkIns}}</view>
+    <view class="list-meta">Course leads: {{summary.leads}}</view>
+  </view>
+
+  <view class="panel">
+    <view class="list-title">Attribution dashboard</view>
+    <button class="button-secondary" loading="{{isRefreshingAttribution}}" bindtap="refreshAttributionSummary">Refresh attribution</button>
+    <view class="list-meta" wx:if="{{attributionSummary.length === 0}}">No attribution data.</view>
+    <view class="list-item" wx:for="{{attributionSummary}}" wx:key="memberId">
+      <view class="list-title">{{item.memberName || item.memberId}}</view>
+      <view class="list-meta">Shares: {{item.shares}} | Registrations: {{item.registrations}} | Check-ins: {{item.checkIns}}</view>
+      <view class="list-meta">Leads: {{item.leads}} | Conversions: {{item.conversions}} | contributionPoints: {{item.contributionPoints}}</view>
+    </view>
+  </view>
+
+  <view class="panel">
+    <view class="list-title">Recent audit logs</view>
+    <button class="button-secondary" loading="{{isRefreshingAuditLogs}}" bindtap="refreshAuditLogs">Refresh audit logs</button>
+    <view class="list-meta" wx:if="{{auditLogs.length === 0}}">No audit logs.</view>
+    <view class="list-item" wx:for="{{auditLogs}}" wx:key="id">
+      <view class="list-title">{{item.action}}</view>
+      <view class="list-meta">Actor: {{item.actorName || item.actorId}}</view>
+      <view class="list-meta">Entity: {{item.entityType}} / {{item.entityId}}</view>
+      <view class="list-meta">Time: {{item.createdAt}}</view>
+    </view>
+  </view>
+
+  <view class="panel">
+    <view class="list-title">PII access requests</view>
+    <view class="list-meta">Approval records do not grant full phone export. Production still needs legal sign-off, reviewer separation, expiry, and pii:read role assignment.</view>
+    <input class="field" data-field="dataset" value="{{piiRequestForm.dataset}}" bindinput="setPiiRequestField" placeholder="dataset: registrations or course-leads" />
+    <input class="field" data-field="fields" value="{{piiRequestForm.fields}}" bindinput="setPiiRequestField" placeholder="fields, comma separated" />
+    <input class="field" data-field="from" value="{{piiRequestForm.from}}" bindinput="setPiiRequestField" placeholder="from date" />
+    <input class="field" data-field="to" value="{{piiRequestForm.to}}" bindinput="setPiiRequestField" placeholder="to date" />
+    <textarea class="field textarea" data-field="reason" value="{{piiRequestForm.reason}}" bindinput="setPiiRequestField" placeholder="reason" />
+    <button class="button-primary" loading="{{isSubmittingPiiRequest}}" bindtap="createPiiAccessRequest">Record PII request</button>
+    <button class="button-secondary" loading="{{isRefreshingPiiRequests}}" bindtap="refreshPiiAccessRequests">Refresh PII requests</button>
+    <view class="success" wx:if="{{createdPiiRequest}}">PII request recorded: {{createdPiiRequest.dataset}} / {{createdPiiRequest.status}}</view>
+    <view class="list-meta" wx:if="{{piiAccessRequests.length === 0}}">No PII access requests.</view>
+    <view class="list-item" wx:for="{{piiAccessRequests}}" wx:key="id">
+      <view class="list-title">{{item.dataset}} - {{item.status}}</view>
+      <view class="list-meta">Fields: {{item.fields}}</view>
+      <view class="list-meta">Reason: {{item.reason}}</view>
+      <view class="list-meta">Created: {{item.createdAt}}</view>
+      <button
+        class="button-secondary"
+        wx:if="{{item.status === 'pending'}}"
+        loading="{{isReviewingPiiRequest}}"
+        data-id="{{item.id}}"
+        bindtap="rejectPiiAccessRequest"
+      >
+        Reject request
+      </button>
+    </view>
+    <view class="success" wx:if="{{reviewedPiiRequest}}">PII review recorded: {{reviewedPiiRequest.status}}</view>
+  </view>
+
+  <view class="panel">
+    <view class="list-title">Organizer applications</view>
+    <view class="list-meta" wx:if="{{organizerApplications.length === 0}}">No organizer applications.</view>
+    <view class="list-item" wx:for="{{organizerApplications}}" wx:key="id">
+      <view class="list-title">{{item.city}} organizer application</view>
+      <view class="list-meta">Status: {{item.status}}</view>
+      <view class="list-meta">Note: {{item.note}}</view>
+      <view class="list-meta" wx:if="{{item.reviewNote}}">Review note: {{item.reviewNote}}</view>
+      <button
+        class="button-secondary"
+        wx:if="{{item.status === 'pending'}}"
+        loading="{{isReviewingOrganizer}}"
+        data-id="{{item.id}}"
+        bindtap="approveOrganizer"
+      >
+        Approve organizer
+      </button>
+    </view>
+    <view class="success" wx:if="{{reviewedOrganizer}}">Reviewed: {{reviewedOrganizer.city}} {{reviewedOrganizer.status}}</view>
+  </view>
+</view>

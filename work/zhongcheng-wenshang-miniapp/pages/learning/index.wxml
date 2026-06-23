@@ -1,0 +1,16 @@
+<view class="page">
+  <view class="panel">
+    <view class="eyebrow">会员学习</view>
+    <view class="title">可读、可分享、可归因</view>
+    <view class="subtitle">第一版只承载精选内容和分享邀约，不做完整读书平台。</view>
+    <view class="list-meta">数据源：{{sourceLabel}}</view>
+    <view class="warning" wx:if="{{sourceWarning}}">{{sourceWarning}}</view>
+  </view>
+
+  <view class="panel" wx:for="{{items}}" wx:key="id">
+    <view class="list-title">{{item.title}}</view>
+    <view class="list-meta">{{item.industry}} · {{item.minutes}} 分钟</view>
+    <button class="button-primary" data-id="{{item.id}}" bindtap="completeLearning">标记已学</button>
+    <button class="button-secondary" data-id="{{item.id}}" bindtap="createShare">生成分享</button>
+  </view>
+</view>

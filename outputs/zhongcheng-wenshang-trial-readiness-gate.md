@@ -1,0 +1,91 @@
+# Zhongcheng Wenshang Miniapp Trial Readiness Gate
+
+Generated at: 2026-06-23T21:57:42.677Z
+
+Conclusion: NOT_READY_FOR_REAL_PILOT
+
+This gate is deliberately conservative. Passing local integration, API tests, or WeChat DevTools checks does not equal a real external pilot.
+
+## Checks
+
+| ID | Check | Status | Evidence |
+|---|---|---|---|
+| wechat-appid | Real WeChat Mini Program AppID | FAIL | project.config.json appid=touristappid is not a real enterprise AppID. |
+| production-api-url | Production HTTPS API URL | FAIL | config/env.js production.apiBaseUrl is not configured with an HTTPS backend. |
+| local-development-api | Local development API marker | WARN | development.apiBaseUrl still points to localhost and can only prove local integration. |
+| trial-environment-gate | Trial environment hard gate | PASS | scripts/verify-trial-environment.mjs exists and can enforce AppID, production HTTPS API, and selected environment checks. |
+| trial-backend-gate | Trial backend hard gate | PASS | API scripts/verify-trial-backend.mjs exists and can enforce production, PostgreSQL, CORS, WeChat credentials, and JWT checks. |
+| api-container-handoff | API container packaging handoff | PASS | API Dockerfile, container deployment doc, and static container handoff verifier must exist before technical deployment handoff. |
+| api-container-handoff-report | API container handoff gate report | PASS | outputs/zhongcheng-wenshang-api-container-handoff-gate.md exists. |
+| trial-api-smoke-gate | Remote trial API smoke gate | PASS | API scripts/verify-trial-smoke.mjs exists and can verify deployed HTTPS health, PostgreSQL mode, CORS, dev-login boundary, WeChat login boundary, and public leak checks. |
+| trial-api-smoke-report | Remote trial API smoke evidence report | PASS | outputs/zhongcheng-wenshang-trial-api-smoke-gate.md exists. |
+| trial-deployment-handoff | Trial deployment handoff runbook | PASS | API docs/trial-deployment-handoff.md exists and covers deployment gates, rollback, and data handling. |
+| trial-config-template | Trial API and miniapp config templates | PASS | API .env.trial.example, miniapp trial config handoff, and template verifier must exist before technical deployment handoff. |
+| trial-config-template-report | Trial config template gate report | PASS | outputs/zhongcheng-wenshang-trial-config-template-gate.md exists. |
+| wechat-evidence-gate | WeChat evidence hard gate | PASS | scripts/verify-wechat-evidence.mjs exists and can enforce filled DevTools/phone evidence, screenshot references, gate results, and PII redaction. |
+| privacy-consent-ui | Miniapp privacy consent UI gates | PASS | Event registration, course lead, and organizer application pages require explicit privacy consent. |
+| privacy-consent-api | API privacy consent persistence | PASS | API rejects missing consent and stores privacy_consent_at for registrations, course leads, and organizer applications. |
+| pii-export-gate | PII export permission gate | PASS | Full-phone CSV export requires includePii=true plus pii:read; default and organizer views are masked. |
+| pii-access-workflow | PII access request workflow | PASS | API and miniapp admin desk record PII access requests and review evidence, block self-review, and do not grant pii:read automatically. |
+| wechat-runbook | WeChat DevTools trial runbook | PASS | docs/wechat-devtools-trial-runbook.md exists. |
+| release-review-packet | Owner-facing release review packet index | PASS | outputs/zhongcheng-wenshang-release-review-packet-index.md exists and can be used as the review meeting entrypoint. |
+| unified-trial-gate-report | Unified API, miniapp, evidence, and readiness gate report | PASS | outputs/zhongcheng-wenshang-unified-trial-gate-report.md exists and can be used as the cross-gate technical handoff entrypoint. |
+| handoff-artifact-manifest | Handoff artifact manifest and checksum gate | PASS | outputs/zhongcheng-wenshang-handoff-artifact-manifest-gate.md says HANDOFF_MANIFEST_READY. |
+| technical-go-live-handoff | Technical go-live handoff pack | PASS | outputs/zhongcheng-wenshang-technical-go-live-handoff-gate.md says GO_LIVE_HANDOFF_PACK_READY. |
+| business-decision-gate | Business decision hard gate | FAIL | outputs/zhongcheng-wenshang-business-decision-gate.md says BUSINESS_DECISION_NOT_READY. |
+| technical-deployment-evidence-gate | Technical deployment evidence hard gate | FAIL | outputs/zhongcheng-wenshang-technical-deployment-evidence-gate.md says TECHNICAL_DEPLOYMENT_EVIDENCE_NOT_READY. |
+| operations-first-event-gate | Operations first-event hard gate | FAIL | outputs/zhongcheng-wenshang-operations-first-event-gate.md says OPERATIONS_FIRST_EVENT_NOT_READY. |
+| legal-privacy-signoff-gate | Legal/privacy sign-off hard gate | FAIL | outputs/zhongcheng-wenshang-legal-privacy-signoff-gate.md says LEGAL_PRIVACY_SIGNOFF_NOT_READY. |
+| source-control-readiness | Source control readiness gate | FAIL | outputs/zhongcheng-wenshang-source-control-readiness-gate.md says SOURCE_CONTROL_NOT_READY. It must say SOURCE_CONTROL_READY before pilot handoff. |
+| release-provenance-report | Release provenance and handoff artifact snapshot | PASS | outputs/zhongcheng-wenshang-release-provenance-report.md exists and records git/version availability, gate snapshot, and handoff artifact presence. |
+| evidence-intake-checklist | External evidence intake checklist | PASS | outputs/zhongcheng-wenshang-evidence-intake-checklist.md exists and can collect missing business, technical, operations, and legal evidence. |
+| evidence-intake-status-report | Evidence intake status report | PASS | outputs/zhongcheng-wenshang-evidence-intake-status-report.md exists and summarizes missing owner evidence and hard-gate blockers. |
+| accepted-evidence-template-pack | Accepted evidence template pack | PASS | outputs/zhongcheng-wenshang-accepted-evidence-template-pack.md exists and links templates for business, technical, operations, and legal evidence. |
+| fake-evidence-sample-pack | Fake filled evidence sample pack | PASS | outputs/zhongcheng-wenshang-fake-evidence-sample-pack.md exists and is marked as NON_EVIDENCE_SAMPLE. |
+| current-status-dashboard | Current project status dashboard | PASS | outputs/zhongcheng-wenshang-current-status-dashboard.md exists and summarizes gates, intake, support packs, and next owner actions. |
+| readiness-checklist | Miniapp pre-launch checklist | PASS | docs/miniapp-readiness-checklist.md exists. |
+| course-follow-up-evidence | Course lead follow-up coverage | PASS | runbook covers follow-up. api-flow-check covers follow-up. checklist mentions follow-up. |
+| evidence-template | Trial evidence template | PASS | outputs/zhongcheng-wenshang-wechat-trial-evidence-template.md exists. |
+| filled-evidence | Filled WeChat DevTools or real-device evidence package | FAIL | No filled WeChat DevTools or real-device evidence package was found. |
+| api-flow-check | Local API closed-loop script | PASS | scripts/api-flow-check.mjs exists. |
+| privacy-compliance-signoff | Legal privacy, membership rights, and organizer agreement sign-off | FAIL | Legal/privacy gate status is LEGAL_PRIVACY_SIGNOFF_NOT_READY. |
+| payment-disabled | Payment and automatic rebate boundary | PASS | The miniapp does not enable WeChat Pay, automatic settlement, team commission, or multi-level distribution. |
+
+## What Can Be Done Now
+
+- Continue local API integration and native miniapp page development.
+- Run internal WeChat DevTools previews only as development verification.
+- Use the runbook to collect internal trial evidence.
+- Run `node .\scripts\verify-trial-environment.mjs` before any WeChat owner-facing pilot package.
+- Run API `npm.cmd run verify:trial-backend` before any owner-facing backend deployment.
+- Run API `npm.cmd run verify:trial-smoke` against the deployed HTTPS backend before any owner-facing backend deployment.
+- Run `node .\scripts\verify-wechat-evidence.mjs` after any DevTools or phone trial evidence is collected.
+- Validate privacy-consent and PII-masking mechanics in local API flows.
+- Record local PII access requests as governance evidence without granting full-phone export.
+
+## What Cannot Be Claimed Yet
+
+- Do not claim the product is ready for a real external pilot.
+- Do not collect real restaurant or hotel owner phone numbers, openids, unionids, payment data, or paid membership data.
+- Do not package localhost, touristappid, dev-login, or empty evidence files as real pilot completion.
+- Do not enable membership fees, course payments, regional income commitments, or organizer benefit promises before legal review.
+
+## Required Before Real Single-City Pilot
+
+- Real enterprise WeChat Mini Program AppID.
+- Business decision gate says `BUSINESS_DECISION_READY`.
+- Technical deployment evidence gate says `TECHNICAL_DEPLOYMENT_EVIDENCE_READY`.
+- HTTPS backend API domain.
+- Passing remote API smoke report against the deployed HTTPS backend.
+- PostgreSQL or equivalent real database environment.
+- WeChat code2Session login chain.
+- Filled WeChat DevTools and real-device evidence package.
+- Operations first-event gate says `OPERATIONS_FIRST_EVENT_READY`.
+- Handoff artifact manifest regenerated after final changes.
+- Technical go-live handoff pack reviewed by the technical owner.
+- Passing source-control readiness gate and release provenance report.
+- Privacy policy, user agreement, membership rights, and organizer agreement sign-off.
+- Legal/privacy sign-off gate says `LEGAL_PRIVACY_SIGNOFF_READY`.
+- Approved PII access role and operational process before any full-phone export is enabled.
+- PII approval expiry, reviewer separation, and role revocation process.
+

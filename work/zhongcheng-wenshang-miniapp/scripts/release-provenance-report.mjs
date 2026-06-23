@@ -1,0 +1,132 @@
+import { execFileSync } from "node:child_process";
+import fs from "node:fs";
+import path from "node:path";
+import process from "node:process";
+
+const root = process.cwd();
+const workspaceRoot = path.resolve(root, "..", "..");
+const apiRoot = path.join(workspaceRoot, "work", "zhongcheng-wenshang-api");
+const outputsDir = path.join(workspaceRoot, "outputs");
+const reportPath = path.join(outputsDir, "zhongcheng-wenshang-release-provenance-report.md");
+const enforce = process.argv.includes("--enforce");
+
+function readOutput(fileName) {
+  const filePath = path.join(outputsDir, fileName);
+  return fs.existsSync(filePath) ? fs.readFileSync(filePath, "utf8") : "";
+}
+
+function gateStatus(fileName, fallback = "UNKNOWN") {
+  return readOutput(fileName).match(/^Conclusion:\s*([A-Z0-9_]+)/m)?.[1] ?? fallback;
+}
+
+function fileStat(label, filePath) {
+  const exists = fs.existsSync(filePath);
+  const stat = exists ? fs.statSync(filePath) : null;
+  return {
+    label,
+    filePath,
+    exists,
+    bytes: stat?.size ?? 0,
+    modifiedAt: stat?.mtime?.toISOString() ?? "(missing)",
+  };
+}
+
+function gitValue(args) {
+  try {
+    return execFileSync("git", args, {
+      cwd: workspaceRoot,
+      encoding: "utf8",
+      stdio: ["ignore", "pipe", "pipe"],
+    }).trim();
+  } catch {
+    return "";
+  }
+}
+
+const gitRoot = gitValue(["rev-parse", "--show-toplevel"]);
+const gitCommit = gitRoot ? gitValue(["rev-parse", "HEAD"]) : "";
+const gitBranch = gitRoot ? gitValue(["rev-parse", "--abbrev-ref", "HEAD"]) : "";
+const gitDirty = gitRoot ? gitValue(["status", "--short"]) : "";
+const hasGitProvenance = Boolean(gitRoot && gitCommit);
+
+const gateRows = [
+  ["Final readiness", gateStatus("zhongcheng-wenshang-trial-readiness-gate.md"), "outputs/zhongcheng-wenshang-trial-readiness-gate.md"],
+  ["Unified trial gate", gateStatus("zhongcheng-wenshang-unified-trial-gate-report.md"), "outputs/zhongcheng-wenshang-unified-trial-gate-report.md"],
+  ["API container handoff", gateStatus("zhongcheng-wenshang-api-container-handoff-gate.md"), "outputs/zhongcheng-wenshang-api-container-handoff-gate.md"],
+  ["Trial config template", gateStatus("zhongcheng-wenshang-trial-config-template-gate.md"), "outputs/zhongcheng-wenshang-trial-config-template-gate.md"],
+  ["API backend environment", gateStatus("zhongcheng-wenshang-trial-backend-gate.md"), "outputs/zhongcheng-wenshang-trial-backend-gate.md"],
+  ["Remote API smoke", gateStatus("zhongcheng-wenshang-trial-api-smoke-gate.md"), "outputs/zhongcheng-wenshang-trial-api-smoke-gate.md"],
+  ["Miniapp trial environment", gateStatus("zhongcheng-wenshang-trial-environment-gate.md"), "outputs/zhongcheng-wenshang-trial-environment-gate.md"],
+  ["WeChat evidence", gateStatus("zhongcheng-wenshang-wechat-evidence-gate.md"), "outputs/zhongcheng-wenshang-wechat-evidence-gate.md"],
+  ["Evidence intake", gateStatus("zhongcheng-wenshang-evidence-intake-status-report.md", "INTAKE_STATUS_UNKNOWN"), "outputs/zhongcheng-wenshang-evidence-intake-status-report.md"],
+];
+
+const trackedFiles = [
+  fileStat("API package manifest", path.join(apiRoot, "package.json")),
+  fileStat("API lockfile", path.join(apiRoot, "package-lock.json")),
+  fileStat("API Dockerfile", path.join(apiRoot, "Dockerfile")),
+  fileStat("API trial env example", path.join(apiRoot, ".env.trial.example")),
+  fileStat("API trial deployment handoff", path.join(apiRoot, "docs", "trial-deployment-handoff.md")),
+  fileStat("API container deployment handoff", path.join(apiRoot, "docs", "container-deployment.md")),
+  fileStat("Miniapp project config", path.join(root, "project.config.json")),
+  fileStat("Miniapp env config", path.join(root, "config", "env.js")),
+  fileStat("Miniapp trial config doc", path.join(root, "docs", "trial-environment-config.md")),
+  fileStat("Miniapp WeChat runbook", path.join(root, "docs", "wechat-devtools-trial-runbook.md")),
+  fileStat("Release review packet", path.join(outputsDir, "zhongcheng-wenshang-release-review-packet-index.md")),
+];
+
+const missingTrackedFiles = trackedFiles.filter((entry) => !entry.exists);
+const status = hasGitProvenance && missingTrackedFiles.length === 0 ? "RELEASE_PROVENANCE_RECORDED" : "RELEASE_PROVENANCE_INCOMPLETE";
+
+const lines = [
+  "# Zhongcheng Wenshang Release Provenance Report",
+  "",
+  `Generated at: ${new Date().toISOString()}`,
+  "",
+  `Conclusion: ${status}`,
+  "",
+  "This report records which local source and handoff artifacts were present when the readiness reports were generated. It does not prove deployment, WeChat approval, real backend availability, database state, or legal sign-off.",
+  "",
+  "## Git Provenance",
+  "",
+  `- Git root: ${gitRoot || "(missing - current workspace is not a git repository)"}`,
+  `- Branch: ${gitBranch || "(missing)"}`,
+  `- Commit: ${gitCommit || "(missing)"}`,
+  `- Dirty status: ${gitDirty ? "DIRTY" : hasGitProvenance ? "CLEAN" : "(unknown)"}`,
+  "",
+  "## Gate Snapshot",
+  "",
+  "| Gate | Status | Evidence |",
+  "|---|---|---|",
+  ...gateRows.map(([gate, statusText, evidence]) => `| ${gate} | ${statusText} | ${evidence} |`),
+  "",
+  "## Tracked Handoff Files",
+  "",
+  "| Artifact | Exists | Bytes | Modified At | Path |",
+  "|---|---|---:|---|---|",
+  ...trackedFiles.map((entry) => `| ${entry.label} | ${entry.exists ? "YES" : "NO"} | ${entry.bytes} | ${entry.modifiedAt} | ${path.relative(workspaceRoot, entry.filePath).replaceAll("\\", "/")} |`),
+  "",
+  "## Release Claim Boundary",
+  "",
+  "- `RELEASE_PROVENANCE_RECORDED` means this report found git version evidence and the named handoff files.",
+  "- `RELEASE_PROVENANCE_RECORDED` still does not mean pilot-ready or production-ready.",
+  "- If git root or commit is missing, this workspace cannot produce formal version provenance yet.",
+  "- The final product label must remain `NOT_READY_FOR_REAL_PILOT` until the final readiness gate says `READY_FOR_CONTROLLED_WECHAT_TRIAL` with real external evidence.",
+  "",
+  "## Next Required Provenance Evidence",
+  "",
+  "- Put the API and miniapp work into a real repository or approved source-control project.",
+  "- Record branch, commit hash, build artifact digest, image digest, deployment URL, migration version, and WeChat upload version.",
+  "- Re-run `node .\\scripts\\release-provenance-report.mjs` after source control and deployment evidence exist.",
+  "",
+];
+
+fs.mkdirSync(outputsDir, { recursive: true });
+fs.writeFileSync(reportPath, `${lines.join("\n")}\n`, "utf8");
+
+console.log(`Release provenance status: ${status}`);
+console.log(`Report: ${reportPath}`);
+
+if (enforce && status !== "RELEASE_PROVENANCE_RECORDED") {
+  process.exitCode = 1;
+}

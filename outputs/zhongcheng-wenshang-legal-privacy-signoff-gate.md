@@ -1,0 +1,32 @@
+# Zhongcheng Wenshang Legal And Privacy Sign-off Gate
+
+Generated at: 2026-06-23T21:57:41.428Z
+
+Conclusion: LEGAL_PRIVACY_SIGNOFF_NOT_READY
+
+This gate verifies whether the legal/privacy sign-off evidence is complete enough for a controlled trial review. It is not legal advice and does not replace an accountable legal/privacy owner.
+
+## Checks
+
+| ID | Check | Status | Evidence |
+|---|---|---|---|
+| template-ready | Legal/privacy sign-off template exists and covers required sections | PASS | Template contains required sections, approval items, and rejection mechanisms. |
+| filled-signoff-exists | Filled legal/privacy sign-off exists | FAIL | Missing outputs/zhongcheng-wenshang-legal-privacy-signoff.md. |
+| no-placeholder-values | Filled sign-off has no TODO or Missing placeholders | FAIL | Filled sign-off is absent or still contains TODO/Missing placeholders. |
+| required-approvals | All required sign-off items are approved | FAIL | One or more required sign-off rows is not marked Approved. |
+| risky-mechanisms-rejected | All risky mechanisms are explicitly rejected | FAIL | One or more risky mechanisms is not marked Rejected. |
+| accountable-owner | Accountable legal/privacy owner and date are present | FAIL | Legal/privacy owner or date is missing. |
+| approval-boundary | Approval boundary preserves payment and regional-benefit restrictions | FAIL | Required payment, settlement, and regional-benefit boundary language is missing. |
+
+## Required Evidence
+
+- Fill `outputs/zhongcheng-wenshang-legal-privacy-signoff.md` from the template.
+- Mark all required sign-off items as `Approved` with evidence references.
+- Mark all risky mechanisms as `Rejected`.
+- Keep payment, paid membership, automatic settlement, and permanent regional rights outside approval unless separately reviewed.
+- Rerun this gate and then rerun `node .\scripts\trial-readiness-audit.mjs`.
+
+## Boundary
+
+Do not collect real owner personal data or claim controlled-trial readiness while this gate is `LEGAL_PRIVACY_SIGNOFF_NOT_READY`.
+

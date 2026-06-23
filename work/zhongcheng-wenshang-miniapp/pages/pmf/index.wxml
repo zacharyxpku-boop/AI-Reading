@@ -1,0 +1,26 @@
+<view class="page">
+  <view class="panel">
+    <view class="eyebrow">PMF 看板</view>
+    <view class="title">必须基于真实状态</view>
+    <view class="subtitle">当前为小程序页面骨架，真实看板需要后端聚合数据、时间窗口和城市筛选。</view>
+    <view class="list-meta">数据源：{{sourceLabel}}</view>
+    <view class="warning" wx:if="{{sourceWarning}}">{{sourceWarning}}</view>
+  </view>
+
+  <view class="panel">
+    <view class="metric-row">
+      <view class="metric">
+        <view class="metric-value">{{summary.checkIns}}</view>
+        <view class="metric-label">到场</view>
+      </view>
+      <view class="metric">
+        <view class="metric-value">{{summary.leads}}</view>
+        <view class="metric-label">意向</view>
+      </view>
+      <view class="metric">
+        <view class="metric-value">{{summary.conversions}}</view>
+        <view class="metric-label">成交</view>
+      </view>
+    </view>
+  </view>
+</view>

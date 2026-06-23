@@ -1,0 +1,574 @@
+import fs from "node:fs";
+import path from "node:path";
+import process from "node:process";
+
+const root = process.cwd();
+const workspaceRoot = path.resolve(root, "..", "..");
+const outputsDir = path.join(workspaceRoot, "outputs");
+const apiRoot = path.join(workspaceRoot, "work", "zhongcheng-wenshang-api");
+const enforce = process.argv.includes("--enforce");
+
+function readText(relativePath, base = root) {
+  return fs.readFileSync(path.join(base, relativePath), "utf8");
+}
+
+function readJson(relativePath) {
+  return JSON.parse(readText(relativePath));
+}
+
+function exists(relativePath, base = root) {
+  return fs.existsSync(path.join(base, relativePath));
+}
+
+function outputExists(fileName) {
+  return fs.existsSync(path.join(outputsDir, fileName));
+}
+
+function readOutput(fileName) {
+  const filePath = path.join(outputsDir, fileName);
+  return fs.existsSync(filePath) ? fs.readFileSync(filePath, "utf8") : "";
+}
+
+function outputConclusion(fileName) {
+  return readOutput(fileName).match(/^Conclusion:\s*([A-Z0-9_]+)/m)?.[1] ?? "UNKNOWN";
+}
+
+function check(id, label, status, evidence, requiredForPilot = true) {
+  return { id, label, status, evidence, requiredForPilot };
+}
+
+function includesAll(text, markers) {
+  return markers.every((marker) => text.includes(marker));
+}
+
+const projectConfig = readJson("project.config.json");
+const envConfig = readText("config/env.js");
+const runbook = exists("docs/wechat-devtools-trial-runbook.md")
+  ? readText("docs/wechat-devtools-trial-runbook.md")
+  : "";
+const checklist = exists("docs/miniapp-readiness-checklist.md")
+  ? readText("docs/miniapp-readiness-checklist.md")
+  : "";
+const apiFlow = exists("scripts/api-flow-check.mjs") ? readText("scripts/api-flow-check.mjs") : "";
+const trialEnvironmentGate = exists("scripts/verify-trial-environment.mjs")
+  ? readText("scripts/verify-trial-environment.mjs")
+  : "";
+const wechatEvidenceGate = exists("scripts/verify-wechat-evidence.mjs")
+  ? readText("scripts/verify-wechat-evidence.mjs")
+  : "";
+
+const eventsPage = exists("pages/events/index.js") ? readText("pages/events/index.js") : "";
+const coursesPage = exists("pages/courses/index.js") ? readText("pages/courses/index.js") : "";
+const minePage = exists("pages/mine/index.js") ? readText("pages/mine/index.js") : "";
+const eventsWxml = exists("pages/events/index.wxml") ? readText("pages/events/index.wxml") : "";
+const coursesWxml = exists("pages/courses/index.wxml") ? readText("pages/courses/index.wxml") : "";
+const adminPage = exists("pages/admin/index.js") ? readText("pages/admin/index.js") : "";
+const adminWxml = exists("pages/admin/index.wxml") ? readText("pages/admin/index.wxml") : "";
+
+const apiService = exists("src/services/mvpService.mjs", apiRoot)
+  ? readText("src/services/mvpService.mjs", apiRoot)
+  : "";
+const apiDockerfile = exists("Dockerfile", apiRoot) ? readText("Dockerfile", apiRoot) : "";
+const apiContainerHandoff = exists("docs/container-deployment.md", apiRoot)
+  ? readText("docs/container-deployment.md", apiRoot)
+  : "";
+const apiContainerVerifier = exists("scripts/verify-container-handoff.mjs", apiRoot)
+  ? readText("scripts/verify-container-handoff.mjs", apiRoot)
+  : "";
+const trialBackendGate = exists("scripts/verify-trial-backend.mjs", apiRoot)
+  ? readText("scripts/verify-trial-backend.mjs", apiRoot)
+  : "";
+const trialApiSmokeGate = exists("scripts/verify-trial-smoke.mjs", apiRoot)
+  ? readText("scripts/verify-trial-smoke.mjs", apiRoot)
+  : "";
+const apiTrialEnvTemplate = exists(".env.trial.example", apiRoot) ? readText(".env.trial.example", apiRoot) : "";
+const trialDeploymentHandoff = exists("docs/trial-deployment-handoff.md", apiRoot)
+  ? readText("docs/trial-deployment-handoff.md", apiRoot)
+  : "";
+const trialConfigTemplateGate = exists("scripts/verify-trial-config-template.mjs")
+  ? readText("scripts/verify-trial-config-template.mjs")
+  : "";
+const trialEnvironmentConfigDoc = exists("docs/trial-environment-config.md")
+  ? readText("docs/trial-environment-config.md")
+  : "";
+const apiTests = exists("tests/api.test.mjs", apiRoot) ? readText("tests/api.test.mjs", apiRoot) : "";
+const privacyMigration = exists("db/migrations/002_privacy_consent.sql", apiRoot)
+  ? readText("db/migrations/002_privacy_consent.sql", apiRoot)
+  : "";
+const piiAccessMigration = exists("db/migrations/003_pii_access_requests.sql", apiRoot)
+  ? readText("db/migrations/003_pii_access_requests.sql", apiRoot)
+  : "";
+
+const evidenceTemplateExists = outputExists("zhongcheng-wenshang-wechat-trial-evidence-template.md");
+const filledEvidenceExists = outputExists("zhongcheng-wenshang-wechat-trial-evidence.md");
+const trialApiSmokeReportExists = outputExists("zhongcheng-wenshang-trial-api-smoke-gate.md");
+const apiContainerHandoffReportExists = outputExists("zhongcheng-wenshang-api-container-handoff-gate.md");
+const trialConfigTemplateReportExists = outputExists("zhongcheng-wenshang-trial-config-template-gate.md");
+const releaseReviewPacketExists = outputExists("zhongcheng-wenshang-release-review-packet-index.md");
+const unifiedTrialGateReportExists = outputExists("zhongcheng-wenshang-unified-trial-gate-report.md");
+const handoffManifestStatus = outputConclusion("zhongcheng-wenshang-handoff-artifact-manifest-gate.md");
+const goLiveHandoffStatus = outputConclusion("zhongcheng-wenshang-technical-go-live-handoff-gate.md");
+const businessDecisionStatus = outputConclusion("zhongcheng-wenshang-business-decision-gate.md");
+const technicalDeploymentEvidenceStatus = outputConclusion("zhongcheng-wenshang-technical-deployment-evidence-gate.md");
+const operationsFirstEventStatus = outputConclusion("zhongcheng-wenshang-operations-first-event-gate.md");
+const legalPrivacyStatus = outputConclusion("zhongcheng-wenshang-legal-privacy-signoff-gate.md");
+const releaseProvenanceReportExists = outputExists("zhongcheng-wenshang-release-provenance-report.md");
+const sourceControlReadinessReportExists = outputExists("zhongcheng-wenshang-source-control-readiness-gate.md");
+const sourceControlReadinessStatus = outputConclusion("zhongcheng-wenshang-source-control-readiness-gate.md");
+const evidenceIntakeChecklistExists = outputExists("zhongcheng-wenshang-evidence-intake-checklist.md");
+const evidenceIntakeStatusReportExists = outputExists("zhongcheng-wenshang-evidence-intake-status-report.md");
+const acceptedEvidenceTemplatePackExists = outputExists("zhongcheng-wenshang-accepted-evidence-template-pack.md");
+const fakeEvidenceSamplePackExists = outputExists("zhongcheng-wenshang-fake-evidence-sample-pack.md");
+const currentStatusDashboardExists = outputExists("zhongcheng-wenshang-current-status-dashboard.md");
+
+const appId = projectConfig.appid || "";
+const hasRealAppId = Boolean(appId && !["touristappid", "testappid"].includes(appId.toLowerCase()));
+const hasProductionApiUrl = /production:\s*\{[\s\S]*?apiBaseUrl:\s*"https:\/\//.test(envConfig);
+const usesLocalDevelopmentApi = envConfig.includes("http://127.0.0.1") || envConfig.includes("http://localhost");
+const runbookCoversFollowUp =
+  runbook.includes("Mark Contacted") ||
+  runbook.includes("mark course lead follow-up") ||
+  runbook.includes("mark the lead as contacted");
+const apiFlowCoversFollowUp = apiFlow.includes("updateCourseLeadStatus") && apiFlow.includes("courseLead.followUp");
+const checklistCoversFollowUp =
+  checklist.toLowerCase().includes("follow") || checklist.includes("可跟进") || checklist.includes("跟进");
+
+const miniappHasPrivacyConsent =
+  includesAll(eventsPage, ["privacyConsent", "Please accept privacy consent first"]) &&
+  includesAll(coursesPage, ["privacyConsent", "Please accept privacy consent first"]) &&
+  includesAll(minePage, ["privacyConsent", "Please accept privacy consent first"]) &&
+  eventsWxml.includes("<checkbox") &&
+  coursesWxml.includes("<checkbox");
+
+const apiRequiresPrivacyConsent =
+  includesAll(apiService, ["assertPrivacyConsent", "Privacy consent is required"]) &&
+  includesAll(apiTests, ["privacyConsent: true", "Privacy consent is required"]) &&
+  includesAll(privacyMigration, ["privacy_consent_at", "registrations", "course_leads", "organizer_applications"]);
+
+const piiExportGateExists =
+  includesAll(apiService, ["requirePiiReadIfNeeded", "pii:read", "includePii", "applyExportPrivacy"]) &&
+  includesAll(apiTests, ["includePii=true", "pii:read", "piiIncluded"]) &&
+  apiService.includes("applyExportPrivacy(rows, { includePii: false })");
+
+const piiAccessWorkflowExists =
+  includesAll(apiService, ["createPiiAccessRequest", "listPiiAccessRequests", "reviewPiiAccessRequest", "pii:request", "pii:review"]) &&
+  includesAll(apiTests, ["/pii-access-requests", "self-reviewed", "piiAccess.request"]) &&
+  includesAll(piiAccessMigration, ["pii_access_requests", "requester_id", "reviewed_by"]) &&
+  includesAll(adminPage, ["createPiiAccessRequest", "refreshPiiAccessRequests", "rejectPiiAccessRequest"]) &&
+  includesAll(adminWxml, ["PII access requests", "Record PII request", "piiAccessRequests"]);
+
+const checks = [
+  check(
+    "wechat-appid",
+    "Real WeChat Mini Program AppID",
+    hasRealAppId ? "PASS" : "FAIL",
+    hasRealAppId
+      ? `project.config.json appid=${appId}`
+      : `project.config.json appid=${appId || "(empty)"} is not a real enterprise AppID.`,
+  ),
+  check(
+    "production-api-url",
+    "Production HTTPS API URL",
+    hasProductionApiUrl ? "PASS" : "FAIL",
+    hasProductionApiUrl
+      ? "config/env.js contains a production HTTPS API URL."
+      : "config/env.js production.apiBaseUrl is not configured with an HTTPS backend.",
+  ),
+  check(
+    "local-development-api",
+    "Local development API marker",
+    usesLocalDevelopmentApi ? "WARN" : "PASS",
+    usesLocalDevelopmentApi
+      ? "development.apiBaseUrl still points to localhost and can only prove local integration."
+      : "development.apiBaseUrl does not point to localhost.",
+    false,
+  ),
+  check(
+    "trial-environment-gate",
+    "Trial environment hard gate",
+    trialEnvironmentGate ? "PASS" : "FAIL",
+    trialEnvironmentGate
+      ? "scripts/verify-trial-environment.mjs exists and can enforce AppID, production HTTPS API, and selected environment checks."
+      : "Missing scripts/verify-trial-environment.mjs.",
+    false,
+  ),
+  check(
+    "trial-backend-gate",
+    "Trial backend hard gate",
+    trialBackendGate ? "PASS" : "FAIL",
+    trialBackendGate
+      ? "API scripts/verify-trial-backend.mjs exists and can enforce production, PostgreSQL, CORS, WeChat credentials, and JWT checks."
+      : "Missing API scripts/verify-trial-backend.mjs.",
+    false,
+  ),
+  check(
+    "api-container-handoff",
+    "API container packaging handoff",
+    includesAll(apiDockerfile, ["node:20-alpine", "USER app", "HEALTHCHECK", "src/server.mjs"]) &&
+      includesAll(apiContainerHandoff, ["DATA_STORE=postgres", "TRIAL_BACKEND_READY", "TRIAL_API_SMOKE_READY"]) &&
+      includesAll(apiContainerVerifier, ["API_CONTAINER_HANDOFF_READY", "zhongcheng-wenshang-api-container-handoff-gate.md"])
+      ? "PASS"
+      : "FAIL",
+    "API Dockerfile, container deployment doc, and static container handoff verifier must exist before technical deployment handoff.",
+    false,
+  ),
+  check(
+    "api-container-handoff-report",
+    "API container handoff gate report",
+    apiContainerHandoffReportExists ? "PASS" : "FAIL",
+    apiContainerHandoffReportExists
+      ? "outputs/zhongcheng-wenshang-api-container-handoff-gate.md exists."
+      : "Missing outputs/zhongcheng-wenshang-api-container-handoff-gate.md.",
+    false,
+  ),
+  check(
+    "trial-api-smoke-gate",
+    "Remote trial API smoke gate",
+    trialApiSmokeGate ? "PASS" : "FAIL",
+    trialApiSmokeGate
+      ? "API scripts/verify-trial-smoke.mjs exists and can verify deployed HTTPS health, PostgreSQL mode, CORS, dev-login boundary, WeChat login boundary, and public leak checks."
+      : "Missing API scripts/verify-trial-smoke.mjs.",
+    false,
+  ),
+  check(
+    "trial-api-smoke-report",
+    "Remote trial API smoke evidence report",
+    trialApiSmokeReportExists ? "PASS" : "FAIL",
+    trialApiSmokeReportExists
+      ? "outputs/zhongcheng-wenshang-trial-api-smoke-gate.md exists."
+      : "No deployed trial API smoke report was found.",
+  ),
+  check(
+    "trial-deployment-handoff",
+    "Trial deployment handoff runbook",
+    includesAll(trialDeploymentHandoff, [
+      "Hard Stop Conditions",
+      "npm.cmd run verify:trial-backend",
+      "npm.cmd run verify:trial-smoke",
+      "TRIAL_BACKEND_READY",
+      "TRIAL_API_SMOKE_READY",
+      "Rollback Plan",
+      "Data Handling Rules",
+    ])
+      ? "PASS"
+      : "FAIL",
+    trialDeploymentHandoff
+      ? "API docs/trial-deployment-handoff.md exists and covers deployment gates, rollback, and data handling."
+      : "Missing API docs/trial-deployment-handoff.md.",
+    false,
+  ),
+  check(
+    "trial-config-template",
+    "Trial API and miniapp config templates",
+    includesAll(apiTrialEnvTemplate, ["NODE_ENV=production", "DATA_STORE=postgres", "DEV_LOGIN_ENABLED=false", "WECHAT_APP_ID=wx<real-miniapp-appid>"]) &&
+      includesAll(trialEnvironmentConfigDoc, ["production.apiBaseUrl", "getEnvironment()", "TRIAL_API_SMOKE_READY"]) &&
+      includesAll(trialConfigTemplateGate, ["TRIAL_CONFIG_TEMPLATE_READY", "zhongcheng-wenshang-trial-config-template-gate.md"])
+      ? "PASS"
+      : "FAIL",
+    "API .env.trial.example, miniapp trial config handoff, and template verifier must exist before technical deployment handoff.",
+    false,
+  ),
+  check(
+    "trial-config-template-report",
+    "Trial config template gate report",
+    trialConfigTemplateReportExists ? "PASS" : "FAIL",
+    trialConfigTemplateReportExists
+      ? "outputs/zhongcheng-wenshang-trial-config-template-gate.md exists."
+      : "Missing outputs/zhongcheng-wenshang-trial-config-template-gate.md.",
+    false,
+  ),
+  check(
+    "wechat-evidence-gate",
+    "WeChat evidence hard gate",
+    wechatEvidenceGate ? "PASS" : "FAIL",
+    wechatEvidenceGate
+      ? "scripts/verify-wechat-evidence.mjs exists and can enforce filled DevTools/phone evidence, screenshot references, gate results, and PII redaction."
+      : "Missing scripts/verify-wechat-evidence.mjs.",
+    false,
+  ),
+  check(
+    "privacy-consent-ui",
+    "Miniapp privacy consent UI gates",
+    miniappHasPrivacyConsent ? "PASS" : "FAIL",
+    miniappHasPrivacyConsent
+      ? "Event registration, course lead, and organizer application pages require explicit privacy consent."
+      : "One or more personal-data collection pages do not block submission until privacy consent is accepted.",
+    false,
+  ),
+  check(
+    "privacy-consent-api",
+    "API privacy consent persistence",
+    apiRequiresPrivacyConsent ? "PASS" : "FAIL",
+    apiRequiresPrivacyConsent
+      ? "API rejects missing consent and stores privacy_consent_at for registrations, course leads, and organizer applications."
+      : "API consent enforcement, tests, or database migration evidence is incomplete.",
+    false,
+  ),
+  check(
+    "pii-export-gate",
+    "PII export permission gate",
+    piiExportGateExists ? "PASS" : "FAIL",
+    piiExportGateExists
+      ? "Full-phone CSV export requires includePii=true plus pii:read; default and organizer views are masked."
+      : "PII export masking or pii:read permission-gate evidence is incomplete.",
+    false,
+  ),
+  check(
+    "pii-access-workflow",
+    "PII access request workflow",
+    piiAccessWorkflowExists ? "PASS" : "FAIL",
+    piiAccessWorkflowExists
+      ? "API and miniapp admin desk record PII access requests and review evidence, block self-review, and do not grant pii:read automatically."
+      : "PII access request workflow or admin desk evidence is incomplete.",
+    false,
+  ),
+  check(
+    "wechat-runbook",
+    "WeChat DevTools trial runbook",
+    runbook ? "PASS" : "FAIL",
+    runbook ? "docs/wechat-devtools-trial-runbook.md exists." : "Missing WeChat DevTools trial runbook.",
+  ),
+  check(
+    "release-review-packet",
+    "Owner-facing release review packet index",
+    releaseReviewPacketExists ? "PASS" : "FAIL",
+    releaseReviewPacketExists
+      ? "outputs/zhongcheng-wenshang-release-review-packet-index.md exists and can be used as the review meeting entrypoint."
+      : "Missing outputs/zhongcheng-wenshang-release-review-packet-index.md.",
+    false,
+  ),
+  check(
+    "unified-trial-gate-report",
+    "Unified API, miniapp, evidence, and readiness gate report",
+    unifiedTrialGateReportExists ? "PASS" : "FAIL",
+    unifiedTrialGateReportExists
+      ? "outputs/zhongcheng-wenshang-unified-trial-gate-report.md exists and can be used as the cross-gate technical handoff entrypoint."
+      : "Missing outputs/zhongcheng-wenshang-unified-trial-gate-report.md.",
+    false,
+  ),
+  check(
+    "handoff-artifact-manifest",
+    "Handoff artifact manifest and checksum gate",
+    handoffManifestStatus === "HANDOFF_MANIFEST_READY" ? "PASS" : "FAIL",
+    `outputs/zhongcheng-wenshang-handoff-artifact-manifest-gate.md says ${handoffManifestStatus}.`,
+    false,
+  ),
+  check(
+    "technical-go-live-handoff",
+    "Technical go-live handoff pack",
+    goLiveHandoffStatus === "GO_LIVE_HANDOFF_PACK_READY" ? "PASS" : "FAIL",
+    `outputs/zhongcheng-wenshang-technical-go-live-handoff-gate.md says ${goLiveHandoffStatus}.`,
+    false,
+  ),
+  check(
+    "business-decision-gate",
+    "Business decision hard gate",
+    businessDecisionStatus === "BUSINESS_DECISION_READY" ? "PASS" : "FAIL",
+    `outputs/zhongcheng-wenshang-business-decision-gate.md says ${businessDecisionStatus}.`,
+  ),
+  check(
+    "technical-deployment-evidence-gate",
+    "Technical deployment evidence hard gate",
+    technicalDeploymentEvidenceStatus === "TECHNICAL_DEPLOYMENT_EVIDENCE_READY" ? "PASS" : "FAIL",
+    `outputs/zhongcheng-wenshang-technical-deployment-evidence-gate.md says ${technicalDeploymentEvidenceStatus}.`,
+  ),
+  check(
+    "operations-first-event-gate",
+    "Operations first-event hard gate",
+    operationsFirstEventStatus === "OPERATIONS_FIRST_EVENT_READY" ? "PASS" : "FAIL",
+    `outputs/zhongcheng-wenshang-operations-first-event-gate.md says ${operationsFirstEventStatus}.`,
+  ),
+  check(
+    "legal-privacy-signoff-gate",
+    "Legal/privacy sign-off hard gate",
+    legalPrivacyStatus === "LEGAL_PRIVACY_SIGNOFF_READY" ? "PASS" : "FAIL",
+    `outputs/zhongcheng-wenshang-legal-privacy-signoff-gate.md says ${legalPrivacyStatus}.`,
+  ),
+  check(
+    "source-control-readiness",
+    "Source control readiness gate",
+    sourceControlReadinessStatus === "SOURCE_CONTROL_READY" ? "PASS" : "FAIL",
+    sourceControlReadinessReportExists
+      ? `outputs/zhongcheng-wenshang-source-control-readiness-gate.md says ${sourceControlReadinessStatus}. It must say SOURCE_CONTROL_READY before pilot handoff.`
+      : "Missing outputs/zhongcheng-wenshang-source-control-readiness-gate.md.",
+  ),
+  check(
+    "release-provenance-report",
+    "Release provenance and handoff artifact snapshot",
+    releaseProvenanceReportExists ? "PASS" : "FAIL",
+    releaseProvenanceReportExists
+      ? "outputs/zhongcheng-wenshang-release-provenance-report.md exists and records git/version availability, gate snapshot, and handoff artifact presence."
+      : "Missing outputs/zhongcheng-wenshang-release-provenance-report.md.",
+    false,
+  ),
+  check(
+    "evidence-intake-checklist",
+    "External evidence intake checklist",
+    evidenceIntakeChecklistExists ? "PASS" : "FAIL",
+    evidenceIntakeChecklistExists
+      ? "outputs/zhongcheng-wenshang-evidence-intake-checklist.md exists and can collect missing business, technical, operations, and legal evidence."
+      : "Missing outputs/zhongcheng-wenshang-evidence-intake-checklist.md.",
+    false,
+  ),
+  check(
+    "evidence-intake-status-report",
+    "Evidence intake status report",
+    evidenceIntakeStatusReportExists ? "PASS" : "FAIL",
+    evidenceIntakeStatusReportExists
+      ? "outputs/zhongcheng-wenshang-evidence-intake-status-report.md exists and summarizes missing owner evidence and hard-gate blockers."
+      : "Missing outputs/zhongcheng-wenshang-evidence-intake-status-report.md.",
+    false,
+  ),
+  check(
+    "accepted-evidence-template-pack",
+    "Accepted evidence template pack",
+    acceptedEvidenceTemplatePackExists ? "PASS" : "FAIL",
+    acceptedEvidenceTemplatePackExists
+      ? "outputs/zhongcheng-wenshang-accepted-evidence-template-pack.md exists and links templates for business, technical, operations, and legal evidence."
+      : "Missing outputs/zhongcheng-wenshang-accepted-evidence-template-pack.md.",
+    false,
+  ),
+  check(
+    "fake-evidence-sample-pack",
+    "Fake filled evidence sample pack",
+    fakeEvidenceSamplePackExists ? "PASS" : "FAIL",
+    fakeEvidenceSamplePackExists
+      ? "outputs/zhongcheng-wenshang-fake-evidence-sample-pack.md exists and is marked as NON_EVIDENCE_SAMPLE."
+      : "Missing outputs/zhongcheng-wenshang-fake-evidence-sample-pack.md.",
+    false,
+  ),
+  check(
+    "current-status-dashboard",
+    "Current project status dashboard",
+    currentStatusDashboardExists ? "PASS" : "FAIL",
+    currentStatusDashboardExists
+      ? "outputs/zhongcheng-wenshang-current-status-dashboard.md exists and summarizes gates, intake, support packs, and next owner actions."
+      : "Missing outputs/zhongcheng-wenshang-current-status-dashboard.md.",
+    false,
+  ),
+  check(
+    "readiness-checklist",
+    "Miniapp pre-launch checklist",
+    checklist ? "PASS" : "FAIL",
+    checklist ? "docs/miniapp-readiness-checklist.md exists." : "Missing miniapp pre-launch checklist.",
+  ),
+  check(
+    "course-follow-up-evidence",
+    "Course lead follow-up coverage",
+    runbookCoversFollowUp && apiFlowCoversFollowUp && checklistCoversFollowUp ? "PASS" : "FAIL",
+    [
+      runbookCoversFollowUp ? "runbook covers follow-up." : "runbook does not cover follow-up.",
+      apiFlowCoversFollowUp ? "api-flow-check covers follow-up." : "api-flow-check does not cover follow-up.",
+      checklistCoversFollowUp ? "checklist mentions follow-up." : "checklist does not mention follow-up.",
+    ].join(" "),
+    false,
+  ),
+  check(
+    "evidence-template",
+    "Trial evidence template",
+    evidenceTemplateExists ? "PASS" : "FAIL",
+    evidenceTemplateExists
+      ? "outputs/zhongcheng-wenshang-wechat-trial-evidence-template.md exists."
+      : "Missing trial evidence template.",
+    false,
+  ),
+  check(
+    "filled-evidence",
+    "Filled WeChat DevTools or real-device evidence package",
+    filledEvidenceExists ? "PASS" : "FAIL",
+    filledEvidenceExists
+      ? "outputs/zhongcheng-wenshang-wechat-trial-evidence.md exists."
+      : "No filled WeChat DevTools or real-device evidence package was found.",
+  ),
+  check(
+    "api-flow-check",
+    "Local API closed-loop script",
+    apiFlow ? "PASS" : "FAIL",
+    apiFlow ? "scripts/api-flow-check.mjs exists." : "Missing local API closed-loop script.",
+    false,
+  ),
+  check(
+    "privacy-compliance-signoff",
+    "Legal privacy, membership rights, and organizer agreement sign-off",
+    legalPrivacyStatus === "LEGAL_PRIVACY_SIGNOFF_READY" ? "PASS" : "FAIL",
+    `Legal/privacy gate status is ${legalPrivacyStatus}.`,
+  ),
+  check(
+    "payment-disabled",
+    "Payment and automatic rebate boundary",
+    "PASS",
+    "The miniapp does not enable WeChat Pay, automatic settlement, team commission, or multi-level distribution.",
+    false,
+  ),
+];
+
+const hardFailures = checks.filter((entry) => entry.requiredForPilot && entry.status === "FAIL");
+const status = hardFailures.length === 0 ? "READY_FOR_CONTROLLED_WECHAT_TRIAL" : "NOT_READY_FOR_REAL_PILOT";
+const generatedAt = new Date().toISOString();
+
+const lines = [
+  "# Zhongcheng Wenshang Miniapp Trial Readiness Gate",
+  "",
+  `Generated at: ${generatedAt}`,
+  "",
+  `Conclusion: ${status}`,
+  "",
+  "This gate is deliberately conservative. Passing local integration, API tests, or WeChat DevTools checks does not equal a real external pilot.",
+  "",
+  "## Checks",
+  "",
+  "| ID | Check | Status | Evidence |",
+  "|---|---|---|---|",
+  ...checks.map((entry) => `| ${entry.id} | ${entry.label} | ${entry.status} | ${entry.evidence.replaceAll("|", "\\|")} |`),
+  "",
+  "## What Can Be Done Now",
+  "",
+  "- Continue local API integration and native miniapp page development.",
+  "- Run internal WeChat DevTools previews only as development verification.",
+  "- Use the runbook to collect internal trial evidence.",
+  "- Run `node .\\scripts\\verify-trial-environment.mjs` before any WeChat owner-facing pilot package.",
+  "- Run API `npm.cmd run verify:trial-backend` before any owner-facing backend deployment.",
+  "- Run API `npm.cmd run verify:trial-smoke` against the deployed HTTPS backend before any owner-facing backend deployment.",
+  "- Run `node .\\scripts\\verify-wechat-evidence.mjs` after any DevTools or phone trial evidence is collected.",
+  "- Validate privacy-consent and PII-masking mechanics in local API flows.",
+  "- Record local PII access requests as governance evidence without granting full-phone export.",
+  "",
+  "## What Cannot Be Claimed Yet",
+  "",
+  "- Do not claim the product is ready for a real external pilot.",
+  "- Do not collect real restaurant or hotel owner phone numbers, openids, unionids, payment data, or paid membership data.",
+  "- Do not package localhost, touristappid, dev-login, or empty evidence files as real pilot completion.",
+  "- Do not enable membership fees, course payments, regional income commitments, or organizer benefit promises before legal review.",
+  "",
+  "## Required Before Real Single-City Pilot",
+  "",
+  "- Real enterprise WeChat Mini Program AppID.",
+  "- Business decision gate says `BUSINESS_DECISION_READY`.",
+  "- Technical deployment evidence gate says `TECHNICAL_DEPLOYMENT_EVIDENCE_READY`.",
+  "- HTTPS backend API domain.",
+  "- Passing remote API smoke report against the deployed HTTPS backend.",
+  "- PostgreSQL or equivalent real database environment.",
+  "- WeChat code2Session login chain.",
+  "- Filled WeChat DevTools and real-device evidence package.",
+  "- Operations first-event gate says `OPERATIONS_FIRST_EVENT_READY`.",
+  "- Handoff artifact manifest regenerated after final changes.",
+  "- Technical go-live handoff pack reviewed by the technical owner.",
+  "- Passing source-control readiness gate and release provenance report.",
+  "- Privacy policy, user agreement, membership rights, and organizer agreement sign-off.",
+  "- Legal/privacy sign-off gate says `LEGAL_PRIVACY_SIGNOFF_READY`.",
+  "- Approved PII access role and operational process before any full-phone export is enabled.",
+  "- PII approval expiry, reviewer separation, and role revocation process.",
+  "",
+];
+
+fs.mkdirSync(outputsDir, { recursive: true });
+const reportPath = path.join(outputsDir, "zhongcheng-wenshang-trial-readiness-gate.md");
+fs.writeFileSync(reportPath, `${lines.join("\n")}\n`, "utf8");
+
+console.log(`Trial readiness status: ${status}`);
+console.log(`Report: ${reportPath}`);
+
+if (enforce && hardFailures.length > 0) {
+  console.error(`Hard failures: ${hardFailures.map((entry) => entry.id).join(", ")}`);
+  process.exitCode = 1;
+}

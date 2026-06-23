@@ -1,0 +1,146 @@
+import crypto from "node:crypto";
+import fs from "node:fs";
+import path from "node:path";
+import process from "node:process";
+
+const miniappRoot = process.cwd();
+const workspaceRoot = path.resolve(miniappRoot, "..", "..");
+const outputsDir = path.join(workspaceRoot, "outputs");
+const manifestPath = path.join(outputsDir, "zhongcheng-wenshang-handoff-artifact-manifest.json");
+const reportPath = path.join(outputsDir, "zhongcheng-wenshang-handoff-artifact-manifest-gate.md");
+const enforce = process.argv.includes("--enforce");
+
+const requiredArtifacts = [
+  ["api", "work/zhongcheng-wenshang-api/package.json"],
+  ["api", "work/zhongcheng-wenshang-api/src/server.mjs"],
+  ["api", "work/zhongcheng-wenshang-api/src/services/mvpService.mjs"],
+  ["api", "work/zhongcheng-wenshang-api/src/data/postgresRepositories.mjs"],
+  ["api", "work/zhongcheng-wenshang-api/tests/api.test.mjs"],
+  ["api", "work/zhongcheng-wenshang-api/Dockerfile"],
+  ["api", "work/zhongcheng-wenshang-api/.env.trial.example"],
+  ["api", "work/zhongcheng-wenshang-api/docs/trial-deployment-handoff.md"],
+  ["api", "work/zhongcheng-wenshang-api/docs/container-deployment.md"],
+  ["miniapp", "work/zhongcheng-wenshang-miniapp/app.json"],
+  ["miniapp", "work/zhongcheng-wenshang-miniapp/project.config.json"],
+  ["miniapp", "work/zhongcheng-wenshang-miniapp/config/env.js"],
+  ["miniapp", "work/zhongcheng-wenshang-miniapp/services/data/mvp-data-source.js"],
+  ["miniapp", "work/zhongcheng-wenshang-miniapp/services/api/client.js"],
+  ["miniapp", "work/zhongcheng-wenshang-miniapp/services/api/contracts.js"],
+  ["miniapp", "work/zhongcheng-wenshang-miniapp/scripts/run-trial-gates.mjs"],
+  ["miniapp", "work/zhongcheng-wenshang-miniapp/scripts/trial-readiness-audit.mjs"],
+  ["miniapp", "work/zhongcheng-wenshang-miniapp/scripts/verify-business-decision-evidence.mjs"],
+  ["miniapp", "work/zhongcheng-wenshang-miniapp/scripts/verify-technical-deployment-evidence.mjs"],
+  ["miniapp", "work/zhongcheng-wenshang-miniapp/scripts/verify-source-control-readiness.mjs"],
+  ["miniapp", "work/zhongcheng-wenshang-miniapp/scripts/verify-legal-privacy-signoff.mjs"],
+  ["miniapp", "work/zhongcheng-wenshang-miniapp/scripts/verify-operations-first-event.mjs"],
+  ["miniapp", "work/zhongcheng-wenshang-miniapp/scripts/handoff-artifact-manifest.mjs"],
+  ["miniapp", "work/zhongcheng-wenshang-miniapp/docs/trial-environment-config.md"],
+  ["miniapp", "work/zhongcheng-wenshang-miniapp/docs/wechat-devtools-trial-runbook.md"],
+  ["outputs", "outputs/zhongcheng-wenshang-final-prd.md"],
+  ["outputs", "outputs/zhongcheng-wenshang-user-journeys.md"],
+  ["outputs", "outputs/zhongcheng-wenshang-role-permissions.md"],
+  ["outputs", "outputs/zhongcheng-wenshang-technical-architecture.md"],
+  ["outputs", "outputs/zhongcheng-wenshang-database-schema.md"],
+  ["outputs", "outputs/zhongcheng-wenshang-api-spec.md"],
+  ["outputs", "outputs/zhongcheng-wenshang-miniapp-migration-plan.md"],
+  ["outputs", "outputs/zhongcheng-wenshang-launch-readiness-review.md"],
+  ["outputs", "outputs/zhongcheng-wenshang-pilot-ops-playbook.md"],
+  ["outputs", "outputs/zhongcheng-wenshang-compliance-review.md"],
+  ["outputs", "outputs/zhongcheng-wenshang-development-backlog.md"],
+  ["outputs", "outputs/zhongcheng-wenshang-next-30-days-plan.md"],
+  ["outputs", "outputs/zhongcheng-wenshang-business-decision-evidence-template.md"],
+  ["outputs", "outputs/zhongcheng-wenshang-business-decision-gate.md"],
+  ["outputs", "outputs/zhongcheng-wenshang-technical-deployment-evidence-template.md"],
+  ["outputs", "outputs/zhongcheng-wenshang-technical-deployment-evidence-gate.md"],
+  ["outputs", "outputs/zhongcheng-wenshang-technical-go-live-handoff-pack.md"],
+  ["outputs", "outputs/zhongcheng-wenshang-technical-go-live-handoff-gate.md"],
+  ["outputs", "outputs/zhongcheng-wenshang-legal-privacy-signoff-template.md"],
+  ["outputs", "outputs/zhongcheng-wenshang-legal-privacy-signoff-gate.md"],
+  ["outputs", "outputs/zhongcheng-wenshang-operations-first-event-evidence-template.md"],
+  ["outputs", "outputs/zhongcheng-wenshang-operations-first-event-gate.md"],
+  ["outputs", "outputs/zhongcheng-wenshang-release-review-packet-index.md"],
+  ["outputs", "outputs/zhongcheng-wenshang-source-control-readiness-gate.md"],
+  ["outputs", "outputs/zhongcheng-wenshang-release-provenance-report.md"],
+  ["outputs", "outputs/zhongcheng-wenshang-evidence-intake-checklist.md"],
+  ["outputs", "outputs/zhongcheng-wenshang-evidence-intake-status-report.md"],
+];
+
+function sha256(filePath) {
+  return crypto.createHash("sha256").update(fs.readFileSync(filePath)).digest("hex");
+}
+
+function fileRecord([group, relativePath]) {
+  const absolutePath = path.join(workspaceRoot, relativePath);
+  const exists = fs.existsSync(absolutePath);
+  const stat = exists ? fs.statSync(absolutePath) : null;
+  return {
+    group,
+    path: relativePath.replaceAll("\\", "/"),
+    exists,
+    bytes: stat?.size ?? 0,
+    sha256: exists ? sha256(absolutePath) : "",
+  };
+}
+
+function countByGroup(records) {
+  return records.reduce((acc, record) => {
+    acc[record.group] = (acc[record.group] || 0) + 1;
+    return acc;
+  }, {});
+}
+
+const generatedAt = new Date().toISOString();
+const artifacts = requiredArtifacts.map(fileRecord);
+const missing = artifacts.filter((artifact) => !artifact.exists);
+const manifest = {
+  name: "zhongcheng-wenshang-handoff-artifact-manifest",
+  generatedAt,
+  status: missing.length === 0 ? "HANDOFF_MANIFEST_READY" : "HANDOFF_MANIFEST_INCOMPLETE",
+  workspaceRoot,
+  artifactCount: artifacts.length,
+  missingCount: missing.length,
+  groups: countByGroup(artifacts),
+  artifacts,
+};
+
+const reportLines = [
+  "# Zhongcheng Wenshang Handoff Artifact Manifest Gate",
+  "",
+  `Generated at: ${generatedAt}`,
+  "",
+  `Conclusion: ${manifest.status}`,
+  "",
+  "This gate proves that the named handoff artifacts exist and records SHA-256 checksums for them. It does not prove that the product is pilot-ready, deployed, legally approved, or connected to real WeChat infrastructure.",
+  "",
+  "## Summary",
+  "",
+  `- Artifact count: ${manifest.artifactCount}`,
+  `- Missing count: ${manifest.missingCount}`,
+  `- Manifest JSON: outputs/zhongcheng-wenshang-handoff-artifact-manifest.json`,
+  "",
+  "## Artifacts",
+  "",
+  "| Group | Path | Exists | Bytes | SHA-256 |",
+  "|---|---|---|---:|---|",
+  ...artifacts.map((artifact) => `| ${artifact.group} | ${artifact.path} | ${artifact.exists ? "YES" : "NO"} | ${artifact.bytes} | ${artifact.sha256 || "MISSING"} |`),
+  "",
+  "## Boundary",
+  "",
+  "- This is a handoff integrity control, not a production readiness claim.",
+  "- Any changed artifact after this report must be regenerated before handoff.",
+  "- Volatile rollup reports, including the unified gate, dashboard, and final readiness gate, are intentionally excluded because they are regenerated during the same command chain.",
+  "- Source control readiness, release provenance, WeChat evidence, backend smoke, and legal/privacy sign-off remain separate gates.",
+  "",
+];
+
+fs.mkdirSync(outputsDir, { recursive: true });
+fs.writeFileSync(manifestPath, `${JSON.stringify(manifest, null, 2)}\n`, "utf8");
+fs.writeFileSync(reportPath, `${reportLines.join("\n")}\n`, "utf8");
+
+console.log(`Handoff artifact manifest status: ${manifest.status}`);
+console.log(`Manifest: ${manifestPath}`);
+console.log(`Report: ${reportPath}`);
+
+if (enforce && missing.length > 0) {
+  process.exitCode = 1;
+}

@@ -1,0 +1,60 @@
+<view class="page">
+  <view class="panel">
+    <view class="eyebrow">My Wenshang</view>
+    <view class="title">Contribution is not cash income</view>
+    <view class="subtitle">Shows learning, share, registration, check-in, course lead and manual conversion records. Points are not cash, commission or guaranteed regional income.</view>
+    <view class="list-meta">Data source: {{sourceLabel}}</view>
+    <view class="warning" wx:if="{{sourceWarning}}">{{sourceWarning}}</view>
+    <view class="warning" wx:if="{{contribution.warning}}">{{contribution.warning}}</view>
+  </view>
+
+  <view class="panel">
+    <view class="list-title">Contribution overview</view>
+    <view class="metric-row">
+      <view class="metric">
+        <view class="metric-value">{{contribution.learned}}</view>
+        <view class="metric-label">Learning</view>
+      </view>
+      <view class="metric">
+        <view class="metric-value">{{contribution.shares}}</view>
+        <view class="metric-label">Shares</view>
+      </view>
+      <view class="metric">
+        <view class="metric-value">{{contribution.registrations}}</view>
+        <view class="metric-label">Registrations</view>
+      </view>
+    </view>
+    <view class="metric-row">
+      <view class="metric">
+        <view class="metric-value">{{contribution.checkIns}}</view>
+        <view class="metric-label">Check-ins</view>
+      </view>
+      <view class="metric">
+        <view class="metric-value">{{contribution.leads}}</view>
+        <view class="metric-label">Leads</view>
+      </view>
+      <view class="metric">
+        <view class="metric-value">{{contribution.conversions}}</view>
+        <view class="metric-label">Conversions</view>
+      </view>
+    </view>
+    <view class="list-meta">Contribution points: {{contribution.contributionPoints}}</view>
+    <view class="list-meta">Organizer applications: {{contribution.organizerApplications}}</view>
+    <view class="list-meta">Cash equivalent: {{contribution.cashEquivalent}}</view>
+  </view>
+
+  <view class="panel">
+    <view class="list-title">City organizer application</view>
+    <textarea class="field textarea" placeholder="Describe how you can help local events and store visits." value="{{note}}" bindinput="setNote" />
+    <checkbox-group bindchange="setOrganizerPrivacyConsent">
+      <label class="list-meta">
+        <checkbox value="accepted" checked="{{organizerPrivacyConsent}}" />
+        I agree to submit this information for organizer qualification review and local event service only.
+      </label>
+    </checkbox-group>
+    <button class="button-secondary" bindtap="loginWechat">Verify WeChat login</button>
+    <button class="button-primary" bindtap="submitApplication">Apply as city organizer</button>
+    <button class="button-secondary" bindtap="openOrganizerDesk">Open city organizer desk</button>
+    <view class="success" wx:if="{{latestApplication}}">Latest application: {{latestApplication.city}} {{latestApplication.status}}</view>
+  </view>
+</view>

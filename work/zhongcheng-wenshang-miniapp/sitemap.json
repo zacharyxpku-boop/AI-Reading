@@ -1,0 +1,9 @@
+{
+  "desc": "Sitemap for Zhongcheng Wenshang Mini Program MVP scaffold",
+  "rules": [
+    {
+      "action": "allow",
+      "page": "*"
+    }
+  ]
+}

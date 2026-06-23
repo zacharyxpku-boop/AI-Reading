@@ -1,0 +1,323 @@
+# Zhongcheng Wenshang Release Review Packet Index
+
+Date: 2026-06-24
+
+Status: review packet index. This is not a production release approval.
+
+## Executive Decision
+
+Current label: `NOT_READY_FOR_REAL_PILOT`.
+
+The project has moved beyond a simple H5 prototype and now has product documents, native miniapp scaffold, API scaffold, PostgreSQL migration drafts, role boundaries, privacy-consent gates, PII access workflow, deployment handoff, and automated readiness gates.
+
+It still cannot be used for real external restaurant or hotel owner pilot data because the current evidence shows missing real WeChat AppID, missing production HTTPS API URL, missing deployed PostgreSQL backend proof, missing filled WeChat DevTools or phone evidence, and missing legal/privacy sign-off.
+
+## Current Gate Status
+
+| Gate | Current Status | Evidence File | Decision Meaning |
+|---|---|---|---|
+| Final trial readiness | `NOT_READY_FOR_REAL_PILOT` | `outputs/zhongcheng-wenshang-trial-readiness-gate.md` | Do not invite real owner users yet. |
+| Unified trial gate | `NOT_READY_FOR_REAL_PILOT` | `outputs/zhongcheng-wenshang-unified-trial-gate-report.md` | One-command cross-check for API, miniapp, evidence, dashboard, and final readiness gates. |
+| Source control readiness | `SOURCE_CONTROL_NOT_READY` | `outputs/zhongcheng-wenshang-source-control-readiness-gate.md` | Formal technical handoff provenance is blocked until a clean git commit and shareable remote exist. |
+| Handoff artifact manifest | `HANDOFF_MANIFEST_READY` | `outputs/zhongcheng-wenshang-handoff-artifact-manifest-gate.md` | Named handoff artifacts exist and can be checksum-verified after regeneration. |
+| Technical go-live handoff | `GO_LIVE_HANDOFF_PACK_READY` | `outputs/zhongcheng-wenshang-technical-go-live-handoff-gate.md` | Technical owner has command order, environment matrix, rollback standard, and evidence rules. |
+| Technical deployment evidence | `TECHNICAL_DEPLOYMENT_EVIDENCE_NOT_READY` | `outputs/zhongcheng-wenshang-technical-deployment-evidence-gate.md` | Real HTTPS API, PostgreSQL, production miniapp config, AppID, gate results, and redacted secret/PII evidence are not yet accepted. |
+| Business decision | `BUSINESS_DECISION_NOT_READY` | `outputs/zhongcheng-wenshang-business-decision-gate.md` | First city, AppID ownership, no-payment boundary, organizer boundary, and pilot success criteria are not yet accepted. |
+| Operations first event | `OPERATIONS_FIRST_EVENT_NOT_READY` | `outputs/zhongcheng-wenshang-operations-first-event-gate.md` | First-city event plan, seed-owner evidence, scripts, SOPs, and compliance boundaries are not yet accepted. |
+| Legal/privacy sign-off | `LEGAL_PRIVACY_SIGNOFF_NOT_READY` | `outputs/zhongcheng-wenshang-legal-privacy-signoff-gate.md` | No accountable legal/privacy sign-off file has approved data collection, member wording, organizer wording, points wording, and PII process. |
+| Release provenance | `RELEASE_PROVENANCE_INCOMPLETE` | `outputs/zhongcheng-wenshang-release-provenance-report.md` | Handoff files are listed, but formal git/version provenance is missing in this workspace. |
+| API container handoff | `API_CONTAINER_HANDOFF_READY` | `outputs/zhongcheng-wenshang-api-container-handoff-gate.md` | Container packaging handoff exists; this does not prove the image was deployed or smoke-tested. |
+| Trial config template | `TRIAL_CONFIG_TEMPLATE_READY` | `outputs/zhongcheng-wenshang-trial-config-template-gate.md` | Safe placeholder templates exist; this does not prove real secrets or deployed infrastructure. |
+| Miniapp trial environment | `TRIAL_ENVIRONMENT_NOT_READY` | `outputs/zhongcheng-wenshang-trial-environment-gate.md` | Real AppID and production HTTPS API are not configured. |
+| API backend environment | `TRIAL_BACKEND_NOT_READY` | `outputs/zhongcheng-wenshang-trial-backend-gate.md` | Backend is not configured as production/PostgreSQL/WeChat/JWT trial runtime. |
+| Remote API smoke | `TRIAL_API_SMOKE_NOT_READY` | `outputs/zhongcheng-wenshang-trial-api-smoke-gate.md` | No deployed HTTPS backend URL was provided for smoke verification. |
+| WeChat evidence | `WECHAT_EVIDENCE_NOT_READY` | `outputs/zhongcheng-wenshang-wechat-evidence-gate.md` | No filled DevTools or phone evidence package exists. |
+
+## What Is Real Now
+
+- Product definition and MVP scope are documented.
+- Native WeChat miniapp scaffold exists with 8 pages.
+- API scaffold exists with authenticated MVP business flow.
+- PostgreSQL schema and migrations exist as implementation drafts.
+- Role boundaries exist for member, operator, and city organizer.
+- Privacy consent is enforced for personal-data collection flows.
+- PII export is masked by default and full PII export is gated.
+- PII access request workflow exists for governance evidence.
+- Trial deployment handoff exists for technical team execution.
+- Automated readiness gates exist and currently block real pilot claims.
+
+## What Is Still Simulated Or Local
+
+- Real WeChat AppID is not configured; current project AppID is still not a real enterprise AppID.
+- Production miniapp API URL is not configured.
+- API runtime is still local/development by default.
+- PostgreSQL integration is skipped when `DATABASE_URL` is not configured.
+- Remote API smoke gate has no `TRIAL_API_BASE_URL`.
+- WeChat DevTools and phone evidence has not been filled.
+- Legal/privacy sign-off is not present.
+- Payment, membership fee collection, automatic rebate, and automatic settlement are intentionally not enabled.
+
+## Review Packet By Audience
+
+### Business Owner
+
+Read these first:
+
+- `outputs/zhongcheng-wenshang-current-status-dashboard.md`
+- `outputs/zhongcheng-wenshang-unified-trial-gate-report.md`
+- `outputs/zhongcheng-wenshang-source-control-readiness-gate.md`
+- `outputs/zhongcheng-wenshang-handoff-artifact-manifest-gate.md`
+- `outputs/zhongcheng-wenshang-technical-go-live-handoff-pack.md`
+- `outputs/zhongcheng-wenshang-technical-go-live-handoff-gate.md`
+- `outputs/zhongcheng-wenshang-technical-deployment-evidence-gate.md`
+- `outputs/zhongcheng-wenshang-technical-deployment-evidence-template.md`
+- `outputs/zhongcheng-wenshang-business-decision-gate.md`
+- `outputs/zhongcheng-wenshang-business-decision-evidence-template.md`
+- `outputs/zhongcheng-wenshang-legal-privacy-signoff-gate.md`
+- `outputs/zhongcheng-wenshang-legal-privacy-signoff-template.md`
+- `outputs/zhongcheng-wenshang-operations-first-event-gate.md`
+- `outputs/zhongcheng-wenshang-operations-first-event-evidence-template.md`
+- `outputs/zhongcheng-wenshang-release-provenance-report.md`
+- `outputs/zhongcheng-wenshang-api-container-handoff-gate.md`
+- `outputs/zhongcheng-wenshang-trial-config-template-gate.md`
+- `outputs/zhongcheng-wenshang-evidence-intake-checklist.md`
+- `outputs/zhongcheng-wenshang-evidence-intake-status-report.md`
+- `outputs/zhongcheng-wenshang-accepted-evidence-template-pack.md`
+- `outputs/zhongcheng-wenshang-fake-evidence-sample-pack.md`
+- `outputs/zhongcheng-wenshang-trial-readiness-gate.md`
+- `outputs/zhongcheng-wenshang-launch-readiness-review.md`
+- `outputs/zhongcheng-wenshang-next-30-days-plan.md`
+- `outputs/zhongcheng-wenshang-development-backlog.md`
+
+Decisions needed:
+
+- Confirm whether Zhoukou is the first trial city.
+- Confirm whether first release excludes WeChat Pay and paid membership.
+- Confirm whether organizer role remains manual-review and service-based only.
+- Assign owner for real WeChat Mini Program AppID and domain resources.
+- Assign owner for legal/privacy sign-off.
+
+### Operations Team
+
+Read these first:
+
+- `outputs/zhongcheng-wenshang-current-status-dashboard.md`
+- `outputs/zhongcheng-wenshang-unified-trial-gate-report.md`
+- `outputs/zhongcheng-wenshang-source-control-readiness-gate.md`
+- `outputs/zhongcheng-wenshang-handoff-artifact-manifest-gate.md`
+- `outputs/zhongcheng-wenshang-technical-go-live-handoff-pack.md`
+- `outputs/zhongcheng-wenshang-technical-go-live-handoff-gate.md`
+- `outputs/zhongcheng-wenshang-technical-deployment-evidence-gate.md`
+- `outputs/zhongcheng-wenshang-technical-deployment-evidence-template.md`
+- `outputs/zhongcheng-wenshang-business-decision-gate.md`
+- `outputs/zhongcheng-wenshang-business-decision-evidence-template.md`
+- `outputs/zhongcheng-wenshang-legal-privacy-signoff-gate.md`
+- `outputs/zhongcheng-wenshang-legal-privacy-signoff-template.md`
+- `outputs/zhongcheng-wenshang-operations-first-event-gate.md`
+- `outputs/zhongcheng-wenshang-operations-first-event-evidence-template.md`
+- `outputs/zhongcheng-wenshang-release-provenance-report.md`
+- `outputs/zhongcheng-wenshang-api-container-handoff-gate.md`
+- `outputs/zhongcheng-wenshang-trial-config-template-gate.md`
+- `outputs/zhongcheng-wenshang-evidence-intake-checklist.md`
+- `outputs/zhongcheng-wenshang-evidence-intake-status-report.md`
+- `outputs/zhongcheng-wenshang-accepted-evidence-template-pack.md`
+- `outputs/zhongcheng-wenshang-fake-evidence-sample-pack.md`
+- `outputs/zhongcheng-wenshang-pilot-ops-playbook.md`
+- `outputs/zhongcheng-wenshang-pilot-ops-manual.md`
+- `outputs/zhongcheng-wenshang-user-journeys.md`
+- `outputs/zhongcheng-wenshang-current-pilot-readiness-audit.md`
+
+Actions needed:
+
+- Prepare seed owner list.
+- Prepare first event topic, venue, host, and invitation script.
+- Prepare check-in and follow-up SOP.
+- Prepare course-lead follow-up script.
+- Define city organizer candidate criteria without income promises.
+
+### Legal And Compliance
+
+Read these first:
+
+- `outputs/zhongcheng-wenshang-current-status-dashboard.md`
+- `outputs/zhongcheng-wenshang-unified-trial-gate-report.md`
+- `outputs/zhongcheng-wenshang-source-control-readiness-gate.md`
+- `outputs/zhongcheng-wenshang-handoff-artifact-manifest-gate.md`
+- `outputs/zhongcheng-wenshang-technical-go-live-handoff-pack.md`
+- `outputs/zhongcheng-wenshang-technical-go-live-handoff-gate.md`
+- `outputs/zhongcheng-wenshang-technical-deployment-evidence-gate.md`
+- `outputs/zhongcheng-wenshang-technical-deployment-evidence-template.md`
+- `outputs/zhongcheng-wenshang-business-decision-gate.md`
+- `outputs/zhongcheng-wenshang-business-decision-evidence-template.md`
+- `outputs/zhongcheng-wenshang-legal-privacy-signoff-gate.md`
+- `outputs/zhongcheng-wenshang-legal-privacy-signoff-template.md`
+- `outputs/zhongcheng-wenshang-operations-first-event-gate.md`
+- `outputs/zhongcheng-wenshang-operations-first-event-evidence-template.md`
+- `outputs/zhongcheng-wenshang-release-provenance-report.md`
+- `outputs/zhongcheng-wenshang-api-container-handoff-gate.md`
+- `outputs/zhongcheng-wenshang-trial-config-template-gate.md`
+- `outputs/zhongcheng-wenshang-evidence-intake-checklist.md`
+- `outputs/zhongcheng-wenshang-evidence-intake-status-report.md`
+- `outputs/zhongcheng-wenshang-accepted-evidence-template-pack.md`
+- `outputs/zhongcheng-wenshang-fake-evidence-sample-pack.md`
+- `outputs/zhongcheng-wenshang-compliance-review.md`
+- `outputs/zhongcheng-wenshang-risk-register.md`
+- `outputs/zhongcheng-wenshang-privacy-consent-mechanism-closure.md`
+- `outputs/zhongcheng-wenshang-pii-read-export-gate-closure.md`
+- `outputs/zhongcheng-wenshang-pii-access-request-workflow-closure.md`
+
+Sign-off needed:
+
+- Privacy policy.
+- User agreement.
+- Personal-information collection scope.
+- Member benefit wording.
+- Course consultation and refund wording.
+- Organizer agreement.
+- Points/contribution wording.
+- No multi-level distribution, no team commission, no automatic settlement, no permanent regional income.
+
+### Technical Team
+
+Read these first:
+
+- `outputs/zhongcheng-wenshang-current-status-dashboard.md`
+- `outputs/zhongcheng-wenshang-unified-trial-gate-report.md`
+- `outputs/zhongcheng-wenshang-source-control-readiness-gate.md`
+- `outputs/zhongcheng-wenshang-handoff-artifact-manifest-gate.md`
+- `outputs/zhongcheng-wenshang-technical-go-live-handoff-pack.md`
+- `outputs/zhongcheng-wenshang-technical-go-live-handoff-gate.md`
+- `outputs/zhongcheng-wenshang-technical-deployment-evidence-gate.md`
+- `outputs/zhongcheng-wenshang-technical-deployment-evidence-template.md`
+- `outputs/zhongcheng-wenshang-business-decision-gate.md`
+- `outputs/zhongcheng-wenshang-business-decision-evidence-template.md`
+- `outputs/zhongcheng-wenshang-legal-privacy-signoff-gate.md`
+- `outputs/zhongcheng-wenshang-legal-privacy-signoff-template.md`
+- `outputs/zhongcheng-wenshang-operations-first-event-gate.md`
+- `outputs/zhongcheng-wenshang-operations-first-event-evidence-template.md`
+- `outputs/zhongcheng-wenshang-release-provenance-report.md`
+- `outputs/zhongcheng-wenshang-api-container-handoff-gate.md`
+- `outputs/zhongcheng-wenshang-trial-config-template-gate.md`
+- `outputs/zhongcheng-wenshang-evidence-intake-checklist.md`
+- `outputs/zhongcheng-wenshang-evidence-intake-status-report.md`
+- `outputs/zhongcheng-wenshang-accepted-evidence-template-pack.md`
+- `outputs/zhongcheng-wenshang-fake-evidence-sample-pack.md`
+- `work/zhongcheng-wenshang-api/docs/trial-deployment-handoff.md`
+- `work/zhongcheng-wenshang-api/docs/container-deployment.md`
+- `work/zhongcheng-wenshang-api/.env.trial.example`
+- `work/zhongcheng-wenshang-miniapp/docs/trial-environment-config.md`
+- `work/zhongcheng-wenshang-miniapp/docs/wechat-devtools-trial-runbook.md`
+- `outputs/zhongcheng-wenshang-technical-architecture.md`
+- `outputs/zhongcheng-wenshang-database-schema.md`
+- `outputs/zhongcheng-wenshang-api-spec.md`
+- `outputs/zhongcheng-wenshang-miniapp-migration-plan.md`
+- `outputs/zhongcheng-wenshang-api-handoff.md`
+- `outputs/zhongcheng-wenshang-miniapp-handoff.md`
+
+Must run before any owner-facing pilot:
+
+- Miniapp unified: `node .\scripts\run-trial-gates.mjs --enforce`
+- Miniapp: `node .\scripts\verify-go-live-handoff-pack.mjs`
+- Miniapp: `node .\scripts\verify-technical-deployment-evidence.mjs`
+- Miniapp: `node .\scripts\verify-business-decision-evidence.mjs`
+- Miniapp: `node .\scripts\verify-legal-privacy-signoff.mjs`
+- Miniapp: `node .\scripts\verify-operations-first-event.mjs`
+- Miniapp: `node .\scripts\handoff-artifact-manifest.mjs`
+- Miniapp: `node .\scripts\verify-source-control-readiness.mjs`
+- Miniapp: `node .\scripts\release-provenance-report.mjs`
+- Miniapp: `node .\scripts\verify-trial-config-template.mjs`
+- API: `npm.cmd run verify`
+- API: `npm.cmd run verify:container-handoff`
+- API: `npm.cmd run verify:trial-backend`
+- API: `npm.cmd run verify:trial-smoke`
+- Miniapp: `node .\scripts\verify-miniapp.mjs`
+- Miniapp: `node .\scripts\verify-trial-environment.mjs`
+- Miniapp: `node .\scripts\verify-wechat-evidence.mjs`
+- Miniapp: `node .\scripts\trial-readiness-audit.mjs`
+
+Required pass conditions:
+
+- `TRIAL_BACKEND_READY`
+- `TRIAL_API_SMOKE_READY`
+- `HANDOFF_MANIFEST_READY`
+- `GO_LIVE_HANDOFF_PACK_READY`
+- `TECHNICAL_DEPLOYMENT_EVIDENCE_READY`
+- `BUSINESS_DECISION_READY`
+- `OPERATIONS_FIRST_EVENT_READY`
+- `LEGAL_PRIVACY_SIGNOFF_READY`
+- `SOURCE_CONTROL_READY`
+- `RELEASE_PROVENANCE_RECORDED`
+- `API_CONTAINER_HANDOFF_READY`
+- `TRIAL_CONFIG_TEMPLATE_READY`
+- `TRIAL_ENVIRONMENT_READY`
+- `WECHAT_EVIDENCE_READY`
+- `READY_FOR_CONTROLLED_WECHAT_TRIAL`
+
+## Required Evidence Before Real Pilot
+
+- Completed `outputs/zhongcheng-wenshang-evidence-intake-checklist.md` with accountable owners and accepted evidence.
+- Real enterprise WeChat Mini Program AppID.
+- Production HTTPS API URL in miniapp config.
+- Deployed API with `NODE_ENV=production`.
+- `DATA_STORE=postgres` with approved non-local database.
+- `DEV_LOGIN_ENABLED=false`.
+- Real `WECHAT_APP_ID`, `WECHAT_APP_SECRET`, and strong `JWT_SECRET`.
+- Passing backend environment gate.
+- Passing remote API smoke gate.
+- Passing miniapp environment gate.
+- Filled technical deployment evidence file.
+- Passing technical deployment evidence gate.
+- Filled WeChat DevTools or phone evidence file.
+- Passing WeChat evidence gate.
+- Passing business decision gate.
+- Passing operations first-event gate.
+- Passing source control readiness gate.
+- Passing legal/privacy sign-off gate.
+- Legal/privacy sign-off.
+
+## Do Not Claim
+
+Do not claim any of the following until the evidence exists:
+
+- Real external pilot ready.
+- Production ready.
+- WeChat login complete.
+- Real backend complete.
+- Real PostgreSQL deployment verified.
+- Real owner data collection approved.
+- Payment, membership fee, refund, or settlement ready.
+- Organizer regional benefit ready.
+
+## Review Meeting Agenda
+
+1. Confirm current status: `NOT_READY_FOR_REAL_PILOT`.
+2. Review what is real and what is still simulated.
+3. Review hard blockers and owners.
+4. Decide first city, first event, first owner cohort, and no-payment boundary.
+5. Assign WeChat AppID, domain, backend, database, and legal/privacy owners.
+6. Approve or revise next 30 days plan.
+7. Schedule the next gate review after real environment evidence is collected.
+
+## Next Action Register
+
+| Action | Owner | Evidence Needed |
+|---|---|---|
+| Provide real WeChat Mini Program AppID | Business/Technical | Updated project config and environment gate report. |
+| Fill business decision evidence | Business | `BUSINESS_DECISION_READY` gate report. |
+| Provide production HTTPS API URL | Technical | Miniapp env config and remote API smoke report. |
+| Provision PostgreSQL trial database | Technical | Migration log and backend gate report. |
+| Configure WeChat code2Session credentials | Technical | Backend gate and WeChat login evidence. |
+| Fill technical deployment evidence | Technical | `TECHNICAL_DEPLOYMENT_EVIDENCE_READY` gate report. |
+| Put handoff code in real repository | Technical | Source control readiness gate and release provenance report. |
+| Fill WeChat DevTools/phone evidence package | Technical/Ops | `outputs/zhongcheng-wenshang-wechat-trial-evidence.md`. |
+| Approve privacy and user agreements | Legal | Written sign-off note. |
+| Approve organizer benefit wording | Legal/Business | Written sign-off note. |
+| Fill legal/privacy sign-off file | Legal | `LEGAL_PRIVACY_SIGNOFF_READY` gate report. |
+| Prepare first trial event | Operations | Event script, venue, invitation list, follow-up SOP. |
+| Fill operations first-event evidence | Operations | `OPERATIONS_FIRST_EVENT_READY` gate report. |
+
+## Final Review Rule
+
+If any required gate is not ready, the release review packet conclusion remains:
+
+`NOT_READY_FOR_REAL_PILOT`

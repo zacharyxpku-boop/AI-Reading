@@ -1,0 +1,238 @@
+import fs from "node:fs";
+import path from "node:path";
+import process from "node:process";
+
+const root = process.cwd();
+const workspaceRoot = path.resolve(root, "..", "..");
+const outputsDir = path.join(workspaceRoot, "outputs");
+const reportPath = path.join(outputsDir, "zhongcheng-wenshang-current-status-dashboard.md");
+
+function readOutput(fileName) {
+  const filePath = path.join(outputsDir, fileName);
+  return fs.existsSync(filePath) ? fs.readFileSync(filePath, "utf8") : "";
+}
+
+function existsOutput(fileName) {
+  return fs.existsSync(path.join(outputsDir, fileName));
+}
+
+function matchOne(text, pattern, fallback = "UNKNOWN") {
+  return text.match(pattern)?.[1]?.trim() ?? fallback;
+}
+
+function gateStatus(text) {
+  return matchOne(text, /^Conclusion:\s*([A-Z0-9_]+)/m);
+}
+
+function intakeNumber(text, label) {
+  const escaped = label.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  return Number(matchOne(text, new RegExp(`^- ${escaped}:\\s*(\\d+)`, "m"), "0"));
+}
+
+const readiness = readOutput("zhongcheng-wenshang-trial-readiness-gate.md");
+const environmentGate = readOutput("zhongcheng-wenshang-trial-environment-gate.md");
+const containerHandoffGate = readOutput("zhongcheng-wenshang-api-container-handoff-gate.md");
+const backendGate = readOutput("zhongcheng-wenshang-trial-backend-gate.md");
+const smokeGate = readOutput("zhongcheng-wenshang-trial-api-smoke-gate.md");
+const configTemplateGate = readOutput("zhongcheng-wenshang-trial-config-template-gate.md");
+const wechatEvidenceGate = readOutput("zhongcheng-wenshang-wechat-evidence-gate.md");
+const businessDecisionGate = readOutput("zhongcheng-wenshang-business-decision-gate.md");
+const technicalDeploymentEvidenceGate = readOutput("zhongcheng-wenshang-technical-deployment-evidence-gate.md");
+const operationsFirstEventGate = readOutput("zhongcheng-wenshang-operations-first-event-gate.md");
+const legalPrivacyGate = readOutput("zhongcheng-wenshang-legal-privacy-signoff-gate.md");
+const sourceControlGate = readOutput("zhongcheng-wenshang-source-control-readiness-gate.md");
+const handoffManifestGate = readOutput("zhongcheng-wenshang-handoff-artifact-manifest-gate.md");
+const goLiveHandoffGate = readOutput("zhongcheng-wenshang-technical-go-live-handoff-gate.md");
+const releaseProvenance = readOutput("zhongcheng-wenshang-release-provenance-report.md");
+const intakeStatus = readOutput("zhongcheng-wenshang-evidence-intake-status-report.md");
+
+const gates = [
+  {
+    name: "Final readiness",
+    status: gateStatus(readiness),
+    evidence: "outputs/zhongcheng-wenshang-trial-readiness-gate.md",
+  },
+  {
+    name: "Miniapp environment",
+    status: gateStatus(environmentGate),
+    evidence: "outputs/zhongcheng-wenshang-trial-environment-gate.md",
+  },
+  {
+    name: "API container handoff",
+    status: gateStatus(containerHandoffGate),
+    evidence: "outputs/zhongcheng-wenshang-api-container-handoff-gate.md",
+  },
+  {
+    name: "API backend environment",
+    status: gateStatus(backendGate),
+    evidence: "outputs/zhongcheng-wenshang-trial-backend-gate.md",
+  },
+  {
+    name: "Remote API smoke",
+    status: gateStatus(smokeGate),
+    evidence: "outputs/zhongcheng-wenshang-trial-api-smoke-gate.md",
+  },
+  {
+    name: "Trial config template",
+    status: gateStatus(configTemplateGate),
+    evidence: "outputs/zhongcheng-wenshang-trial-config-template-gate.md",
+  },
+  {
+    name: "WeChat evidence",
+    status: gateStatus(wechatEvidenceGate),
+    evidence: "outputs/zhongcheng-wenshang-wechat-evidence-gate.md",
+  },
+  {
+    name: "Business decision",
+    status: gateStatus(businessDecisionGate),
+    evidence: "outputs/zhongcheng-wenshang-business-decision-gate.md",
+  },
+  {
+    name: "Technical deployment evidence",
+    status: gateStatus(technicalDeploymentEvidenceGate),
+    evidence: "outputs/zhongcheng-wenshang-technical-deployment-evidence-gate.md",
+  },
+  {
+    name: "Operations first event",
+    status: gateStatus(operationsFirstEventGate),
+    evidence: "outputs/zhongcheng-wenshang-operations-first-event-gate.md",
+  },
+  {
+    name: "Legal/privacy sign-off",
+    status: gateStatus(legalPrivacyGate),
+    evidence: "outputs/zhongcheng-wenshang-legal-privacy-signoff-gate.md",
+  },
+  {
+    name: "Source control readiness",
+    status: gateStatus(sourceControlGate),
+    evidence: "outputs/zhongcheng-wenshang-source-control-readiness-gate.md",
+  },
+  {
+    name: "Handoff artifact manifest",
+    status: gateStatus(handoffManifestGate),
+    evidence: "outputs/zhongcheng-wenshang-handoff-artifact-manifest-gate.md",
+  },
+  {
+    name: "Technical go-live handoff",
+    status: gateStatus(goLiveHandoffGate),
+    evidence: "outputs/zhongcheng-wenshang-technical-go-live-handoff-gate.md",
+  },
+  {
+    name: "Release provenance",
+    status: gateStatus(releaseProvenance),
+    evidence: "outputs/zhongcheng-wenshang-release-provenance-report.md",
+  },
+];
+
+const totalItems = intakeNumber(intakeStatus, "Total intake items");
+const missingItems = intakeNumber(intakeStatus, "Missing intake items");
+const completedItems = intakeNumber(intakeStatus, "Completed intake items");
+const topOwner = matchOne(intakeStatus, /^- Owner with most missing items:\s*(.+)$/m, "UNKNOWN");
+const nextMove = matchOne(
+  intakeStatus,
+  /^- (Collect the missing evidence from .+)$/m,
+  "Collect missing evidence from the top blocker owner.",
+);
+
+const supportFiles = [
+  ["Release review packet", "zhongcheng-wenshang-release-review-packet-index.md"],
+  ["Unified trial gate report", "zhongcheng-wenshang-unified-trial-gate-report.md"],
+  ["Source control readiness gate", "zhongcheng-wenshang-source-control-readiness-gate.md"],
+  ["Business decision gate", "zhongcheng-wenshang-business-decision-gate.md"],
+  ["Business decision evidence template", "zhongcheng-wenshang-business-decision-evidence-template.md"],
+  ["Technical deployment evidence gate", "zhongcheng-wenshang-technical-deployment-evidence-gate.md"],
+  ["Technical deployment evidence template", "zhongcheng-wenshang-technical-deployment-evidence-template.md"],
+  ["Legal/privacy sign-off gate", "zhongcheng-wenshang-legal-privacy-signoff-gate.md"],
+  ["Legal/privacy sign-off template", "zhongcheng-wenshang-legal-privacy-signoff-template.md"],
+  ["Operations first event gate", "zhongcheng-wenshang-operations-first-event-gate.md"],
+  ["Operations first event template", "zhongcheng-wenshang-operations-first-event-evidence-template.md"],
+  ["Handoff artifact manifest gate", "zhongcheng-wenshang-handoff-artifact-manifest-gate.md"],
+  ["Handoff artifact manifest JSON", "zhongcheng-wenshang-handoff-artifact-manifest.json"],
+  ["Technical go-live handoff pack", "zhongcheng-wenshang-technical-go-live-handoff-pack.md"],
+  ["Technical go-live handoff gate", "zhongcheng-wenshang-technical-go-live-handoff-gate.md"],
+  ["API container handoff gate", "zhongcheng-wenshang-api-container-handoff-gate.md"],
+  ["Trial config template gate", "zhongcheng-wenshang-trial-config-template-gate.md"],
+  ["Release provenance report", "zhongcheng-wenshang-release-provenance-report.md"],
+  ["Evidence intake checklist", "zhongcheng-wenshang-evidence-intake-checklist.md"],
+  ["Evidence intake status report", "zhongcheng-wenshang-evidence-intake-status-report.md"],
+  ["Accepted evidence template pack", "zhongcheng-wenshang-accepted-evidence-template-pack.md"],
+  ["Fake evidence sample pack", "zhongcheng-wenshang-fake-evidence-sample-pack.md"],
+  ["Trial deployment handoff closure", "zhongcheng-wenshang-trial-deployment-handoff-closure.md"],
+];
+
+const hardBlockers = [
+  ["Business", "Confirm first city, AppID ownership, no-payment decision, organizer boundary, and success criteria."],
+  ["Business Gate", "Fill and approve the business decision evidence file, then rerun the business decision gate."],
+  ["Technical", "Provide HTTPS API, PostgreSQL deployment, WeChat credentials, JWT, production miniapp config, and gate reports."],
+  ["Technical Gate", "Fill and approve the technical deployment evidence file, then rerun the technical deployment evidence gate."],
+  ["Source Control", "Provide a clean git commit and shareable remote repository for technical handoff provenance."],
+  ["Handoff Control", "Regenerate the artifact manifest after final changes and verify checksums before handoff."],
+  ["Go-Live Control", "Use the technical go-live handoff pack as the command order and rollback standard."],
+  ["Operations", "Provide first event plan, redacted seed owner summary, invitation script, check-in SOP, and follow-up SOP."],
+  ["Operations Gate", "Fill and approve the first-event evidence file, then rerun the operations first-event gate."],
+  ["Legal", "Provide privacy policy, user agreement, data scope, organizer/member wording, points wording, and PII access sign-off."],
+  ["Legal Gate", "Fill and approve the legal/privacy sign-off file, then rerun the legal/privacy gate."],
+];
+
+const currentLabel = gateStatus(readiness);
+const generatedAt = new Date().toISOString();
+const lines = [
+  "# Zhongcheng Wenshang Current Status Dashboard",
+  "",
+  `Generated at: ${generatedAt}`,
+  "",
+  `Current label: ${currentLabel}`,
+  "",
+  "This dashboard is generated from existing gate reports and evidence-intake files. It does not inspect WeChat DevTools, real devices, deployed services, screenshots, secrets, or legal signatures.",
+  "",
+  "## Executive Snapshot",
+  "",
+  `- Pilot-ready claim allowed: ${currentLabel === "READY_FOR_CONTROLLED_WECHAT_TRIAL" ? "YES" : "NO"}`,
+  `- Evidence intake: ${completedItems}/${totalItems} completed, ${missingItems} missing`,
+  `- Owner with most missing evidence: ${topOwner}`,
+  "- Current work is still productization, governance, and readiness preparation.",
+  "- Do not collect real owner PII or run an external pilot until the final readiness gate passes.",
+  "",
+  "## Gate Status",
+  "",
+  "| Gate | Status | Evidence |",
+  "|---|---|---|",
+  ...gates.map((gate) => `| ${gate.name} | ${gate.status} | ${gate.evidence} |`),
+  "",
+  "## Intake Status",
+  "",
+  "| Metric | Value |",
+  "|---|---:|",
+  `| Total intake items | ${totalItems} |`,
+  `| Missing intake items | ${missingItems} |`,
+  `| Completed intake items | ${completedItems} |`,
+  "",
+  "## Support Pack Availability",
+  "",
+  "| Asset | Available | File |",
+  "|---|---|---|",
+  ...supportFiles.map(([label, file]) => `| ${label} | ${existsOutput(file) ? "YES" : "NO"} | outputs/${file} |`),
+  "",
+  "## Next Owner Actions",
+  "",
+  "| Owner | Next Action |",
+  "|---|---|",
+  ...hardBlockers.map(([owner, action]) => `| ${owner} | ${action} |`),
+  "",
+  "## Next Control Move",
+  "",
+  `- ${nextMove}`,
+  "- After any evidence is submitted, rerun `node .\\scripts\\evidence-intake-status.mjs` and `node .\\scripts\\trial-readiness-audit.mjs`.",
+  "",
+  "## Non-Negotiable Boundary",
+  "",
+  "Do not relabel this project as pilot-ready, production-ready, or real-user ready until `outputs/zhongcheng-wenshang-trial-readiness-gate.md` says `READY_FOR_CONTROLLED_WECHAT_TRIAL`.",
+  "",
+];
+
+fs.mkdirSync(outputsDir, { recursive: true });
+fs.writeFileSync(reportPath, `${lines.join("\n")}\n`, "utf8");
+
+console.log(`Project dashboard status: ${currentLabel}`);
+console.log(`Missing intake items: ${missingItems}`);
+console.log(`Report: ${reportPath}`);

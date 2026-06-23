@@ -1,0 +1,97 @@
+# Zhongcheng Wenshang Current Status Dashboard
+
+Generated at: 2026-06-23T21:57:50.704Z
+
+Current label: NOT_READY_FOR_REAL_PILOT
+
+This dashboard is generated from existing gate reports and evidence-intake files. It does not inspect WeChat DevTools, real devices, deployed services, screenshots, secrets, or legal signatures.
+
+## Executive Snapshot
+
+- Pilot-ready claim allowed: NO
+- Evidence intake: 0/30 completed, 30 missing
+- Owner with most missing evidence: Technical (10)
+- Current work is still productization, governance, and readiness preparation.
+- Do not collect real owner PII or run an external pilot until the final readiness gate passes.
+
+## Gate Status
+
+| Gate | Status | Evidence |
+|---|---|---|
+| Final readiness | NOT_READY_FOR_REAL_PILOT | outputs/zhongcheng-wenshang-trial-readiness-gate.md |
+| Miniapp environment | TRIAL_ENVIRONMENT_NOT_READY | outputs/zhongcheng-wenshang-trial-environment-gate.md |
+| API container handoff | API_CONTAINER_HANDOFF_READY | outputs/zhongcheng-wenshang-api-container-handoff-gate.md |
+| API backend environment | TRIAL_BACKEND_NOT_READY | outputs/zhongcheng-wenshang-trial-backend-gate.md |
+| Remote API smoke | TRIAL_API_SMOKE_NOT_READY | outputs/zhongcheng-wenshang-trial-api-smoke-gate.md |
+| Trial config template | TRIAL_CONFIG_TEMPLATE_READY | outputs/zhongcheng-wenshang-trial-config-template-gate.md |
+| WeChat evidence | WECHAT_EVIDENCE_NOT_READY | outputs/zhongcheng-wenshang-wechat-evidence-gate.md |
+| Business decision | BUSINESS_DECISION_NOT_READY | outputs/zhongcheng-wenshang-business-decision-gate.md |
+| Technical deployment evidence | TECHNICAL_DEPLOYMENT_EVIDENCE_NOT_READY | outputs/zhongcheng-wenshang-technical-deployment-evidence-gate.md |
+| Operations first event | OPERATIONS_FIRST_EVENT_NOT_READY | outputs/zhongcheng-wenshang-operations-first-event-gate.md |
+| Legal/privacy sign-off | LEGAL_PRIVACY_SIGNOFF_NOT_READY | outputs/zhongcheng-wenshang-legal-privacy-signoff-gate.md |
+| Source control readiness | SOURCE_CONTROL_NOT_READY | outputs/zhongcheng-wenshang-source-control-readiness-gate.md |
+| Handoff artifact manifest | HANDOFF_MANIFEST_READY | outputs/zhongcheng-wenshang-handoff-artifact-manifest-gate.md |
+| Technical go-live handoff | GO_LIVE_HANDOFF_PACK_READY | outputs/zhongcheng-wenshang-technical-go-live-handoff-gate.md |
+| Release provenance | RELEASE_PROVENANCE_INCOMPLETE | outputs/zhongcheng-wenshang-release-provenance-report.md |
+
+## Intake Status
+
+| Metric | Value |
+|---|---:|
+| Total intake items | 30 |
+| Missing intake items | 30 |
+| Completed intake items | 0 |
+
+## Support Pack Availability
+
+| Asset | Available | File |
+|---|---|---|
+| Release review packet | YES | outputs/zhongcheng-wenshang-release-review-packet-index.md |
+| Unified trial gate report | YES | outputs/zhongcheng-wenshang-unified-trial-gate-report.md |
+| Source control readiness gate | YES | outputs/zhongcheng-wenshang-source-control-readiness-gate.md |
+| Business decision gate | YES | outputs/zhongcheng-wenshang-business-decision-gate.md |
+| Business decision evidence template | YES | outputs/zhongcheng-wenshang-business-decision-evidence-template.md |
+| Technical deployment evidence gate | YES | outputs/zhongcheng-wenshang-technical-deployment-evidence-gate.md |
+| Technical deployment evidence template | YES | outputs/zhongcheng-wenshang-technical-deployment-evidence-template.md |
+| Legal/privacy sign-off gate | YES | outputs/zhongcheng-wenshang-legal-privacy-signoff-gate.md |
+| Legal/privacy sign-off template | YES | outputs/zhongcheng-wenshang-legal-privacy-signoff-template.md |
+| Operations first event gate | YES | outputs/zhongcheng-wenshang-operations-first-event-gate.md |
+| Operations first event template | YES | outputs/zhongcheng-wenshang-operations-first-event-evidence-template.md |
+| Handoff artifact manifest gate | YES | outputs/zhongcheng-wenshang-handoff-artifact-manifest-gate.md |
+| Handoff artifact manifest JSON | YES | outputs/zhongcheng-wenshang-handoff-artifact-manifest.json |
+| Technical go-live handoff pack | YES | outputs/zhongcheng-wenshang-technical-go-live-handoff-pack.md |
+| Technical go-live handoff gate | YES | outputs/zhongcheng-wenshang-technical-go-live-handoff-gate.md |
+| API container handoff gate | YES | outputs/zhongcheng-wenshang-api-container-handoff-gate.md |
+| Trial config template gate | YES | outputs/zhongcheng-wenshang-trial-config-template-gate.md |
+| Release provenance report | YES | outputs/zhongcheng-wenshang-release-provenance-report.md |
+| Evidence intake checklist | YES | outputs/zhongcheng-wenshang-evidence-intake-checklist.md |
+| Evidence intake status report | YES | outputs/zhongcheng-wenshang-evidence-intake-status-report.md |
+| Accepted evidence template pack | YES | outputs/zhongcheng-wenshang-accepted-evidence-template-pack.md |
+| Fake evidence sample pack | YES | outputs/zhongcheng-wenshang-fake-evidence-sample-pack.md |
+| Trial deployment handoff closure | YES | outputs/zhongcheng-wenshang-trial-deployment-handoff-closure.md |
+
+## Next Owner Actions
+
+| Owner | Next Action |
+|---|---|
+| Business | Confirm first city, AppID ownership, no-payment decision, organizer boundary, and success criteria. |
+| Business Gate | Fill and approve the business decision evidence file, then rerun the business decision gate. |
+| Technical | Provide HTTPS API, PostgreSQL deployment, WeChat credentials, JWT, production miniapp config, and gate reports. |
+| Technical Gate | Fill and approve the technical deployment evidence file, then rerun the technical deployment evidence gate. |
+| Source Control | Provide a clean git commit and shareable remote repository for technical handoff provenance. |
+| Handoff Control | Regenerate the artifact manifest after final changes and verify checksums before handoff. |
+| Go-Live Control | Use the technical go-live handoff pack as the command order and rollback standard. |
+| Operations | Provide first event plan, redacted seed owner summary, invitation script, check-in SOP, and follow-up SOP. |
+| Operations Gate | Fill and approve the first-event evidence file, then rerun the operations first-event gate. |
+| Legal | Provide privacy policy, user agreement, data scope, organizer/member wording, points wording, and PII access sign-off. |
+| Legal Gate | Fill and approve the legal/privacy sign-off file, then rerun the legal/privacy gate. |
+
+## Next Control Move
+
+- Collect the missing evidence from the owner with the most blockers first, then rerun the mapped gates.
+- After any evidence is submitted, rerun `node .\scripts\evidence-intake-status.mjs` and `node .\scripts\trial-readiness-audit.mjs`.
+
+## Non-Negotiable Boundary
+
+Do not relabel this project as pilot-ready, production-ready, or real-user ready until `outputs/zhongcheng-wenshang-trial-readiness-gate.md` says `READY_FOR_CONTROLLED_WECHAT_TRIAL`.
+
