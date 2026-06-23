@@ -1,6 +1,6 @@
 # Zhongcheng Wenshang Unified Trial Gate Report
 
-Generated at: 2026-06-23T22:49:57.413Z
+Generated at: 2026-06-23T22:53:12.499Z
 
 Conclusion: NOT_READY_FOR_REAL_PILOT
 
@@ -16,6 +16,7 @@ This report runs the current API, miniapp, evidence, dashboard, and readiness ga
 | Remote API smoke gate | 0 | `npm.cmd run verify:trial-smoke` |
 | Miniapp scaffold verification | 0 | `C:\Program Files\nodejs\node.exe scripts/verify-miniapp.mjs` |
 | Operations rehearsal gate | 0 | `C:\Program Files\nodejs\node.exe scripts/verify-operations-rehearsal.mjs` |
+| Compliance copy guard | 0 | `C:\Program Files\nodejs\node.exe scripts/verify-compliance-copy-guard.mjs` |
 | Trial config template gate | 0 | `C:\Program Files\nodejs\node.exe scripts/verify-trial-config-template.mjs` |
 | Miniapp trial environment gate | 0 | `C:\Program Files\nodejs\node.exe scripts/verify-trial-environment.mjs` |
 | WeChat evidence gate | 0 | `C:\Program Files\nodejs\node.exe scripts/verify-wechat-evidence.mjs` |
@@ -42,6 +43,7 @@ This report runs the current API, miniapp, evidence, dashboard, and readiness ga
 | API backend environment | TRIAL_BACKEND_NOT_READY | outputs/zhongcheng-wenshang-trial-backend-gate.md |
 | Remote API smoke | TRIAL_API_SMOKE_NOT_READY | outputs/zhongcheng-wenshang-trial-api-smoke-gate.md |
 | Operations rehearsal | OPERATIONS_REHEARSAL_READY | outputs/zhongcheng-wenshang-operations-rehearsal-gate.md |
+| Compliance copy guard | COMPLIANCE_COPY_GUARD_READY | outputs/zhongcheng-wenshang-compliance-copy-gate.md |
 | Trial config template | TRIAL_CONFIG_TEMPLATE_READY | outputs/zhongcheng-wenshang-trial-config-template-gate.md |
 | Miniapp trial environment | TRIAL_ENVIRONMENT_NOT_READY | outputs/zhongcheng-wenshang-trial-environment-gate.md |
 | WeChat evidence | WECHAT_EVIDENCE_NOT_READY | outputs/zhongcheng-wenshang-wechat-evidence-gate.md |
@@ -161,6 +163,17 @@ Exit code: 0
 ```text
 Operations rehearsal status: OPERATIONS_REHEARSAL_READY
 Report: C:\Users\86136\Documents\Codex\2026-06-23\ai-ai\outputs\zhongcheng-wenshang-operations-rehearsal-gate.md
+
+
+```
+
+### Compliance copy guard
+
+Exit code: 0
+
+```text
+Compliance copy guard status: COMPLIANCE_COPY_GUARD_READY
+Report: C:\Users\86136\Documents\Codex\2026-06-23\ai-ai\outputs\zhongcheng-wenshang-compliance-copy-gate.md
 
 
 ```

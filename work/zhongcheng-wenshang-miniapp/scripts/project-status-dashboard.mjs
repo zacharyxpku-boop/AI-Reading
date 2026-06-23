@@ -36,6 +36,7 @@ const databaseHandoffGate = readOutput("zhongcheng-wenshang-database-handoff-gat
 const backendGate = readOutput("zhongcheng-wenshang-trial-backend-gate.md");
 const smokeGate = readOutput("zhongcheng-wenshang-trial-api-smoke-gate.md");
 const operationsRehearsalGate = readOutput("zhongcheng-wenshang-operations-rehearsal-gate.md");
+const complianceCopyGate = readOutput("zhongcheng-wenshang-compliance-copy-gate.md");
 const configTemplateGate = readOutput("zhongcheng-wenshang-trial-config-template-gate.md");
 const wechatEvidenceGate = readOutput("zhongcheng-wenshang-wechat-evidence-gate.md");
 const wechatPlatformEvidenceGate = readOutput("zhongcheng-wenshang-wechat-platform-evidence-gate.md");
@@ -87,6 +88,11 @@ const gates = [
     name: "Operations rehearsal",
     status: gateStatus(operationsRehearsalGate),
     evidence: "outputs/zhongcheng-wenshang-operations-rehearsal-gate.md",
+  },
+  {
+    name: "Compliance copy guard",
+    status: gateStatus(complianceCopyGate),
+    evidence: "outputs/zhongcheng-wenshang-compliance-copy-gate.md",
   },
   {
     name: "Trial config template",
@@ -189,6 +195,7 @@ const supportFiles = [
   ["Legal/privacy sign-off template", "zhongcheng-wenshang-legal-privacy-signoff-template.md"],
   ["Operations first event gate", "zhongcheng-wenshang-operations-first-event-gate.md"],
   ["Operations rehearsal gate", "zhongcheng-wenshang-operations-rehearsal-gate.md"],
+  ["Compliance copy guard", "zhongcheng-wenshang-compliance-copy-gate.md"],
   ["Operations first event template", "zhongcheng-wenshang-operations-first-event-evidence-template.md"],
   ["Handoff artifact manifest gate", "zhongcheng-wenshang-handoff-artifact-manifest-gate.md"],
   ["Handoff artifact manifest JSON", "zhongcheng-wenshang-handoff-artifact-manifest.json"],

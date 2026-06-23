@@ -124,6 +124,7 @@ const wechatPlatformEvidenceStatus = outputConclusion("zhongcheng-wenshang-wecha
 const dataProtectionEvidenceStatus = outputConclusion("zhongcheng-wenshang-data-protection-evidence-gate.md");
 const operationsFirstEventStatus = outputConclusion("zhongcheng-wenshang-operations-first-event-gate.md");
 const operationsRehearsalStatus = outputConclusion("zhongcheng-wenshang-operations-rehearsal-gate.md");
+const complianceCopyStatus = outputConclusion("zhongcheng-wenshang-compliance-copy-gate.md");
 const legalPrivacyStatus = outputConclusion("zhongcheng-wenshang-legal-privacy-signoff-gate.md");
 const releaseProvenanceReportExists = outputExists("zhongcheng-wenshang-release-provenance-report.md");
 const sourceControlReadinessReportExists = outputExists("zhongcheng-wenshang-source-control-readiness-gate.md");
@@ -438,6 +439,13 @@ const checks = [
     "Local operations rehearsal gate",
     operationsRehearsalStatus === "OPERATIONS_REHEARSAL_READY" ? "PASS" : "FAIL",
     `outputs/zhongcheng-wenshang-operations-rehearsal-gate.md says ${operationsRehearsalStatus}.`,
+    false,
+  ),
+  check(
+    "compliance-copy-guard",
+    "Miniapp compliance copy guard",
+    complianceCopyStatus === "COMPLIANCE_COPY_GUARD_READY" ? "PASS" : "FAIL",
+    `outputs/zhongcheng-wenshang-compliance-copy-gate.md says ${complianceCopyStatus}.`,
     false,
   ),
   check(

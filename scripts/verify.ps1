@@ -47,6 +47,10 @@ Invoke-Step "Operations rehearsal gate" $miniappRoot {
   node .\scripts\verify-operations-rehearsal.mjs
 }
 
+Invoke-Step "Compliance copy guard" $miniappRoot {
+  node .\scripts\verify-compliance-copy-guard.mjs
+}
+
 Invoke-Step "Source control readiness gate" $miniappRoot {
   node .\scripts\verify-source-control-readiness.mjs
 }
