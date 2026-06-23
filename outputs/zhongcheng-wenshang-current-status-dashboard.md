@@ -1,6 +1,6 @@
 # Zhongcheng Wenshang Current Status Dashboard
 
-Generated at: 2026-06-23T21:57:50.704Z
+Generated at: 2026-06-23T22:00:15.606Z
 
 Current label: NOT_READY_FOR_REAL_PILOT
 
@@ -32,7 +32,7 @@ This dashboard is generated from existing gate reports and evidence-intake files
 | Source control readiness | SOURCE_CONTROL_NOT_READY | outputs/zhongcheng-wenshang-source-control-readiness-gate.md |
 | Handoff artifact manifest | HANDOFF_MANIFEST_READY | outputs/zhongcheng-wenshang-handoff-artifact-manifest-gate.md |
 | Technical go-live handoff | GO_LIVE_HANDOFF_PACK_READY | outputs/zhongcheng-wenshang-technical-go-live-handoff-gate.md |
-| Release provenance | RELEASE_PROVENANCE_INCOMPLETE | outputs/zhongcheng-wenshang-release-provenance-report.md |
+| Release provenance | RELEASE_PROVENANCE_RECORDED | outputs/zhongcheng-wenshang-release-provenance-report.md |
 
 ## Intake Status
 

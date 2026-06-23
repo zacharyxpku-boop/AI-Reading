@@ -32,6 +32,15 @@ function hasText(value) {
   return Boolean(value && value.trim());
 }
 
+function dirtyPath(line) {
+  const match = line.match(/^[ MADRCU?!]{1,2}\s+(.+)$/);
+  return (match?.[1] ?? line.slice(3)).trim().replaceAll("\\", "/");
+}
+
+function isGeneratedOutputPath(filePath) {
+  return filePath.startsWith("outputs/");
+}
+
 const gitRoot = runGit(["rev-parse", "--show-toplevel"]);
 const head = runGit(["rev-parse", "HEAD"]);
 const branch = runGit(["rev-parse", "--abbrev-ref", "HEAD"]);
@@ -43,7 +52,10 @@ const trackedApi = runGit(["ls-files", "--error-unmatch", "work/zhongcheng-wensh
 const hasGitRoot = gitRoot.status === 0 && hasText(gitRoot.stdout);
 const hasCommit = head.status === 0 && /^[0-9a-f]{7,40}$/i.test(head.stdout);
 const hasBranch = branch.status === 0 && hasText(branch.stdout) && branch.stdout !== "HEAD";
-const cleanTree = status.status === 0 && status.stdout === "";
+const dirtyPaths = status.status === 0 && status.stdout ? status.stdout.split(/\r?\n/).filter(Boolean).map(dirtyPath) : [];
+const sourceDirtyPaths = dirtyPaths.filter((filePath) => !isGeneratedOutputPath(filePath));
+const generatedOutputDirtyPaths = dirtyPaths.filter(isGeneratedOutputPath);
+const cleanHandoffSourceTree = status.status === 0 && sourceDirtyPaths.length === 0;
 const hasOrigin = remote.status === 0 && hasText(remote.stdout);
 const originLooksRemote = /^https?:\/\//.test(remote.stdout) || /^git@/.test(remote.stdout) || /^ssh:\/\//.test(remote.stdout);
 const miniappTracked = trackedMiniapp.status === 0;
@@ -55,9 +67,11 @@ const checks = [
   check("branch", "Named branch exists", hasBranch, hasBranch ? `Branch: ${branch.stdout}` : "No named branch can be resolved, or repository is detached."),
   check(
     "clean-working-tree",
-    "Working tree is clean",
-    cleanTree,
-    cleanTree ? "No uncommitted changes reported by git status --short." : `Uncommitted or untracked changes exist, or git status failed: ${status.stdout || status.stderr || status.error}`,
+    "Handoff source tree is clean except regenerated gate outputs",
+    cleanHandoffSourceTree,
+    cleanHandoffSourceTree
+      ? `No uncommitted source changes outside outputs/. Regenerated output reports: ${generatedOutputDirtyPaths.length}.`
+      : `Uncommitted or untracked non-output changes exist, or git status failed: ${sourceDirtyPaths.join(", ") || status.stderr || status.error}`,
   ),
   check("origin-remote", "Origin remote exists", hasOrigin, hasOrigin ? `origin: ${remote.stdout}` : "No remote origin URL is configured."),
   check(
@@ -94,7 +108,8 @@ const lines = [
   "- Create or use the real project repository approved by the business owner.",
   "- Commit the API scaffold, miniapp scaffold, scripts, docs, and gate outputs that are intended for handoff.",
   "- Configure a shareable remote origin that the technical team can access.",
-  "- Keep the working tree clean at the handoff commit.",
+  "- Keep source files clean at the handoff commit; regenerated gate outputs may be refreshed during audit runs and should be committed before final handoff.",
+  "- This gate uses `git status --short` and treats non-output source changes as handoff blockers.",
   "- Rerun `node .\\scripts\\verify-source-control-readiness.mjs --enforce` and `node .\\scripts\\release-provenance-report.mjs`.",
   "",
   "## Boundary",

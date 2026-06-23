@@ -1,6 +1,6 @@
 # Zhongcheng Wenshang Source Control Readiness Gate
 
-Generated at: 2026-06-23T21:57:42.080Z
+Generated at: 2026-06-23T22:01:11.887Z
 
 Conclusion: SOURCE_CONTROL_NOT_READY
 
@@ -10,21 +10,22 @@ This gate protects technical handoff provenance. A local generated folder is not
 
 | ID | Check | Status | Evidence |
 |---|---|---|---|
-| git-root | Git repository root exists | FAIL | Workspace is not inside a git repository. |
-| commit | Release commit exists | FAIL | No git commit can be resolved from this workspace. |
-| branch | Named branch exists | FAIL | No named branch can be resolved, or repository is detached. |
-| clean-working-tree | Working tree is clean | FAIL | Uncommitted or untracked changes exist, or git status failed: fatal: not a git repository (or any of the parent directories): .git |
+| git-root | Git repository root exists | PASS | Git root: C:/Users/86136/Documents/Codex/2026-06-23/ai-ai |
+| commit | Release commit exists | PASS | HEAD: 7ce5d784c71ccada7350dc3a4bf4f875a003369b |
+| branch | Named branch exists | PASS | Branch: main |
+| clean-working-tree | Handoff source tree is clean except regenerated gate outputs | FAIL | Uncommitted or untracked non-output changes exist, or git status failed: utputs/zhongcheng-wenshang-api-container-handoff-gate.md, work/zhongcheng-wenshang-miniapp/scripts/verify-source-control-readiness.mjs |
 | origin-remote | Origin remote exists | FAIL | No remote origin URL is configured. |
 | origin-remote-url | Origin remote is a shareable URL | FAIL | origin remote is missing or does not look like a shareable remote URL. |
-| miniapp-tracked | Miniapp handoff files are tracked | FAIL | Miniapp app.json is not tracked by git. |
-| api-tracked | API handoff files are tracked | FAIL | API package.json is not tracked by git. |
+| miniapp-tracked | Miniapp handoff files are tracked | PASS | Miniapp app.json is tracked by git. |
+| api-tracked | API handoff files are tracked | PASS | API package.json is tracked by git. |
 
 ## Required Before Technical Team Handoff
 
 - Create or use the real project repository approved by the business owner.
 - Commit the API scaffold, miniapp scaffold, scripts, docs, and gate outputs that are intended for handoff.
 - Configure a shareable remote origin that the technical team can access.
-- Keep the working tree clean at the handoff commit.
+- Keep source files clean at the handoff commit; regenerated gate outputs may be refreshed during audit runs and should be committed before final handoff.
+- This gate uses `git status --short` and treats non-output source changes as handoff blockers.
 - Rerun `node .\scripts\verify-source-control-readiness.mjs --enforce` and `node .\scripts\release-provenance-report.mjs`.
 
 ## Boundary

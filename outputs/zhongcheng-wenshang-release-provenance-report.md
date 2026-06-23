@@ -1,17 +1,17 @@
 # Zhongcheng Wenshang Release Provenance Report
 
-Generated at: 2026-06-23T21:57:42.348Z
+Generated at: 2026-06-23T22:01:11.770Z
 
-Conclusion: RELEASE_PROVENANCE_INCOMPLETE
+Conclusion: RELEASE_PROVENANCE_RECORDED
 
 This report records which local source and handoff artifacts were present when the readiness reports were generated. It does not prove deployment, WeChat approval, real backend availability, database state, or legal sign-off.
 
 ## Git Provenance
 
-- Git root: (missing - current workspace is not a git repository)
-- Branch: (missing)
-- Commit: (missing)
-- Dirty status: (unknown)
+- Git root: C:/Users/86136/Documents/Codex/2026-06-23/ai-ai
+- Branch: main
+- Commit: 7ce5d784c71ccada7350dc3a4bf4f875a003369b
+- Dirty status: DIRTY
 
 ## Gate Snapshot
 
