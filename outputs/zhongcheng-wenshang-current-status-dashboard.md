@@ -1,6 +1,6 @@
 # Zhongcheng Wenshang Current Status Dashboard
 
-Generated at: 2026-06-23T22:05:25.417Z
+Generated at: 2026-06-23T22:08:09.706Z
 
 Current label: NOT_READY_FOR_REAL_PILOT
 
@@ -30,6 +30,7 @@ This dashboard is generated from existing gate reports and evidence-intake files
 | Operations first event | OPERATIONS_FIRST_EVENT_NOT_READY | outputs/zhongcheng-wenshang-operations-first-event-gate.md |
 | Legal/privacy sign-off | LEGAL_PRIVACY_SIGNOFF_NOT_READY | outputs/zhongcheng-wenshang-legal-privacy-signoff-gate.md |
 | Source control readiness | SOURCE_CONTROL_NOT_READY | outputs/zhongcheng-wenshang-source-control-readiness-gate.md |
+| CI workflow readiness | CI_WORKFLOW_READY | outputs/zhongcheng-wenshang-ci-readiness-gate.md |
 | Handoff artifact manifest | HANDOFF_MANIFEST_READY | outputs/zhongcheng-wenshang-handoff-artifact-manifest-gate.md |
 | Technical go-live handoff | GO_LIVE_HANDOFF_PACK_READY | outputs/zhongcheng-wenshang-technical-go-live-handoff-gate.md |
 | Release provenance | RELEASE_PROVENANCE_RECORDED | outputs/zhongcheng-wenshang-release-provenance-report.md |
@@ -49,6 +50,7 @@ This dashboard is generated from existing gate reports and evidence-intake files
 | Release review packet | YES | outputs/zhongcheng-wenshang-release-review-packet-index.md |
 | Unified trial gate report | YES | outputs/zhongcheng-wenshang-unified-trial-gate-report.md |
 | Source control readiness gate | YES | outputs/zhongcheng-wenshang-source-control-readiness-gate.md |
+| CI workflow readiness gate | YES | outputs/zhongcheng-wenshang-ci-readiness-gate.md |
 | Business decision gate | YES | outputs/zhongcheng-wenshang-business-decision-gate.md |
 | Business decision evidence template | YES | outputs/zhongcheng-wenshang-business-decision-evidence-template.md |
 | Technical deployment evidence gate | YES | outputs/zhongcheng-wenshang-technical-deployment-evidence-gate.md |
@@ -79,6 +81,7 @@ This dashboard is generated from existing gate reports and evidence-intake files
 | Technical | Provide HTTPS API, PostgreSQL deployment, WeChat credentials, JWT, production miniapp config, and gate reports. |
 | Technical Gate | Fill and approve the technical deployment evidence file, then rerun the technical deployment evidence gate. |
 | Source Control | Provide a clean git commit and shareable remote repository for technical handoff provenance. |
+| CI | Push to the approved remote repository and attach a successful CI run URL to technical evidence. |
 | Handoff Control | Regenerate the artifact manifest after final changes and verify checksums before handoff. |
 | Go-Live Control | Use the technical go-live handoff pack as the command order and rollback standard. |
 | Operations | Provide first event plan, redacted seed owner summary, invitation script, check-in SOP, and follow-up SOP. |

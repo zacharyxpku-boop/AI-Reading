@@ -13,6 +13,7 @@ const enforce = process.argv.includes("--enforce");
 const requiredArtifacts = [
   ["root", "AGENTS.md"],
   ["root", "scripts/verify.ps1"],
+  ["root", ".github/workflows/trial-readiness.yml"],
   ["api", "work/zhongcheng-wenshang-api/package.json"],
   ["api", "work/zhongcheng-wenshang-api/src/server.mjs"],
   ["api", "work/zhongcheng-wenshang-api/src/services/mvpService.mjs"],
@@ -32,6 +33,7 @@ const requiredArtifacts = [
   ["miniapp", "work/zhongcheng-wenshang-miniapp/scripts/trial-readiness-audit.mjs"],
   ["miniapp", "work/zhongcheng-wenshang-miniapp/scripts/verify-business-decision-evidence.mjs"],
   ["miniapp", "work/zhongcheng-wenshang-miniapp/scripts/verify-technical-deployment-evidence.mjs"],
+  ["miniapp", "work/zhongcheng-wenshang-miniapp/scripts/verify-ci-readiness.mjs"],
   ["miniapp", "work/zhongcheng-wenshang-miniapp/scripts/verify-source-control-readiness.mjs"],
   ["miniapp", "work/zhongcheng-wenshang-miniapp/scripts/verify-legal-privacy-signoff.mjs"],
   ["miniapp", "work/zhongcheng-wenshang-miniapp/scripts/verify-operations-first-event.mjs"],
@@ -62,6 +64,7 @@ const requiredArtifacts = [
   ["outputs", "outputs/zhongcheng-wenshang-operations-first-event-gate.md"],
   ["outputs", "outputs/zhongcheng-wenshang-release-review-packet-index.md"],
   ["outputs", "outputs/zhongcheng-wenshang-source-control-readiness-gate.md"],
+  ["outputs", "outputs/zhongcheng-wenshang-ci-readiness-gate.md"],
   ["outputs", "outputs/zhongcheng-wenshang-release-provenance-report.md"],
   ["outputs", "outputs/zhongcheng-wenshang-evidence-intake-checklist.md"],
   ["outputs", "outputs/zhongcheng-wenshang-evidence-intake-status-report.md"],

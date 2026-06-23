@@ -1,0 +1,54 @@
+name: Zhongcheng Wenshang Trial Readiness
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Verify handoff and readiness gates
+    runs-on: windows-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: |
+            work/zhongcheng-wenshang-api/package-lock.json
+            work/zhongcheng-wenshang-demo/package-lock.json
+
+      - name: Install API dependencies
+        working-directory: work/zhongcheng-wenshang-api
+        run: npm ci
+
+      - name: Install H5 reference dependencies
+        working-directory: work/zhongcheng-wenshang-demo
+        run: npm ci
+
+      - name: Run root verification entrypoint
+        shell: powershell
+        run: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe -ExecutionPolicy Bypass -File scripts\verify.ps1
+
+      - name: Upload readiness reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: zhongcheng-wenshang-readiness-reports
+          path: |
+            outputs/zhongcheng-wenshang-current-status-dashboard.md
+            outputs/zhongcheng-wenshang-unified-trial-gate-report.md
+            outputs/zhongcheng-wenshang-trial-readiness-gate.md
+            outputs/zhongcheng-wenshang-source-control-readiness-gate.md
+            outputs/zhongcheng-wenshang-release-provenance-report.md
+          if-no-files-found: error
