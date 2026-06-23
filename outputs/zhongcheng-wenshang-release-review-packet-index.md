@@ -181,6 +181,8 @@ Sign-off needed:
 
 Read these first:
 
+- `AGENTS.md`
+- `scripts/verify.ps1`
 - `outputs/zhongcheng-wenshang-current-status-dashboard.md`
 - `outputs/zhongcheng-wenshang-unified-trial-gate-report.md`
 - `outputs/zhongcheng-wenshang-source-control-readiness-gate.md`
@@ -216,6 +218,7 @@ Read these first:
 
 Must run before any owner-facing pilot:
 
+- Root: `C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe -ExecutionPolicy Bypass -File scripts\verify.ps1`
 - Miniapp unified: `node .\scripts\run-trial-gates.mjs --enforce`
 - Miniapp: `node .\scripts\verify-go-live-handoff-pack.mjs`
 - Miniapp: `node .\scripts\verify-technical-deployment-evidence.mjs`

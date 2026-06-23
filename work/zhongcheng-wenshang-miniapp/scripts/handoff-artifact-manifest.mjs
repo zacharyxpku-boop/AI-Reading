@@ -11,6 +11,8 @@ const reportPath = path.join(outputsDir, "zhongcheng-wenshang-handoff-artifact-m
 const enforce = process.argv.includes("--enforce");
 
 const requiredArtifacts = [
+  ["root", "AGENTS.md"],
+  ["root", "scripts/verify.ps1"],
   ["api", "work/zhongcheng-wenshang-api/package.json"],
   ["api", "work/zhongcheng-wenshang-api/src/server.mjs"],
   ["api", "work/zhongcheng-wenshang-api/src/services/mvpService.mjs"],

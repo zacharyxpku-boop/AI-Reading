@@ -1,0 +1,70 @@
+param(
+  [switch]$Enforce,
+  [switch]$IncludeH5
+)
+
+$ErrorActionPreference = "Stop"
+
+$root = Split-Path -Parent $PSScriptRoot
+$apiRoot = Join-Path $root "work\zhongcheng-wenshang-api"
+$miniappRoot = Join-Path $root "work\zhongcheng-wenshang-miniapp"
+$demoRoot = Join-Path $root "work\zhongcheng-wenshang-demo"
+
+function Invoke-Step {
+  param(
+    [string]$Name,
+    [string]$WorkingDirectory,
+    [scriptblock]$Command
+  )
+
+  Write-Host ""
+  Write-Host "==> $Name"
+  Push-Location $WorkingDirectory
+  try {
+    & $Command
+  } finally {
+    Pop-Location
+  }
+}
+
+Invoke-Step "API tests and static verification" $apiRoot {
+  npm.cmd run verify
+}
+
+Invoke-Step "API container handoff gate" $apiRoot {
+  npm.cmd run verify:container-handoff
+}
+
+Invoke-Step "Miniapp scaffold verification" $miniappRoot {
+  node .\scripts\verify-miniapp.mjs
+}
+
+Invoke-Step "Source control readiness gate" $miniappRoot {
+  node .\scripts\verify-source-control-readiness.mjs
+}
+
+Invoke-Step "Release provenance report" $miniappRoot {
+  node .\scripts\release-provenance-report.mjs
+}
+
+Invoke-Step "Unified trial gate" $miniappRoot {
+  if ($Enforce) {
+    node .\scripts\run-trial-gates.mjs --enforce
+  } else {
+    node .\scripts\run-trial-gates.mjs
+  }
+}
+
+Invoke-Step "Project status dashboard" $miniappRoot {
+  node .\scripts\project-status-dashboard.mjs
+}
+
+if ($IncludeH5) {
+  Invoke-Step "H5 prototype verification" $demoRoot {
+    npm.cmd run verify
+  }
+}
+
+Write-Host ""
+Write-Host "Verification entrypoint finished."
+Write-Host "Expected current product label remains NOT_READY_FOR_REAL_PILOT until real external evidence exists."
