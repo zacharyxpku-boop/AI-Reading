@@ -126,6 +126,7 @@ const operationsFirstEventStatus = outputConclusion("zhongcheng-wenshang-operati
 const operationsRehearsalStatus = outputConclusion("zhongcheng-wenshang-operations-rehearsal-gate.md");
 const complianceCopyStatus = outputConclusion("zhongcheng-wenshang-compliance-copy-gate.md");
 const externalBlockerDependencyMapStatus = outputConclusion("zhongcheng-wenshang-external-blocker-dependency-map-gate.md");
+const firstEventSopPackStatus = outputConclusion("zhongcheng-wenshang-first-event-sop-pack-gate.md");
 const legalPrivacyStatus = outputConclusion("zhongcheng-wenshang-legal-privacy-signoff-gate.md");
 const releaseProvenanceReportExists = outputExists("zhongcheng-wenshang-release-provenance-report.md");
 const sourceControlReadinessReportExists = outputExists("zhongcheng-wenshang-source-control-readiness-gate.md");
@@ -454,6 +455,13 @@ const checks = [
     "External blocker dependency map",
     externalBlockerDependencyMapStatus === "BLOCKER_DEPENDENCY_MAP_READY" ? "PASS" : "FAIL",
     `outputs/zhongcheng-wenshang-external-blocker-dependency-map-gate.md says ${externalBlockerDependencyMapStatus}.`,
+    false,
+  ),
+  check(
+    "first-event-sop-pack",
+    "First event SOP pack",
+    firstEventSopPackStatus === "FIRST_EVENT_SOP_PACK_READY" ? "PASS" : "FAIL",
+    `outputs/zhongcheng-wenshang-first-event-sop-pack-gate.md says ${firstEventSopPackStatus}.`,
     false,
   ),
   check(

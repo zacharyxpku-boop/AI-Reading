@@ -55,6 +55,10 @@ Invoke-Step "External blocker dependency map" $miniappRoot {
   node .\scripts\verify-external-blocker-dependency-map.mjs
 }
 
+Invoke-Step "First event SOP pack gate" $miniappRoot {
+  node .\scripts\verify-first-event-sop-pack.mjs
+}
+
 Invoke-Step "Source control readiness gate" $miniappRoot {
   node .\scripts\verify-source-control-readiness.mjs
 }

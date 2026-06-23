@@ -1,6 +1,6 @@
 # Zhongcheng Wenshang Current Status Dashboard
 
-Generated at: 2026-06-23T22:58:28.044Z
+Generated at: 2026-06-23T23:01:15.665Z
 
 Current label: NOT_READY_FOR_REAL_PILOT
 
@@ -27,6 +27,7 @@ This dashboard is generated from existing gate reports and evidence-intake files
 | Operations rehearsal | OPERATIONS_REHEARSAL_READY | outputs/zhongcheng-wenshang-operations-rehearsal-gate.md |
 | Compliance copy guard | COMPLIANCE_COPY_GUARD_READY | outputs/zhongcheng-wenshang-compliance-copy-gate.md |
 | External blocker dependency map | BLOCKER_DEPENDENCY_MAP_READY | outputs/zhongcheng-wenshang-external-blocker-dependency-map-gate.md |
+| First event SOP pack | FIRST_EVENT_SOP_PACK_READY | outputs/zhongcheng-wenshang-first-event-sop-pack-gate.md |
 | Trial config template | TRIAL_CONFIG_TEMPLATE_READY | outputs/zhongcheng-wenshang-trial-config-template-gate.md |
 | WeChat evidence | WECHAT_EVIDENCE_NOT_READY | outputs/zhongcheng-wenshang-wechat-evidence-gate.md |
 | WeChat platform evidence | WECHAT_PLATFORM_EVIDENCE_NOT_READY | outputs/zhongcheng-wenshang-wechat-platform-evidence-gate.md |
@@ -74,6 +75,8 @@ This dashboard is generated from existing gate reports and evidence-intake files
 | Operations rehearsal gate | YES | outputs/zhongcheng-wenshang-operations-rehearsal-gate.md |
 | Compliance copy guard | YES | outputs/zhongcheng-wenshang-compliance-copy-gate.md |
 | External blocker dependency map | YES | outputs/zhongcheng-wenshang-external-blocker-dependency-map-gate.md |
+| First event SOP pack | YES | outputs/zhongcheng-wenshang-first-event-sop-pack.md |
+| First event SOP pack gate | YES | outputs/zhongcheng-wenshang-first-event-sop-pack-gate.md |
 | Operations first event template | YES | outputs/zhongcheng-wenshang-operations-first-event-evidence-template.md |
 | Handoff artifact manifest gate | YES | outputs/zhongcheng-wenshang-handoff-artifact-manifest-gate.md |
 | Handoff artifact manifest JSON | YES | outputs/zhongcheng-wenshang-handoff-artifact-manifest.json |
@@ -107,6 +110,7 @@ This dashboard is generated from existing gate reports and evidence-intake files
 | Handoff Control | Regenerate the artifact manifest after final changes and verify checksums before handoff. |
 | Go-Live Control | Use the technical go-live handoff pack as the command order and rollback standard. |
 | Operations | Provide first event plan, redacted seed owner summary, invitation script, check-in SOP, and follow-up SOP. |
+| Operations SOP | Use the first-event SOP pack for internal rehearsal, then submit filled first-event evidence only after hard gates pass. |
 | Operations Gate | Fill and approve the first-event evidence file, then rerun the operations first-event gate. |
 | Legal | Provide privacy policy, user agreement, data scope, organizer/member wording, points wording, and PII access sign-off. |
 | Legal Gate | Fill and approve the legal/privacy sign-off file, then rerun the legal/privacy gate. |

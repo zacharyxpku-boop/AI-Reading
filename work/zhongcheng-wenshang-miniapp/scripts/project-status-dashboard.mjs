@@ -38,6 +38,7 @@ const smokeGate = readOutput("zhongcheng-wenshang-trial-api-smoke-gate.md");
 const operationsRehearsalGate = readOutput("zhongcheng-wenshang-operations-rehearsal-gate.md");
 const complianceCopyGate = readOutput("zhongcheng-wenshang-compliance-copy-gate.md");
 const externalBlockerDependencyMapGate = readOutput("zhongcheng-wenshang-external-blocker-dependency-map-gate.md");
+const firstEventSopPackGate = readOutput("zhongcheng-wenshang-first-event-sop-pack-gate.md");
 const configTemplateGate = readOutput("zhongcheng-wenshang-trial-config-template-gate.md");
 const wechatEvidenceGate = readOutput("zhongcheng-wenshang-wechat-evidence-gate.md");
 const wechatPlatformEvidenceGate = readOutput("zhongcheng-wenshang-wechat-platform-evidence-gate.md");
@@ -99,6 +100,11 @@ const gates = [
     name: "External blocker dependency map",
     status: gateStatus(externalBlockerDependencyMapGate),
     evidence: "outputs/zhongcheng-wenshang-external-blocker-dependency-map-gate.md",
+  },
+  {
+    name: "First event SOP pack",
+    status: gateStatus(firstEventSopPackGate),
+    evidence: "outputs/zhongcheng-wenshang-first-event-sop-pack-gate.md",
   },
   {
     name: "Trial config template",
@@ -203,6 +209,8 @@ const supportFiles = [
   ["Operations rehearsal gate", "zhongcheng-wenshang-operations-rehearsal-gate.md"],
   ["Compliance copy guard", "zhongcheng-wenshang-compliance-copy-gate.md"],
   ["External blocker dependency map", "zhongcheng-wenshang-external-blocker-dependency-map-gate.md"],
+  ["First event SOP pack", "zhongcheng-wenshang-first-event-sop-pack.md"],
+  ["First event SOP pack gate", "zhongcheng-wenshang-first-event-sop-pack-gate.md"],
   ["Operations first event template", "zhongcheng-wenshang-operations-first-event-evidence-template.md"],
   ["Handoff artifact manifest gate", "zhongcheng-wenshang-handoff-artifact-manifest-gate.md"],
   ["Handoff artifact manifest JSON", "zhongcheng-wenshang-handoff-artifact-manifest.json"],
@@ -234,6 +242,7 @@ const hardBlockers = [
   ["Handoff Control", "Regenerate the artifact manifest after final changes and verify checksums before handoff."],
   ["Go-Live Control", "Use the technical go-live handoff pack as the command order and rollback standard."],
   ["Operations", "Provide first event plan, redacted seed owner summary, invitation script, check-in SOP, and follow-up SOP."],
+  ["Operations SOP", "Use the first-event SOP pack for internal rehearsal, then submit filled first-event evidence only after hard gates pass."],
   ["Operations Gate", "Fill and approve the first-event evidence file, then rerun the operations first-event gate."],
   ["Legal", "Provide privacy policy, user agreement, data scope, organizer/member wording, points wording, and PII access sign-off."],
   ["Legal Gate", "Fill and approve the legal/privacy sign-off file, then rerun the legal/privacy gate."],
