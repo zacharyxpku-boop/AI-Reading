@@ -511,22 +511,95 @@ export function createPostgresRepositories(pool) {
       },
 
       async review(user, requestId, payload) {
-        const result = await pool.query(
-          `UPDATE pii_access_requests
-           SET status = $1,
-               review_note = $2,
-               reviewed_by = $3,
-               reviewed_at = now(),
-               updated_at = now()
-           WHERE id = $4 AND requester_id <> $3
-           RETURNING id, requester_id AS "requesterId", dataset, fields,
-             date_range AS "dateRange", reason, status, review_note AS "reviewNote",
-             reviewed_by AS "reviewedBy", reviewed_at AS "reviewedAt", updated_at AS "updatedAt"`,
-          [payload.status, payload.reviewNote ?? "", user.id, requestId],
+        return withTransaction(pool, async (client) => {
+          const result = await client.query(
+            `UPDATE pii_access_requests
+             SET status = $1,
+                 review_note = $2,
+                 reviewed_by = $3,
+                 reviewed_at = now(),
+                 updated_at = now()
+             WHERE id = $4 AND requester_id <> $3
+             RETURNING id, requester_id AS "requesterId", dataset, fields,
+               date_range AS "dateRange", reason, status, review_note AS "reviewNote",
+               reviewed_by AS "reviewedBy", reviewed_at AS "reviewedAt", updated_at AS "updatedAt"`,
+            [payload.status, payload.reviewNote ?? "", user.id, requestId],
+          );
+          const request = row(result);
+          if (!request) return null;
+
+          let grant = null;
+          if (payload.status === "approved") {
+            grant = row(
+              await client.query(
+                `INSERT INTO pii_access_grants
+                   (request_id, grantee_id, granted_by, dataset, fields, date_range, reason, expires_at)
+                 VALUES ($1, $2, $3, $4, $5::text[], $6::jsonb, $7, $8)
+                 RETURNING id, request_id AS "requestId", grantee_id AS "granteeId",
+                   granted_by AS "grantedBy", dataset, fields, date_range AS "dateRange",
+                   reason, expires_at AS "expiresAt", revoked_at AS "revokedAt",
+                   revoked_by AS "revokedBy", revoke_reason AS "revokeReason", created_at AS "createdAt"`,
+                [
+                  request.id,
+                  request.requesterId,
+                  user.id,
+                  request.dataset,
+                  request.fields,
+                  JSON.stringify(request.dateRange ?? {}),
+                  request.reason,
+                  payload.expiresAt,
+                ],
+              ),
+            );
+          }
+
+          await appendAudit(client, user, "piiAccess.review", "piiAccessRequest", requestId, {
+            status: payload.status,
+            grantId: grant?.id ?? null,
+            expiresAt: grant?.expiresAt ?? null,
+          });
+          return grant ? { ...request, grant } : request;
+        });
+      },
+
+      async findActiveGrant(user, dataset, scope = {}) {
+        return row(
+          await pool.query(
+            `SELECT id, request_id AS "requestId", grantee_id AS "granteeId",
+                    granted_by AS "grantedBy", dataset, fields, date_range AS "dateRange",
+                    reason, expires_at AS "expiresAt", revoked_at AS "revokedAt",
+                    revoked_by AS "revokedBy", revoke_reason AS "revokeReason", created_at AS "createdAt"
+             FROM pii_access_grants
+             WHERE grantee_id = $1
+               AND dataset = $2
+               AND revoked_at IS NULL
+               AND expires_at > $3
+               AND fields @> $4::text[]
+               AND (($5::text IS NULL) OR (date_range->>'from' IS NULL) OR ($5::text >= date_range->>'from'))
+               AND (($6::text IS NULL) OR (date_range->>'to' IS NULL) OR ($6::text <= date_range->>'to'))
+             ORDER BY expires_at DESC
+             LIMIT 1`,
+            [user.id, dataset, scope.now ?? new Date().toISOString(), scope.fields ?? [], scope.from ?? null, scope.to ?? null],
+          ),
         );
-        const request = row(result);
-        if (request) await appendAudit(pool, user, "piiAccess.review", "piiAccessRequest", requestId, { status: payload.status });
-        return request;
+      },
+
+      async revokeGrant(user, grantId, payload = {}) {
+        const result = await pool.query(
+          `UPDATE pii_access_grants
+           SET revoked_at = now(),
+               revoked_by = $1,
+               revoke_reason = $2
+           WHERE id = $3 AND revoked_at IS NULL
+           RETURNING id, request_id AS "requestId", grantee_id AS "granteeId",
+             granted_by AS "grantedBy", dataset, fields, date_range AS "dateRange",
+             reason, expires_at AS "expiresAt", revoked_at AS "revokedAt",
+             revoked_by AS "revokedBy", revoke_reason AS "revokeReason", created_at AS "createdAt"`,
+          [user.id, payload.reason ?? "", grantId],
+        );
+        const grant = row(result);
+        if (grant) await appendAudit(pool, user, "piiAccess.revoke", "piiAccessGrant", grantId, { reason: grant.revokeReason });
+        return grant;
       },
     },
 

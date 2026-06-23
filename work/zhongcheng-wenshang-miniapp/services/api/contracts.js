@@ -120,6 +120,10 @@ const api = {
   reviewPiiAccessRequest(requestId, payload) {
     return request({ url: `/pii-access-requests/${requestId}/review`, method: "POST", data: payload });
   },
+
+  revokePiiAccessGrant(grantId, payload) {
+    return request({ url: `/pii-access-grants/${grantId}/revoke`, method: "POST", data: payload });
+  },
 };
 
 module.exports = { api };

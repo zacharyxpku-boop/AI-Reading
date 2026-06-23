@@ -263,6 +263,19 @@ const dataSource = {
     return unwrap(await api.reviewPiiAccessRequest(requestId, payload));
   },
 
+  async approvePiiAccessRequest(requestId, payload) {
+    await ensureDevLogin("compliance");
+    return unwrap(await api.reviewPiiAccessRequest(requestId, {
+      status: "approved",
+      ...payload,
+    }));
+  },
+
+  async revokePiiAccessGrant(grantId, payload) {
+    await ensureDevLogin("compliance");
+    return unwrap(await api.revokePiiAccessGrant(grantId, payload));
+  },
+
   async submitOrganizerApplication(payload) {
     await ensureDevLogin("member");
     return unwrap(await api.submitOrganizerApplication(payload));

@@ -165,6 +165,8 @@ export function createApp({
       json(201, { ok: true, data: await service.createPiiAccessRequest(user, body) }, corsHeaders)],
     ["POST", "/pii-access-requests/:requestId/review", async ({ user, params, body, corsHeaders }) =>
       json(200, { ok: true, data: await service.reviewPiiAccessRequest(user, params.requestId, body) }, corsHeaders)],
+    ["POST", "/pii-access-grants/:grantId/revoke", async ({ user, params, body, corsHeaders }) =>
+      json(200, { ok: true, data: await service.revokePiiAccessGrant(user, params.grantId, body) }, corsHeaders)],
     ["GET", "/member/contribution", async ({ user, corsHeaders }) =>
       json(200, { ok: true, data: await service.memberContribution(user) }, corsHeaders)],
     ["GET", "/analytics/pmf", async ({ user, corsHeaders }) => json(200, { ok: true, data: await service.pmfMetrics(user) }, corsHeaders)],

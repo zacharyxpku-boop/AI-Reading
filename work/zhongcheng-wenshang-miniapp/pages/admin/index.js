@@ -28,6 +28,12 @@ const defaultPiiRequestForm = {
   reason: "Call checked-in owners for one approved offline event.",
 };
 
+const defaultPiiReviewForm = {
+  expiresAt: "2026-08-01T00:00:00+08:00",
+  reviewNote: "Approved for one bounded offline event follow-up window.",
+  revokeReason: "Access window closed or no longer needed.",
+};
+
 function updateField(page, formName, event) {
   const field = event.currentTarget.dataset.field;
   page.setData({ [`${formName}.${field}`]: event.detail.value });
@@ -56,6 +62,7 @@ Page({
     isRefreshingAuditLogs: false,
     isReviewingOrganizer: false,
     piiRequestForm: { ...defaultPiiRequestForm },
+    piiReviewForm: { ...defaultPiiReviewForm },
     piiAccessRequests: [],
     createdPiiRequest: null,
     reviewedPiiRequest: null,
@@ -134,6 +141,10 @@ Page({
 
   setPiiRequestField(event) {
     updateField(this, "piiRequestForm", event);
+  },
+
+  setPiiReviewField(event) {
+    updateField(this, "piiReviewForm", event);
   },
 
   async createLearningItem() {
@@ -264,7 +275,7 @@ Page({
     try {
       const reviewed = await dataSource.reviewPiiAccessRequest(requestId, {
         status: "rejected",
-        reviewNote: "Need separate legal sign-off and reviewer separation before pii:read.",
+        reviewNote: "Rejected until legal sign-off, reviewer separation, bounded scope, and expiry are confirmed.",
       });
       this.setData({ reviewedPiiRequest: reviewed });
       await this.refreshPiiAccessRequests();
@@ -272,6 +283,57 @@ Page({
       wx.showToast({ title: "PII review recorded", icon: "success" });
     } catch (error) {
       wx.showToast({ title: error.message || "PII review failed", icon: "none" });
+    } finally {
+      this.setData({ isReviewingPiiRequest: false });
+    }
+  },
+
+  async approvePiiAccessRequest(event) {
+    const requestId = event.currentTarget.dataset.id;
+    if (!requestId) {
+      wx.showToast({ title: "Missing request ID", icon: "none" });
+      return;
+    }
+    if (!requireFields(this.data.piiReviewForm, ["expiresAt", "reviewNote"])) {
+      wx.showToast({ title: "PII approval is incomplete", icon: "none" });
+      return;
+    }
+
+    this.setData({ isReviewingPiiRequest: true });
+    try {
+      const reviewed = await dataSource.approvePiiAccessRequest(requestId, {
+        expiresAt: this.data.piiReviewForm.expiresAt,
+        reviewNote: this.data.piiReviewForm.reviewNote,
+      });
+      this.setData({ reviewedPiiRequest: reviewed });
+      await this.refreshPiiAccessRequests();
+      await this.refreshAuditLogs();
+      wx.showToast({ title: "PII grant approved", icon: "success" });
+    } catch (error) {
+      wx.showToast({ title: error.message || "PII approval failed", icon: "none" });
+    } finally {
+      this.setData({ isReviewingPiiRequest: false });
+    }
+  },
+
+  async revokePiiAccessGrant(event) {
+    const grantId = event.currentTarget.dataset.grantId;
+    if (!grantId) {
+      wx.showToast({ title: "Missing grant ID", icon: "none" });
+      return;
+    }
+
+    this.setData({ isReviewingPiiRequest: true });
+    try {
+      const revoked = await dataSource.revokePiiAccessGrant(grantId, {
+        reason: this.data.piiReviewForm.revokeReason,
+      });
+      this.setData({ reviewedPiiRequest: revoked });
+      await this.refreshPiiAccessRequests();
+      await this.refreshAuditLogs();
+      wx.showToast({ title: "PII grant revoked", icon: "success" });
+    } catch (error) {
+      wx.showToast({ title: error.message || "PII revoke failed", icon: "none" });
     } finally {
       this.setData({ isReviewingPiiRequest: false });
     }

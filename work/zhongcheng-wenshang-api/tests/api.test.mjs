@@ -59,6 +59,7 @@ describe("Zhongcheng Wenshang API scaffold", () => {
   it("runs the MVP business flow through authenticated API calls", async () => {
     const memberToken = await login("member");
     const operatorToken = await login("operator");
+    const complianceToken = await login("compliance");
     const organizerToken = await login("organizer");
 
     const deniedCreateLearning = await json("/learning-items", {
@@ -430,7 +431,7 @@ describe("Zhongcheng Wenshang API scaffold", () => {
 
     const registrationExportWithPii = await json(`/exports/registrations.csv?status=checked_in&from=${from}&to=${to}&includePii=true`, { token: operatorToken });
     assert.equal(registrationExportWithPii.response.status, 403);
-    assert.match(registrationExportWithPii.payload.error, /pii:read/);
+    assert.match(registrationExportWithPii.payload.error, /active PII access grant/);
 
     const deniedLeadExport = await request("/exports/course-leads.csv", { token: memberToken });
     assert.equal(deniedLeadExport.status, 403);
@@ -446,7 +447,7 @@ describe("Zhongcheng Wenshang API scaffold", () => {
 
     const leadExportWithPii = await json(`/exports/course-leads.csv?status=converted&from=${from}&to=${to}&includePii=true`, { token: operatorToken });
     assert.equal(leadExportWithPii.response.status, 403);
-    assert.match(leadExportWithPii.payload.error, /pii:read/);
+    assert.match(leadExportWithPii.payload.error, /active PII access grant/);
 
     const deniedMemberPiiRequest = await json("/pii-access-requests", {
       method: "POST",
@@ -454,7 +455,7 @@ describe("Zhongcheng Wenshang API scaffold", () => {
       body: {
         dataset: "registrations",
         fields: ["phone"],
-        dateRange: { from: "2020-01-01", to: "2099-12-31" },
+        dateRange: { from: "2020-01-01T00:00:00.000Z", to: "2099-12-31T23:59:59.999Z" },
         reason: "member must not request PII export access",
       },
     });
@@ -466,7 +467,7 @@ describe("Zhongcheng Wenshang API scaffold", () => {
       body: {
         dataset: "members",
         fields: ["phone"],
-        dateRange: { from: "2020-01-01", to: "2099-12-31" },
+        dateRange: { from: "2020-01-01T00:00:00.000Z", to: "2099-12-31T23:59:59.999Z" },
         reason: "invalid dataset should be rejected",
       },
     });
@@ -479,7 +480,7 @@ describe("Zhongcheng Wenshang API scaffold", () => {
       body: {
         dataset: "registrations",
         fields: ["phone"],
-        dateRange: { from: "2020-01-01", to: "2099-12-31" },
+        dateRange: { from: "2020-01-01T00:00:00.000Z", to: "2099-12-31T23:59:59.999Z" },
         reason: "Call checked-in owners for one approved offline event.",
       },
     });
@@ -502,17 +503,52 @@ describe("Zhongcheng Wenshang API scaffold", () => {
     assert.equal(deniedSelfReview.response.status, 403);
     assert.match(deniedSelfReview.payload.error, /self-reviewed/);
 
+    const approvedPiiRequest = await json(`/pii-access-requests/${piiRequest.payload.data.id}/review`, {
+      method: "POST",
+      token: complianceToken,
+      body: {
+        status: "approved",
+        reviewNote: "limited event follow-up export",
+        expiresAt: "2099-12-31T23:59:59.999Z",
+      },
+    });
+    assert.equal(approvedPiiRequest.response.status, 200);
+    assert.equal(approvedPiiRequest.payload.data.grantsPiiRead, true);
+    assert.equal(approvedPiiRequest.payload.data.grant.dataset, "registrations");
+    assert.equal(approvedPiiRequest.payload.data.grant.granteeId, "user-operator-001");
+
+    const approvedRegistrationExport = await text(`/exports/registrations.csv?status=checked_in&from=${from}&to=${to}&includePii=true`, {
+      token: operatorToken,
+    });
+    assert.equal(approvedRegistrationExport.response.status, 200);
+    assert.match(approvedRegistrationExport.body, /13800000009/);
+
+    const revokedGrant = await json(`/pii-access-grants/${approvedPiiRequest.payload.data.grant.id}/revoke`, {
+      method: "POST",
+      token: complianceToken,
+      body: { reason: "follow-up complete" },
+    });
+    assert.equal(revokedGrant.response.status, 200);
+    assert.equal(revokedGrant.payload.data.revokedBy, "user-compliance-001");
+
+    const exportAfterRevoke = await json(`/exports/registrations.csv?status=checked_in&from=${from}&to=${to}&includePii=true`, {
+      token: operatorToken,
+    });
+    assert.equal(exportAfterRevoke.response.status, 403);
+    assert.match(exportAfterRevoke.payload.error, /active PII access grant/);
+
     const exportAuditLogs = await json("/audit-logs", { token: operatorToken });
     assert.equal(exportAuditLogs.response.status, 200);
     assert.equal(exportAuditLogs.payload.data.some((entry) => entry.action === "export.registrations"), true);
     assert.equal(exportAuditLogs.payload.data.some((entry) => entry.action === "export.courseLeads"), true);
     assert.equal(exportAuditLogs.payload.data.some((entry) => entry.action === "piiAccess.request"), true);
-    assert.equal(exportAuditLogs.payload.data.some((entry) => entry.action === "piiAccess.review"), false);
+    assert.equal(exportAuditLogs.payload.data.some((entry) => entry.action === "piiAccess.review"), true);
+    assert.equal(exportAuditLogs.payload.data.some((entry) => entry.action === "piiAccess.revoke"), true);
     const registrationExportAudit = exportAuditLogs.payload.data.find((entry) => entry.action === "export.registrations");
     assert.equal(registrationExportAudit.details.filters.from, "2020-01-01T00:00:00.000Z");
     assert.equal(registrationExportAudit.details.filters.to, "2099-12-31T23:59:59.999Z");
     assert.equal(exportAuditLogs.payload.data.some((entry) => entry.action === "export.registrations" && entry.details.piiIncluded === false), true);
-    assert.equal(exportAuditLogs.payload.data.some((entry) => entry.action === "export.registrations" && entry.details.piiIncluded === true), false);
+    assert.equal(exportAuditLogs.payload.data.some((entry) => entry.action === "export.registrations" && entry.details.piiIncluded === true), true);
     assert.equal(exportAuditLogs.payload.data.some((entry) => entry.action === "export.courseLeads" && entry.details.piiIncluded === false), true);
     assert.equal(exportAuditLogs.payload.data.some((entry) => entry.action === "export.courseLeads" && entry.details.piiIncluded === true), false);
     assert.equal(JSON.stringify(exportAuditLogs.payload.data).includes("13800000009"), false);

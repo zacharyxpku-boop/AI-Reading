@@ -101,6 +101,9 @@ const privacyMigration = exists("db/migrations/002_privacy_consent.sql", apiRoot
 const piiAccessMigration = exists("db/migrations/003_pii_access_requests.sql", apiRoot)
   ? readText("db/migrations/003_pii_access_requests.sql", apiRoot)
   : "";
+const piiGrantMigration = exists("db/migrations/004_pii_access_grants.sql", apiRoot)
+  ? readText("db/migrations/004_pii_access_grants.sql", apiRoot)
+  : "";
 
 const evidenceTemplateExists = outputExists("zhongcheng-wenshang-wechat-trial-evidence-template.md");
 const filledEvidenceExists = outputExists("zhongcheng-wenshang-wechat-trial-evidence.md");
@@ -151,16 +154,17 @@ const apiRequiresPrivacyConsent =
   includesAll(privacyMigration, ["privacy_consent_at", "registrations", "course_leads", "organizer_applications"]);
 
 const piiExportGateExists =
-  includesAll(apiService, ["requirePiiReadIfNeeded", "pii:read", "includePii", "applyExportPrivacy"]) &&
-  includesAll(apiTests, ["includePii=true", "pii:read", "piiIncluded"]) &&
+  includesAll(apiService, ["requireActivePiiGrantIfNeeded", "Missing active PII access grant", "includePii", "applyExportPrivacy", "piiAccessGrantId"]) &&
+  includesAll(apiTests, ["includePii=true", "active PII access grant", "piiIncluded", "piiAccess.revoke"]) &&
   apiService.includes("applyExportPrivacy(rows, { includePii: false })");
 
 const piiAccessWorkflowExists =
-  includesAll(apiService, ["createPiiAccessRequest", "listPiiAccessRequests", "reviewPiiAccessRequest", "pii:request", "pii:review"]) &&
-  includesAll(apiTests, ["/pii-access-requests", "self-reviewed", "piiAccess.request"]) &&
+  includesAll(apiService, ["createPiiAccessRequest", "listPiiAccessRequests", "reviewPiiAccessRequest", "revokePiiAccessGrant", "pii:request", "pii:review", "expiresAt"]) &&
+  includesAll(apiTests, ["/pii-access-requests", "self-reviewed", "piiAccess.request", "piiAccess.review", "piiAccess.revoke"]) &&
   includesAll(piiAccessMigration, ["pii_access_requests", "requester_id", "reviewed_by"]) &&
-  includesAll(adminPage, ["createPiiAccessRequest", "refreshPiiAccessRequests", "rejectPiiAccessRequest"]) &&
-  includesAll(adminWxml, ["PII access requests", "Record PII request", "piiAccessRequests"]);
+  includesAll(piiGrantMigration, ["pii_access_grants", "expires_at", "revoked_at", "grantee_id"]) &&
+  includesAll(adminPage, ["createPiiAccessRequest", "refreshPiiAccessRequests", "approvePiiAccessRequest", "revokePiiAccessGrant"]) &&
+  includesAll(adminWxml, ["PII access requests", "Record PII request", "Approve active grant", "Revoke active grant", "piiAccessRequests"]);
 
 const checks = [
   check(
@@ -323,8 +327,8 @@ const checks = [
     "PII export permission gate",
     piiExportGateExists ? "PASS" : "FAIL",
     piiExportGateExists
-      ? "Full-phone CSV export requires includePii=true plus pii:read; default and organizer views are masked."
-      : "PII export masking or pii:read permission-gate evidence is incomplete.",
+      ? "Full-phone CSV export requires includePii=true plus an approved active PII access grant; default and organizer views are masked."
+      : "PII export masking or active-grant permission-gate evidence is incomplete.",
     false,
   ),
   check(
@@ -332,7 +336,7 @@ const checks = [
     "PII access request workflow",
     piiAccessWorkflowExists ? "PASS" : "FAIL",
     piiAccessWorkflowExists
-      ? "API and miniapp admin desk record PII access requests and review evidence, block self-review, and do not grant pii:read automatically."
+      ? "API and miniapp admin desk record PII access requests, block self-review, create time-limited scoped grants after separate review, and support revocation."
       : "PII access request workflow or admin desk evidence is incomplete.",
     false,
   ),
@@ -575,7 +579,7 @@ const lines = [
   "- Run API `npm.cmd run verify:trial-smoke` against the deployed HTTPS backend before any owner-facing backend deployment.",
   "- Run `node .\\scripts\\verify-wechat-evidence.mjs` after any DevTools or phone trial evidence is collected.",
   "- Validate privacy-consent and PII-masking mechanics in local API flows.",
-  "- Record local PII access requests as governance evidence without granting full-phone export.",
+  "- Record local PII access requests and exercise time-limited scoped grants before any full-phone export test.",
   "",
   "## What Cannot Be Claimed Yet",
   "",
@@ -602,8 +606,8 @@ const lines = [
   "- Passing source-control readiness gate and release provenance report.",
   "- Privacy policy, user agreement, membership rights, and organizer agreement sign-off.",
   "- Legal/privacy sign-off gate says `LEGAL_PRIVACY_SIGNOFF_READY`.",
-  "- Approved PII access role and operational process before any full-phone export is enabled.",
-  "- PII approval expiry, reviewer separation, and role revocation process.",
+  "- Approved PII access process before any full-phone export is enabled.",
+  "- PII approval expiry, reviewer separation, active-grant revocation, and audit review process.",
   "",
 ];
 

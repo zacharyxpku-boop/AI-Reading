@@ -17,7 +17,13 @@ export const repositoryContract = {
   activities: ["listPublished(filters)", "create(operator, payload)", "listRegistrations(operator, filters)", "register(user, activityId, payload)", "checkIn(operator, registrationId)"],
   courses: ["listPublished(filters)", "listLeads(operator, filters)", "submitLead(user, courseId, payload)", "updateStatus(operator, leadId, payload)", "convert(operator, leadId, payload)"],
   organizers: ["list(operator, filters)", "apply(user, payload)", "review(operator, applicationId, payload)"],
-  piiAccess: ["list(operator, filters)", "create(operator, payload)", "review(reviewer, requestId, payload)"],
+  piiAccess: [
+    "list(operator, filters)",
+    "create(operator, payload)",
+    "review(reviewer, requestId, payload)",
+    "findActiveGrant(user, dataset, scope)",
+    "revokeGrant(reviewer, grantId, payload)",
+  ],
   analytics: ["pmf(filters)", "memberContribution(memberId, filters)", "attributionSummary(filters)"],
   audit: ["append(actor, action, entityType, entityId, details)", "list(filters)"],
 };
@@ -27,7 +33,7 @@ export const productionRepositoryRequirements = [
   "Wrap check-in, conversion, point ledger, and audit writes in transactions.",
   "Do not expose phone/openid/unionid in logs or frontend payloads unless explicitly required.",
   "Enforce role and city/data-scope checks on the server side.",
-  "Require a separate PII access approval record before granting any production pii:read role.",
+  "Require a separate time-limited PII access approval grant before any unmasked export.",
   "Keep audit logs append-only and durable.",
   "Use DATABASE_URL from environment variables only.",
   "Define backup, restore, retention, and deletion policies before real pilot.",

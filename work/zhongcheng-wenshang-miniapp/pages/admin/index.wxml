@@ -64,12 +64,15 @@
 
   <view class="panel">
     <view class="list-title">PII access requests</view>
-    <view class="list-meta">Approval records do not grant full phone export. Production still needs legal sign-off, reviewer separation, expiry, and pii:read role assignment.</view>
+    <view class="list-meta">Full-phone export requires a separate approved active grant with bounded dataset, fields, date range, expiry, audit logs, and revocation. Production still needs legal/privacy sign-off and real data-protection evidence.</view>
     <input class="field" data-field="dataset" value="{{piiRequestForm.dataset}}" bindinput="setPiiRequestField" placeholder="dataset: registrations or course-leads" />
     <input class="field" data-field="fields" value="{{piiRequestForm.fields}}" bindinput="setPiiRequestField" placeholder="fields, comma separated" />
     <input class="field" data-field="from" value="{{piiRequestForm.from}}" bindinput="setPiiRequestField" placeholder="from date" />
     <input class="field" data-field="to" value="{{piiRequestForm.to}}" bindinput="setPiiRequestField" placeholder="to date" />
     <textarea class="field textarea" data-field="reason" value="{{piiRequestForm.reason}}" bindinput="setPiiRequestField" placeholder="reason" />
+    <input class="field" data-field="expiresAt" value="{{piiReviewForm.expiresAt}}" bindinput="setPiiReviewField" placeholder="approval expiresAt" />
+    <textarea class="field textarea" data-field="reviewNote" value="{{piiReviewForm.reviewNote}}" bindinput="setPiiReviewField" placeholder="approval review note" />
+    <textarea class="field textarea" data-field="revokeReason" value="{{piiReviewForm.revokeReason}}" bindinput="setPiiReviewField" placeholder="revoke reason" />
     <button class="button-primary" loading="{{isSubmittingPiiRequest}}" bindtap="createPiiAccessRequest">Record PII request</button>
     <button class="button-secondary" loading="{{isRefreshingPiiRequests}}" bindtap="refreshPiiAccessRequests">Refresh PII requests</button>
     <view class="success" wx:if="{{createdPiiRequest}}">PII request recorded: {{createdPiiRequest.dataset}} / {{createdPiiRequest.status}}</view>
@@ -79,6 +82,16 @@
       <view class="list-meta">Fields: {{item.fields}}</view>
       <view class="list-meta">Reason: {{item.reason}}</view>
       <view class="list-meta">Created: {{item.createdAt}}</view>
+      <view class="list-meta" wx:if="{{item.grant}}">Grant: {{item.grant.id}} expires {{item.grant.expiresAt}}</view>
+      <button
+        class="button-secondary"
+        wx:if="{{item.status === 'pending'}}"
+        loading="{{isReviewingPiiRequest}}"
+        data-id="{{item.id}}"
+        bindtap="approvePiiAccessRequest"
+      >
+        Approve active grant
+      </button>
       <button
         class="button-secondary"
         wx:if="{{item.status === 'pending'}}"
@@ -87,6 +100,15 @@
         bindtap="rejectPiiAccessRequest"
       >
         Reject request
+      </button>
+      <button
+        class="button-secondary"
+        wx:if="{{item.grant && !item.grant.revokedAt}}"
+        loading="{{isReviewingPiiRequest}}"
+        data-grant-id="{{item.grant.id}}"
+        bindtap="revokePiiAccessGrant"
+      >
+        Revoke active grant
       </button>
     </view>
     <view class="success" wx:if="{{reviewedPiiRequest}}">PII review recorded: {{reviewedPiiRequest.status}}</view>

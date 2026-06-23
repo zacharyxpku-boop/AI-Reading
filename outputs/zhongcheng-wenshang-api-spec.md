@@ -510,11 +510,11 @@ Consent evidence fields:
 
 This is an MVP consent-record mechanism only. It does not replace formal privacy policy, user agreement, organizer agreement, or legal sign-off.
 
-## 14. PII Access Request Addendum
+## 14. PII Access Grant Addendum
 
-Full-phone export remains blocked unless a caller has the separate `pii:read` permission. Current development roles do not grant `pii:read`.
+Full-phone export remains masked by default. A caller must explicitly request `includePii=true` and must also hold an approved, active, time-limited PII access grant covering the requested dataset, field list, and date range.
 
-The API now records PII access requests as governance evidence before any future production role assignment.
+The API now records PII access requests, independent reviews, scoped grants, export audit metadata, and revocations. This is still an MVP governance implementation only; production use still requires legal/privacy sign-off, real operator SOP, backup/restore evidence, incident response, and data-protection evidence.
 
 ### POST `/pii-access-requests`
 
@@ -539,7 +539,7 @@ Allowed `dataset` values:
 - `registrations`
 - `course-leads`
 
-The endpoint creates a pending request and writes `piiAccess.request` to audit logs. It does not grant `pii:read`.
+The endpoint creates a pending request and writes `piiAccess.request` to audit logs. It does not unlock full-phone export by itself.
 
 ### GET `/pii-access-requests`
 
@@ -555,8 +555,9 @@ Body:
 
 ```json
 {
-  "status": "rejected",
-  "reviewNote": "Need legal sign-off and narrower date range."
+  "status": "approved",
+  "expiresAt": "2026-08-01T00:00:00+08:00",
+  "reviewNote": "Approved for one bounded offline event follow-up window."
 }
 ```
 
@@ -565,4 +566,33 @@ Allowed `status` values:
 - `approved`
 - `rejected`
 
-Self-review is blocked. A review writes `piiAccess.review` to audit logs. Approval is an operational record only; production still needs a separate approved `pii:read` role assignment, expiry, and revocation process.
+Self-review is blocked. A review writes `piiAccess.review` to audit logs. When `status=approved`, `expiresAt` is required and the API creates a scoped grant copied from the original request:
+
+```json
+{
+  "grant": {
+    "dataset": "registrations",
+    "fields": ["phone"],
+    "dateRange": {
+      "from": "2026-07-01",
+      "to": "2026-07-31"
+    },
+    "expiresAt": "2026-08-01T00:00:00+08:00",
+    "revokedAt": null
+  }
+}
+```
+
+### POST `/pii-access-grants/:grantId/revoke`
+
+Permission: `pii:review`
+
+Body:
+
+```json
+{
+  "reason": "Access window closed or no longer needed."
+}
+```
+
+Revocation writes `piiAccess.revoke` to audit logs and prevents later `includePii=true` exports from using the grant.

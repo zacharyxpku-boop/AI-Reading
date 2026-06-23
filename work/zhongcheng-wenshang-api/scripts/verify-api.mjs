@@ -18,6 +18,7 @@ const requiredFiles = [
   "db/migrations/001_initial_schema.sql",
   "db/migrations/002_privacy_consent.sql",
   "db/migrations/003_pii_access_requests.sql",
+  "db/migrations/004_pii_access_grants.sql",
   "db/seeds/001_dev_seed.sql",
   "src/config/runtimeConfig.mjs",
   "src/data/repositoryContract.mjs",
@@ -176,16 +177,19 @@ for (const marker of [
   "applyExportPrivacy",
   "maskPhone",
   "includePii",
-  "requirePiiReadIfNeeded",
-  "pii:read",
+  "requireActivePiiGrantIfNeeded",
+  "Missing active PII access grant",
+  "expiresAt",
   "assertPrivacyConsent",
   "Privacy consent is required",
   "createPiiAccessRequest",
   "listPiiAccessRequests",
   "reviewPiiAccessRequest",
+  "revokePiiAccessGrant",
   "pii:request",
   "pii:review",
   "PII access request cannot be self-reviewed",
+  "findActiveGrant",
   "listOrganizerRegistrations(user)",
   "applyExportPrivacy(rows, { includePii: false })",
 ]) {
@@ -195,7 +199,7 @@ for (const marker of [
 }
 
 const app = fs.readFileSync(path.join(root, "src/http/app.mjs"), "utf8");
-for (const marker of ['"POST", "/learning-items"', '"POST", "/activities"', '"GET", "/shares/:sourceCode"', '"GET", "/registrations"', '"GET", "/organizer/registrations"', '"POST", "/organizer/registrations/:registrationId/check-in"', '"GET", "/course-leads"', '"PATCH", "/course-leads/:leadId/status"', '"GET", "/organizer-applications"', '"GET", "/pii-access-requests"', '"POST", "/pii-access-requests"', '"POST", "/pii-access-requests/:requestId/review"', '"GET", "/member/contribution"', '"GET", "/analytics/attribution"', '"GET", "/audit-logs"', '"GET", "/exports/registrations.csv"', '"GET", "/exports/course-leads.csv"', "createLearningItem", "createActivity"]) {
+for (const marker of ['"POST", "/learning-items"', '"POST", "/activities"', '"GET", "/shares/:sourceCode"', '"GET", "/registrations"', '"GET", "/organizer/registrations"', '"POST", "/organizer/registrations/:registrationId/check-in"', '"GET", "/course-leads"', '"PATCH", "/course-leads/:leadId/status"', '"GET", "/organizer-applications"', '"GET", "/pii-access-requests"', '"POST", "/pii-access-requests"', '"POST", "/pii-access-requests/:requestId/review"', '"POST", "/pii-access-grants/:grantId/revoke"', '"GET", "/member/contribution"', '"GET", "/analytics/attribution"', '"GET", "/audit-logs"', '"GET", "/exports/registrations.csv"', '"GET", "/exports/course-leads.csv"', "createLearningItem", "createActivity"]) {
   if (!app.includes(marker)) {
     throw new Error(`HTTP app missing operator create route marker: ${marker}`);
   }
@@ -222,8 +226,11 @@ for (const marker of [
   "INSERT INTO audit_logs",
   "privacy_consent_at",
   "pii_access_requests",
+  "pii_access_grants",
   "piiAccess.request",
   "piiAccess.review",
+  "piiAccess.revoke",
+  "findActiveGrant",
 ]) {
   if (!postgresRepository.includes(marker)) {
     throw new Error(`PostgreSQL repository missing required marker: ${marker}`);
@@ -332,6 +339,7 @@ const seedSql = fs.readFileSync(path.join(root, "db/seeds/001_dev_seed.sql"), "u
 for (const marker of [
   "dev-member-openid",
   "dev-operator-openid",
+  "dev-compliance-openid",
   "周口餐饮酒店老板公益读书会",
   "餐饮门店增长 30 天实战营",
 ]) {

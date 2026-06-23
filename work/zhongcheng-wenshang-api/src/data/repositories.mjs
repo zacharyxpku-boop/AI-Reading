@@ -279,8 +279,56 @@ export function createRepositories(db) {
         request.reviewNote = payload.reviewNote ?? "";
         request.reviewedBy = user.id;
         request.reviewedAt = new Date().toISOString();
-        audit(user, "piiAccess.review", "piiAccessRequest", requestId, { status: payload.status });
-        return request;
+        let grant = null;
+        if (payload.status === "approved") {
+          grant = {
+            id: nextId("piigrant"),
+            requestId: request.id,
+            granteeId: request.requesterId,
+            grantedBy: user.id,
+            dataset: request.dataset,
+            fields: request.fields,
+            dateRange: request.dateRange,
+            reason: request.reason,
+            expiresAt: payload.expiresAt,
+            revokedAt: null,
+            revokedBy: null,
+            revokeReason: "",
+            createdAt: new Date().toISOString(),
+          };
+          state.piiAccessGrants.push(grant);
+          request.grantId = grant.id;
+        }
+        audit(user, "piiAccess.review", "piiAccessRequest", requestId, {
+          status: payload.status,
+          grantId: grant?.id ?? null,
+          expiresAt: grant?.expiresAt ?? null,
+        });
+        return grant ? { ...request, grant } : request;
+      },
+      findActiveGrant(user, dataset, scope = {}) {
+        const now = scope.now ?? new Date().toISOString();
+        return (
+          state.piiAccessGrants.find((grant) => {
+            if (grant.granteeId !== user.id) return false;
+            if (grant.dataset !== dataset) return false;
+            if (grant.revokedAt) return false;
+            if (String(grant.expiresAt) <= String(now)) return false;
+            if (!(scope.fields ?? []).every((field) => grant.fields.includes(field))) return false;
+            if (scope.from && grant.dateRange?.from && String(scope.from) < String(grant.dateRange.from)) return false;
+            if (scope.to && grant.dateRange?.to && String(scope.to) > String(grant.dateRange.to)) return false;
+            return true;
+          }) ?? null
+        );
+      },
+      revokeGrant(user, grantId, payload = {}) {
+        const grant = state.piiAccessGrants.find((entry) => entry.id === grantId);
+        if (!grant) return null;
+        grant.revokedAt = new Date().toISOString();
+        grant.revokedBy = user.id;
+        grant.revokeReason = payload.reason ?? "";
+        audit(user, "piiAccess.revoke", "piiAccessGrant", grantId, { reason: grant.revokeReason });
+        return grant;
       },
     },
 

@@ -222,9 +222,9 @@ Rollback must be prepared before any owner-facing test:
 
 - Use test data until privacy/legal sign-off is complete.
 - Store only the fields required by the MVP flow.
-- Keep full phone export disabled unless a reviewed PII access role is formally assigned and time-limited.
+- Keep full phone export disabled unless a reviewed, time-limited, scoped PII access grant exists for the exact dataset, fields, and date range.
 - Do not put phone numbers, openid, unionid, session_key, JWT, database URL, or secrets into evidence files.
-- Record PII access requests before any exceptional access.
+- Record PII access requests, independent review, grant expiry, export audit metadata, and revocation before any exceptional access.
 - Do not promise permanent regional income, team commission, cash-equivalent points, or automatic settlement.
 
 ## Acceptance Decision

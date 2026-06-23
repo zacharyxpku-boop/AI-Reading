@@ -54,8 +54,33 @@ function shouldIncludePii(filters = {}) {
   return filters.includePii === true || String(filters.includePii || "").toLowerCase() === "true";
 }
 
-function requirePiiReadIfNeeded(user, includePii) {
-  if (includePii) requirePermission(user, "pii:read");
+function assertFutureExpiry(expiresAt) {
+  if (!expiresAt || Number.isNaN(Date.parse(expiresAt)) || Date.parse(expiresAt) <= Date.now()) {
+    const error = new Error("approved PII access requires a future expiresAt timestamp");
+    error.statusCode = 400;
+    throw error;
+  }
+}
+
+async function requireActivePiiGrantIfNeeded(repositories, user, dataset, normalizedFilters, includePii) {
+  if (!includePii) return null;
+  if (!normalizedFilters.from || !normalizedFilters.to) {
+    const error = new Error("includePii export requires bounded from/to filters that fit an active PII access grant.");
+    error.statusCode = 403;
+    throw error;
+  }
+  const grant = await repositories.piiAccess.findActiveGrant(user, dataset, {
+    fields: ["phone"],
+    from: normalizedFilters.from,
+    to: normalizedFilters.to,
+    now: new Date().toISOString(),
+  });
+  if (!grant) {
+    const error = new Error("Missing active PII access grant for this dataset, field, date range, or expiry.");
+    error.statusCode = 403;
+    throw error;
+  }
+  return grant;
 }
 
 function maskPhone(phone) {
@@ -309,13 +334,23 @@ export function createMvpService(repositories) {
         error.statusCode = 403;
         throw error;
       }
+      if (payload.status === "approved") assertFutureExpiry(payload.expiresAt);
       const request = await repositories.piiAccess.review(user, requestId, payload);
       if (!request) throw notFound("PII access request not found");
       return {
         ...request,
-        grantsPiiRead: false,
-        warning: "Approval is an operational record only. pii:read is not granted automatically.",
+        grantsPiiRead: Boolean(request.grant),
+        warning: request.grant
+          ? "PII access is time-limited and scoped to dataset, fields, and date range. Revoke it when the operational need ends."
+          : "Rejected requests do not grant PII access.",
       };
+    },
+
+    async revokePiiAccessGrant(user, grantId, payload = {}) {
+      requirePermission(user, "pii:review");
+      const grant = await repositories.piiAccess.revokeGrant(user, grantId, payload);
+      if (!grant) throw notFound("PII access grant not found or already revoked");
+      return grant;
     },
 
     async memberContribution(user) {
@@ -342,12 +377,13 @@ export function createMvpService(repositories) {
       requirePermission(user, "ops:export");
       const normalizedFilters = normalizeExportFilters(filters);
       const includePii = shouldIncludePii(filters);
-      requirePiiReadIfNeeded(user, includePii);
+      const grant = await requireActivePiiGrantIfNeeded(repositories, user, "registrations", normalizedFilters, includePii);
       const rows = await repositories.activities.listRegistrations(normalizedFilters);
       await repositories.audit.append(user, "export.registrations", "export", "registrations", {
         filters: normalizedFilters,
         count: rows.length,
         piiIncluded: includePii,
+        piiAccessGrantId: grant?.id ?? null,
       });
       return applyExportPrivacy(rows, { includePii });
     },
@@ -356,12 +392,13 @@ export function createMvpService(repositories) {
       requirePermission(user, "ops:export");
       const normalizedFilters = normalizeExportFilters(filters);
       const includePii = shouldIncludePii(filters);
-      requirePiiReadIfNeeded(user, includePii);
+      const grant = await requireActivePiiGrantIfNeeded(repositories, user, "course-leads", normalizedFilters, includePii);
       const rows = await repositories.courses.listLeads(normalizedFilters);
       await repositories.audit.append(user, "export.courseLeads", "export", "course-leads", {
         filters: normalizedFilters,
         count: rows.length,
         piiIncluded: includePii,
+        piiAccessGrantId: grant?.id ?? null,
       });
       return applyExportPrivacy(rows, { includePii });
     },

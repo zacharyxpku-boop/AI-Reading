@@ -14,6 +14,16 @@ SET name = EXCLUDED.name,
 
 INSERT INTO users (id, openid, name, phone, role, city)
 VALUES
+  ('00000000-0000-0000-0000-000000000004', 'dev-compliance-openid', 'Compliance Reviewer', '13800000004', 'compliance', 'HQ')
+ON CONFLICT (id) DO UPDATE
+SET name = EXCLUDED.name,
+    phone = EXCLUDED.phone,
+    role = EXCLUDED.role,
+    city = EXCLUDED.city,
+    updated_at = now();
+
+INSERT INTO users (id, openid, name, phone, role, city)
+VALUES
   ('00000000-0000-0000-0000-000000000003', 'dev-organizer-openid', 'Zhoukou Organizer', '13800000003', 'organizer', 'Zhoukou')
 ON CONFLICT (id) DO UPDATE
 SET name = EXCLUDED.name,

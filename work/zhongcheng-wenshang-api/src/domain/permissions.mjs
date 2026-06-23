@@ -2,6 +2,7 @@ export const roles = {
   member: "member",
   operator: "operator",
   organizer: "organizer",
+  compliance: "compliance",
 };
 
 const permissions = {
@@ -31,6 +32,10 @@ const permissions = {
     "audit:read",
     "ops:export",
     "pii:request",
+    "pii:review",
+  ],
+  [roles.compliance]: [
+    "audit:read",
     "pii:review",
   ],
 };

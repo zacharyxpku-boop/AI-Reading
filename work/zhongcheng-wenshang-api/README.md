@@ -28,6 +28,7 @@ Database:
 - Migration draft: `db/migrations/001_initial_schema.sql`
 - Privacy consent migration: `db/migrations/002_privacy_consent.sql`
 - PII access request migration: `db/migrations/003_pii_access_requests.sql`
+- PII access grant migration: `db/migrations/004_pii_access_grants.sql`
 - Production repository contract: `src/data/repositoryContract.mjs`
 - Current runtime repository: `src/data/inMemoryDatabase.mjs` plus `src/data/repositories.mjs`
 - Local PostgreSQL trial: `docker-compose.yml`, `.env.local.example`, and `npm.cmd run verify:postgres:local`
@@ -125,11 +126,10 @@ Export privacy:
 - `GET /exports/registrations.csv` and `GET /exports/course-leads.csv` are operator-only.
 - CSV responses use `cache-control: no-store`.
 - Phone numbers are masked by default, for example `138****0009`.
-- Full phone export requires both explicit `includePii=true` and the separate `pii:read` permission.
-- Current development roles do not grant `pii:read`; full phone export is blocked until an approved PII access role is defined.
+- Full phone export requires explicit `includePii=true` plus an approved active PII access grant covering the dataset, fields, and requested date range.
 - `POST /pii-access-requests` records an operator's request for limited PII access with dataset, fields, date range, and reason.
 - `GET /pii-access-requests` lets operators review the request log.
-- `POST /pii-access-requests/:requestId/review` records approval or rejection evidence, blocks self-review, and writes audit logs.
-- A PII access approval record does not grant `pii:read` automatically. Production still needs a separate approved role assignment and revocation process.
-- Successful export audit logs record filters, row count, and `piiIncluded`, but do not store phone details.
+- `POST /pii-access-requests/:requestId/review` records approval or rejection evidence, blocks self-review, requires `expiresAt` for approval, creates a scoped grant on approval, and writes audit logs.
+- `POST /pii-access-grants/:grantId/revoke` revokes an active grant and writes `piiAccess.revoke` audit evidence.
+- Successful export audit logs record filters, row count, `piiIncluded`, and the grant id when full PII was included, but do not store phone details.
 - This is still not a production-grade export system without privacy authorization, retention policy, download tracking, and legal approval.

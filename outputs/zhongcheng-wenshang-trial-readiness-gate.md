@@ -1,6 +1,6 @@
 # Zhongcheng Wenshang Miniapp Trial Readiness Gate
 
-Generated at: 2026-06-23T22:24:12.580Z
+Generated at: 2026-06-23T22:37:52.452Z
 
 Conclusion: NOT_READY_FOR_REAL_PILOT
 
@@ -26,8 +26,8 @@ This gate is deliberately conservative. Passing local integration, API tests, or
 | wechat-platform-evidence-gate | WeChat platform setup evidence hard gate | PASS | scripts/verify-wechat-platform-evidence.mjs exists and can enforce AppID ownership, service category, legal domains, privacy guide, legal text URLs, tester/developer roles, upload version, payment boundary, and redaction. |
 | privacy-consent-ui | Miniapp privacy consent UI gates | PASS | Event registration, course lead, and organizer application pages require explicit privacy consent. |
 | privacy-consent-api | API privacy consent persistence | PASS | API rejects missing consent and stores privacy_consent_at for registrations, course leads, and organizer applications. |
-| pii-export-gate | PII export permission gate | PASS | Full-phone CSV export requires includePii=true plus pii:read; default and organizer views are masked. |
-| pii-access-workflow | PII access request workflow | PASS | API and miniapp admin desk record PII access requests and review evidence, block self-review, and do not grant pii:read automatically. |
+| pii-export-gate | PII export permission gate | PASS | Full-phone CSV export requires includePii=true plus an approved active PII access grant; default and organizer views are masked. |
+| pii-access-workflow | PII access request workflow | PASS | API and miniapp admin desk record PII access requests, block self-review, create time-limited scoped grants after separate review, and support revocation. |
 | wechat-runbook | WeChat DevTools trial runbook | PASS | docs/wechat-devtools-trial-runbook.md exists. |
 | release-review-packet | Owner-facing release review packet index | PASS | outputs/zhongcheng-wenshang-release-review-packet-index.md exists and can be used as the review meeting entrypoint. |
 | unified-trial-gate-report | Unified API, miniapp, evidence, and readiness gate report | PASS | outputs/zhongcheng-wenshang-unified-trial-gate-report.md exists and can be used as the cross-gate technical handoff entrypoint. |
@@ -66,7 +66,7 @@ This gate is deliberately conservative. Passing local integration, API tests, or
 - Run API `npm.cmd run verify:trial-smoke` against the deployed HTTPS backend before any owner-facing backend deployment.
 - Run `node .\scripts\verify-wechat-evidence.mjs` after any DevTools or phone trial evidence is collected.
 - Validate privacy-consent and PII-masking mechanics in local API flows.
-- Record local PII access requests as governance evidence without granting full-phone export.
+- Record local PII access requests and exercise time-limited scoped grants before any full-phone export test.
 
 ## What Cannot Be Claimed Yet
 
@@ -93,6 +93,6 @@ This gate is deliberately conservative. Passing local integration, API tests, or
 - Passing source-control readiness gate and release provenance report.
 - Privacy policy, user agreement, membership rights, and organizer agreement sign-off.
 - Legal/privacy sign-off gate says `LEGAL_PRIVACY_SIGNOFF_READY`.
-- Approved PII access role and operational process before any full-phone export is enabled.
-- PII approval expiry, reviewer separation, and role revocation process.
+- Approved PII access process before any full-phone export is enabled.
+- PII approval expiry, reviewer separation, active-grant revocation, and audit review process.
 

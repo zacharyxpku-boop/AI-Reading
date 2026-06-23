@@ -5,6 +5,7 @@ export function createInitialState() {
     users: [
       { id: "user-member-001", name: "Member Owner", role: roles.member, city: "Zhoukou" },
       { id: "user-operator-001", name: "HQ Operator", role: roles.operator, city: "HQ" },
+      { id: "user-compliance-001", name: "Compliance Reviewer", role: roles.compliance, city: "HQ" },
       { id: "user-organizer-001", name: "Zhoukou Organizer", role: roles.organizer, city: "Zhoukou" },
     ],
     learningItems: [
@@ -44,6 +45,7 @@ export function createInitialState() {
     conversions: [],
     organizerApplications: [],
     piiAccessRequests: [],
+    piiAccessGrants: [],
     auditLogs: [],
   };
 }
