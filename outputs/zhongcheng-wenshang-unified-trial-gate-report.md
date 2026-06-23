@@ -1,6 +1,6 @@
 # Zhongcheng Wenshang Unified Trial Gate Report
 
-Generated at: 2026-06-23T23:19:16.343Z
+Generated at: 2026-06-23T23:24:04.465Z
 
 Conclusion: NOT_READY_FOR_REAL_PILOT
 
@@ -23,6 +23,7 @@ This report runs the current API, miniapp, evidence, dashboard, and readiness ga
 | Pilot metrics evidence gate | 0 | `C:\Program Files\nodejs\node.exe scripts/verify-pilot-metrics-evidence.mjs` |
 | Data protection runbook gate | 0 | `C:\Program Files\nodejs\node.exe scripts/verify-data-protection-runbook.mjs` |
 | WeChat platform runbook gate | 0 | `C:\Program Files\nodejs\node.exe scripts/verify-wechat-platform-runbook.mjs` |
+| Legal/privacy wording pack gate | 0 | `C:\Program Files\nodejs\node.exe scripts/verify-legal-privacy-wording-pack.mjs` |
 | Trial config template gate | 0 | `C:\Program Files\nodejs\node.exe scripts/verify-trial-config-template.mjs` |
 | Miniapp trial environment gate | 0 | `C:\Program Files\nodejs\node.exe scripts/verify-trial-environment.mjs` |
 | WeChat evidence gate | 0 | `C:\Program Files\nodejs\node.exe scripts/verify-wechat-evidence.mjs` |
@@ -56,6 +57,7 @@ This report runs the current API, miniapp, evidence, dashboard, and readiness ga
 | Pilot metrics evidence | PILOT_METRICS_EVIDENCE_NOT_READY | outputs/zhongcheng-wenshang-pilot-metrics-evidence-gate.md |
 | Data protection runbook | DATA_PROTECTION_RUNBOOK_READY | outputs/zhongcheng-wenshang-data-protection-runbook-gate.md |
 | WeChat platform runbook | WECHAT_PLATFORM_RUNBOOK_READY | outputs/zhongcheng-wenshang-wechat-platform-runbook-gate.md |
+| Legal/privacy wording pack | LEGAL_PRIVACY_WORDING_PACK_READY | outputs/zhongcheng-wenshang-legal-privacy-wording-pack-gate.md |
 | Trial config template | TRIAL_CONFIG_TEMPLATE_READY | outputs/zhongcheng-wenshang-trial-config-template-gate.md |
 | Miniapp trial environment | TRIAL_ENVIRONMENT_NOT_READY | outputs/zhongcheng-wenshang-trial-environment-gate.md |
 | WeChat evidence | WECHAT_EVIDENCE_NOT_READY | outputs/zhongcheng-wenshang-wechat-evidence-gate.md |
@@ -96,6 +98,7 @@ This report runs the current API, miniapp, evidence, dashboard, and readiness ga
 - Filled data-protection evidence for backup, restore drill, RTO/RPO, monitoring, audit retention, PII access expiry/revocation, data deletion/correction, and incident response.
 - Approved first-city event plan, redacted seed-owner evidence, invitation scripts, check-in SOP, and follow-up SOP.
 - Legal/privacy sign-off for data collection, member wording, organizer wording, and points wording.
+- Legal/privacy wording pack must be reviewed before the legal/privacy sign-off file is filled.
 - Passing legal/privacy sign-off gate before collecting real owner personal data.
 - Git repository, clean release commit, and shareable remote origin for technical handoff.
 - Handoff artifact manifest with checksums regenerated after final changes.
@@ -221,7 +224,7 @@ Exit code: 0
 
 ```text
 Repository secret redaction status: REPOSITORY_SECRET_REDACTION_GUARD_READY
-Scanned text files: 259
+Scanned text files: 262
 Report: C:\Users\86136\Documents\Codex\2026-06-23\ai-ai\outputs\zhongcheng-wenshang-repository-secret-redaction-gate.md
 
 
@@ -256,6 +259,17 @@ Exit code: 0
 ```text
 WeChat platform runbook status: WECHAT_PLATFORM_RUNBOOK_READY
 Report: C:\Users\86136\Documents\Codex\2026-06-23\ai-ai\outputs\zhongcheng-wenshang-wechat-platform-runbook-gate.md
+
+
+```
+
+### Legal/privacy wording pack gate
+
+Exit code: 0
+
+```text
+Legal/privacy wording pack status: LEGAL_PRIVACY_WORDING_PACK_READY
+Report: C:\Users\86136\Documents\Codex\2026-06-23\ai-ai\outputs\zhongcheng-wenshang-legal-privacy-wording-pack-gate.md
 
 
 ```

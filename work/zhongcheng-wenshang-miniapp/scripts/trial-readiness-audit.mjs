@@ -131,6 +131,7 @@ const repositorySecretRedactionStatus = outputConclusion("zhongcheng-wenshang-re
 const pilotMetricsEvidenceStatus = outputConclusion("zhongcheng-wenshang-pilot-metrics-evidence-gate.md");
 const dataProtectionRunbookStatus = outputConclusion("zhongcheng-wenshang-data-protection-runbook-gate.md");
 const wechatPlatformRunbookStatus = outputConclusion("zhongcheng-wenshang-wechat-platform-runbook-gate.md");
+const legalPrivacyWordingPackStatus = outputConclusion("zhongcheng-wenshang-legal-privacy-wording-pack-gate.md");
 const legalPrivacyStatus = outputConclusion("zhongcheng-wenshang-legal-privacy-signoff-gate.md");
 const releaseProvenanceReportExists = outputExists("zhongcheng-wenshang-release-provenance-report.md");
 const sourceControlReadinessReportExists = outputExists("zhongcheng-wenshang-source-control-readiness-gate.md");
@@ -494,6 +495,13 @@ const checks = [
     "WeChat platform submission runbook",
     wechatPlatformRunbookStatus === "WECHAT_PLATFORM_RUNBOOK_READY" ? "PASS" : "FAIL",
     `outputs/zhongcheng-wenshang-wechat-platform-runbook-gate.md says ${wechatPlatformRunbookStatus}.`,
+    false,
+  ),
+  check(
+    "legal-privacy-wording-pack-gate",
+    "Legal/privacy wording pack",
+    legalPrivacyWordingPackStatus === "LEGAL_PRIVACY_WORDING_PACK_READY" ? "PASS" : "FAIL",
+    `outputs/zhongcheng-wenshang-legal-privacy-wording-pack-gate.md says ${legalPrivacyWordingPackStatus}.`,
     false,
   ),
   check(

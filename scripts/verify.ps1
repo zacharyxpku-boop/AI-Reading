@@ -75,6 +75,10 @@ Invoke-Step "WeChat platform runbook gate" $miniappRoot {
   node .\scripts\verify-wechat-platform-runbook.mjs
 }
 
+Invoke-Step "Legal/privacy wording pack gate" $miniappRoot {
+  node .\scripts\verify-legal-privacy-wording-pack.mjs
+}
+
 Invoke-Step "Source control readiness gate" $miniappRoot {
   node .\scripts\verify-source-control-readiness.mjs
 }

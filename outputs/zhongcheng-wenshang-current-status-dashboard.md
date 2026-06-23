@@ -1,6 +1,6 @@
 # Zhongcheng Wenshang Current Status Dashboard
 
-Generated at: 2026-06-23T23:19:16.458Z
+Generated at: 2026-06-23T23:24:04.591Z
 
 Current label: NOT_READY_FOR_REAL_PILOT
 
@@ -32,6 +32,7 @@ This dashboard is generated from existing gate reports and evidence-intake files
 | Pilot metrics evidence | PILOT_METRICS_EVIDENCE_NOT_READY | outputs/zhongcheng-wenshang-pilot-metrics-evidence-gate.md |
 | Data protection runbook | DATA_PROTECTION_RUNBOOK_READY | outputs/zhongcheng-wenshang-data-protection-runbook-gate.md |
 | WeChat platform runbook | WECHAT_PLATFORM_RUNBOOK_READY | outputs/zhongcheng-wenshang-wechat-platform-runbook-gate.md |
+| Legal/privacy wording pack | LEGAL_PRIVACY_WORDING_PACK_READY | outputs/zhongcheng-wenshang-legal-privacy-wording-pack-gate.md |
 | Trial config template | TRIAL_CONFIG_TEMPLATE_READY | outputs/zhongcheng-wenshang-trial-config-template-gate.md |
 | WeChat evidence | WECHAT_EVIDENCE_NOT_READY | outputs/zhongcheng-wenshang-wechat-evidence-gate.md |
 | WeChat platform evidence | WECHAT_PLATFORM_EVIDENCE_NOT_READY | outputs/zhongcheng-wenshang-wechat-platform-evidence-gate.md |
@@ -86,6 +87,8 @@ This dashboard is generated from existing gate reports and evidence-intake files
 | Pilot metrics evidence gate | YES | outputs/zhongcheng-wenshang-pilot-metrics-evidence-gate.md |
 | Data protection runbook gate | YES | outputs/zhongcheng-wenshang-data-protection-runbook-gate.md |
 | WeChat platform submission runbook | YES | outputs/zhongcheng-wenshang-wechat-platform-runbook-gate.md |
+| Legal/privacy wording pack | YES | outputs/zhongcheng-wenshang-legal-privacy-wording-pack.md |
+| Legal/privacy wording pack gate | YES | outputs/zhongcheng-wenshang-legal-privacy-wording-pack-gate.md |
 | Operations first event template | YES | outputs/zhongcheng-wenshang-operations-first-event-evidence-template.md |
 | Handoff artifact manifest gate | YES | outputs/zhongcheng-wenshang-handoff-artifact-manifest-gate.md |
 | Handoff artifact manifest JSON | YES | outputs/zhongcheng-wenshang-handoff-artifact-manifest.json |
@@ -126,6 +129,7 @@ This dashboard is generated from existing gate reports and evidence-intake files
 | Operations SOP | Use the first-event SOP pack for internal rehearsal, then submit filled first-event evidence only after hard gates pass. |
 | Operations Gate | Fill and approve the first-event evidence file, then rerun the operations first-event gate. |
 | Legal | Provide privacy policy, user agreement, data scope, organizer/member wording, points wording, and PII access sign-off. |
+| Legal Wording | Review the legal/privacy wording pack before filling final sign-off; the wording pack is not legal approval by itself. |
 | Legal Gate | Fill and approve the legal/privacy sign-off file, then rerun the legal/privacy gate. |
 
 ## Next Control Move

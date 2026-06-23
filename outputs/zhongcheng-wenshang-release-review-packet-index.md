@@ -32,6 +32,7 @@ It still cannot be used for real external restaurant or hotel owner pilot data b
 | Compliance copy guard | `COMPLIANCE_COPY_GUARD_READY` | `outputs/zhongcheng-wenshang-compliance-copy-gate.md` | User-facing copy preserves no-cash/no-commission/no-guaranteed-income/payment-review boundaries; this does not replace legal sign-off. |
 | Repository secret redaction guard | `REPOSITORY_SECRET_REDACTION_GUARD_READY` | `outputs/zhongcheng-wenshang-repository-secret-redaction-gate.md` | Current repository handoff artifact has a static guard against non-example env files, private keys, platform tokens, and unredacted filled evidence; this does not prove real infrastructure readiness. |
 | Pilot metrics evidence | `PILOT_METRICS_EVIDENCE_NOT_READY` | `outputs/zhongcheng-wenshang-pilot-metrics-evidence-gate.md` | First-city measurement window, denominators, targets, baselines, exclusions, and reviewer evidence are not yet accepted. |
+| Legal/privacy wording pack | `LEGAL_PRIVACY_WORDING_PACK_READY` | `outputs/zhongcheng-wenshang-legal-privacy-wording-pack-gate.md` | Review-preparation wording exists for privacy policy, user agreement, member benefits, points, organizer, course, event, PII access, and WeChat privacy guide mapping; this is not legal sign-off. |
 | Legal/privacy sign-off | `LEGAL_PRIVACY_SIGNOFF_NOT_READY` | `outputs/zhongcheng-wenshang-legal-privacy-signoff-gate.md` | No accountable legal/privacy sign-off file has approved data collection, member wording, organizer wording, points wording, and PII process. |
 | Release provenance | `RELEASE_PROVENANCE_INCOMPLETE` | `outputs/zhongcheng-wenshang-release-provenance-report.md` | Handoff files are listed, but formal git/version provenance is missing in this workspace. |
 | API container handoff | `API_CONTAINER_HANDOFF_READY` | `outputs/zhongcheng-wenshang-api-container-handoff-gate.md` | Container packaging handoff exists; this does not prove the image was deployed or smoke-tested. |
@@ -61,6 +62,7 @@ It still cannot be used for real external restaurant or hotel owner pilot data b
 - Pilot PMF/metrics evidence now has a structured template and hard gate.
 - Data-protection rehearsal now has a runbook and gate.
 - WeChat platform submission preparation now has a runbook and gate.
+- Legal/privacy review-preparation wording now has a pack and gate.
 - Automated readiness gates exist and currently block real pilot claims.
 
 ## What Is Still Simulated Or Local
@@ -76,6 +78,7 @@ It still cannot be used for real external restaurant or hotel owner pilot data b
 - First-event operations evidence is still missing even though local rehearsal passes.
 - WeChat platform submission runbook is only a procedure, not real platform evidence.
 - WeChat platform legal domain, privacy guide, legal text URLs, developer/tester roles, upload version, and payment boundary evidence has not been filled.
+- Legal/privacy wording pack is only review preparation, not accountable sign-off.
 - Legal/privacy sign-off is not present.
 - Compliance copy guard is not legal approval.
 - Payment, membership fee collection, automatic rebate, and automatic settlement are intentionally not enabled.
@@ -110,6 +113,8 @@ Read these first:
 - `outputs/zhongcheng-wenshang-pilot-metrics-evidence-gate.md`
 - `outputs/zhongcheng-wenshang-data-protection-runbook-gate.md`
 - `outputs/zhongcheng-wenshang-wechat-platform-runbook-gate.md`
+- `outputs/zhongcheng-wenshang-legal-privacy-wording-pack.md`
+- `outputs/zhongcheng-wenshang-legal-privacy-wording-pack-gate.md`
 - `outputs/zhongcheng-wenshang-release-provenance-report.md`
 - `outputs/zhongcheng-wenshang-api-container-handoff-gate.md`
 - `outputs/zhongcheng-wenshang-database-handoff-gate.md`
@@ -269,6 +274,7 @@ Must run before any owner-facing pilot:
 - Miniapp: `node .\scripts\verify-technical-deployment-evidence.mjs`
 - Miniapp: `node .\scripts\verify-business-decision-evidence.mjs`
 - Miniapp: `node .\scripts\verify-legal-privacy-signoff.mjs`
+- Miniapp: `node .\scripts\verify-legal-privacy-wording-pack.mjs`
 - Miniapp: `node .\scripts\verify-operations-first-event.mjs`
 - Miniapp: `node .\scripts\verify-operations-rehearsal.mjs`
 - Miniapp: `node .\scripts\verify-compliance-copy-guard.mjs`
@@ -304,6 +310,7 @@ Required pass conditions:
 - `API_CONTAINER_HANDOFF_READY`
 - `TRIAL_CONFIG_TEMPLATE_READY`
 - `WECHAT_PLATFORM_RUNBOOK_READY`
+- `LEGAL_PRIVACY_WORDING_PACK_READY`
 - `TRIAL_ENVIRONMENT_READY`
 - `WECHAT_EVIDENCE_READY`
 - `READY_FOR_CONTROLLED_WECHAT_TRIAL`
@@ -326,6 +333,7 @@ Required pass conditions:
 - Passing pilot metrics evidence gate before claiming PMF or pilot success.
 - Passing data-protection runbook gate before attempting backup/restore/monitoring evidence collection.
 - Passing WeChat platform runbook gate before attempting WeChat platform evidence collection.
+- Passing legal/privacy wording pack gate before filling final legal/privacy sign-off evidence.
 - Filled WeChat DevTools or phone evidence file.
 - Passing WeChat evidence gate.
 - Passing business decision gate.

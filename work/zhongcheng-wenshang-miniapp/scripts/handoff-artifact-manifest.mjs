@@ -42,6 +42,7 @@ const requiredArtifacts = [
   ["miniapp", "work/zhongcheng-wenshang-miniapp/scripts/verify-pilot-metrics-evidence.mjs"],
   ["miniapp", "work/zhongcheng-wenshang-miniapp/scripts/verify-data-protection-runbook.mjs"],
   ["miniapp", "work/zhongcheng-wenshang-miniapp/scripts/verify-wechat-platform-runbook.mjs"],
+  ["miniapp", "work/zhongcheng-wenshang-miniapp/scripts/verify-legal-privacy-wording-pack.mjs"],
   ["miniapp", "work/zhongcheng-wenshang-miniapp/scripts/run-trial-gates.mjs"],
   ["miniapp", "work/zhongcheng-wenshang-miniapp/scripts/trial-readiness-audit.mjs"],
   ["miniapp", "work/zhongcheng-wenshang-miniapp/scripts/verify-business-decision-evidence.mjs"],
@@ -78,6 +79,8 @@ const requiredArtifacts = [
   ["outputs", "outputs/zhongcheng-wenshang-database-handoff-gate.md"],
   ["outputs", "outputs/zhongcheng-wenshang-legal-privacy-signoff-template.md"],
   ["outputs", "outputs/zhongcheng-wenshang-legal-privacy-signoff-gate.md"],
+  ["outputs", "outputs/zhongcheng-wenshang-legal-privacy-wording-pack.md"],
+  ["outputs", "outputs/zhongcheng-wenshang-legal-privacy-wording-pack-gate.md"],
   ["outputs", "outputs/zhongcheng-wenshang-operations-first-event-evidence-template.md"],
   ["outputs", "outputs/zhongcheng-wenshang-operations-first-event-gate.md"],
   ["outputs", "outputs/zhongcheng-wenshang-operations-rehearsal-gate.md"],
@@ -174,6 +177,7 @@ const reportLines = [
   "- The pilot metrics evidence gate only proves measurement evidence is structured and reviewed; it does not approve PMF or production readiness by itself.",
   "- The data protection runbook gate only proves a rehearsal procedure exists; it does not prove real backup, restore, monitoring, retention, or incident evidence.",
   "- The WeChat platform runbook gate only proves a submission procedure exists; it does not prove real WeChat AppID, domain, privacy guide, upload, or platform evidence.",
+  "- The legal/privacy wording pack gate only proves review-preparation wording exists; it does not prove legal/privacy sign-off.",
   "",
 ];
 
