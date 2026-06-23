@@ -1,6 +1,6 @@
 # Zhongcheng Wenshang Current Status Dashboard
 
-Generated at: 2026-06-23T23:10:02.789Z
+Generated at: 2026-06-23T23:13:26.163Z
 
 Current label: NOT_READY_FOR_REAL_PILOT
 
@@ -30,6 +30,7 @@ This dashboard is generated from existing gate reports and evidence-intake files
 | First event SOP pack | FIRST_EVENT_SOP_PACK_READY | outputs/zhongcheng-wenshang-first-event-sop-pack-gate.md |
 | Repository secret redaction guard | REPOSITORY_SECRET_REDACTION_GUARD_READY | outputs/zhongcheng-wenshang-repository-secret-redaction-gate.md |
 | Pilot metrics evidence | PILOT_METRICS_EVIDENCE_NOT_READY | outputs/zhongcheng-wenshang-pilot-metrics-evidence-gate.md |
+| Data protection runbook | DATA_PROTECTION_RUNBOOK_READY | outputs/zhongcheng-wenshang-data-protection-runbook-gate.md |
 | Trial config template | TRIAL_CONFIG_TEMPLATE_READY | outputs/zhongcheng-wenshang-trial-config-template-gate.md |
 | WeChat evidence | WECHAT_EVIDENCE_NOT_READY | outputs/zhongcheng-wenshang-wechat-evidence-gate.md |
 | WeChat platform evidence | WECHAT_PLATFORM_EVIDENCE_NOT_READY | outputs/zhongcheng-wenshang-wechat-platform-evidence-gate.md |
@@ -82,6 +83,7 @@ This dashboard is generated from existing gate reports and evidence-intake files
 | Repository secret redaction guard | YES | outputs/zhongcheng-wenshang-repository-secret-redaction-gate.md |
 | Pilot metrics evidence template | YES | outputs/zhongcheng-wenshang-pilot-metrics-evidence-template.md |
 | Pilot metrics evidence gate | YES | outputs/zhongcheng-wenshang-pilot-metrics-evidence-gate.md |
+| Data protection runbook gate | YES | outputs/zhongcheng-wenshang-data-protection-runbook-gate.md |
 | Operations first event template | YES | outputs/zhongcheng-wenshang-operations-first-event-evidence-template.md |
 | Handoff artifact manifest gate | YES | outputs/zhongcheng-wenshang-handoff-artifact-manifest-gate.md |
 | Handoff artifact manifest JSON | YES | outputs/zhongcheng-wenshang-handoff-artifact-manifest.json |
@@ -109,6 +111,7 @@ This dashboard is generated from existing gate reports and evidence-intake files
 | WeChat Platform | Provide AppID ownership, service category, legal domains, ICP/domain/HTTPS proof, privacy guide, legal text URLs, tester/developer roles, upload version, and payment boundary evidence. |
 | WeChat Platform Gate | Fill and approve the WeChat platform evidence file, then rerun the WeChat platform evidence gate. |
 | Data Protection | Provide backup policy, restore drill, RTO/RPO, monitoring, audit retention, PII export tracking, PII expiry/revocation, deletion/correction, and incident escalation evidence. |
+| Data Protection Runbook | Use the data-protection trial runbook to rehearse backup, restore, monitoring, audit, PII export, deletion/correction, and incident response before filling evidence. |
 | Redaction Guard | Keep real secrets, raw PII, local .env files, and local-only proof out of repository handoff artifacts. |
 | Data Protection Gate | Fill and approve the data protection evidence file, then rerun the data protection evidence gate before collecting real owner personal data. |
 | Source Control | Provide a clean git commit and shareable remote repository for technical handoff provenance. |

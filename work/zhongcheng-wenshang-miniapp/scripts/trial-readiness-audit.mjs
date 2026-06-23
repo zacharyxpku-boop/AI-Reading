@@ -129,6 +129,7 @@ const externalBlockerDependencyMapStatus = outputConclusion("zhongcheng-wenshang
 const firstEventSopPackStatus = outputConclusion("zhongcheng-wenshang-first-event-sop-pack-gate.md");
 const repositorySecretRedactionStatus = outputConclusion("zhongcheng-wenshang-repository-secret-redaction-gate.md");
 const pilotMetricsEvidenceStatus = outputConclusion("zhongcheng-wenshang-pilot-metrics-evidence-gate.md");
+const dataProtectionRunbookStatus = outputConclusion("zhongcheng-wenshang-data-protection-runbook-gate.md");
 const legalPrivacyStatus = outputConclusion("zhongcheng-wenshang-legal-privacy-signoff-gate.md");
 const releaseProvenanceReportExists = outputExists("zhongcheng-wenshang-release-provenance-report.md");
 const sourceControlReadinessReportExists = outputExists("zhongcheng-wenshang-source-control-readiness-gate.md");
@@ -479,6 +480,13 @@ const checks = [
     pilotMetricsEvidenceStatus === "PILOT_METRICS_EVIDENCE_READY" ? "PASS" : "FAIL",
     `outputs/zhongcheng-wenshang-pilot-metrics-evidence-gate.md says ${pilotMetricsEvidenceStatus}.`,
     true,
+  ),
+  check(
+    "data-protection-runbook-gate",
+    "Data protection rehearsal runbook",
+    dataProtectionRunbookStatus === "DATA_PROTECTION_RUNBOOK_READY" ? "PASS" : "FAIL",
+    `outputs/zhongcheng-wenshang-data-protection-runbook-gate.md says ${dataProtectionRunbookStatus}.`,
+    false,
   ),
   check(
     "legal-privacy-signoff-gate",

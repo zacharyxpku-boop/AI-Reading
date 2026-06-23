@@ -23,6 +23,7 @@ const requiredArtifacts = [
   ["api", "work/zhongcheng-wenshang-api/.env.trial.example"],
   ["api", "work/zhongcheng-wenshang-api/docs/trial-deployment-handoff.md"],
   ["api", "work/zhongcheng-wenshang-api/docs/container-deployment.md"],
+  ["api", "work/zhongcheng-wenshang-api/docs/data-protection-trial-runbook.md"],
   ["api", "work/zhongcheng-wenshang-api/db/README.md"],
   ["api", "work/zhongcheng-wenshang-api/src/data/migrationRunner.mjs"],
   ["api", "work/zhongcheng-wenshang-api/scripts/verify-database-handoff.mjs"],
@@ -39,6 +40,7 @@ const requiredArtifacts = [
   ["miniapp", "work/zhongcheng-wenshang-miniapp/scripts/verify-first-event-sop-pack.mjs"],
   ["miniapp", "work/zhongcheng-wenshang-miniapp/scripts/verify-repository-secret-redaction-guard.mjs"],
   ["miniapp", "work/zhongcheng-wenshang-miniapp/scripts/verify-pilot-metrics-evidence.mjs"],
+  ["miniapp", "work/zhongcheng-wenshang-miniapp/scripts/verify-data-protection-runbook.mjs"],
   ["miniapp", "work/zhongcheng-wenshang-miniapp/scripts/run-trial-gates.mjs"],
   ["miniapp", "work/zhongcheng-wenshang-miniapp/scripts/trial-readiness-audit.mjs"],
   ["miniapp", "work/zhongcheng-wenshang-miniapp/scripts/verify-business-decision-evidence.mjs"],
@@ -84,6 +86,7 @@ const requiredArtifacts = [
   ["outputs", "outputs/zhongcheng-wenshang-repository-secret-redaction-gate.md"],
   ["outputs", "outputs/zhongcheng-wenshang-pilot-metrics-evidence-template.md"],
   ["outputs", "outputs/zhongcheng-wenshang-pilot-metrics-evidence-gate.md"],
+  ["outputs", "outputs/zhongcheng-wenshang-data-protection-runbook-gate.md"],
   ["outputs", "outputs/zhongcheng-wenshang-release-review-packet-index.md"],
   ["outputs", "outputs/zhongcheng-wenshang-source-control-readiness-gate.md"],
   ["outputs", "outputs/zhongcheng-wenshang-remote-repository-evidence-template.md"],
@@ -166,6 +169,7 @@ const reportLines = [
   "- The external blocker dependency map only proves blocker ownership and evidence routing; it does not clear any external blocker.",
   "- The repository secret redaction guard only proves static handoff hygiene for the current repository artifact; it does not prove real infrastructure readiness.",
   "- The pilot metrics evidence gate only proves measurement evidence is structured and reviewed; it does not approve PMF or production readiness by itself.",
+  "- The data protection runbook gate only proves a rehearsal procedure exists; it does not prove real backup, restore, monitoring, retention, or incident evidence.",
   "",
 ];
 
