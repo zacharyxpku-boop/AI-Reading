@@ -1,6 +1,6 @@
 # Zhongcheng Wenshang Release Provenance Report
 
-Generated at: 2026-06-23T22:08:09.267Z
+Generated at: 2026-06-23T22:11:37.556Z
 
 Conclusion: RELEASE_PROVENANCE_RECORDED
 
@@ -10,7 +10,7 @@ This report records which local source and handoff artifacts were present when t
 
 - Git root: C:/Users/86136/Documents/Codex/2026-06-23/ai-ai
 - Branch: main
-- Commit: 3bf5e21139c44c03b000ad9dbe30743d5bc40729
+- Commit: 29348e5df68956642b30009c2a6c75abef84c83e
 - Dirty status: DIRTY
 
 ## Gate Snapshot
@@ -41,7 +41,7 @@ This report records which local source and handoff artifacts were present when t
 | Miniapp env config | YES | 470 | 2026-06-23T18:05:20.853Z | work/zhongcheng-wenshang-miniapp/config/env.js |
 | Miniapp trial config doc | YES | 2674 | 2026-06-23T21:17:18.564Z | work/zhongcheng-wenshang-miniapp/docs/trial-environment-config.md |
 | Miniapp WeChat runbook | YES | 9703 | 2026-06-23T20:53:21.613Z | work/zhongcheng-wenshang-miniapp/docs/wechat-devtools-trial-runbook.md |
-| Release review packet | YES | 18997 | 2026-06-23T22:07:45.695Z | outputs/zhongcheng-wenshang-release-review-packet-index.md |
+| Release review packet | YES | 20114 | 2026-06-23T22:11:10.512Z | outputs/zhongcheng-wenshang-release-review-packet-index.md |
 
 ## Release Claim Boundary
 

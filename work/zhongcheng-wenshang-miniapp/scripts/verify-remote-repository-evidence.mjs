@@ -1,0 +1,217 @@
+import fs from "node:fs";
+import path from "node:path";
+import process from "node:process";
+
+const miniappRoot = process.cwd();
+const workspaceRoot = path.resolve(miniappRoot, "..", "..");
+const outputsDir = path.join(workspaceRoot, "outputs");
+const templatePath = path.join(outputsDir, "zhongcheng-wenshang-remote-repository-evidence-template.md");
+const evidencePath = path.join(outputsDir, "zhongcheng-wenshang-remote-repository-evidence.md");
+const reportPath = path.join(outputsDir, "zhongcheng-wenshang-remote-repository-evidence-gate.md");
+const enforce = process.argv.includes("--enforce");
+
+function readFile(filePath) {
+  return fs.existsSync(filePath) ? fs.readFileSync(filePath, "utf8") : "";
+}
+
+function check(id, label, pass, evidence) {
+  return { id, label, status: pass ? "PASS" : "FAIL", evidence };
+}
+
+function includesAll(text, markers) {
+  return markers.every((marker) => text.includes(marker));
+}
+
+function hasMetadataValue(text, label) {
+  return new RegExp(`^- ${label}:\\s*\\S+`, "im").test(text);
+}
+
+function rowStatus(text, item, expected) {
+  const line = text.split(/\r?\n/).find((entry) => entry.startsWith(`| ${item} |`));
+  return Boolean(line && new RegExp(`\\|\\s*${expected}\\s*\\|`, "i").test(line) && !/TODO|Missing/i.test(line));
+}
+
+function rowStatusAny(text, item, expectedValues) {
+  return expectedValues.some((expected) => rowStatus(text, item, expected));
+}
+
+function gateActualResult(text, gate, expected) {
+  const line = text.split(/\r?\n/).find((entry) => entry.startsWith(`| ${gate} |`));
+  return Boolean(line && line.includes(`\`${expected}\``) && !/TODO|Missing|UNKNOWN/i.test(line));
+}
+
+const template = readFile(templatePath);
+const evidence = readFile(evidencePath);
+
+const requiredTemplateSections = [
+  "Submission Metadata",
+  "Remote Repository Evidence",
+  "Required Command Outputs",
+  "Required Gate Results",
+  "Redaction Checklist",
+  "Forbidden Content",
+];
+
+const repositoryItems = [
+  "Approved remote origin URL",
+  "Main branch pushed",
+  "Handoff commit exists on remote",
+  "Technical team has repository access",
+  "Branch protection or review rule configured",
+  "CI workflow visible on remote",
+  "Successful CI run URL",
+  "Readiness report artifact available",
+];
+
+const requiredCommands = [
+  "git remote -v",
+  "git branch --show-current",
+  "git rev-parse HEAD",
+  "git status --short",
+  "git ls-remote --heads origin main",
+  "verify-ci-readiness.mjs",
+];
+
+const requiredGates = [
+  ["Source control readiness gate", "SOURCE_CONTROL_READY"],
+  ["CI workflow readiness gate", "CI_WORKFLOW_READY"],
+  ["Release provenance report", "RELEASE_PROVENANCE_RECORDED"],
+];
+
+const redactionItems = [
+  "Personal GitHub account email",
+  "Private access token",
+  "Invite-only collaborator list beyond role names",
+  "CI logs containing secrets",
+  "Deployment secrets",
+];
+
+const forbiddenPatterns = [
+  /ghp_[A-Za-z0-9_]{20,}/,
+  /github_pat_[A-Za-z0-9_]+/,
+  /-----BEGIN (?:OPENSSH|RSA|EC|DSA) PRIVATE KEY-----/,
+  /AWS_SECRET_ACCESS_KEY|ALIYUN_ACCESS_KEY_SECRET|TENCENT_SECRET_KEY/i,
+  /DATABASE_URL\s*=\s*\S+/i,
+  /JWT_SECRET\s*=\s*\S+/i,
+  /WECHAT_APP_SECRET\s*=\s*\S+/i,
+  /\b1[3-9]\d{9}\b/,
+];
+
+const templateReady =
+  Boolean(template) &&
+  includesAll(template, requiredTemplateSections) &&
+  includesAll(template, repositoryItems) &&
+  includesAll(template, requiredCommands) &&
+  requiredGates.every(([, expected]) => template.includes(expected)) &&
+  includesAll(template, redactionItems);
+const evidenceExists = Boolean(evidence);
+const metadataReady =
+  evidenceExists &&
+  ["Submitted by", "Role", "Date", "Repository owner", "Related handoff commit"].every((label) => hasMetadataValue(evidence, label));
+const repositoryEvidenceReady = evidenceExists && repositoryItems.every((item) => rowStatus(evidence, item, "Ready"));
+const commandsPresent = evidenceExists && requiredCommands.every((command) => evidence.includes(command));
+const gateResultsReady = evidenceExists && requiredGates.every(([gate, expected]) => gateActualResult(evidence, gate, expected));
+const redactionReady = evidenceExists && redactionItems.every((item) => rowStatusAny(evidence, item, ["Redacted", "Not Applicable"]));
+const noPlaceholders = evidenceExists && !/TODO|Missing/i.test(evidence);
+const noForbiddenContent = evidenceExists && !forbiddenPatterns.some((pattern) => pattern.test(evidence));
+
+const checks = [
+  check(
+    "template-ready",
+    "Remote repository evidence template exists and covers required sections",
+    templateReady,
+    templateReady ? "Template covers metadata, repository evidence, commands, gates, redaction, and forbidden content." : "Template is missing or incomplete.",
+  ),
+  check(
+    "filled-evidence-exists",
+    "Filled remote repository evidence exists",
+    evidenceExists,
+    evidenceExists ? "outputs/zhongcheng-wenshang-remote-repository-evidence.md exists." : "Missing outputs/zhongcheng-wenshang-remote-repository-evidence.md.",
+  ),
+  check(
+    "metadata-ready",
+    "Submission metadata is complete",
+    metadataReady,
+    metadataReady ? "Submitted by, role, date, repository owner, and related handoff commit are present." : "Submission metadata is missing.",
+  ),
+  check(
+    "repository-evidence-ready",
+    "Remote repository evidence rows are ready",
+    repositoryEvidenceReady,
+    repositoryEvidenceReady ? "All remote repository rows are marked Ready." : "One or more remote repository evidence rows is not marked Ready.",
+  ),
+  check(
+    "commands-present",
+    "Required command outputs are present",
+    commandsPresent,
+    commandsPresent ? "All required command labels are present." : "One or more required command output blocks is missing.",
+  ),
+  check(
+    "gate-results-ready",
+    "Required source, CI, and provenance gates passed",
+    gateResultsReady,
+    gateResultsReady ? "Required source-control, CI, and provenance gate rows contain the required labels." : "One or more required gate result rows is missing or not ready.",
+  ),
+  check(
+    "redaction-ready",
+    "Secrets and private account data are redacted",
+    redactionReady,
+    redactionReady ? "All required redaction rows are marked Redacted or Not Applicable." : "One or more redaction rows is incomplete.",
+  ),
+  check(
+    "no-placeholders",
+    "Filled evidence has no TODO or Missing placeholders",
+    noPlaceholders,
+    noPlaceholders ? "No TODO or Missing placeholders found." : "Evidence is absent or still contains TODO/Missing placeholders.",
+  ),
+  check(
+    "no-forbidden-content",
+    "Filled evidence does not include tokens, private keys, secrets, or raw phone numbers",
+    noForbiddenContent,
+    noForbiddenContent ? "No forbidden repository evidence patterns found." : "Forbidden content appears, or evidence is absent.",
+  ),
+];
+
+const failures = checks.filter((entry) => entry.status === "FAIL");
+const status = failures.length === 0 ? "REMOTE_REPOSITORY_EVIDENCE_READY" : "REMOTE_REPOSITORY_EVIDENCE_NOT_READY";
+const generatedAt = new Date().toISOString();
+
+const lines = [
+  "# Zhongcheng Wenshang Remote Repository Evidence Gate",
+  "",
+  `Generated at: ${generatedAt}`,
+  "",
+  `Conclusion: ${status}`,
+  "",
+  "This gate verifies whether shareable remote repository and CI evidence has been submitted. It does not create a remote repository, grant access, run CI, deploy services, or prove pilot readiness.",
+  "",
+  "## Checks",
+  "",
+  "| ID | Check | Status | Evidence |",
+  "|---|---|---|---|",
+  ...checks.map((entry) => `| ${entry.id} | ${entry.label} | ${entry.status} | ${entry.evidence.replaceAll("|", "\\|")} |`),
+  "",
+  "## Required Evidence",
+  "",
+  "- Fill `outputs/zhongcheng-wenshang-remote-repository-evidence.md` from the template.",
+  "- Mark all remote repository rows as `Ready`.",
+  "- Include redacted command output for remote, branch, commit, clean status, remote main branch, and CI readiness gate.",
+  "- Record `SOURCE_CONTROL_READY`, `CI_WORKFLOW_READY`, and `RELEASE_PROVENANCE_RECORDED`.",
+  "- Redact personal account details, access tokens, CI secrets, deployment credentials, and unrelated private repository data.",
+  "- Rerun this gate and then rerun `scripts\\verify.ps1`.",
+  "",
+  "## Boundary",
+  "",
+  "Do not treat local git commits or CI templates as shareable technical-team handoff evidence while this gate is `REMOTE_REPOSITORY_EVIDENCE_NOT_READY`.",
+  "",
+];
+
+fs.mkdirSync(outputsDir, { recursive: true });
+fs.writeFileSync(reportPath, `${lines.join("\n")}\n`, "utf8");
+
+console.log(`Remote repository evidence status: ${status}`);
+console.log(`Report: ${reportPath}`);
+
+if (enforce && failures.length > 0) {
+  process.exitCode = 1;
+}

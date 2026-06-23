@@ -41,6 +41,7 @@ const technicalDeploymentEvidenceGate = readOutput("zhongcheng-wenshang-technica
 const operationsFirstEventGate = readOutput("zhongcheng-wenshang-operations-first-event-gate.md");
 const legalPrivacyGate = readOutput("zhongcheng-wenshang-legal-privacy-signoff-gate.md");
 const sourceControlGate = readOutput("zhongcheng-wenshang-source-control-readiness-gate.md");
+const remoteRepositoryEvidenceGate = readOutput("zhongcheng-wenshang-remote-repository-evidence-gate.md");
 const ciReadinessGate = readOutput("zhongcheng-wenshang-ci-readiness-gate.md");
 const handoffManifestGate = readOutput("zhongcheng-wenshang-handoff-artifact-manifest-gate.md");
 const goLiveHandoffGate = readOutput("zhongcheng-wenshang-technical-go-live-handoff-gate.md");
@@ -109,6 +110,11 @@ const gates = [
     evidence: "outputs/zhongcheng-wenshang-source-control-readiness-gate.md",
   },
   {
+    name: "Remote repository evidence",
+    status: gateStatus(remoteRepositoryEvidenceGate),
+    evidence: "outputs/zhongcheng-wenshang-remote-repository-evidence-gate.md",
+  },
+  {
     name: "CI workflow readiness",
     status: gateStatus(ciReadinessGate),
     evidence: "outputs/zhongcheng-wenshang-ci-readiness-gate.md",
@@ -144,6 +150,8 @@ const supportFiles = [
   ["Release review packet", "zhongcheng-wenshang-release-review-packet-index.md"],
   ["Unified trial gate report", "zhongcheng-wenshang-unified-trial-gate-report.md"],
   ["Source control readiness gate", "zhongcheng-wenshang-source-control-readiness-gate.md"],
+  ["Remote repository evidence gate", "zhongcheng-wenshang-remote-repository-evidence-gate.md"],
+  ["Remote repository evidence template", "zhongcheng-wenshang-remote-repository-evidence-template.md"],
   ["CI workflow readiness gate", "zhongcheng-wenshang-ci-readiness-gate.md"],
   ["Business decision gate", "zhongcheng-wenshang-business-decision-gate.md"],
   ["Business decision evidence template", "zhongcheng-wenshang-business-decision-evidence-template.md"],
@@ -173,6 +181,7 @@ const hardBlockers = [
   ["Technical", "Provide HTTPS API, PostgreSQL deployment, WeChat credentials, JWT, production miniapp config, and gate reports."],
   ["Technical Gate", "Fill and approve the technical deployment evidence file, then rerun the technical deployment evidence gate."],
   ["Source Control", "Provide a clean git commit and shareable remote repository for technical handoff provenance."],
+  ["Remote Repository Evidence", "Fill the remote repository evidence file with origin URL, remote commit, access, branch rule, CI run URL, and readiness artifacts."],
   ["CI", "Push to the approved remote repository and attach a successful CI run URL to technical evidence."],
   ["Handoff Control", "Regenerate the artifact manifest after final changes and verify checksums before handoff."],
   ["Go-Live Control", "Use the technical go-live handoff pack as the command order and rollback standard."],

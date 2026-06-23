@@ -19,6 +19,7 @@ It still cannot be used for real external restaurant or hotel owner pilot data b
 | Final trial readiness | `NOT_READY_FOR_REAL_PILOT` | `outputs/zhongcheng-wenshang-trial-readiness-gate.md` | Do not invite real owner users yet. |
 | Unified trial gate | `NOT_READY_FOR_REAL_PILOT` | `outputs/zhongcheng-wenshang-unified-trial-gate-report.md` | One-command cross-check for API, miniapp, evidence, dashboard, and final readiness gates. |
 | Source control readiness | `SOURCE_CONTROL_NOT_READY` | `outputs/zhongcheng-wenshang-source-control-readiness-gate.md` | Formal technical handoff provenance is blocked until a clean git commit and shareable remote exist. |
+| Remote repository evidence | `REMOTE_REPOSITORY_EVIDENCE_NOT_READY` | `outputs/zhongcheng-wenshang-remote-repository-evidence-gate.md` | Remote origin, pushed main branch, access, branch rule, CI run URL, and artifacts have not yet been accepted. |
 | CI workflow readiness | `CI_WORKFLOW_READY` | `outputs/zhongcheng-wenshang-ci-readiness-gate.md` | CI template exists and runs the root verifier; real CI evidence still requires a remote run URL. |
 | Handoff artifact manifest | `HANDOFF_MANIFEST_READY` | `outputs/zhongcheng-wenshang-handoff-artifact-manifest-gate.md` | Named handoff artifacts exist and can be checksum-verified after regeneration. |
 | Technical go-live handoff | `GO_LIVE_HANDOFF_PACK_READY` | `outputs/zhongcheng-wenshang-technical-go-live-handoff-gate.md` | Technical owner has command order, environment matrix, rollback standard, and evidence rules. |
@@ -67,6 +68,8 @@ Read these first:
 - `outputs/zhongcheng-wenshang-current-status-dashboard.md`
 - `outputs/zhongcheng-wenshang-unified-trial-gate-report.md`
 - `outputs/zhongcheng-wenshang-source-control-readiness-gate.md`
+- `outputs/zhongcheng-wenshang-remote-repository-evidence-gate.md`
+- `outputs/zhongcheng-wenshang-remote-repository-evidence-template.md`
 - `outputs/zhongcheng-wenshang-ci-readiness-gate.md`
 - `outputs/zhongcheng-wenshang-handoff-artifact-manifest-gate.md`
 - `outputs/zhongcheng-wenshang-technical-go-live-handoff-pack.md`
@@ -106,6 +109,8 @@ Read these first:
 - `outputs/zhongcheng-wenshang-current-status-dashboard.md`
 - `outputs/zhongcheng-wenshang-unified-trial-gate-report.md`
 - `outputs/zhongcheng-wenshang-source-control-readiness-gate.md`
+- `outputs/zhongcheng-wenshang-remote-repository-evidence-gate.md`
+- `outputs/zhongcheng-wenshang-remote-repository-evidence-template.md`
 - `outputs/zhongcheng-wenshang-ci-readiness-gate.md`
 - `outputs/zhongcheng-wenshang-handoff-artifact-manifest-gate.md`
 - `outputs/zhongcheng-wenshang-technical-go-live-handoff-pack.md`
@@ -145,6 +150,8 @@ Read these first:
 - `outputs/zhongcheng-wenshang-current-status-dashboard.md`
 - `outputs/zhongcheng-wenshang-unified-trial-gate-report.md`
 - `outputs/zhongcheng-wenshang-source-control-readiness-gate.md`
+- `outputs/zhongcheng-wenshang-remote-repository-evidence-gate.md`
+- `outputs/zhongcheng-wenshang-remote-repository-evidence-template.md`
 - `outputs/zhongcheng-wenshang-ci-readiness-gate.md`
 - `outputs/zhongcheng-wenshang-handoff-artifact-manifest-gate.md`
 - `outputs/zhongcheng-wenshang-technical-go-live-handoff-pack.md`
@@ -190,6 +197,8 @@ Read these first:
 - `outputs/zhongcheng-wenshang-current-status-dashboard.md`
 - `outputs/zhongcheng-wenshang-unified-trial-gate-report.md`
 - `outputs/zhongcheng-wenshang-source-control-readiness-gate.md`
+- `outputs/zhongcheng-wenshang-remote-repository-evidence-gate.md`
+- `outputs/zhongcheng-wenshang-remote-repository-evidence-template.md`
 - `outputs/zhongcheng-wenshang-ci-readiness-gate.md`
 - `outputs/zhongcheng-wenshang-handoff-artifact-manifest-gate.md`
 - `outputs/zhongcheng-wenshang-technical-go-live-handoff-pack.md`
@@ -226,6 +235,7 @@ Must run before any owner-facing pilot:
 - Root: `C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe -ExecutionPolicy Bypass -File scripts\verify.ps1`
 - Miniapp unified: `node .\scripts\run-trial-gates.mjs --enforce`
 - Miniapp: `node .\scripts\verify-go-live-handoff-pack.mjs`
+- Miniapp: `node .\scripts\verify-remote-repository-evidence.mjs`
 - Miniapp: `node .\scripts\verify-ci-readiness.mjs`
 - Miniapp: `node .\scripts\verify-technical-deployment-evidence.mjs`
 - Miniapp: `node .\scripts\verify-business-decision-evidence.mjs`
@@ -255,6 +265,7 @@ Required pass conditions:
 - `OPERATIONS_FIRST_EVENT_READY`
 - `LEGAL_PRIVACY_SIGNOFF_READY`
 - `SOURCE_CONTROL_READY`
+- `REMOTE_REPOSITORY_EVIDENCE_READY`
 - `CI_WORKFLOW_READY`
 - `RELEASE_PROVENANCE_RECORDED`
 - `API_CONTAINER_HANDOFF_READY`
@@ -282,6 +293,7 @@ Required pass conditions:
 - Passing business decision gate.
 - Passing operations first-event gate.
 - Passing source control readiness gate.
+- Passing remote repository evidence gate before treating source control as shareable external handoff evidence.
 - Passing CI workflow readiness gate and real remote CI run URL before treating CI as external evidence.
 - Passing legal/privacy sign-off gate.
 - Legal/privacy sign-off.
@@ -320,6 +332,7 @@ Do not claim any of the following until the evidence exists:
 | Configure WeChat code2Session credentials | Technical | Backend gate and WeChat login evidence. |
 | Fill technical deployment evidence | Technical | `TECHNICAL_DEPLOYMENT_EVIDENCE_READY` gate report. |
 | Put handoff code in real repository | Technical | Source control readiness gate and release provenance report. |
+| Fill remote repository evidence | Technical | `REMOTE_REPOSITORY_EVIDENCE_READY` gate report. |
 | Enable CI on remote repository | Technical | `CI_WORKFLOW_READY` gate report and successful remote CI run URL. |
 | Fill WeChat DevTools/phone evidence package | Technical/Ops | `outputs/zhongcheng-wenshang-wechat-trial-evidence.md`. |
 | Approve privacy and user agreements | Legal | Written sign-off note. |

@@ -52,6 +52,7 @@ node .\scripts\trial-readiness-audit.mjs
 
 - Local provenance exists, but full source-control readiness still requires an approved remote `origin`.
 - CI workflow template exists, but real CI evidence still requires an approved remote repository and a successful remote CI run URL.
+- Remote repository evidence must be recorded in `outputs/zhongcheng-wenshang-remote-repository-evidence.md` before treating source control as external handoff evidence.
 - Keep source files clean at handoff. Regenerated `outputs/` gate reports may change during audits; commit the final report set before external handoff.
 - Do not claim `SOURCE_CONTROL_READY` until `outputs/zhongcheng-wenshang-source-control-readiness-gate.md` says so.
 
