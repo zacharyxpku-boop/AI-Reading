@@ -1,6 +1,6 @@
 # Zhongcheng Wenshang Source Control Readiness Gate
 
-Generated at: 2026-06-23T22:01:11.887Z
+Generated at: 2026-06-23T22:02:10.332Z
 
 Conclusion: SOURCE_CONTROL_NOT_READY
 
@@ -11,9 +11,9 @@ This gate protects technical handoff provenance. A local generated folder is not
 | ID | Check | Status | Evidence |
 |---|---|---|---|
 | git-root | Git repository root exists | PASS | Git root: C:/Users/86136/Documents/Codex/2026-06-23/ai-ai |
-| commit | Release commit exists | PASS | HEAD: 7ce5d784c71ccada7350dc3a4bf4f875a003369b |
+| commit | Release commit exists | PASS | HEAD: abe99bc3259974f6f997fb1e62329a459bc5af18 |
 | branch | Named branch exists | PASS | Branch: main |
-| clean-working-tree | Handoff source tree is clean except regenerated gate outputs | FAIL | Uncommitted or untracked non-output changes exist, or git status failed: utputs/zhongcheng-wenshang-api-container-handoff-gate.md, work/zhongcheng-wenshang-miniapp/scripts/verify-source-control-readiness.mjs |
+| clean-working-tree | Handoff source tree is clean except regenerated gate outputs | PASS | No uncommitted source changes outside outputs/. Regenerated output reports: 15. |
 | origin-remote | Origin remote exists | FAIL | No remote origin URL is configured. |
 | origin-remote-url | Origin remote is a shareable URL | FAIL | origin remote is missing or does not look like a shareable remote URL. |
 | miniapp-tracked | Miniapp handoff files are tracked | PASS | Miniapp app.json is tracked by git. |
