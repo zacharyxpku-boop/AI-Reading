@@ -60,6 +60,7 @@ const dataProtectionRunbookGate = readOutput("zhongcheng-wenshang-data-protectio
 const wechatPlatformRunbookGate = readOutput("zhongcheng-wenshang-wechat-platform-runbook-gate.md");
 const wechatScreenshotManifestGate = readOutput("zhongcheng-wenshang-wechat-screenshot-manifest-gate.md");
 const legalPrivacyWordingPackGate = readOutput("zhongcheng-wenshang-legal-privacy-wording-pack-gate.md");
+const legalPrivacySequenceGate = readOutput("zhongcheng-wenshang-legal-privacy-sequence-gate.md");
 const remoteRepositoryHandoffRunbookGate = readOutput("zhongcheng-wenshang-remote-repository-handoff-runbook-gate.md");
 const ownerDecisionRunbookGate = readOutput("zhongcheng-wenshang-owner-decision-runbook-gate.md");
 const businessDecisionSequenceGate = readOutput("zhongcheng-wenshang-business-decision-sequence-gate.md");
@@ -244,6 +245,11 @@ const gates = [
     evidence: "outputs/zhongcheng-wenshang-legal-privacy-wording-pack-gate.md",
   },
   {
+    name: "Legal/privacy sequence",
+    status: gateStatus(legalPrivacySequenceGate),
+    evidence: "outputs/zhongcheng-wenshang-legal-privacy-sequence-gate.md",
+  },
+  {
     name: "Remote repository handoff runbook",
     status: gateStatus(remoteRepositoryHandoffRunbookGate),
     evidence: "outputs/zhongcheng-wenshang-remote-repository-handoff-runbook-gate.md",
@@ -411,6 +417,8 @@ const supportFiles = [
   ["Technical evidence sequence gate", "zhongcheng-wenshang-technical-evidence-sequence-gate.md"],
   ["Legal/privacy sign-off gate", "zhongcheng-wenshang-legal-privacy-signoff-gate.md"],
   ["Legal/privacy sign-off template", "zhongcheng-wenshang-legal-privacy-signoff-template.md"],
+  ["Legal/privacy sequence", "zhongcheng-wenshang-legal-privacy-sequence.md"],
+  ["Legal/privacy sequence gate", "zhongcheng-wenshang-legal-privacy-sequence-gate.md"],
   ["Operations first event gate", "zhongcheng-wenshang-operations-first-event-gate.md"],
   ["Operations rehearsal gate", "zhongcheng-wenshang-operations-rehearsal-gate.md"],
   ["Operations first-event evidence runbook", "zhongcheng-wenshang-operations-first-event-evidence-runbook.md"],
@@ -504,6 +512,7 @@ const hardBlockers = [
   ["Operations Gate", "Fill and approve the first-event evidence file, then rerun the operations first-event gate."],
   ["Legal", "Provide privacy policy, user agreement, data scope, organizer/member wording, points wording, and PII access sign-off."],
   ["Legal Wording", "Review the legal/privacy wording pack before filling final sign-off; the wording pack is not legal approval by itself."],
+  ["Legal Sequence", "Use the legal/privacy sequence to collect the eight Legal And Compliance tasks in dependency order before filling legal/privacy sign-off evidence."],
   ["Legal Gate", "Fill and approve the legal/privacy sign-off file, then rerun the legal/privacy gate."],
 ];
 

@@ -1,6 +1,6 @@
 # Zhongcheng Wenshang Current Status Dashboard
 
-Generated at: 2026-06-24T06:58:23.365Z
+Generated at: 2026-06-24T07:06:00.209Z
 
 Current label: NOT_READY_FOR_REAL_PILOT
 
@@ -49,6 +49,7 @@ This dashboard is generated from existing gate reports and evidence-intake files
 | WeChat platform runbook | WECHAT_PLATFORM_RUNBOOK_READY | outputs/zhongcheng-wenshang-wechat-platform-runbook-gate.md |
 | WeChat screenshot manifest | WECHAT_SCREENSHOT_MANIFEST_READY | outputs/zhongcheng-wenshang-wechat-screenshot-manifest-gate.md |
 | Legal/privacy wording pack | LEGAL_PRIVACY_WORDING_PACK_READY | outputs/zhongcheng-wenshang-legal-privacy-wording-pack-gate.md |
+| Legal/privacy sequence | LEGAL_PRIVACY_SEQUENCE_READY | outputs/zhongcheng-wenshang-legal-privacy-sequence-gate.md |
 | Remote repository handoff runbook | REMOTE_REPOSITORY_HANDOFF_RUNBOOK_READY | outputs/zhongcheng-wenshang-remote-repository-handoff-runbook-gate.md |
 | Owner decision runbook | OWNER_DECISION_RUNBOOK_READY | outputs/zhongcheng-wenshang-owner-decision-runbook-gate.md |
 | Business decision sequence | BUSINESS_DECISION_SEQUENCE_READY | outputs/zhongcheng-wenshang-business-decision-sequence-gate.md |
@@ -73,7 +74,7 @@ This dashboard is generated from existing gate reports and evidence-intake files
 | Handoff artifact manifest | HANDOFF_MANIFEST_READY | outputs/zhongcheng-wenshang-handoff-artifact-manifest-gate.md |
 | Technical go-live handoff | GO_LIVE_HANDOFF_PACK_READY | outputs/zhongcheng-wenshang-technical-go-live-handoff-gate.md |
 | Release review packet | RELEASE_REVIEW_PACKET_READY | outputs/zhongcheng-wenshang-release-review-packet-gate.md |
-| Release provenance | RELEASE_PROVENANCE_RECORDED | outputs/zhongcheng-wenshang-release-provenance-report.md |
+| Release provenance | RELEASE_PROVENANCE_INCOMPLETE | outputs/zhongcheng-wenshang-release-provenance-report.md |
 
 ## Intake Status
 
@@ -117,6 +118,8 @@ This dashboard is generated from existing gate reports and evidence-intake files
 | Technical evidence sequence gate | YES | outputs/zhongcheng-wenshang-technical-evidence-sequence-gate.md |
 | Legal/privacy sign-off gate | YES | outputs/zhongcheng-wenshang-legal-privacy-signoff-gate.md |
 | Legal/privacy sign-off template | YES | outputs/zhongcheng-wenshang-legal-privacy-signoff-template.md |
+| Legal/privacy sequence | YES | outputs/zhongcheng-wenshang-legal-privacy-sequence.md |
+| Legal/privacy sequence gate | YES | outputs/zhongcheng-wenshang-legal-privacy-sequence-gate.md |
 | Operations first event gate | YES | outputs/zhongcheng-wenshang-operations-first-event-gate.md |
 | Operations rehearsal gate | YES | outputs/zhongcheng-wenshang-operations-rehearsal-gate.md |
 | Operations first-event evidence runbook | YES | outputs/zhongcheng-wenshang-operations-first-event-evidence-runbook.md |
@@ -212,6 +215,7 @@ This dashboard is generated from existing gate reports and evidence-intake files
 | Operations Gate | Fill and approve the first-event evidence file, then rerun the operations first-event gate. |
 | Legal | Provide privacy policy, user agreement, data scope, organizer/member wording, points wording, and PII access sign-off. |
 | Legal Wording | Review the legal/privacy wording pack before filling final sign-off; the wording pack is not legal approval by itself. |
+| Legal Sequence | Use the legal/privacy sequence to collect the eight Legal And Compliance tasks in dependency order before filling legal/privacy sign-off evidence. |
 | Legal Gate | Fill and approve the legal/privacy sign-off file, then rerun the legal/privacy gate. |
 
 ## Next Control Move

@@ -50,6 +50,8 @@ const requiredArtifacts = [
   "outputs/zhongcheng-wenshang-owner-evidence-task-board.json",
   "outputs/zhongcheng-wenshang-owner-evidence-task-board-gate.md",
   "outputs/zhongcheng-wenshang-business-decision-gate.md",
+  "outputs/zhongcheng-wenshang-legal-privacy-sequence.md",
+  "outputs/zhongcheng-wenshang-legal-privacy-sequence-gate.md",
   "outputs/zhongcheng-wenshang-technical-deployment-evidence-gate.md",
   "outputs/zhongcheng-wenshang-operations-first-event-gate.md",
   "outputs/zhongcheng-wenshang-legal-privacy-signoff-gate.md",

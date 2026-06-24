@@ -1,6 +1,6 @@
 # Zhongcheng Wenshang Unified Trial Gate Report
 
-Generated at: 2026-06-24T06:58:23.523Z
+Generated at: 2026-06-24T07:06:00.090Z
 
 Conclusion: NOT_READY_FOR_REAL_PILOT
 
@@ -40,6 +40,7 @@ This report runs the current API, miniapp, evidence, dashboard, and readiness ga
 | WeChat platform runbook gate | 0 | `C:\Program Files\nodejs\node.exe scripts/verify-wechat-platform-runbook.mjs` |
 | WeChat screenshot manifest gate | 0 | `C:\Program Files\nodejs\node.exe scripts/verify-wechat-screenshot-manifest.mjs` |
 | Legal/privacy wording pack gate | 0 | `C:\Program Files\nodejs\node.exe scripts/verify-legal-privacy-wording-pack.mjs` |
+| Legal/privacy sequence gate | 0 | `C:\Program Files\nodejs\node.exe scripts/verify-legal-privacy-sequence.mjs` |
 | Remote repository handoff runbook gate | 0 | `C:\Program Files\nodejs\node.exe scripts/verify-remote-repository-handoff-runbook.mjs` |
 | Owner decision runbook gate | 0 | `C:\Program Files\nodejs\node.exe scripts/verify-owner-decision-runbook.mjs` |
 | Business decision sequence gate | 0 | `C:\Program Files\nodejs\node.exe scripts/verify-business-decision-sequence.mjs` |
@@ -101,6 +102,7 @@ This report runs the current API, miniapp, evidence, dashboard, and readiness ga
 | WeChat platform runbook | WECHAT_PLATFORM_RUNBOOK_READY | outputs/zhongcheng-wenshang-wechat-platform-runbook-gate.md |
 | WeChat screenshot manifest | WECHAT_SCREENSHOT_MANIFEST_READY | outputs/zhongcheng-wenshang-wechat-screenshot-manifest-gate.md |
 | Legal/privacy wording pack | LEGAL_PRIVACY_WORDING_PACK_READY | outputs/zhongcheng-wenshang-legal-privacy-wording-pack-gate.md |
+| Legal/privacy sequence | LEGAL_PRIVACY_SEQUENCE_READY | outputs/zhongcheng-wenshang-legal-privacy-sequence-gate.md |
 | Remote repository handoff runbook | REMOTE_REPOSITORY_HANDOFF_RUNBOOK_READY | outputs/zhongcheng-wenshang-remote-repository-handoff-runbook-gate.md |
 | Owner decision runbook | OWNER_DECISION_RUNBOOK_READY | outputs/zhongcheng-wenshang-owner-decision-runbook-gate.md |
 | Business decision sequence | BUSINESS_DECISION_SEQUENCE_READY | outputs/zhongcheng-wenshang-business-decision-sequence-gate.md |
@@ -124,7 +126,7 @@ This report runs the current API, miniapp, evidence, dashboard, and readiness ga
 | Handoff artifact manifest | HANDOFF_MANIFEST_READY | outputs/zhongcheng-wenshang-handoff-artifact-manifest-gate.md |
 | Technical go-live handoff | GO_LIVE_HANDOFF_PACK_READY | outputs/zhongcheng-wenshang-technical-go-live-handoff-gate.md |
 | Release review packet | RELEASE_REVIEW_PACKET_READY | outputs/zhongcheng-wenshang-release-review-packet-gate.md |
-| Release provenance | RELEASE_PROVENANCE_RECORDED | outputs/zhongcheng-wenshang-release-provenance-report.md |
+| Release provenance | RELEASE_PROVENANCE_INCOMPLETE | outputs/zhongcheng-wenshang-release-provenance-report.md |
 | Final trial readiness | NOT_READY_FOR_REAL_PILOT | outputs/zhongcheng-wenshang-trial-readiness-gate.md |
 
 ## Evidence Intake
@@ -155,6 +157,7 @@ This report runs the current API, miniapp, evidence, dashboard, and readiness ga
 - Approved first-city event plan, redacted seed-owner evidence, invitation scripts, check-in SOP, and follow-up SOP.
 - Legal/privacy sign-off for data collection, member wording, organizer wording, and points wording.
 - Legal/privacy wording pack must be reviewed before the legal/privacy sign-off file is filled.
+- Legal/privacy sequence used to collect the eight Legal And Compliance tasks in dependency order before legal/privacy sign-off evidence is filled.
 - Passing legal/privacy sign-off gate before collecting real owner personal data.
 - Git repository, clean release commit, and shareable remote origin for technical handoff.
 - Remote repository handoff runbook must be followed before filling remote repository evidence.
@@ -475,7 +478,7 @@ Exit code: 0
 
 ```text
 Repository secret redaction status: REPOSITORY_SECRET_REDACTION_GUARD_READY
-Scanned text files: 336
+Scanned text files: 339
 Report: C:\Users\86136\Documents\Codex\2026-06-23\ai-ai\outputs\zhongcheng-wenshang-repository-secret-redaction-gate.md
 
 
@@ -543,6 +546,18 @@ Exit code: 0
 ```text
 Legal/privacy wording pack status: LEGAL_PRIVACY_WORDING_PACK_READY
 Report: C:\Users\86136\Documents\Codex\2026-06-23\ai-ai\outputs\zhongcheng-wenshang-legal-privacy-wording-pack-gate.md
+
+
+```
+
+### Legal/privacy sequence gate
+
+Exit code: 0
+
+```text
+Legal/privacy sequence status: LEGAL_PRIVACY_SEQUENCE_READY
+Sequence: C:\Users\86136\Documents\Codex\2026-06-23\ai-ai\outputs\zhongcheng-wenshang-legal-privacy-sequence.md
+Report: C:\Users\86136\Documents\Codex\2026-06-23\ai-ai\outputs\zhongcheng-wenshang-legal-privacy-sequence-gate.md
 
 
 ```
@@ -810,7 +825,7 @@ Report: C:\Users\86136\Documents\Codex\2026-06-23\ai-ai\outputs\zhongcheng-wensh
 Exit code: 0
 
 ```text
-Release provenance status: RELEASE_PROVENANCE_RECORDED
+Release provenance status: RELEASE_PROVENANCE_INCOMPLETE
 Report: C:\Users\86136\Documents\Codex\2026-06-23\ai-ai\outputs\zhongcheng-wenshang-release-provenance-report.md
 
 
