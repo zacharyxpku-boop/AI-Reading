@@ -55,6 +55,7 @@ const requiredArtifacts = [
   ["miniapp", "work/zhongcheng-wenshang-miniapp/scripts/verify-wechat-platform-runbook.mjs"],
   ["miniapp", "work/zhongcheng-wenshang-miniapp/scripts/verify-legal-privacy-wording-pack.mjs"],
   ["miniapp", "work/zhongcheng-wenshang-miniapp/scripts/verify-remote-repository-handoff-runbook.mjs"],
+  ["miniapp", "work/zhongcheng-wenshang-miniapp/scripts/verify-accepted-evidence-template-pack.mjs"],
   ["miniapp", "work/zhongcheng-wenshang-miniapp/scripts/run-trial-gates.mjs"],
   ["miniapp", "work/zhongcheng-wenshang-miniapp/scripts/trial-readiness-audit.mjs"],
   ["miniapp", "work/zhongcheng-wenshang-miniapp/scripts/verify-business-decision-evidence.mjs"],
@@ -129,6 +130,9 @@ const requiredArtifacts = [
   ["outputs", "outputs/zhongcheng-wenshang-release-provenance-report.md"],
   ["outputs", "outputs/zhongcheng-wenshang-evidence-intake-checklist.md"],
   ["outputs", "outputs/zhongcheng-wenshang-evidence-intake-status-report.md"],
+  ["outputs", "outputs/zhongcheng-wenshang-accepted-evidence-template-pack.md"],
+  ["outputs", "outputs/zhongcheng-wenshang-accepted-evidence-template-pack-gate.md"],
+  ["outputs", "outputs/zhongcheng-wenshang-fake-evidence-sample-pack.md"],
 ];
 
 function sha256(filePath) {

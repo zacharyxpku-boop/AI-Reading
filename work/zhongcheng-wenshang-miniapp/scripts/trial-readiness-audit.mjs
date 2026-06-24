@@ -159,6 +159,7 @@ const sourceControlReadinessStatus = outputConclusion("zhongcheng-wenshang-sourc
 const evidenceIntakeChecklistExists = outputExists("zhongcheng-wenshang-evidence-intake-checklist.md");
 const evidenceIntakeStatusReportExists = outputExists("zhongcheng-wenshang-evidence-intake-status-report.md");
 const acceptedEvidenceTemplatePackExists = outputExists("zhongcheng-wenshang-accepted-evidence-template-pack.md");
+const acceptedEvidenceTemplatePackGateStatus = outputConclusion("zhongcheng-wenshang-accepted-evidence-template-pack-gate.md");
 const fakeEvidenceSamplePackExists = outputExists("zhongcheng-wenshang-fake-evidence-sample-pack.md");
 const currentStatusDashboardExists = outputExists("zhongcheng-wenshang-current-status-dashboard.md");
 
@@ -656,9 +657,11 @@ const checks = [
   check(
     "accepted-evidence-template-pack",
     "Accepted evidence template pack",
-    acceptedEvidenceTemplatePackExists ? "PASS" : "FAIL",
+    acceptedEvidenceTemplatePackExists && acceptedEvidenceTemplatePackGateStatus === "ACCEPTED_EVIDENCE_TEMPLATE_PACK_READY"
+      ? "PASS"
+      : "FAIL",
     acceptedEvidenceTemplatePackExists
-      ? "outputs/zhongcheng-wenshang-accepted-evidence-template-pack.md exists and links templates for business, technical, operations, and legal evidence."
+      ? `outputs/zhongcheng-wenshang-accepted-evidence-template-pack-gate.md says ${acceptedEvidenceTemplatePackGateStatus}. The pack must be structurally verified before it is used for evidence intake.`
       : "Missing outputs/zhongcheng-wenshang-accepted-evidence-template-pack.md.",
     false,
   ),
