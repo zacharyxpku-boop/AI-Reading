@@ -111,6 +111,7 @@ $env:TRIAL_EXPECTED_CORS_ORIGIN="https://<approved-trial-origin>"
    npm.cmd run verify:trial-config-handoff
    npm.cmd run verify:trial-env-file
    npm.cmd run verify:trial-compose
+   npm.cmd run verify:migration-rollback-runbook
    ```
 
    Required pass condition:
@@ -118,12 +119,24 @@ $env:TRIAL_EXPECTED_CORS_ORIGIN="https://<approved-trial-origin>"
    - `outputs/zhongcheng-wenshang-trial-config-handoff-gate.md` shows `TRIAL_CONFIG_HANDOFF_READY`.
    - `outputs/zhongcheng-wenshang-trial-env-file-gate.md` shows `TRIAL_ENV_FILE_TEMPLATE_READY`.
    - `outputs/zhongcheng-wenshang-api-trial-compose-gate.md` shows `API_TRIAL_COMPOSE_READY`.
+   - `outputs/zhongcheng-wenshang-migration-rollback-runbook-gate.md` shows `MIGRATION_ROLLBACK_RUNBOOK_READY`.
 
    `compose.trial.example.yml` gives the technical team a reviewable deployment shape. It still does not prove the backend is deployed, reachable, backed by the approved database, or ready for real owners.
 
    Before deployment, run `node scripts/verify-trial-env-file.mjs --env-file <secure-candidate-env-file>` against the actual candidate env file. A candidate pass is a preflight control only; it is not a substitute for `TRIAL_BACKEND_READY` or `TRIAL_API_SMOKE_READY`.
 
-5. Run migrations.
+5. Prepare migration rollback.
+
+   Read and complete `docs/migration-rollback-runbook.md` before touching the target database. The runbook requires a last approved backup, `schema_migrations` snapshot, owner assignment, rollback decision tree, and validation queries.
+
+   Required evidence:
+
+   - Migration rollback checklist from `docs/migration-rollback-runbook.md`.
+   - Backup point and restore owner.
+   - Confirmation that already-applied migration files were not edited.
+   - Redacted pre-migration `schema_migrations` output.
+
+6. Run migrations.
 
    ```powershell
    npm.cmd ci
@@ -136,18 +149,18 @@ $env:TRIAL_EXPECTED_CORS_ORIGIN="https://<approved-trial-origin>"
    - Applied migration list or platform migration log.
    - Confirmation that `schema_migrations` exists.
 
-6. Seed only approved trial data.
+7. Seed only approved trial data.
    - Do not seed fake production users.
    - Do not seed real phone numbers unless privacy approval is complete.
    - Prefer controlled test accounts first.
 
-7. Configure operational monitoring.
+8. Configure operational monitoring.
    - Configure API health/error monitoring for `/health`, `/auth/wechat-login`, and 5xx responses.
    - Confirm deployed logs include `requestId`, method, path, statusCode, durationMs, and repositoryMode.
    - Confirm logs do not include request body, full query string, phone, openid, unionid, session_key, JWT, database URL, or secrets.
    - Record alert owner, backup owner, incident escalation path, and log retention period.
 
-8. Start the backend.
+9. Start the backend.
 
    ```powershell
    npm.cmd start
@@ -160,7 +173,7 @@ $env:TRIAL_EXPECTED_CORS_ORIGIN="https://<approved-trial-origin>"
    - Deployment URL.
    - `/ready` response showing `ok=true`, `postgresRepository=true`, `wechatLoginConfigured=true`, `tokenSigningConfigured=true`, and `devLoginDisabled=true`.
 
-9. Run local process gate on the target environment.
+10. Run local process gate on the target environment.
 
    ```powershell
    npm.cmd run verify:trial-backend
@@ -170,7 +183,7 @@ $env:TRIAL_EXPECTED_CORS_ORIGIN="https://<approved-trial-origin>"
 
    - `outputs/zhongcheng-wenshang-trial-backend-gate.md` shows `TRIAL_BACKEND_READY`.
 
-10. Run deployed API smoke gate from a machine outside the backend process.
+11. Run deployed API smoke gate from a machine outside the backend process.
 
    ```powershell
    npm.cmd run verify:trial-smoke
@@ -180,12 +193,12 @@ $env:TRIAL_EXPECTED_CORS_ORIGIN="https://<approved-trial-origin>"
 
    - `outputs/zhongcheng-wenshang-trial-api-smoke-gate.md` shows `TRIAL_API_SMOKE_READY`.
 
-11. Configure the miniapp environment.
+12. Configure the miniapp environment.
    - Set miniapp production API base URL to the deployed HTTPS API.
    - Use the real enterprise AppID.
    - Confirm selected environment is production for the trial build.
 
-12. Run miniapp environment gate.
+13. Run miniapp environment gate.
 
     ```powershell
     node .\scripts\verify-trial-environment.mjs
@@ -195,13 +208,13 @@ $env:TRIAL_EXPECTED_CORS_ORIGIN="https://<approved-trial-origin>"
 
     - `outputs/zhongcheng-wenshang-trial-environment-gate.md` shows `TRIAL_ENVIRONMENT_READY`.
 
-13. Run WeChat DevTools and phone evidence flow.
+14. Run WeChat DevTools and phone evidence flow.
     - Use `work/zhongcheng-wenshang-miniapp/docs/wechat-devtools-trial-runbook.md`.
     - Fill `outputs/zhongcheng-wenshang-wechat-trial-evidence.md` from the v2 template.
     - Capture at least 10 screenshot references.
     - Redact all PII and secrets.
 
-14. Run WeChat evidence gate.
+15. Run WeChat evidence gate.
 
     ```powershell
     node .\scripts\verify-wechat-evidence.mjs
@@ -211,7 +224,7 @@ $env:TRIAL_EXPECTED_CORS_ORIGIN="https://<approved-trial-origin>"
 
     - `outputs/zhongcheng-wenshang-wechat-evidence-gate.md` shows `WECHAT_EVIDENCE_READY`.
 
-15. Run final readiness audit.
+16. Run final readiness audit.
 
     ```powershell
     node .\scripts\trial-readiness-audit.mjs
@@ -227,6 +240,7 @@ Attach these files to the trial review packet:
 
 - `outputs/zhongcheng-wenshang-trial-config-handoff-gate.md`
 - `outputs/zhongcheng-wenshang-trial-env-file-gate.md`
+- `outputs/zhongcheng-wenshang-migration-rollback-runbook-gate.md`
 - `outputs/zhongcheng-wenshang-trial-backend-gate.md`
 - `outputs/zhongcheng-wenshang-trial-api-smoke-gate.md`
 - `outputs/zhongcheng-wenshang-trial-environment-gate.md`
@@ -234,13 +248,14 @@ Attach these files to the trial review packet:
 - `outputs/zhongcheng-wenshang-wechat-evidence-gate.md`
 - `outputs/zhongcheng-wenshang-trial-readiness-gate.md`
 - Privacy/legal sign-off note.
-- Backup and rollback note.
+- Backup, restore, and migration rollback note.
 - Incident owner note.
 
 ## Rollback Plan
 
 Rollback must be prepared before any owner-facing test:
 
+- Use `docs/migration-rollback-runbook.md` as the source of truth for migration rollback.
 - Disable miniapp access to the trial API by switching the configured API URL.
 - Stop the backend service.
 - Revoke or rotate `JWT_SECRET` if token leakage is suspected.

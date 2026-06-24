@@ -58,6 +58,7 @@ jobs:
             outputs/zhongcheng-wenshang-handoff-artifact-manifest-gate.md
             outputs/zhongcheng-wenshang-handoff-artifact-manifest.json
             outputs/zhongcheng-wenshang-technical-go-live-handoff-gate.md
+            outputs/zhongcheng-wenshang-migration-rollback-runbook-gate.md
             outputs/zhongcheng-wenshang-evidence-intake-checklist.md
             outputs/zhongcheng-wenshang-evidence-intake-checklist-gate.md
             outputs/zhongcheng-wenshang-evidence-intake-status-report.md

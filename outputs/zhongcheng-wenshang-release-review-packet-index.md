@@ -40,6 +40,7 @@ It still cannot be used for real external restaurant or hotel owner pilot data b
 | Release provenance | `RELEASE_PROVENANCE_INCOMPLETE` | `outputs/zhongcheng-wenshang-release-provenance-report.md` | Handoff files are listed, but formal git/version provenance is missing in this workspace. |
 | API container handoff | `API_CONTAINER_HANDOFF_READY` | `outputs/zhongcheng-wenshang-api-container-handoff-gate.md` | Container packaging handoff exists; this does not prove the image was deployed or smoke-tested. |
 | API database handoff | `DATABASE_HANDOFF_READY` | `outputs/zhongcheng-wenshang-database-handoff-gate.md` | Migration, seed, and local PostgreSQL verification handoff exists; this does not prove a real cloud database, backup, restore, or monitoring setup. |
+| Migration rollback runbook | `MIGRATION_ROLLBACK_RUNBOOK_READY` | `outputs/zhongcheng-wenshang-migration-rollback-runbook-gate.md` | Database migration rollback procedure exists; this does not prove a real migration, restore, or production database. |
 | Trial config template | `TRIAL_CONFIG_TEMPLATE_READY` | `outputs/zhongcheng-wenshang-trial-config-template-gate.md` | Safe placeholder templates exist; this does not prove real secrets or deployed infrastructure. |
 | Trial env file preflight | `TRIAL_ENV_FILE_TEMPLATE_READY` | `outputs/zhongcheng-wenshang-trial-env-file-gate.md` | API trial env template is complete and candidate env files can be checked without printing raw secrets; this does not prove deployment or real secret approval. |
 | Miniapp trial environment | `TRIAL_ENVIRONMENT_NOT_READY` | `outputs/zhongcheng-wenshang-trial-environment-gate.md` | Real AppID and production HTTPS API are not configured. |
@@ -61,6 +62,7 @@ It still cannot be used for real external restaurant or hotel owner pilot data b
 - PII access request workflow exists for governance evidence.
 - Trial deployment handoff exists for technical team execution.
 - Trial env file preflight exists for checking `.env.trial.example` and secure candidate env files without echoing raw secrets.
+- Migration rollback runbook exists for database change control before any real migration.
 - Local operations rehearsal can run the MVP loop through API contracts.
 - User-facing miniapp copy has an automated compliance guard for first-release red lines.
 - Repository handoff hygiene now has a static secret and redaction guard.
@@ -130,6 +132,7 @@ Read these first:
 - `outputs/zhongcheng-wenshang-release-provenance-report.md`
 - `outputs/zhongcheng-wenshang-api-container-handoff-gate.md`
 - `outputs/zhongcheng-wenshang-database-handoff-gate.md`
+- `outputs/zhongcheng-wenshang-migration-rollback-runbook-gate.md`
 - `outputs/zhongcheng-wenshang-trial-config-template-gate.md`
 - `outputs/zhongcheng-wenshang-trial-env-file-gate.md`
 - `outputs/zhongcheng-wenshang-evidence-intake-checklist-gate.md`
@@ -175,6 +178,7 @@ Read these first:
 - `outputs/zhongcheng-wenshang-release-provenance-report.md`
 - `outputs/zhongcheng-wenshang-api-container-handoff-gate.md`
 - `outputs/zhongcheng-wenshang-trial-config-template-gate.md`
+- `outputs/zhongcheng-wenshang-migration-rollback-runbook-gate.md`
 - `outputs/zhongcheng-wenshang-trial-env-file-gate.md`
 - `outputs/zhongcheng-wenshang-evidence-intake-checklist.md`
 - `outputs/zhongcheng-wenshang-evidence-intake-status-report.md`
@@ -218,6 +222,7 @@ Read these first:
 - `outputs/zhongcheng-wenshang-release-provenance-report.md`
 - `outputs/zhongcheng-wenshang-api-container-handoff-gate.md`
 - `outputs/zhongcheng-wenshang-trial-config-template-gate.md`
+- `outputs/zhongcheng-wenshang-migration-rollback-runbook-gate.md`
 - `outputs/zhongcheng-wenshang-trial-env-file-gate.md`
 - `outputs/zhongcheng-wenshang-evidence-intake-checklist.md`
 - `outputs/zhongcheng-wenshang-evidence-intake-status-report.md`
@@ -274,6 +279,7 @@ Read these first:
 - `outputs/zhongcheng-wenshang-fake-evidence-sample-pack.md`
 - `work/zhongcheng-wenshang-api/docs/trial-deployment-handoff.md`
 - `work/zhongcheng-wenshang-api/docs/container-deployment.md`
+- `work/zhongcheng-wenshang-api/docs/migration-rollback-runbook.md`
 - `work/zhongcheng-wenshang-api/.env.trial.example`
 - `work/zhongcheng-wenshang-api/scripts/verify-trial-env-file.mjs`
 - `work/zhongcheng-wenshang-miniapp/docs/trial-environment-config.md`
@@ -310,6 +316,7 @@ Must run before any owner-facing pilot:
 - API: `npm.cmd run verify:container-handoff`
 - API: `npm.cmd run verify:database-handoff`
 - API: `npm.cmd run verify:trial-env-file`
+- API: `npm.cmd run verify:migration-rollback-runbook`
 - API: `npm.cmd run verify:trial-backend`
 - API: `npm.cmd run verify:trial-smoke`
 - Miniapp: `node .\scripts\verify-miniapp.mjs`
@@ -324,6 +331,7 @@ Required pass conditions:
 - `TRIAL_API_SMOKE_READY`
 - `HANDOFF_MANIFEST_READY`
 - `GO_LIVE_HANDOFF_PACK_READY`
+- `MIGRATION_ROLLBACK_RUNBOOK_READY`
 - `TECHNICAL_DEPLOYMENT_EVIDENCE_READY`
 - `BUSINESS_DECISION_READY`
 - `OPERATIONS_FIRST_EVENT_READY`
@@ -409,6 +417,7 @@ Do not claim any of the following until the evidence exists:
 | Provide production HTTPS API URL | Technical | Miniapp env config and remote API smoke report. |
 | Provision PostgreSQL trial database | Technical | Migration log and backend gate report. |
 | Preflight candidate API env file | Technical | `TRIAL_ENV_FILE_READY` candidate output with no raw secrets. |
+| Review migration rollback runbook | Technical | `MIGRATION_ROLLBACK_RUNBOOK_READY` and assigned rollback owner before database migration. |
 | Configure WeChat code2Session credentials | Technical | Backend gate and WeChat login evidence. |
 | Fill technical deployment evidence | Technical | `TECHNICAL_DEPLOYMENT_EVIDENCE_READY` gate report. |
 | Put handoff code in real repository | Technical | Source control readiness gate and release provenance report. |

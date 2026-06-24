@@ -1,6 +1,6 @@
 # Zhongcheng Wenshang Unified Trial Gate Report
 
-Generated at: 2026-06-24T06:00:02.743Z
+Generated at: 2026-06-24T06:10:29.042Z
 
 Conclusion: NOT_READY_FOR_REAL_PILOT
 
@@ -20,6 +20,7 @@ This report runs the current API, miniapp, evidence, dashboard, and readiness ga
 | Trial config handoff gate | 0 | `npm.cmd run verify:trial-config-handoff` |
 | Trial env file gate | 0 | `npm.cmd run verify:trial-env-file` |
 | Backup restore drill gate | 0 | `npm.cmd run verify:backup-restore-drill` |
+| Migration rollback runbook gate | 0 | `npm.cmd run verify:migration-rollback-runbook` |
 | API backend environment gate | 0 | `npm.cmd run verify:trial-backend` |
 | Remote API smoke gate | 0 | `npm.cmd run verify:trial-smoke` |
 | Miniapp scaffold verification | 0 | `C:\Program Files\nodejs\node.exe scripts/verify-miniapp.mjs` |
@@ -76,6 +77,7 @@ This report runs the current API, miniapp, evidence, dashboard, and readiness ga
 | Trial config handoff | TRIAL_CONFIG_HANDOFF_READY | outputs/zhongcheng-wenshang-trial-config-handoff-gate.md |
 | Trial env file | TRIAL_ENV_FILE_TEMPLATE_READY | outputs/zhongcheng-wenshang-trial-env-file-gate.md |
 | Backup restore drill | BACKUP_RESTORE_DRILL_PACK_READY | outputs/zhongcheng-wenshang-backup-restore-drill-gate.md |
+| Migration rollback runbook | MIGRATION_ROLLBACK_RUNBOOK_READY | outputs/zhongcheng-wenshang-migration-rollback-runbook-gate.md |
 | API backend environment | TRIAL_BACKEND_NOT_READY | outputs/zhongcheng-wenshang-trial-backend-gate.md |
 | Remote API smoke | TRIAL_API_SMOKE_NOT_READY | outputs/zhongcheng-wenshang-trial-api-smoke-gate.md |
 | Miniapp API contract alignment | MINIAPP_API_CONTRACT_ALIGNMENT_READY | outputs/zhongcheng-wenshang-miniapp-api-contract-alignment-gate.md |
@@ -148,6 +150,7 @@ This report runs the current API, miniapp, evidence, dashboard, and readiness ga
 - Handoff artifact manifest with checksums regenerated after final changes.
 - Technical go-live handoff pack with environment matrix, command order, rollback, and evidence rules.
 - API trial compose example reviewed by the technical owner before deployment, without treating it as deployed backend evidence.
+- Migration rollback runbook reviewed before database migration, without treating it as real restore proof.
 - First pilot resource request packet used as the owner-facing checklist for external resources before evidence files are filled.
 - Owner evidence workbench used as the review meeting board for assigning business, technical, WeChat, data-protection, operations, legal, and metrics packets.
 - Evidence intake checklist gate used to keep the 49-item external evidence source table structurally complete before owner evidence is reviewed.
@@ -295,6 +298,20 @@ Report: C:\Users\86136\Documents\Codex\2026-06-23\ai-ai\outputs\zhongcheng-wensh
 
 ```
 
+### Migration rollback runbook gate
+
+Exit code: 0
+
+```text
+> zhongcheng-wenshang-api@0.1.0 verify:migration-rollback-runbook
+> node scripts/verify-migration-rollback-runbook.mjs
+
+Migration rollback runbook status: MIGRATION_ROLLBACK_RUNBOOK_READY
+Report: C:\Users\86136\Documents\Codex\2026-06-23\ai-ai\outputs\zhongcheng-wenshang-migration-rollback-runbook-gate.md
+
+
+```
+
 ### API backend environment gate
 
 Exit code: 0
@@ -429,7 +446,7 @@ Exit code: 0
 
 ```text
 Repository secret redaction status: REPOSITORY_SECRET_REDACTION_GUARD_READY
-Scanned text files: 317
+Scanned text files: 320
 Report: C:\Users\86136\Documents\Codex\2026-06-23\ai-ai\outputs\zhongcheng-wenshang-repository-secret-redaction-gate.md
 
 

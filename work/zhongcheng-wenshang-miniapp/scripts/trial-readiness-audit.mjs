@@ -96,6 +96,9 @@ const trialConfigHandoffGate = exists("scripts/verify-trial-config-handoff.mjs",
 const backupRestoreDrillGate = exists("scripts/verify-backup-restore-drill.mjs", apiRoot)
   ? readText("scripts/verify-backup-restore-drill.mjs", apiRoot)
   : "";
+const migrationRollbackRunbookGate = exists("scripts/verify-migration-rollback-runbook.mjs", apiRoot)
+  ? readText("scripts/verify-migration-rollback-runbook.mjs", apiRoot)
+  : "";
 const trialApiSmokeGate = exists("scripts/verify-trial-smoke.mjs", apiRoot)
   ? readText("scripts/verify-trial-smoke.mjs", apiRoot)
   : "";
@@ -135,6 +138,7 @@ const apiObservabilityHandoffStatus = outputConclusion("zhongcheng-wenshang-api-
 const httpSecurityHeadersStatus = outputConclusion("zhongcheng-wenshang-http-security-headers-gate.md");
 const trialConfigHandoffStatus = outputConclusion("zhongcheng-wenshang-trial-config-handoff-gate.md");
 const backupRestoreDrillStatus = outputConclusion("zhongcheng-wenshang-backup-restore-drill-gate.md");
+const migrationRollbackRunbookStatus = outputConclusion("zhongcheng-wenshang-migration-rollback-runbook-gate.md");
 const miniappApiContractAlignmentStatus = outputConclusion("zhongcheng-wenshang-miniapp-api-contract-alignment-gate.md");
 const mockFallbackBoundaryStatus = outputConclusion("zhongcheng-wenshang-mock-fallback-boundary-gate.md");
 const devLoginBoundaryStatus = outputConclusion("zhongcheng-wenshang-dev-login-boundary-gate.md");
@@ -366,6 +370,16 @@ const checks = [
     "Backup restore drill handoff gate",
     backupRestoreDrillStatus === "BACKUP_RESTORE_DRILL_PACK_READY" ? "PASS" : "FAIL",
     `outputs/zhongcheng-wenshang-backup-restore-drill-gate.md says ${backupRestoreDrillStatus}. This proves only a rehearsal pack, not real backup/restore evidence.`,
+    false,
+  ),
+  check(
+    "migration-rollback-runbook-gate",
+    "Migration rollback runbook gate",
+    migrationRollbackRunbookStatus === "MIGRATION_ROLLBACK_RUNBOOK_READY" &&
+      includesAll(migrationRollbackRunbookGate, ["MIGRATION_ROLLBACK_RUNBOOK_READY", "schema_migrations", "verify:migration-rollback-runbook"])
+      ? "PASS"
+      : "FAIL",
+    `outputs/zhongcheng-wenshang-migration-rollback-runbook-gate.md says ${migrationRollbackRunbookStatus}. This proves only a rollback procedure, not real migration or restore evidence.`,
     false,
   ),
   check(
@@ -886,6 +900,7 @@ const lines = [
   "- Business decision gate says `BUSINESS_DECISION_READY`.",
   "- Technical deployment evidence gate says `TECHNICAL_DEPLOYMENT_EVIDENCE_READY`.",
   "- API trial compose example reviewed as deployment-shape handoff, without treating it as deployed backend evidence.",
+  "- Migration rollback runbook reviewed before database migration, without treating it as real restore proof.",
   "- HTTPS backend API domain.",
   "- Passing remote API smoke report against the deployed HTTPS backend.",
   "- PostgreSQL or equivalent real database environment.",

@@ -348,6 +348,7 @@ assertContains("scripts/project-status-dashboard.mjs", "zhongcheng-wenshang-api-
 assertContains("scripts/project-status-dashboard.mjs", "zhongcheng-wenshang-http-security-headers-gate.md");
 assertContains("scripts/project-status-dashboard.mjs", "zhongcheng-wenshang-trial-config-handoff-gate.md");
 assertContains("scripts/project-status-dashboard.mjs", "zhongcheng-wenshang-backup-restore-drill-gate.md");
+assertContains("scripts/project-status-dashboard.mjs", "zhongcheng-wenshang-migration-rollback-runbook-gate.md");
 assertContains("scripts/project-status-dashboard.mjs", "zhongcheng-wenshang-miniapp-api-contract-alignment-gate.md");
 assertContains("scripts/project-status-dashboard.mjs", "zhongcheng-wenshang-mock-fallback-boundary-gate.md");
 assertContains("scripts/project-status-dashboard.mjs", "zhongcheng-wenshang-dev-login-boundary-gate.md");
@@ -398,6 +399,8 @@ assertContains("scripts/run-trial-gates.mjs", "verify:trial-config-handoff");
 assertContains("scripts/run-trial-gates.mjs", "zhongcheng-wenshang-trial-config-handoff-gate.md");
 assertContains("scripts/run-trial-gates.mjs", "verify:backup-restore-drill");
 assertContains("scripts/run-trial-gates.mjs", "zhongcheng-wenshang-backup-restore-drill-gate.md");
+assertContains("scripts/run-trial-gates.mjs", "verify:migration-rollback-runbook");
+assertContains("scripts/run-trial-gates.mjs", "zhongcheng-wenshang-migration-rollback-runbook-gate.md");
 assertContains("scripts/run-trial-gates.mjs", "verify-miniapp-api-contract-alignment.mjs");
 assertContains("scripts/run-trial-gates.mjs", "zhongcheng-wenshang-miniapp-api-contract-alignment-gate.md");
 assertContains("scripts/run-trial-gates.mjs", "verify-mock-fallback-boundary.mjs");
@@ -471,6 +474,8 @@ assertContains("scripts/handoff-artifact-manifest.mjs", "verify-trial-config-han
 assertContains("scripts/handoff-artifact-manifest.mjs", "zhongcheng-wenshang-trial-config-handoff-gate.md");
 assertContains("scripts/handoff-artifact-manifest.mjs", "verify-backup-restore-drill.mjs");
 assertContains("scripts/handoff-artifact-manifest.mjs", "zhongcheng-wenshang-backup-restore-drill-gate.md");
+assertContains("scripts/handoff-artifact-manifest.mjs", "verify-migration-rollback-runbook.mjs");
+assertContains("scripts/handoff-artifact-manifest.mjs", "zhongcheng-wenshang-migration-rollback-runbook-gate.md");
 assertContains("scripts/handoff-artifact-manifest.mjs", "verify-miniapp-api-contract-alignment.mjs");
 assertContains("scripts/handoff-artifact-manifest.mjs", "zhongcheng-wenshang-miniapp-api-contract-alignment-gate.md");
 assertContains("scripts/handoff-artifact-manifest.mjs", "verify-mock-fallback-boundary.mjs");
@@ -494,6 +499,8 @@ assertContains("scripts/verify-go-live-handoff-pack.mjs", "Backend Environment M
 assertContains("scripts/verify-go-live-handoff-pack.mjs", "Rollback Standard");
 assertContains("scripts/verify-go-live-handoff-pack.mjs", "DATABASE_HANDOFF_READY");
 assertContains("scripts/verify-go-live-handoff-pack.mjs", "verify:database-handoff");
+assertContains("scripts/verify-go-live-handoff-pack.mjs", "MIGRATION_ROLLBACK_RUNBOOK_READY");
+assertContains("scripts/verify-go-live-handoff-pack.mjs", "verify:migration-rollback-runbook");
 assertContains("scripts/verify-business-decision-evidence.mjs", "BUSINESS_DECISION_READY");
 assertContains("scripts/verify-business-decision-evidence.mjs", "BUSINESS_DECISION_NOT_READY");
 assertContains("scripts/verify-business-decision-evidence.mjs", "First trial city and scope");
@@ -573,6 +580,9 @@ assertContains("../zhongcheng-wenshang-api/docs/data-protection-trial-runbook.md
 assertContains("../zhongcheng-wenshang-api/docs/data-protection-trial-runbook.md", "docs/backup-restore-drill.md");
 assertContains("../zhongcheng-wenshang-api/scripts/verify-backup-restore-drill.mjs", "BACKUP_RESTORE_DRILL_PACK_READY");
 assertContains("../zhongcheng-wenshang-api/scripts/verify-backup-restore-drill.mjs", "data_rights_requests");
+assertContains("../zhongcheng-wenshang-api/scripts/verify-migration-rollback-runbook.mjs", "MIGRATION_ROLLBACK_RUNBOOK_READY");
+assertContains("../zhongcheng-wenshang-api/docs/migration-rollback-runbook.md", "schema_migrations");
+assertContains("../zhongcheng-wenshang-api/docs/migration-rollback-runbook.md", "Do not edit an already-applied migration file");
 assertContains("../zhongcheng-wenshang-api/docs/backup-restore-drill.md", "RESTORE_DATABASE_URL");
 assertContains("../zhongcheng-wenshang-api/docs/backup-restore-drill.md", "data_rights_requests");
 assertContains("../zhongcheng-wenshang-api/docs/data-protection-trial-runbook.md", "does not permit collecting real restaurant or hotel owner personal data");

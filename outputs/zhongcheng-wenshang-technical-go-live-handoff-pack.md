@@ -69,25 +69,28 @@ Run these in order. Do not skip a failed step.
 6. API database migration and seed handoff:
    `npm.cmd run verify:database-handoff`
 
-7. API backend environment gate on the target environment:
+7. API migration rollback runbook:
+   `npm.cmd run verify:migration-rollback-runbook`
+
+8. API backend environment gate on the target environment:
    `npm.cmd run verify:trial-backend`
 
-8. Remote HTTPS API smoke gate from outside the backend process:
+9. Remote HTTPS API smoke gate from outside the backend process:
    `npm.cmd run verify:trial-smoke`
 
-9. Miniapp scaffold verification:
+10. Miniapp scaffold verification:
    `node .\scripts\verify-miniapp.mjs`
 
-10. Miniapp trial environment gate:
+11. Miniapp trial environment gate:
    `node .\scripts\verify-trial-environment.mjs --enforce`
 
-11. WeChat evidence gate after DevTools and phone evidence:
+12. WeChat evidence gate after DevTools and phone evidence:
    `node .\scripts\verify-wechat-evidence.mjs --enforce`
 
-12. Unified trial gate:
+13. Unified trial gate:
     `node .\scripts\run-trial-gates.mjs --enforce`
 
-13. Final readiness audit:
+14. Final readiness audit:
     `node .\scripts\trial-readiness-audit.mjs --enforce`
 
 ## Required Evidence Files
@@ -99,6 +102,7 @@ Run these in order. Do not skip a failed step.
 | `outputs/zhongcheng-wenshang-handoff-artifact-manifest-gate.md` | `HANDOFF_MANIFEST_READY` |
 | `outputs/zhongcheng-wenshang-api-container-handoff-gate.md` | `API_CONTAINER_HANDOFF_READY` |
 | `outputs/zhongcheng-wenshang-database-handoff-gate.md` | `DATABASE_HANDOFF_READY` |
+| `outputs/zhongcheng-wenshang-migration-rollback-runbook-gate.md` | `MIGRATION_ROLLBACK_RUNBOOK_READY` |
 | `outputs/zhongcheng-wenshang-trial-backend-gate.md` | `TRIAL_BACKEND_READY` |
 | `outputs/zhongcheng-wenshang-trial-api-smoke-gate.md` | `TRIAL_API_SMOKE_READY` |
 | `outputs/zhongcheng-wenshang-trial-environment-gate.md` | `TRIAL_ENVIRONMENT_READY` |
@@ -149,6 +153,7 @@ Rollback is required if any owner-facing pilot path exposes wrong data, unapprov
 
 Rollback actions:
 
+- Follow `work/zhongcheng-wenshang-api/docs/migration-rollback-runbook.md` for database migration rollback, validation queries, and evidence rules.
 - Disable miniapp access by removing or replacing the production API URL.
 - Stop the backend service.
 - Revoke or rotate `JWT_SECRET` if token exposure is suspected.

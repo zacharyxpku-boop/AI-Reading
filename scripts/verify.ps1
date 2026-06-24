@@ -71,6 +71,10 @@ Invoke-Step "Backup restore drill gate" $apiRoot {
   npm.cmd run verify:backup-restore-drill
 }
 
+Invoke-Step "Migration rollback runbook gate" $apiRoot {
+  npm.cmd run verify:migration-rollback-runbook
+}
+
 Invoke-Step "Miniapp scaffold verification" $miniappRoot {
   node .\scripts\verify-miniapp.mjs
 }

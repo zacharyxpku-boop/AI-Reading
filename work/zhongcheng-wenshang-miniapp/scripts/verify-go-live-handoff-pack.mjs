@@ -35,6 +35,7 @@ const requiredMarkers = [
   "CI_WORKFLOW_READY",
   "HANDOFF_MANIFEST_READY",
   "DATABASE_HANDOFF_READY",
+  "MIGRATION_ROLLBACK_RUNBOOK_READY",
   "TRIAL_BACKEND_READY",
   "TRIAL_API_SMOKE_READY",
   "TRIAL_ENVIRONMENT_READY",
@@ -56,6 +57,7 @@ const requiredCommands = [
   "npm.cmd run verify",
   "npm.cmd run verify:container-handoff",
   "npm.cmd run verify:database-handoff",
+  "npm.cmd run verify:migration-rollback-runbook",
   "npm.cmd run verify:trial-backend",
   "npm.cmd run verify:trial-smoke",
   "verify-miniapp.mjs",
@@ -95,6 +97,12 @@ const checks = [
     "Pack prohibits secret and PII exposure",
     includesAll(pack, ["session key", "database URL", "secret", "phone", "openid", "unionid", "Broad `outputs/*.md` globs"]),
     "The pack must explicitly block PII and secret leakage in evidence.",
+  ),
+  check(
+    "migration-rollback-boundary",
+    "Pack includes migration rollback runbook gate and boundary",
+    includesAll(pack, ["zhongcheng-wenshang-migration-rollback-runbook-gate.md", "migration-rollback-runbook.md"]),
+    "The pack must require migration rollback preparation before database migration handoff.",
   ),
 ];
 

@@ -1,6 +1,6 @@
 # Zhongcheng Wenshang Miniapp Trial Readiness Gate
 
-Generated at: 2026-06-24T06:00:02.708Z
+Generated at: 2026-06-24T06:10:29.007Z
 
 Conclusion: NOT_READY_FOR_REAL_PILOT
 
@@ -27,6 +27,7 @@ This gate is deliberately conservative. Passing local integration, API tests, or
 | http-security-headers | HTTP no-store and nosniff security header gate | PASS | outputs/zhongcheng-wenshang-http-security-headers-gate.md says HTTP_SECURITY_HEADERS_READY. This does not prove HTTPS, WeChat legal-domain setup, legal/privacy approval, or production security review. |
 | trial-config-handoff-gate | API trial config handoff gate | PASS | outputs/zhongcheng-wenshang-trial-config-handoff-gate.md says TRIAL_CONFIG_HANDOFF_READY. This proves only config checklist handoff, not real deployed values. |
 | backup-restore-drill-gate | Backup restore drill handoff gate | PASS | outputs/zhongcheng-wenshang-backup-restore-drill-gate.md says BACKUP_RESTORE_DRILL_PACK_READY. This proves only a rehearsal pack, not real backup/restore evidence. |
+| migration-rollback-runbook-gate | Migration rollback runbook gate | PASS | outputs/zhongcheng-wenshang-migration-rollback-runbook-gate.md says MIGRATION_ROLLBACK_RUNBOOK_READY. This proves only a rollback procedure, not real migration or restore evidence. |
 | miniapp-api-contract-alignment | Miniapp API wrapper and backend contract alignment | PASS | outputs/zhongcheng-wenshang-miniapp-api-contract-alignment-gate.md says MINIAPP_API_CONTRACT_ALIGNMENT_READY. |
 | mock-fallback-boundary | Mock fallback disabled outside development | PASS | outputs/zhongcheng-wenshang-mock-fallback-boundary-gate.md says MOCK_FALLBACK_BOUNDARY_READY. |
 | dev-login-boundary | Development login disabled outside development | PASS | outputs/zhongcheng-wenshang-dev-login-boundary-gate.md says DEV_LOGIN_BOUNDARY_READY. |
@@ -114,6 +115,7 @@ This gate is deliberately conservative. Passing local integration, API tests, or
 - Business decision gate says `BUSINESS_DECISION_READY`.
 - Technical deployment evidence gate says `TECHNICAL_DEPLOYMENT_EVIDENCE_READY`.
 - API trial compose example reviewed as deployment-shape handoff, without treating it as deployed backend evidence.
+- Migration rollback runbook reviewed before database migration, without treating it as real restore proof.
 - HTTPS backend API domain.
 - Passing remote API smoke report against the deployed HTTPS backend.
 - PostgreSQL or equivalent real database environment.

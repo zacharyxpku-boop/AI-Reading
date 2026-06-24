@@ -1,6 +1,6 @@
 # Zhongcheng Wenshang Technical Go-Live Handoff Gate
 
-Generated at: 2026-06-24T06:00:01.763Z
+Generated at: 2026-06-24T06:10:28.038Z
 
 Conclusion: GO_LIVE_HANDOFF_PACK_READY
 
@@ -15,6 +15,7 @@ This gate verifies that a technical go-live handoff pack exists and covers owner
 | command-order | Pack contains required command order | PASS | All required commands are present. |
 | boundary-language | Pack preserves not-pilot-ready boundary | PASS | The pack must not imply local or mock evidence is sufficient for a real pilot. |
 | secret-boundary | Pack prohibits secret and PII exposure | PASS | The pack must explicitly block PII and secret leakage in evidence. |
+| migration-rollback-boundary | Pack includes migration rollback runbook gate and boundary | PASS | The pack must require migration rollback preparation before database migration handoff. |
 
 ## Current Meaning
 
