@@ -34,6 +34,20 @@ const defaultPiiReviewForm = {
   revokeReason: "Access window closed or no longer needed.",
 };
 
+const defaultDataRightsRequestForm = {
+  requestType: "correction",
+  subjectName: "Trial Owner",
+  subjectPhone: "13800000009",
+  targetDataset: "registrations",
+  targetRecordId: "",
+  requestedChange: "Correct business name spelling after verified owner request.",
+  verificationNote: "Phone callback verified by operator; no raw recording stored.",
+};
+
+const defaultDataRightsReviewForm = {
+  resolutionNote: "Manual handling completed in source system; audit retained.",
+};
+
 function updateField(page, formName, event) {
   const field = event.currentTarget.dataset.field;
   page.setData({ [`${formName}.${field}`]: event.detail.value });
@@ -69,6 +83,14 @@ Page({
     isSubmittingPiiRequest: false,
     isRefreshingPiiRequests: false,
     isReviewingPiiRequest: false,
+    dataRightsRequestForm: { ...defaultDataRightsRequestForm },
+    dataRightsReviewForm: { ...defaultDataRightsReviewForm },
+    dataRightsRequests: [],
+    createdDataRightsRequest: null,
+    reviewedDataRightsRequest: null,
+    isSubmittingDataRightsRequest: false,
+    isRefreshingDataRightsRequests: false,
+    isReviewingDataRightsRequest: false,
   },
 
   onLoad() {
@@ -77,6 +99,7 @@ Page({
     this.refreshAuditLogs();
     this.refreshOrganizerApplications();
     this.refreshPiiAccessRequests();
+    this.refreshDataRightsRequests();
   },
 
   async refreshPmf() {
@@ -145,6 +168,14 @@ Page({
 
   setPiiReviewField(event) {
     updateField(this, "piiReviewForm", event);
+  },
+
+  setDataRightsRequestField(event) {
+    updateField(this, "dataRightsRequestForm", event);
+  },
+
+  setDataRightsReviewField(event) {
+    updateField(this, "dataRightsReviewForm", event);
   },
 
   async createLearningItem() {
@@ -336,6 +367,81 @@ Page({
       wx.showToast({ title: error.message || "PII revoke failed", icon: "none" });
     } finally {
       this.setData({ isReviewingPiiRequest: false });
+    }
+  },
+
+  async refreshDataRightsRequests() {
+    this.setData({ isRefreshingDataRightsRequests: true });
+    try {
+      const result = await dataSource.listDataRightsRequests();
+      this.setData({
+        dataRightsRequests: result.data,
+        sourceLabel: result.sourceLabel,
+        sourceWarning: result.sourceWarning,
+      });
+    } finally {
+      this.setData({ isRefreshingDataRightsRequests: false });
+    }
+  },
+
+  async createDataRightsRequest() {
+    if (!requireFields(this.data.dataRightsRequestForm, ["requestType", "subjectName", "targetDataset", "requestedChange", "verificationNote"])) {
+      wx.showToast({ title: "Data rights request is incomplete", icon: "none" });
+      return;
+    }
+
+    this.setData({ isSubmittingDataRightsRequest: true });
+    try {
+      const request = await dataSource.createDataRightsRequest(this.data.dataRightsRequestForm);
+      this.setData({ createdDataRightsRequest: request });
+      await this.refreshDataRightsRequests();
+      await this.refreshAuditLogs();
+      wx.showToast({ title: "Data rights request recorded", icon: "success" });
+    } catch (error) {
+      wx.showToast({ title: error.message || "Data rights request failed", icon: "none" });
+    } finally {
+      this.setData({ isSubmittingDataRightsRequest: false });
+    }
+  },
+
+  async markDataRightsInReview(event) {
+    await this.reviewDataRightsRequest(event, "in_review");
+  },
+
+  async completeDataRightsRequest(event) {
+    await this.reviewDataRightsRequest(event, "completed");
+  },
+
+  async rejectDataRightsRequest(event) {
+    await this.reviewDataRightsRequest(event, "rejected");
+  },
+
+  async reviewDataRightsRequest(event, status) {
+    const requestId = event.currentTarget.dataset.id;
+    if (!requestId) {
+      wx.showToast({ title: "Missing request ID", icon: "none" });
+      return;
+    }
+    if (!requireFields(this.data.dataRightsReviewForm, ["resolutionNote"])) {
+      wx.showToast({ title: "Resolution note is required", icon: "none" });
+      return;
+    }
+
+    this.setData({ isReviewingDataRightsRequest: true });
+    try {
+      const payload = {
+        status,
+        resolutionNote: this.data.dataRightsReviewForm.resolutionNote,
+      };
+      const reviewed = await dataSource.completeDataRightsRequest(requestId, payload);
+      this.setData({ reviewedDataRightsRequest: reviewed });
+      await this.refreshDataRightsRequests();
+      await this.refreshAuditLogs();
+      wx.showToast({ title: "Data rights review recorded", icon: "success" });
+    } catch (error) {
+      wx.showToast({ title: error.message || "Data rights review failed", icon: "none" });
+    } finally {
+      this.setData({ isReviewingDataRightsRequest: false });
     }
   },
 });

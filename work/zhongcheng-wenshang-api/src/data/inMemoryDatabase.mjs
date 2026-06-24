@@ -46,6 +46,7 @@ export function createInitialState() {
     organizerApplications: [],
     piiAccessRequests: [],
     piiAccessGrants: [],
+    dataRightsRequests: [],
     auditLogs: [],
   };
 }

@@ -332,6 +332,51 @@ export function createRepositories(db) {
       },
     },
 
+    dataRights: {
+      list() {
+        return [...state.dataRightsRequests].sort((left, right) =>
+          String(right.createdAt || "").localeCompare(String(left.createdAt || "")),
+        );
+      },
+      create(user, payload) {
+        const request = {
+          id: nextId("datarights"),
+          requesterId: user.id,
+          requestType: payload.requestType,
+          subjectName: payload.subjectName,
+          subjectPhone: payload.subjectPhone ?? "",
+          targetDataset: payload.targetDataset,
+          targetRecordId: payload.targetRecordId ?? "",
+          requestedChange: payload.requestedChange,
+          verificationNote: payload.verificationNote,
+          status: "pending",
+          resolutionNote: "",
+          handledBy: null,
+          handledAt: null,
+          createdAt: new Date().toISOString(),
+          updatedAt: null,
+        };
+        state.dataRightsRequests.push(request);
+        audit(user, "dataRights.request", "dataRightsRequest", request.id, {
+          requestType: request.requestType,
+          targetDataset: request.targetDataset,
+          targetRecordId: request.targetRecordId,
+        });
+        return request;
+      },
+      review(user, requestId, payload) {
+        const request = state.dataRightsRequests.find((entry) => entry.id === requestId);
+        if (!request || request.requesterId === user.id) return null;
+        request.status = payload.status;
+        request.resolutionNote = payload.resolutionNote ?? "";
+        request.handledBy = user.id;
+        request.handledAt = new Date().toISOString();
+        request.updatedAt = request.handledAt;
+        audit(user, "dataRights.review", "dataRightsRequest", requestId, { status: payload.status });
+        return request;
+      },
+    },
+
     audit: {
       append(actor, action, entityType, entityId, details = {}) {
         audit(actor, action, entityType, entityId, details);

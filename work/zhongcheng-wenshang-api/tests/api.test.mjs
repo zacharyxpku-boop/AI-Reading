@@ -553,6 +553,86 @@ describe("Zhongcheng Wenshang API scaffold", () => {
     assert.equal(exportAuditLogs.payload.data.some((entry) => entry.action === "export.courseLeads" && entry.details.piiIncluded === true), false);
     assert.equal(JSON.stringify(exportAuditLogs.payload.data).includes("13800000009"), false);
 
+    const deniedMemberDataRightsRequest = await json("/data-rights-requests", {
+      method: "POST",
+      token: memberToken,
+      body: {
+        requestType: "correction",
+        subjectName: "Trial Owner",
+        subjectPhone: "13800000009",
+        targetDataset: "registrations",
+        targetRecordId: registration.payload.data.id,
+        requestedChange: "Correct business name spelling after verified owner request.",
+        verificationNote: "Member-side self-service is not enabled in this MVP.",
+      },
+    });
+    assert.equal(deniedMemberDataRightsRequest.response.status, 403);
+
+    const invalidDataRightsRequest = await json("/data-rights-requests", {
+      method: "POST",
+      token: operatorToken,
+      body: {
+        requestType: "erase_everything",
+        subjectName: "Trial Owner",
+        targetDataset: "registrations",
+        requestedChange: "Invalid request type must be rejected.",
+        verificationNote: "Operator checked identity boundary.",
+      },
+    });
+    assert.equal(invalidDataRightsRequest.response.status, 400);
+    assert.match(invalidDataRightsRequest.payload.error, /requestType/);
+
+    const dataRightsRequest = await json("/data-rights-requests", {
+      method: "POST",
+      token: operatorToken,
+      body: {
+        requestType: "correction",
+        subjectName: "Trial Owner",
+        subjectPhone: "13800000009",
+        targetDataset: "registrations",
+        targetRecordId: registration.payload.data.id,
+        requestedChange: "Correct business name spelling after verified owner request.",
+        verificationNote: "Phone callback verified by operator; no raw recording stored.",
+      },
+    });
+    assert.equal(dataRightsRequest.response.status, 201);
+    assert.equal(dataRightsRequest.payload.data.status, "pending");
+    assert.equal(dataRightsRequest.payload.data.requesterId, "user-operator-001");
+
+    const deniedMemberDataRightsList = await json("/data-rights-requests", { token: memberToken });
+    assert.equal(deniedMemberDataRightsList.response.status, 403);
+
+    const dataRightsRequests = await json("/data-rights-requests", { token: complianceToken });
+    assert.equal(dataRightsRequests.response.status, 200);
+    assert.equal(dataRightsRequests.payload.data.some((entry) => entry.id === dataRightsRequest.payload.data.id), true);
+
+    const deniedDataRightsSelfReview = await json(`/data-rights-requests/${dataRightsRequest.payload.data.id}/review`, {
+      method: "POST",
+      token: operatorToken,
+      body: { status: "completed", resolutionNote: "self review must be blocked" },
+    });
+    assert.equal(deniedDataRightsSelfReview.response.status, 403);
+    assert.match(deniedDataRightsSelfReview.payload.error, /self-reviewed/);
+
+    const completedDataRightsRequest = await json(`/data-rights-requests/${dataRightsRequest.payload.data.id}/review`, {
+      method: "POST",
+      token: complianceToken,
+      body: {
+        status: "completed",
+        resolutionNote: "Manual correction completed in source system; audit retained.",
+      },
+    });
+    assert.equal(completedDataRightsRequest.response.status, 200);
+    assert.equal(completedDataRightsRequest.payload.data.status, "completed");
+    assert.equal(completedDataRightsRequest.payload.data.handledBy, "user-compliance-001");
+    assert.match(completedDataRightsRequest.payload.data.warning, /manual handling only/);
+
+    const dataRightsAuditLogs = await json("/audit-logs", { token: operatorToken });
+    assert.equal(dataRightsAuditLogs.response.status, 200);
+    assert.equal(dataRightsAuditLogs.payload.data.some((entry) => entry.action === "dataRights.request"), true);
+    assert.equal(dataRightsAuditLogs.payload.data.some((entry) => entry.action === "dataRights.review"), true);
+    assert.equal(JSON.stringify(dataRightsAuditLogs.payload.data).includes("13800000009"), false);
+
     const pmf = await json("/analytics/pmf", { token: operatorToken });
     assert.equal(pmf.response.status, 200);
     assert.deepEqual(

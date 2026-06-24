@@ -279,6 +279,46 @@ async function main() {
   assert.equal(piiAuditLogs.data.some((entry) => entry.action === "piiAccess.request"), true);
   assert.equal(piiAuditLogs.data.some((entry) => entry.action === "piiAccess.review"), false);
 
+  const dataRightsRequest = await dataSource.createDataRightsRequest({
+    requestType: "correction",
+    subjectName: "Trial Owner",
+    subjectPhone: "13800000009",
+    targetDataset: "registrations",
+    targetRecordId: registration.id,
+    requestedChange: "Correct business name spelling after verified owner request.",
+    verificationNote: "Phone callback verified by operator; no raw recording stored.",
+  });
+  assert.equal(dataRightsRequest.status, "pending");
+  assert.equal(app.globalData.authRole, "operator");
+
+  const dataRightsRequests = await dataSource.listDataRightsRequests();
+  assert.equal(dataRightsRequests.sourceLabel, "API");
+  assert.equal(app.globalData.authRole, "operator");
+  assert.equal(dataRightsRequests.data.some((entry) => entry.id === dataRightsRequest.id), true);
+
+  await assert.rejects(
+    () => dataSource.reviewDataRightsRequest(dataRightsRequest.id, {
+      status: "completed",
+      resolutionNote: "Self-review should be blocked.",
+    }),
+    /Data rights request cannot be self-reviewed|API POST \/data-rights-requests\/.+\/review failed with 403/,
+  );
+  assert.equal(app.globalData.authRole, "operator");
+
+  const completedDataRightsRequest = await dataSource.completeDataRightsRequest(dataRightsRequest.id, {
+    status: "completed",
+    resolutionNote: "Manual correction completed in source system; audit retained.",
+  });
+  assert.equal(completedDataRightsRequest.status, "completed");
+  assert.equal(completedDataRightsRequest.handledBy, "user-compliance-001");
+  assert.match(completedDataRightsRequest.warning, /manual handling only/);
+  assert.equal(app.globalData.authRole, "compliance");
+
+  const dataRightsAuditLogs = await dataSource.listAuditLogs();
+  assert.equal(dataRightsAuditLogs.data.some((entry) => entry.action === "dataRights.request"), true);
+  assert.equal(dataRightsAuditLogs.data.some((entry) => entry.action === "dataRights.review"), true);
+  assert.equal(JSON.stringify(dataRightsAuditLogs.data).includes("13800000009"), false);
+
   const pmf = await dataSource.loadPmfMetrics();
   assert.equal(pmf.sourceLabel, "API");
   assert.equal(pmf.data.learnedMembers, 1);

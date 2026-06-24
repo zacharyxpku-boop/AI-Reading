@@ -24,6 +24,11 @@ export const repositoryContract = {
     "findActiveGrant(user, dataset, scope)",
     "revokeGrant(reviewer, grantId, payload)",
   ],
+  dataRights: [
+    "list(operator, filters)",
+    "create(operator, payload)",
+    "review(reviewer, requestId, payload)",
+  ],
   analytics: ["pmf(filters)", "memberContribution(memberId, filters)", "attributionSummary(filters)"],
   audit: ["append(actor, action, entityType, entityId, details)", "list(filters)"],
 };
@@ -34,6 +39,7 @@ export const productionRepositoryRequirements = [
   "Do not expose phone/openid/unionid in logs or frontend payloads unless explicitly required.",
   "Enforce role and city/data-scope checks on the server side.",
   "Require a separate time-limited PII access approval grant before any unmasked export.",
+  "Record deletion, correction, and withdrawal requests with reviewer separation before manual fulfillment.",
   "Keep audit logs append-only and durable.",
   "Use DATABASE_URL from environment variables only.",
   "Define backup, restore, retention, and deletion policies before real pilot.",

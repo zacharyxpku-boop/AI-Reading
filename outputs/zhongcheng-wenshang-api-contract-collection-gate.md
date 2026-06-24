@@ -1,6 +1,6 @@
 # Zhongcheng Wenshang API Contract Collection Gate
 
-Generated at: 2026-06-24T03:14:16.580Z
+Generated at: 2026-06-24T03:24:35.225Z
 
 Conclusion: API_CONTRACT_COLLECTION_READY
 
@@ -9,8 +9,8 @@ This gate proves that the implemented API routes have a machine-readable handoff
 ## Summary
 
 - Contract file: outputs/zhongcheng-wenshang-api-contract-collection.json
-- Endpoint count: 34
-- Expected implemented routes checked: 34
+- Endpoint count: 37
+- Expected implemented routes checked: 37
 - Exports are documented as masked by default with `includePii` plus active grant for full phone access.
 - Personal-data collection endpoints are documented with `privacyConsent`.
 

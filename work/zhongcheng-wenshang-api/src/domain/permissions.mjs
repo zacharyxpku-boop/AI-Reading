@@ -33,10 +33,13 @@ const permissions = {
     "ops:export",
     "pii:request",
     "pii:review",
+    "dataRights:request",
+    "dataRights:review",
   ],
   [roles.compliance]: [
     "audit:read",
     "pii:review",
+    "dataRights:review",
   ],
 };
 

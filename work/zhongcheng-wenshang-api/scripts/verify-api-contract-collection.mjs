@@ -60,6 +60,9 @@ const expectedRoutes = [
   "POST /pii-access-requests",
   "POST /pii-access-requests/:requestId/review",
   "POST /pii-access-grants/:grantId/revoke",
+  "GET /data-rights-requests",
+  "POST /data-rights-requests",
+  "POST /data-rights-requests/:requestId/review",
   "GET /member/contribution",
   "GET /analytics/pmf",
   "GET /analytics/attribution",
@@ -122,7 +125,7 @@ for (const marker of [
   }
 }
 
-for (const marker of ["member", "operator", "organizer", "compliance", "pii:request", "pii:review"]) {
+for (const marker of ["member", "operator", "organizer", "compliance", "pii:request", "pii:review", "dataRights:request", "dataRights:review"]) {
   if (!permissions.includes(marker) && !JSON.stringify(collection).includes(marker)) {
     fail(`Permission or role marker missing from contract/permissions: ${marker}`);
   }
@@ -135,6 +138,11 @@ for (const marker of [
   "Missing active PII access grant",
   "PII access request cannot be self-reviewed",
   "revokePiiAccessGrant",
+  "createDataRightsRequest",
+  "listDataRightsRequests",
+  "reviewDataRightsRequest",
+  "Data rights request cannot be self-reviewed",
+  "manual handling only",
 ]) {
   if (!service.includes(marker)) {
     fail(`MVP service missing privacy marker required by contract: ${marker}`);

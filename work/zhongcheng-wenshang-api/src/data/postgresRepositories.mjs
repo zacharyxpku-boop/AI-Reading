@@ -603,6 +603,77 @@ export function createPostgresRepositories(pool) {
       },
     },
 
+    dataRights: {
+      async list() {
+        return rows(
+          await pool.query(
+            `SELECT id, requester_id AS "requesterId", request_type AS "requestType",
+                    subject_name AS "subjectName", subject_phone AS "subjectPhone",
+                    target_dataset AS "targetDataset", target_record_id AS "targetRecordId",
+                    requested_change AS "requestedChange", verification_note AS "verificationNote",
+                    status, resolution_note AS "resolutionNote", handled_by AS "handledBy",
+                    handled_at AS "handledAt", created_at AS "createdAt", updated_at AS "updatedAt"
+             FROM data_rights_requests
+             ORDER BY created_at DESC`,
+            [],
+          ),
+        );
+      },
+
+      async create(user, payload) {
+        const result = await pool.query(
+          `INSERT INTO data_rights_requests
+             (requester_id, request_type, subject_name, subject_phone, target_dataset, target_record_id, requested_change, verification_note)
+           VALUES ($1, $2, $3, $4, $5, $6, $7, $8)
+           RETURNING id, requester_id AS "requesterId", request_type AS "requestType",
+             subject_name AS "subjectName", subject_phone AS "subjectPhone",
+             target_dataset AS "targetDataset", target_record_id AS "targetRecordId",
+             requested_change AS "requestedChange", verification_note AS "verificationNote",
+             status, resolution_note AS "resolutionNote", handled_by AS "handledBy",
+             handled_at AS "handledAt", created_at AS "createdAt", updated_at AS "updatedAt"`,
+          [
+            user.id,
+            payload.requestType,
+            payload.subjectName,
+            payload.subjectPhone ?? "",
+            payload.targetDataset,
+            payload.targetRecordId ?? "",
+            payload.requestedChange,
+            payload.verificationNote,
+          ],
+        );
+        const request = row(result);
+        await appendAudit(pool, user, "dataRights.request", "dataRightsRequest", request.id, {
+          requestType: request.requestType,
+          targetDataset: request.targetDataset,
+          targetRecordId: request.targetRecordId,
+        });
+        return request;
+      },
+
+      async review(user, requestId, payload) {
+        const result = await pool.query(
+          `UPDATE data_rights_requests
+           SET status = $1,
+               resolution_note = $2,
+               handled_by = $3,
+               handled_at = now(),
+               updated_at = now()
+           WHERE id = $4 AND requester_id <> $3
+           RETURNING id, requester_id AS "requesterId", request_type AS "requestType",
+             subject_name AS "subjectName", subject_phone AS "subjectPhone",
+             target_dataset AS "targetDataset", target_record_id AS "targetRecordId",
+             requested_change AS "requestedChange", verification_note AS "verificationNote",
+             status, resolution_note AS "resolutionNote", handled_by AS "handledBy",
+             handled_at AS "handledAt", created_at AS "createdAt", updated_at AS "updatedAt"`,
+          [payload.status, payload.resolutionNote ?? "", user.id, requestId],
+        );
+        const request = row(result);
+        if (request) await appendAudit(pool, user, "dataRights.review", "dataRightsRequest", requestId, { status: payload.status });
+        return request;
+      },
+    },
+
     audit: {
       async append(actor, action, entityType, entityId, details = {}) {
         await appendAudit(pool, actor, action, entityType, entityId, details);

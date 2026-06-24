@@ -115,6 +115,59 @@
   </view>
 
   <view class="panel">
+    <view class="list-title">Data rights requests</view>
+    <view class="list-meta">Manual deletion, correction, withdrawal, and export-question tracking only. This does not automate legal fulfillment; production still needs legal/privacy sign-off and data-protection evidence.</view>
+    <input class="field" data-field="requestType" value="{{dataRightsRequestForm.requestType}}" bindinput="setDataRightsRequestField" placeholder="requestType: deletion/correction/withdrawal/export_question" />
+    <input class="field" data-field="subjectName" value="{{dataRightsRequestForm.subjectName}}" bindinput="setDataRightsRequestField" placeholder="subject name" />
+    <input class="field" data-field="subjectPhone" value="{{dataRightsRequestForm.subjectPhone}}" bindinput="setDataRightsRequestField" placeholder="subject phone, optional" />
+    <input class="field" data-field="targetDataset" value="{{dataRightsRequestForm.targetDataset}}" bindinput="setDataRightsRequestField" placeholder="target dataset" />
+    <input class="field" data-field="targetRecordId" value="{{dataRightsRequestForm.targetRecordId}}" bindinput="setDataRightsRequestField" placeholder="target record id, optional" />
+    <textarea class="field textarea" data-field="requestedChange" value="{{dataRightsRequestForm.requestedChange}}" bindinput="setDataRightsRequestField" placeholder="requested change" />
+    <textarea class="field textarea" data-field="verificationNote" value="{{dataRightsRequestForm.verificationNote}}" bindinput="setDataRightsRequestField" placeholder="verification note" />
+    <textarea class="field textarea" data-field="resolutionNote" value="{{dataRightsReviewForm.resolutionNote}}" bindinput="setDataRightsReviewField" placeholder="resolution note" />
+    <button class="button-primary" loading="{{isSubmittingDataRightsRequest}}" bindtap="createDataRightsRequest">Record data rights request</button>
+    <button class="button-secondary" loading="{{isRefreshingDataRightsRequests}}" bindtap="refreshDataRightsRequests">Refresh data rights requests</button>
+    <view class="success" wx:if="{{createdDataRightsRequest}}">Data rights request recorded: {{createdDataRightsRequest.requestType}} / {{createdDataRightsRequest.status}}</view>
+    <view class="list-meta" wx:if="{{dataRightsRequests.length === 0}}">No data rights requests.</view>
+    <view class="list-item" wx:for="{{dataRightsRequests}}" wx:key="id">
+      <view class="list-title">{{item.requestType}} - {{item.status}}</view>
+      <view class="list-meta">Dataset: {{item.targetDataset}} / {{item.targetRecordId}}</view>
+      <view class="list-meta">Subject: {{item.subjectName}}</view>
+      <view class="list-meta">Request: {{item.requestedChange}}</view>
+      <view class="list-meta">Verification: {{item.verificationNote}}</view>
+      <view class="list-meta" wx:if="{{item.resolutionNote}}">Resolution: {{item.resolutionNote}}</view>
+      <button
+        class="button-secondary"
+        wx:if="{{item.status === 'pending'}}"
+        loading="{{isReviewingDataRightsRequest}}"
+        data-id="{{item.id}}"
+        bindtap="markDataRightsInReview"
+      >
+        Mark in review
+      </button>
+      <button
+        class="button-secondary"
+        wx:if="{{item.status === 'pending' || item.status === 'in_review'}}"
+        loading="{{isReviewingDataRightsRequest}}"
+        data-id="{{item.id}}"
+        bindtap="completeDataRightsRequest"
+      >
+        Complete manual handling
+      </button>
+      <button
+        class="button-secondary"
+        wx:if="{{item.status === 'pending' || item.status === 'in_review'}}"
+        loading="{{isReviewingDataRightsRequest}}"
+        data-id="{{item.id}}"
+        bindtap="rejectDataRightsRequest"
+      >
+        Reject request
+      </button>
+    </view>
+    <view class="success" wx:if="{{reviewedDataRightsRequest}}">Data rights review recorded: {{reviewedDataRightsRequest.status}}</view>
+  </view>
+
+  <view class="panel">
     <view class="list-title">Organizer applications</view>
     <view class="list-meta" wx:if="{{organizerApplications.length === 0}}">No organizer applications.</view>
     <view class="list-item" wx:for="{{organizerApplications}}" wx:key="id">

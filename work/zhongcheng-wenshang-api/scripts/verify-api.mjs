@@ -21,6 +21,7 @@ const requiredFiles = [
   "db/migrations/002_privacy_consent.sql",
   "db/migrations/003_pii_access_requests.sql",
   "db/migrations/004_pii_access_grants.sql",
+  "db/migrations/005_data_rights_requests.sql",
   "db/seeds/001_dev_seed.sql",
   "src/config/runtimeConfig.mjs",
   "src/data/repositoryContract.mjs",
@@ -118,6 +119,7 @@ for (const marker of [
 const migration = fs.readFileSync(path.join(root, "db/migrations/001_initial_schema.sql"), "utf8");
 const privacyMigration = fs.readFileSync(path.join(root, "db/migrations/002_privacy_consent.sql"), "utf8");
 const piiAccessMigration = fs.readFileSync(path.join(root, "db/migrations/003_pii_access_requests.sql"), "utf8");
+const dataRightsMigration = fs.readFileSync(path.join(root, "db/migrations/005_data_rights_requests.sql"), "utf8");
 for (const table of [
   "users",
   "members",
@@ -159,6 +161,19 @@ for (const marker of ["privacy_consent_at", "registrations", "course_leads", "or
 for (const marker of ["pii_access_requests", "requester_id", "dataset", "fields", "reviewed_by", "CHECK (reviewed_by IS NULL OR reviewed_by <> requester_id)"]) {
   if (!piiAccessMigration.includes(marker)) {
     throw new Error(`PII access migration missing required marker: ${marker}`);
+  }
+}
+for (const marker of [
+  "data_rights_requests",
+  "data_rights_request_type",
+  "requester_id",
+  "handled_by",
+  "requested_change",
+  "verification_note",
+  "CHECK (requester_id <> handled_by)",
+]) {
+  if (!dataRightsMigration.includes(marker)) {
+    throw new Error(`Data rights migration missing required marker: ${marker}`);
   }
 }
 
@@ -205,6 +220,13 @@ for (const marker of [
   "pii:request",
   "pii:review",
   "PII access request cannot be self-reviewed",
+  "createDataRightsRequest",
+  "listDataRightsRequests",
+  "reviewDataRightsRequest",
+  "dataRights:request",
+  "dataRights:review",
+  "Data rights request cannot be self-reviewed",
+  "manual handling only",
   "findActiveGrant",
   "listOrganizerRegistrations(user)",
   "applyExportPrivacy(rows, { includePii: false })",
@@ -215,7 +237,7 @@ for (const marker of [
 }
 
 const app = fs.readFileSync(path.join(root, "src/http/app.mjs"), "utf8");
-for (const marker of ['"POST", "/learning-items"', '"POST", "/activities"', '"GET", "/shares/:sourceCode"', '"GET", "/registrations"', '"GET", "/organizer/registrations"', '"POST", "/organizer/registrations/:registrationId/check-in"', '"GET", "/course-leads"', '"PATCH", "/course-leads/:leadId/status"', '"GET", "/organizer-applications"', '"GET", "/pii-access-requests"', '"POST", "/pii-access-requests"', '"POST", "/pii-access-requests/:requestId/review"', '"POST", "/pii-access-grants/:grantId/revoke"', '"GET", "/member/contribution"', '"GET", "/analytics/attribution"', '"GET", "/audit-logs"', '"GET", "/exports/registrations.csv"', '"GET", "/exports/course-leads.csv"', "createLearningItem", "createActivity"]) {
+for (const marker of ['"POST", "/learning-items"', '"POST", "/activities"', '"GET", "/shares/:sourceCode"', '"GET", "/registrations"', '"GET", "/organizer/registrations"', '"POST", "/organizer/registrations/:registrationId/check-in"', '"GET", "/course-leads"', '"PATCH", "/course-leads/:leadId/status"', '"GET", "/organizer-applications"', '"GET", "/pii-access-requests"', '"POST", "/pii-access-requests"', '"POST", "/pii-access-requests/:requestId/review"', '"POST", "/pii-access-grants/:grantId/revoke"', '"GET", "/data-rights-requests"', '"POST", "/data-rights-requests"', '"POST", "/data-rights-requests/:requestId/review"', '"GET", "/member/contribution"', '"GET", "/analytics/attribution"', '"GET", "/audit-logs"', '"GET", "/exports/registrations.csv"', '"GET", "/exports/course-leads.csv"', "createLearningItem", "createActivity"]) {
   if (!app.includes(marker)) {
     throw new Error(`HTTP app missing operator create route marker: ${marker}`);
   }
@@ -251,6 +273,9 @@ for (const marker of [
   "piiAccess.request",
   "piiAccess.review",
   "piiAccess.revoke",
+  "data_rights_requests",
+  "dataRights.request",
+  "dataRights.review",
   "findActiveGrant",
 ]) {
   if (!postgresRepository.includes(marker)) {
@@ -343,7 +368,7 @@ for (const marker of ["docker", "compose", "db-migrate.mjs", "db-seed.mjs", "pos
 }
 
 const databaseHandoffVerifier = fs.readFileSync(path.join(root, "scripts/verify-database-handoff.mjs"), "utf8");
-for (const marker of ["DATABASE_HANDOFF_READY", "schema_migrations", "004_pii_access_grants.sql", "verify:postgres:local", "zhongcheng-wenshang-database-handoff-gate.md"]) {
+for (const marker of ["DATABASE_HANDOFF_READY", "schema_migrations", "005_data_rights_requests.sql", "verify:postgres:local", "zhongcheng-wenshang-database-handoff-gate.md"]) {
   if (!databaseHandoffVerifier.includes(marker)) {
     throw new Error(`Database handoff verifier missing required marker: ${marker}`);
   }

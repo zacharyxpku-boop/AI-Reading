@@ -292,6 +292,32 @@ const dataSource = {
     return unwrap(await api.revokePiiAccessGrant(grantId, payload));
   },
 
+  async createDataRightsRequest(payload) {
+    await ensureDevLogin("operator");
+    return unwrap(await api.createDataRightsRequest(payload));
+  },
+
+  async listDataRightsRequests() {
+    await ensureDevLogin("operator");
+    return withFallback(
+      async () => unwrap(await api.listDataRightsRequests()),
+      () => [],
+    );
+  },
+
+  async reviewDataRightsRequest(requestId, payload) {
+    await ensureDevLogin("operator");
+    return unwrap(await api.reviewDataRightsRequest(requestId, payload));
+  },
+
+  async completeDataRightsRequest(requestId, payload) {
+    await ensureDevLogin("compliance");
+    return unwrap(await api.reviewDataRightsRequest(requestId, {
+      status: "completed",
+      ...payload,
+    }));
+  },
+
   async submitOrganizerApplication(payload) {
     await ensureDevLogin("member");
     return unwrap(await api.submitOrganizerApplication(payload));

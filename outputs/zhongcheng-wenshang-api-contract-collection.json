@@ -266,6 +266,42 @@
       "purpose": "Compliance revokes active PII grant."
     },
     {
+      "id": "dataRightsRequests.list",
+      "method": "GET",
+      "path": "/data-rights-requests",
+      "auth": true,
+      "roles": ["operator", "compliance"],
+      "purpose": "List deletion, correction, withdrawal, and export-question requests for separate operational review.",
+      "boundary": "Manual handling evidence only; this does not prove automated legal fulfillment."
+    },
+    {
+      "id": "dataRightsRequests.create",
+      "method": "POST",
+      "path": "/data-rights-requests",
+      "auth": true,
+      "roles": ["operator"],
+      "purpose": "Operator records a verified data rights request from an owner or member.",
+      "bodyExample": {
+        "requestType": "correction",
+        "subjectName": "Trial Owner",
+        "subjectPhone": "13800000009",
+        "targetDataset": "registrations",
+        "targetRecordId": "reg_001",
+        "requestedChange": "Correct business name spelling.",
+        "verificationNote": "Phone callback verified by operator."
+      },
+      "compliance": "Do not include raw recordings or unnecessary PII in verification notes."
+    },
+    {
+      "id": "dataRightsRequests.review",
+      "method": "POST",
+      "path": "/data-rights-requests/:requestId/review",
+      "auth": true,
+      "roles": ["compliance"],
+      "purpose": "Compliance records in-review, completed, or rejected manual handling outcomes.",
+      "boundary": "Self-review is blocked; status changes are audit evidence, not automatic deletion or correction."
+    },
+    {
       "id": "member.contribution",
       "method": "GET",
       "path": "/member/contribution",

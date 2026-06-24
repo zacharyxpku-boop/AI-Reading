@@ -8,6 +8,7 @@ Current status:
 - `migrations/002_privacy_consent.sql` records explicit consent timestamps for personal-data collection.
 - `migrations/003_pii_access_requests.sql` records PII access requests and independent reviews.
 - `migrations/004_pii_access_grants.sql` records scoped PII grants, expiry, and revocation evidence.
+- `migrations/005_data_rights_requests.sql` records deletion, correction, withdrawal, and export-question request handling evidence.
 - `src/data/migrationRunner.mjs` applies migrations into `schema_migrations` and rolls back failed files.
 - The running API uses `src/data/inMemoryDatabase.mjs` unless `DATA_STORE=postgres` is set.
 - A local PostgreSQL trial path exists via `docker-compose.yml` and `npm.cmd run verify:postgres:local`.

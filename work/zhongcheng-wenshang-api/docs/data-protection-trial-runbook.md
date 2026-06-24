@@ -143,7 +143,7 @@ Required controls:
 
 Before pilot, define:
 
-- Intake channel for deletion/correction requests.
+- Intake channel for deletion/correction/withdrawal/export-question requests.
 - Identity verification method.
 - Owner and SLA.
 - Tables affected.
@@ -151,7 +151,7 @@ Before pilot, define:
 - Legal/privacy reviewer.
 - User notification copy.
 
-For the current MVP, deletion/correction is a manual operations process until a dedicated API exists. Do not claim automated data rights support.
+For the current MVP, `/data-rights-requests` records manual deletion, correction, withdrawal, and export-question request handling with reviewer separation and audit logs. It does not automatically delete or correct source records, does not notify users by itself, and does not prove legal fulfillment without approved data-protection evidence and legal/privacy sign-off.
 
 ## Incident Response Procedure
 

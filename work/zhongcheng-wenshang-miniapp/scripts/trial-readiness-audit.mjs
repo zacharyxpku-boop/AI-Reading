@@ -113,6 +113,9 @@ const piiAccessMigration = exists("db/migrations/003_pii_access_requests.sql", a
 const piiGrantMigration = exists("db/migrations/004_pii_access_grants.sql", apiRoot)
   ? readText("db/migrations/004_pii_access_grants.sql", apiRoot)
   : "";
+const dataRightsMigration = exists("db/migrations/005_data_rights_requests.sql", apiRoot)
+  ? readText("db/migrations/005_data_rights_requests.sql", apiRoot)
+  : "";
 
 const evidenceTemplateExists = outputExists("zhongcheng-wenshang-wechat-trial-evidence-template.md");
 const filledEvidenceExists = outputExists("zhongcheng-wenshang-wechat-trial-evidence.md");
@@ -195,6 +198,14 @@ const piiAccessWorkflowExists =
   includesAll(adminPage, ["createPiiAccessRequest", "refreshPiiAccessRequests", "approvePiiAccessRequest", "revokePiiAccessGrant"]) &&
   includesAll(adminWxml, ["PII access requests", "Record PII request", "Approve active grant", "Revoke active grant", "piiAccessRequests"]);
 
+const dataRightsWorkflowExists =
+  includesAll(apiService, ["createDataRightsRequest", "listDataRightsRequests", "reviewDataRightsRequest", "dataRights:request", "dataRights:review", "manual handling only"]) &&
+  includesAll(apiTests, ["/data-rights-requests", "Data rights request cannot be self-reviewed", "dataRights.request", "dataRights.review"]) &&
+  includesAll(dataRightsMigration, ["data_rights_requests", "requester_id", "handled_by", "requested_change", "verification_note"]) &&
+  includesAll(adminPage, ["createDataRightsRequest", "refreshDataRightsRequests", "completeDataRightsRequest", "rejectDataRightsRequest"]) &&
+  includesAll(adminWxml, ["Data rights requests", "Record data rights request", "Complete manual handling", "dataRightsRequests"]) &&
+  includesAll(apiFlow, ["createDataRightsRequest", "reviewDataRightsRequest", "completeDataRightsRequest", "dataRights.request", "dataRights.review"]);
+
 const checks = [
   check(
     "wechat-appid",
@@ -262,7 +273,7 @@ const checks = [
   check(
     "database-handoff",
     "Database migration and seed handoff",
-    includesAll(databaseHandoffVerifier, ["DATABASE_HANDOFF_READY", "schema_migrations", "004_pii_access_grants.sql", "verify:postgres:local"])
+    includesAll(databaseHandoffVerifier, ["DATABASE_HANDOFF_READY", "schema_migrations", "005_data_rights_requests.sql", "verify:postgres:local"])
       ? "PASS"
       : "FAIL",
     databaseHandoffVerifier
@@ -451,6 +462,15 @@ const checks = [
     piiAccessWorkflowExists
       ? "API and miniapp admin desk record PII access requests, block self-review, create time-limited scoped grants after separate review, and support revocation."
       : "PII access request workflow or admin desk evidence is incomplete.",
+    false,
+  ),
+  check(
+    "data-rights-workflow",
+    "Data deletion/correction/withdrawal request workflow",
+    dataRightsWorkflowExists ? "PASS" : "FAIL",
+    dataRightsWorkflowExists
+      ? "API and miniapp admin desk record data rights requests, block self-review, retain audit logs, and mark manual handling outcomes without claiming automated legal fulfillment."
+      : "Data rights request workflow or admin desk evidence is incomplete.",
     false,
   ),
   check(

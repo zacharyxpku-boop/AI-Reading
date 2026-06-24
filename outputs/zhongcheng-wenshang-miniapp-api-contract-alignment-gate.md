@@ -1,6 +1,6 @@
 # Zhongcheng Wenshang Miniapp API Contract Alignment Gate
 
-Generated at: 2026-06-24T03:14:23.888Z
+Generated at: 2026-06-24T03:24:42.490Z
 
 Conclusion: MINIAPP_API_CONTRACT_ALIGNMENT_READY
 
@@ -9,7 +9,7 @@ This gate proves that the native miniapp API wrapper methods are aligned with th
 ## Summary
 
 - Miniapp API methods checked: 31
-- Backend contract routes available: 34
+- Backend contract routes available: 37
 - Public auth boundaries for dev login, WeChat login, and share-source resolution are explicitly checked.
 - Personal-data flows still depend on the existing privacy-consent UI/API gates and real legal sign-off.
 

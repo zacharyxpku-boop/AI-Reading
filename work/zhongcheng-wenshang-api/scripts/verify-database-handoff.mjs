@@ -44,6 +44,7 @@ const expectedMigrations = [
   "002_privacy_consent.sql",
   "003_pii_access_requests.sql",
   "004_pii_access_grants.sql",
+  "005_data_rights_requests.sql",
 ];
 
 const migrationText = Object.fromEntries(
@@ -100,13 +101,14 @@ const checks = [
   ),
   check(
     "privacy-and-pii-migrations",
-    "Privacy consent, PII request, and PII grant migrations are present",
+    "Privacy consent, PII request, PII grant, and data rights migrations are present",
     includesAll(migrationText["002_privacy_consent.sql"], ["privacy_consent_at", "registrations", "course_leads", "organizer_applications"]) &&
       includesAll(migrationText["003_pii_access_requests.sql"], ["pii_access_requests", "requester_id", "reviewed_by"]) &&
-      includesAll(migrationText["004_pii_access_grants.sql"], ["pii_access_grants", "expires_at", "revoked_at", "grantee_id"])
+      includesAll(migrationText["004_pii_access_grants.sql"], ["pii_access_grants", "expires_at", "revoked_at", "grantee_id"]) &&
+      includesAll(migrationText["005_data_rights_requests.sql"], ["data_rights_requests", "requester_id", "handled_by", "requested_change"])
       ? "PASS"
       : "FAIL",
-    "Database must persist privacy consent, PII requests, scoped grants, expiry, and revocation evidence.",
+    "Database must persist privacy consent, PII requests, scoped grants, expiry, revocation, and data deletion/correction request evidence.",
   ),
   check(
     "local-postgres-path",
@@ -128,7 +130,7 @@ const checks = [
   check(
     "db-readme-boundary",
     "Database README states local handoff boundary and production evidence gap",
-    includesAll(dbReadme, ["DATABASE_HANDOFF_READY", "not evidence of production database readiness", "004_pii_access_grants.sql", "npm.cmd run db:migrate"])
+    includesAll(dbReadme, ["DATABASE_HANDOFF_READY", "not evidence of production database readiness", "005_data_rights_requests.sql", "npm.cmd run db:migrate"])
       ? "PASS"
       : "FAIL",
     "db/README.md must distinguish migration handoff readiness from real cloud database evidence.",

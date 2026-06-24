@@ -7,11 +7,14 @@ const requiredFields = {
   lead: ["name", "phone", "note"],
   organizerApplication: ["city", "note"],
   piiAccessRequest: ["dataset", "fields", "dateRange", "reason"],
+  dataRightsRequest: ["requestType", "subjectName", "targetDataset", "requestedChange", "verificationNote"],
 };
 
 const followUpStatuses = new Set(["new", "contacted", "closed"]);
 const piiDatasets = new Set(["registrations", "course-leads"]);
 const piiReviewStatuses = new Set(["approved", "rejected"]);
+const dataRightsRequestTypes = new Set(["deletion", "correction", "withdrawal", "export_question"]);
+const dataRightsStatuses = new Set(["in_review", "completed", "rejected"]);
 
 function assertFields(payload, fields) {
   for (const field of fields) {
@@ -360,6 +363,53 @@ export function createMvpService(repositories) {
       const grant = await repositories.piiAccess.revokeGrant(user, grantId, payload);
       if (!grant) throw notFound("PII access grant not found or already revoked");
       return grant;
+    },
+
+    async createDataRightsRequest(user, payload) {
+      requirePermission(user, "dataRights:request");
+      assertFields(payload, requiredFields.dataRightsRequest);
+      if (!dataRightsRequestTypes.has(payload.requestType)) {
+        const error = new Error("requestType must be deletion, correction, withdrawal, or export_question");
+        error.statusCode = 400;
+        throw error;
+      }
+      return repositories.dataRights.create(user, {
+        requestType: payload.requestType,
+        subjectName: payload.subjectName,
+        subjectPhone: payload.subjectPhone ?? "",
+        targetDataset: payload.targetDataset,
+        targetRecordId: payload.targetRecordId ?? "",
+        requestedChange: payload.requestedChange,
+        verificationNote: payload.verificationNote,
+      });
+    },
+
+    async listDataRightsRequests(user) {
+      requirePermission(user, "dataRights:review");
+      return repositories.dataRights.list();
+    },
+
+    async reviewDataRightsRequest(user, requestId, payload) {
+      requirePermission(user, "dataRights:review");
+      assertFields(payload, ["status", "resolutionNote"]);
+      if (!dataRightsStatuses.has(payload.status)) {
+        const error = new Error("status must be in_review, completed, or rejected");
+        error.statusCode = 400;
+        throw error;
+      }
+      const existing = (await repositories.dataRights.list()).find((entry) => entry.id === requestId);
+      if (!existing) throw notFound("Data rights request not found");
+      if (existing.requesterId === user.id) {
+        const error = new Error("Data rights request cannot be self-reviewed.");
+        error.statusCode = 403;
+        throw error;
+      }
+      const request = await repositories.dataRights.review(user, requestId, payload);
+      if (!request) throw notFound("Data rights request not found");
+      return {
+        ...request,
+        warning: "This records manual handling only. Do not claim automated deletion, correction, or legal fulfillment without separate approval evidence.",
+      };
     },
 
     async memberContribution(user) {

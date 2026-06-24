@@ -124,6 +124,18 @@ const api = {
   revokePiiAccessGrant(grantId, payload) {
     return request({ url: `/pii-access-grants/${grantId}/revoke`, method: "POST", data: payload });
   },
+
+  createDataRightsRequest(payload) {
+    return request({ url: "/data-rights-requests", method: "POST", data: payload });
+  },
+
+  listDataRightsRequests() {
+    return request({ url: "/data-rights-requests" });
+  },
+
+  reviewDataRightsRequest(requestId, payload) {
+    return request({ url: `/data-rights-requests/${requestId}/review`, method: "POST", data: payload });
+  },
 };
 
 module.exports = { api };

@@ -54,6 +54,7 @@ describe("role-based access control", () => {
       ["/analytics/pmf", {}],
       ["/audit-logs", {}],
       ["/pii-access-requests", {}],
+      ["/data-rights-requests", {}],
       ["/exports/registrations.csv", {}],
     ];
 
@@ -114,6 +115,12 @@ describe("role-based access control", () => {
         allowed: ["operator", "compliance"],
         denied: ["member", "organizer"],
       },
+      {
+        label: "data rights review queue",
+        path: "/data-rights-requests",
+        allowed: ["operator", "compliance"],
+        denied: ["member", "organizer"],
+      },
     ];
 
     for (const check of checks) {
@@ -171,5 +178,54 @@ describe("role-based access control", () => {
     assert.equal((await request(exportPath, { token: tokens.organizer })).status, 403);
     assert.equal((await request(exportPath, { token: tokens.compliance })).status, 403);
     assert.equal((await request(exportPath, { token: tokens.operator })).status, 200);
+  });
+
+  it("limits data rights request creation and review to separated operations roles", async () => {
+    const tokens = {
+      member: await login("member"),
+      organizer: await login("organizer"),
+      operator: await login("operator"),
+      compliance: await login("compliance"),
+    };
+    const requestBody = {
+      requestType: "deletion",
+      subjectName: "RBAC Owner",
+      subjectPhone: "13800000009",
+      targetDataset: "registrations",
+      targetRecordId: "reg-rbac",
+      requestedChange: "Delete the test registration after identity verification.",
+      verificationNote: "Operator callback verified before recording request.",
+    };
+
+    await expectStatus("member cannot record data rights request", "/data-rights-requests", tokens.member, 403, { method: "POST", body: requestBody });
+    await expectStatus("organizer cannot record data rights request", "/data-rights-requests", tokens.organizer, 403, { method: "POST", body: requestBody });
+    await expectStatus("compliance cannot record data rights request for itself", "/data-rights-requests", tokens.compliance, 403, { method: "POST", body: requestBody });
+
+    const created = await expectStatus("operator can record data rights request", "/data-rights-requests", tokens.operator, 201, {
+      method: "POST",
+      body: requestBody,
+    });
+    const requestId = created.data.id;
+
+    await expectStatus("member cannot review data rights request", `/data-rights-requests/${requestId}/review`, tokens.member, 403, {
+      method: "POST",
+      body: { status: "completed", resolutionNote: "must be denied" },
+    });
+    await expectStatus("organizer cannot review data rights request", `/data-rights-requests/${requestId}/review`, tokens.organizer, 403, {
+      method: "POST",
+      body: { status: "completed", resolutionNote: "must be denied" },
+    });
+    await expectStatus("operator cannot self-review data rights request", `/data-rights-requests/${requestId}/review`, tokens.operator, 403, {
+      method: "POST",
+      body: { status: "completed", resolutionNote: "self review must stay denied" },
+    });
+
+    const reviewed = await expectStatus("compliance can complete data rights request", `/data-rights-requests/${requestId}/review`, tokens.compliance, 200, {
+      method: "POST",
+      body: { status: "completed", resolutionNote: "Manual handling completed; audit retained." },
+    });
+    assert.equal(reviewed.data.status, "completed");
+    assert.equal(reviewed.data.handledBy, "user-compliance-001");
+    assert.match(reviewed.data.warning, /manual handling only/);
   });
 });
