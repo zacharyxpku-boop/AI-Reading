@@ -491,6 +491,8 @@ assertContains("scripts/verify-remote-repository-evidence.mjs", "REMOTE_REPOSITO
 assertContains("scripts/verify-remote-repository-evidence.mjs", "REMOTE_REPOSITORY_EVIDENCE_NOT_READY");
 assertContains("scripts/verify-remote-repository-evidence.mjs", "Approved remote origin URL");
 assertContains("scripts/verify-remote-repository-evidence.mjs", "Successful CI run URL");
+assertContains("scripts/verify-remote-repository-evidence.mjs", "repositoryRowReady");
+assertContains("scripts/verify-remote-repository-evidence.mjs", "actualResult");
 assertContains("scripts/verify-wechat-platform-evidence.mjs", "WECHAT_PLATFORM_EVIDENCE_READY");
 assertContains("scripts/verify-wechat-platform-evidence.mjs", "WECHAT_PLATFORM_EVIDENCE_NOT_READY");
 assertContains("scripts/verify-wechat-platform-evidence.mjs", "Request legal domain configured for production HTTPS API");

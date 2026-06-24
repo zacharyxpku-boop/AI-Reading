@@ -26,9 +26,26 @@ function hasMetadataValue(text, label) {
   return new RegExp(`^- ${label}:\\s*\\S+`, "im").test(text);
 }
 
+function markdownCells(line) {
+  return line.split("|").slice(1, -1).map((cell) => cell.trim());
+}
+
 function rowStatus(text, item, expected) {
   const line = text.split(/\r?\n/).find((entry) => entry.startsWith(`| ${item} |`));
   return Boolean(line && new RegExp(`\\|\\s*${expected}\\s*\\|`, "i").test(line) && !/TODO|Missing/i.test(line));
+}
+
+function repositoryRowReady(text, item) {
+  const line = text.split(/\r?\n/).find((entry) => entry.startsWith(`| ${item} |`));
+  if (!line || /TODO|Missing/i.test(line)) return false;
+  const cells = markdownCells(line);
+  const [, redactedValueOrReference, evidenceFile, status] = cells;
+  return Boolean(
+    cells.length >= 4 &&
+      redactedValueOrReference &&
+      evidenceFile &&
+      /^Ready$/i.test(status),
+  );
 }
 
 function rowStatusAny(text, item, expectedValues) {
@@ -37,7 +54,10 @@ function rowStatusAny(text, item, expectedValues) {
 
 function gateActualResult(text, gate, expected) {
   const line = text.split(/\r?\n/).find((entry) => entry.startsWith(`| ${gate} |`));
-  return Boolean(line && line.includes(`\`${expected}\``) && !/TODO|Missing|UNKNOWN/i.test(line));
+  if (!line || /TODO|Missing|UNKNOWN/i.test(line)) return false;
+  const cells = markdownCells(line);
+  const actualResult = cells[2] ?? "";
+  return actualResult === `\`${expected}\`` || actualResult === expected;
 }
 
 const template = readFile(templatePath);
@@ -108,7 +128,7 @@ const evidenceExists = Boolean(evidence);
 const metadataReady =
   evidenceExists &&
   ["Submitted by", "Role", "Date", "Repository owner", "Related handoff commit"].every((label) => hasMetadataValue(evidence, label));
-const repositoryEvidenceReady = evidenceExists && repositoryItems.every((item) => rowStatus(evidence, item, "Ready"));
+const repositoryEvidenceReady = evidenceExists && repositoryItems.every((item) => repositoryRowReady(evidence, item));
 const commandsPresent = evidenceExists && requiredCommands.every((command) => evidence.includes(command));
 const gateResultsReady = evidenceExists && requiredGates.every(([gate, expected]) => gateActualResult(evidence, gate, expected));
 const redactionReady = evidenceExists && redactionItems.every((item) => rowStatusAny(evidence, item, ["Redacted", "Not Applicable"]));
@@ -136,9 +156,9 @@ const checks = [
   ),
   check(
     "repository-evidence-ready",
-    "Remote repository evidence rows are ready",
+    "Remote repository evidence rows are ready with references",
     repositoryEvidenceReady,
-    repositoryEvidenceReady ? "All remote repository rows are marked Ready." : "One or more remote repository evidence rows is not marked Ready.",
+    repositoryEvidenceReady ? "All remote repository rows are marked Ready and include redacted value/reference plus evidence file." : "One or more remote repository rows is missing Ready status, redacted value/reference, or evidence file.",
   ),
   check(
     "commands-present",
@@ -194,7 +214,7 @@ const lines = [
   "## Required Evidence",
   "",
   "- Fill `outputs/zhongcheng-wenshang-remote-repository-evidence.md` from the template.",
-  "- Mark all remote repository rows as `Ready`.",
+  "- Mark all remote repository rows as exact `Ready` and include both a redacted value/reference and an evidence file.",
   "- Include redacted command output for remote, branch, commit, clean status, remote main branch, and CI readiness gate.",
   "- Record `SOURCE_CONTROL_READY`, `CI_WORKFLOW_READY`, and `RELEASE_PROVENANCE_RECORDED`.",
   "- Redact personal account details, access tokens, CI secrets, deployment credentials, and unrelated private repository data.",
