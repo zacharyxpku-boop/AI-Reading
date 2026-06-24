@@ -25,6 +25,54 @@ Status: template. Fill with redacted deployment evidence only. Do not paste secr
 | Miniapp production API URL configured | TODO | TODO | Missing |
 | Real enterprise AppID configured in miniapp project | TODO | TODO | Missing |
 
+## Production API Evidence
+
+Use real redacted deployment evidence. Each row must include a URL/API/smoke/ready/deploy/artifact/evidence/report/review reference, reviewer, date, and `Ready` status.
+
+| Item | Evidence Reference | Reviewer | Date | Status |
+|---|---|---|---|---|
+| Production HTTPS API URL ownership | TODO | TODO | TODO | Missing |
+| Remote /health response evidence | TODO | TODO | TODO | Missing |
+| Remote /ready response evidence | TODO | TODO | TODO | Missing |
+| Approved CORS origin evidence | TODO | TODO | TODO | Missing |
+| Miniapp API base URL points to production HTTPS API | TODO | TODO | TODO | Missing |
+
+## Database Evidence
+
+Use redacted production/trial database evidence. Do not paste raw database URLs, passwords, or private console details.
+
+| Item | Evidence Reference | Reviewer | Date | Status |
+|---|---|---|---|---|
+| PostgreSQL deployment target approved | TODO | TODO | TODO | Missing |
+| Non-local database connection verified | TODO | TODO | TODO | Missing |
+| Migration status captured | TODO | TODO | TODO | Missing |
+| Backup restore evidence pack linked | TODO | TODO | TODO | Missing |
+| Memory repository disabled | TODO | TODO | TODO | Missing |
+
+## Secret Configuration Evidence
+
+Use secret-store references only. Do not paste secret values.
+
+| Item | Evidence Reference | Reviewer | Date | Status |
+|---|---|---|---|---|
+| WeChat credential secret-store reference | TODO | TODO | TODO | Missing |
+| JWT secret-store reference | TODO | TODO | TODO | Missing |
+| Database credential secret-store reference | TODO | TODO | TODO | Missing |
+| Development login disabled in production config | TODO | TODO | TODO | Missing |
+| Secret rotation owner recorded | TODO | TODO | TODO | Missing |
+
+## Observability and Rollback Evidence
+
+Use redacted monitoring, logging, rollback, and on-call evidence for the target environment.
+
+| Item | Evidence Reference | Reviewer | Date | Status |
+|---|---|---|---|---|
+| API health monitoring configured | TODO | TODO | TODO | Missing |
+| Error alert channel configured | TODO | TODO | TODO | Missing |
+| Structured log retention configured | TODO | TODO | TODO | Missing |
+| Rollback runbook linked | TODO | TODO | TODO | Missing |
+| Deployment owner on-call path recorded | TODO | TODO | TODO | Missing |
+
 ## Required Commands
 
 Paste command outputs with secrets redacted.
@@ -70,6 +118,10 @@ Do not include:
 - Raw phone/openid/unionid/session_key.
 - Localhost evidence as real pilot evidence.
 - Memory-mode evidence as real pilot evidence.
+- sample-only or template-only evidence.
+- Draft, pending deployment, not yet deployed, not yet tested, to be confirmed, or TBC evidence.
+- screenshot-only or manual-note-only evidence.
+- local compose only, docker compose only, mock deploy, or fake endpoint evidence.
 
 ## After Submission
 

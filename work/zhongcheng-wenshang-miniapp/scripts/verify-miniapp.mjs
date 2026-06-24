@@ -232,6 +232,7 @@ assertContains("scripts/verify-wechat-screenshot-manifest.mjs", "WECHAT_SCREENSH
 assertContains("../../outputs/zhongcheng-wenshang-wechat-screenshot-manifest-template.md", "Flow Screenshot Map");
 assertContains("../../outputs/zhongcheng-wenshang-wechat-trial-evidence-template-v2.md", "zhongcheng-wenshang-wechat-screenshot-manifest-template.md");
 assertContains("scripts/verify-technical-deployment-evidence.mjs", "environmentRowReady");
+assertContains("scripts/verify-technical-deployment-evidence.mjs", "evidenceRowReady");
 assertContains("scripts/verify-technical-deployment-evidence.mjs", "actualResult");
 assertContains("scripts/verify-wechat-platform-evidence.mjs", "platformRowReady");
 assertContains("scripts/verify-wechat-platform-evidence.mjs", "evidenceRowReady");
@@ -622,6 +623,15 @@ assertContains("scripts/verify-technical-deployment-evidence.mjs", "TECHNICAL_DE
 assertContains("scripts/verify-technical-deployment-evidence.mjs", "TECHNICAL_DEPLOYMENT_EVIDENCE_NOT_READY");
 assertContains("scripts/verify-technical-deployment-evidence.mjs", "Production HTTPS API URL");
 assertContains("scripts/verify-technical-deployment-evidence.mjs", "TRIAL_API_SMOKE_READY");
+assertContains("scripts/verify-technical-deployment-evidence.mjs", "Production API Evidence");
+assertContains("scripts/verify-technical-deployment-evidence.mjs", "production-api-evidence-ready");
+assertContains("scripts/verify-technical-deployment-evidence.mjs", "database-evidence-ready");
+assertContains("scripts/verify-technical-deployment-evidence.mjs", "secret-config-evidence-ready");
+assertContains("scripts/verify-technical-deployment-evidence.mjs", "observability-rollback-evidence-ready");
+assertContains("../../outputs/zhongcheng-wenshang-technical-deployment-evidence-template.md", "Production API Evidence");
+assertContains("../../outputs/zhongcheng-wenshang-technical-deployment-evidence-template.md", "Database Evidence");
+assertContains("../../outputs/zhongcheng-wenshang-technical-deployment-evidence-template.md", "Secret Configuration Evidence");
+assertContains("../../outputs/zhongcheng-wenshang-technical-deployment-evidence-template.md", "Observability and Rollback Evidence");
 assertContains("scripts/verify-legal-privacy-signoff.mjs", "LEGAL_PRIVACY_SIGNOFF_READY");
 assertContains("scripts/verify-legal-privacy-signoff.mjs", "LEGAL_PRIVACY_SIGNOFF_NOT_READY");
 assertContains("scripts/verify-legal-privacy-signoff.mjs", "Multi-level distribution");

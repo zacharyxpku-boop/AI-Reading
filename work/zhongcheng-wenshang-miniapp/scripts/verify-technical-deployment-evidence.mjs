@@ -48,6 +48,20 @@ function environmentRowReady(text, item) {
   );
 }
 
+function evidenceRowReady(text, item) {
+  const line = text.split(/\r?\n/).find((entry) => entry.startsWith(`| ${item} |`));
+  if (!line || /TODO|Missing|sample only|template only|draft|pending|not yet deployed|not yet tested|TBC/i.test(line)) return false;
+  const cells = markdownCells(line);
+  const [, evidenceReference, reviewer, date, status] = cells;
+  return Boolean(
+    cells.length >= 5 &&
+      /url|api|smoke|ready|database|postgres|secret|config|observability|monitor|rollback|deploy|artifact|evidence|report|review/i.test(evidenceReference ?? "") &&
+      reviewer &&
+      /^\d{4}-\d{2}-\d{2}$/.test(date ?? "") &&
+      /^Ready$/i.test(status ?? ""),
+  );
+}
+
 function gateActualResult(text, gate, expected) {
   const line = text.split(/\r?\n/).find((entry) => entry.startsWith(`| ${gate} |`));
   if (!line || /TODO|Missing|UNKNOWN/i.test(line)) return false;
@@ -62,6 +76,10 @@ const evidence = readFile(evidencePath);
 const requiredTemplateSections = [
   "Submission Metadata",
   "Environment Evidence",
+  "Production API Evidence",
+  "Database Evidence",
+  "Secret Configuration Evidence",
+  "Observability and Rollback Evidence",
   "Required Commands",
   "Required Gate Results",
   "Secret And PII Redaction Checklist",
@@ -79,6 +97,38 @@ const environmentItems = [
   "Strong JWT secret configured in secret store",
   "Miniapp production API URL configured",
   "Real enterprise AppID configured in miniapp project",
+];
+
+const productionApiEvidenceItems = [
+  "Production HTTPS API URL ownership",
+  "Remote /health response evidence",
+  "Remote /ready response evidence",
+  "Approved CORS origin evidence",
+  "Miniapp API base URL points to production HTTPS API",
+];
+
+const databaseEvidenceItems = [
+  "PostgreSQL deployment target approved",
+  "Non-local database connection verified",
+  "Migration status captured",
+  "Backup restore evidence pack linked",
+  "Memory repository disabled",
+];
+
+const secretConfigEvidenceItems = [
+  "WeChat credential secret-store reference",
+  "JWT secret-store reference",
+  "Database credential secret-store reference",
+  "Development login disabled in production config",
+  "Secret rotation owner recorded",
+];
+
+const observabilityRollbackEvidenceItems = [
+  "API health monitoring configured",
+  "Error alert channel configured",
+  "Structured log retention configured",
+  "Rollback runbook linked",
+  "Deployment owner on-call path recorded",
 ];
 
 const requiredCommands = [
@@ -115,15 +165,22 @@ const forbiddenPatterns = [
   /\b1[3-9]\d{9}\b/,
   /localhost|127\.0\.0\.1/i,
   /DATA_STORE\s*=\s*memory|memory mode/i,
+  /sample only|template only|draft|pending deployment|not yet deployed|not yet tested|to be confirmed|TBC/i,
+  /screenshot only|manual note only|local compose only|docker compose only|mock deploy|fake endpoint/i,
 ];
 
 const templateReady =
   Boolean(template) &&
   includesAll(template, requiredTemplateSections) &&
   includesAll(template, environmentItems) &&
+  includesAll(template, productionApiEvidenceItems) &&
+  includesAll(template, databaseEvidenceItems) &&
+  includesAll(template, secretConfigEvidenceItems) &&
+  includesAll(template, observabilityRollbackEvidenceItems) &&
   includesAll(template, requiredCommands) &&
   requiredGates.every(([, expected]) => template.includes(expected)) &&
-  includesAll(template, redactionItems);
+  includesAll(template, redactionItems) &&
+  includesAll(template, ["sample-only", "local compose only", "docker compose only", "mock deploy", "fake endpoint"]);
 const evidenceExists = Boolean(evidence);
 const metadataReady =
   evidenceExists &&
@@ -131,6 +188,11 @@ const metadataReady =
     hasMetadataValue(evidence, label),
   );
 const environmentReady = evidenceExists && environmentItems.every((item) => environmentRowReady(evidence, item));
+const productionApiEvidenceReady = evidenceExists && productionApiEvidenceItems.every((item) => evidenceRowReady(evidence, item));
+const databaseEvidenceReady = evidenceExists && databaseEvidenceItems.every((item) => evidenceRowReady(evidence, item));
+const secretConfigEvidenceReady = evidenceExists && secretConfigEvidenceItems.every((item) => evidenceRowReady(evidence, item));
+const observabilityRollbackEvidenceReady =
+  evidenceExists && observabilityRollbackEvidenceItems.every((item) => evidenceRowReady(evidence, item));
 const commandsPresent = evidenceExists && requiredCommands.every((command) => evidence.includes(command));
 const gateResultsReady = evidenceExists && requiredGates.every(([gate, expected]) => gateActualResult(evidence, gate, expected));
 const redactionReady = evidenceExists && redactionItems.every((item) => rowStatus(evidence, item, "Redacted"));
@@ -161,6 +223,30 @@ const checks = [
     "Production environment evidence rows are ready with references",
     environmentReady,
     environmentReady ? "All environment rows are marked Ready and include redacted value/reference plus evidence file." : "One or more environment evidence rows is missing Ready status, redacted value/reference, or evidence file.",
+  ),
+  check(
+    "production-api-evidence-ready",
+    "Production API evidence is traceable and reviewed",
+    productionApiEvidenceReady,
+    productionApiEvidenceReady ? "Production API rows include evidence references, reviewers, dates, and Ready status." : "One or more production API rows is missing traceable evidence, reviewer, date, or Ready status.",
+  ),
+  check(
+    "database-evidence-ready",
+    "Database evidence is traceable and reviewed",
+    databaseEvidenceReady,
+    databaseEvidenceReady ? "Database rows include evidence references, reviewers, dates, and Ready status." : "One or more database rows is missing traceable evidence, reviewer, date, or Ready status.",
+  ),
+  check(
+    "secret-config-evidence-ready",
+    "Secret configuration evidence is traceable and reviewed",
+    secretConfigEvidenceReady,
+    secretConfigEvidenceReady ? "Secret configuration rows include evidence references, reviewers, dates, and Ready status." : "One or more secret configuration rows is missing traceable evidence, reviewer, date, or Ready status.",
+  ),
+  check(
+    "observability-rollback-evidence-ready",
+    "Observability and rollback evidence is traceable and reviewed",
+    observabilityRollbackEvidenceReady,
+    observabilityRollbackEvidenceReady ? "Observability/rollback rows include evidence references, reviewers, dates, and Ready status." : "One or more observability/rollback rows is missing traceable evidence, reviewer, date, or Ready status.",
   ),
   check(
     "commands-present",
@@ -217,10 +303,14 @@ const lines = [
   "",
   "- Fill `outputs/zhongcheng-wenshang-technical-deployment-evidence.md` from the template.",
   "- Mark all environment rows as `Ready`.",
+  "- Provide traceable production API evidence for HTTPS URL ownership, remote `/health`, remote `/ready`, approved CORS origin, miniapp API base URL, reviewer, and date.",
+  "- Provide traceable database evidence for approved PostgreSQL target, non-local connection, migration status, backup restore pack, memory repository disabled, reviewer, and date.",
+  "- Provide traceable secret configuration evidence for WeChat credentials, JWT secret, database credentials, development login disabled, rotation owner, reviewer, and date.",
+  "- Provide traceable observability/rollback evidence for health monitoring, error alert channel, log retention, rollback runbook, on-call path, reviewer, and date.",
   "- Include redacted outputs for the required backend, smoke, miniapp, and environment verification commands.",
   "- Record required gate results as `TRIAL_BACKEND_READY`, `TRIAL_API_SMOKE_READY`, and `TRIAL_ENVIRONMENT_READY`.",
   "- Mark all secret and PII redaction rows as `Redacted`.",
-  "- Keep raw database URLs, WeChat AppSecret, JWT secret, access tokens, session_key, raw phone numbers, openid/unionid, localhost, and memory-mode evidence out of the file.",
+  "- Keep raw database URLs, WeChat AppSecret, JWT secret, access tokens, session_key, raw phone numbers, openid/unionid, localhost, memory-mode, sample-only, template-only, local-compose-only, docker-compose-only, mock-deploy, and fake-endpoint evidence out of the file.",
   "- Rerun this gate and then rerun `node .\\scripts\\trial-readiness-audit.mjs`.",
   "",
   "## Boundary",
