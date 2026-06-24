@@ -1,6 +1,6 @@
 # Zhongcheng Wenshang Unified Trial Gate Report
 
-Generated at: 2026-06-24T04:41:25.014Z
+Generated at: 2026-06-24T04:47:56.719Z
 
 Conclusion: NOT_READY_FOR_REAL_PILOT
 
@@ -28,6 +28,7 @@ This report runs the current API, miniapp, evidence, dashboard, and readiness ga
 | Compliance copy guard | 0 | `C:\Program Files\nodejs\node.exe scripts/verify-compliance-copy-guard.mjs` |
 | External blocker dependency map | 0 | `C:\Program Files\nodejs\node.exe scripts/verify-external-blocker-dependency-map.mjs` |
 | First event SOP pack gate | 0 | `C:\Program Files\nodejs\node.exe scripts/verify-first-event-sop-pack.mjs` |
+| Operations first-event runbook gate | 0 | `C:\Program Files\nodejs\node.exe scripts/verify-operations-first-event-runbook.mjs` |
 | Repository secret redaction guard | 0 | `C:\Program Files\nodejs\node.exe scripts/verify-repository-secret-redaction-guard.mjs` |
 | Pilot metrics evidence gate | 0 | `C:\Program Files\nodejs\node.exe scripts/verify-pilot-metrics-evidence.mjs` |
 | Data protection runbook gate | 0 | `C:\Program Files\nodejs\node.exe scripts/verify-data-protection-runbook.mjs` |
@@ -75,6 +76,7 @@ This report runs the current API, miniapp, evidence, dashboard, and readiness ga
 | Compliance copy guard | COMPLIANCE_COPY_GUARD_READY | outputs/zhongcheng-wenshang-compliance-copy-gate.md |
 | External blocker dependency map | BLOCKER_DEPENDENCY_MAP_READY | outputs/zhongcheng-wenshang-external-blocker-dependency-map-gate.md |
 | First event SOP pack | FIRST_EVENT_SOP_PACK_READY | outputs/zhongcheng-wenshang-first-event-sop-pack-gate.md |
+| Operations first-event runbook | OPERATIONS_FIRST_EVENT_RUNBOOK_READY | outputs/zhongcheng-wenshang-operations-first-event-runbook-gate.md |
 | Repository secret redaction guard | REPOSITORY_SECRET_REDACTION_GUARD_READY | outputs/zhongcheng-wenshang-repository-secret-redaction-gate.md |
 | Pilot metrics evidence | PILOT_METRICS_EVIDENCE_NOT_READY | outputs/zhongcheng-wenshang-pilot-metrics-evidence-gate.md |
 | Data protection runbook | DATA_PROTECTION_RUNBOOK_READY | outputs/zhongcheng-wenshang-data-protection-runbook-gate.md |
@@ -362,13 +364,24 @@ Report: C:\Users\86136\Documents\Codex\2026-06-23\ai-ai\outputs\zhongcheng-wensh
 
 ```
 
+### Operations first-event runbook gate
+
+Exit code: 0
+
+```text
+Operations first-event runbook status: OPERATIONS_FIRST_EVENT_RUNBOOK_READY
+Report: C:\Users\86136\Documents\Codex\2026-06-23\ai-ai\outputs\zhongcheng-wenshang-operations-first-event-runbook-gate.md
+
+
+```
+
 ### Repository secret redaction guard
 
 Exit code: 0
 
 ```text
 Repository secret redaction status: REPOSITORY_SECRET_REDACTION_GUARD_READY
-Scanned text files: 296
+Scanned text files: 299
 Report: C:\Users\86136\Documents\Codex\2026-06-23\ai-ai\outputs\zhongcheng-wenshang-repository-secret-redaction-gate.md
 
 

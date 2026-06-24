@@ -1,6 +1,6 @@
 # Zhongcheng Wenshang Current Status Dashboard
 
-Generated at: 2026-06-24T04:41:25.127Z
+Generated at: 2026-06-24T04:47:56.836Z
 
 Current label: NOT_READY_FOR_REAL_PILOT
 
@@ -37,6 +37,7 @@ This dashboard is generated from existing gate reports and evidence-intake files
 | Compliance copy guard | COMPLIANCE_COPY_GUARD_READY | outputs/zhongcheng-wenshang-compliance-copy-gate.md |
 | External blocker dependency map | BLOCKER_DEPENDENCY_MAP_READY | outputs/zhongcheng-wenshang-external-blocker-dependency-map-gate.md |
 | First event SOP pack | FIRST_EVENT_SOP_PACK_READY | outputs/zhongcheng-wenshang-first-event-sop-pack-gate.md |
+| Operations first-event runbook | OPERATIONS_FIRST_EVENT_RUNBOOK_READY | outputs/zhongcheng-wenshang-operations-first-event-runbook-gate.md |
 | Repository secret redaction guard | REPOSITORY_SECRET_REDACTION_GUARD_READY | outputs/zhongcheng-wenshang-repository-secret-redaction-gate.md |
 | Pilot metrics evidence | PILOT_METRICS_EVIDENCE_NOT_READY | outputs/zhongcheng-wenshang-pilot-metrics-evidence-gate.md |
 | Data protection runbook | DATA_PROTECTION_RUNBOOK_READY | outputs/zhongcheng-wenshang-data-protection-runbook-gate.md |
@@ -97,6 +98,8 @@ This dashboard is generated from existing gate reports and evidence-intake files
 | Legal/privacy sign-off template | YES | outputs/zhongcheng-wenshang-legal-privacy-signoff-template.md |
 | Operations first event gate | YES | outputs/zhongcheng-wenshang-operations-first-event-gate.md |
 | Operations rehearsal gate | YES | outputs/zhongcheng-wenshang-operations-rehearsal-gate.md |
+| Operations first-event evidence runbook | YES | outputs/zhongcheng-wenshang-operations-first-event-evidence-runbook.md |
+| Operations first-event runbook gate | YES | outputs/zhongcheng-wenshang-operations-first-event-runbook-gate.md |
 | Compliance copy guard | YES | outputs/zhongcheng-wenshang-compliance-copy-gate.md |
 | External blocker dependency map | YES | outputs/zhongcheng-wenshang-external-blocker-dependency-map-gate.md |
 | First event SOP pack | YES | outputs/zhongcheng-wenshang-first-event-sop-pack.md |
