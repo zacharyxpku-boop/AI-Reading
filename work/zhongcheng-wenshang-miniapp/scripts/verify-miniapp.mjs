@@ -272,6 +272,7 @@ assertContains("scripts/project-status-dashboard.mjs", "zhongcheng-wenshang-data
 assertContains("scripts/project-status-dashboard.mjs", "zhongcheng-wenshang-api-contract-collection-gate.md");
 assertContains("scripts/project-status-dashboard.mjs", "zhongcheng-wenshang-wechat-login-chain-gate.md");
 assertContains("scripts/project-status-dashboard.mjs", "zhongcheng-wenshang-api-observability-handoff-gate.md");
+assertContains("scripts/project-status-dashboard.mjs", "zhongcheng-wenshang-http-security-headers-gate.md");
 assertContains("scripts/project-status-dashboard.mjs", "zhongcheng-wenshang-miniapp-api-contract-alignment-gate.md");
 assertContains("scripts/project-status-dashboard.mjs", "zhongcheng-wenshang-mock-fallback-boundary-gate.md");
 assertContains("scripts/project-status-dashboard.mjs", "zhongcheng-wenshang-dev-login-boundary-gate.md");
@@ -310,6 +311,8 @@ assertContains("scripts/run-trial-gates.mjs", "verify:wechat-login-chain");
 assertContains("scripts/run-trial-gates.mjs", "zhongcheng-wenshang-wechat-login-chain-gate.md");
 assertContains("scripts/run-trial-gates.mjs", "verify:observability-handoff");
 assertContains("scripts/run-trial-gates.mjs", "zhongcheng-wenshang-api-observability-handoff-gate.md");
+assertContains("scripts/run-trial-gates.mjs", "verify:http-security-headers");
+assertContains("scripts/run-trial-gates.mjs", "zhongcheng-wenshang-http-security-headers-gate.md");
 assertContains("scripts/run-trial-gates.mjs", "verify-miniapp-api-contract-alignment.mjs");
 assertContains("scripts/run-trial-gates.mjs", "zhongcheng-wenshang-miniapp-api-contract-alignment-gate.md");
 assertContains("scripts/run-trial-gates.mjs", "verify-mock-fallback-boundary.mjs");
@@ -366,6 +369,8 @@ assertContains("scripts/handoff-artifact-manifest.mjs", "verify-wechat-login-cha
 assertContains("scripts/handoff-artifact-manifest.mjs", "zhongcheng-wenshang-wechat-login-chain-gate.md");
 assertContains("scripts/handoff-artifact-manifest.mjs", "verify-observability-handoff.mjs");
 assertContains("scripts/handoff-artifact-manifest.mjs", "zhongcheng-wenshang-api-observability-handoff-gate.md");
+assertContains("scripts/handoff-artifact-manifest.mjs", "verify-http-security-headers.mjs");
+assertContains("scripts/handoff-artifact-manifest.mjs", "zhongcheng-wenshang-http-security-headers-gate.md");
 assertContains("scripts/handoff-artifact-manifest.mjs", "verify-miniapp-api-contract-alignment.mjs");
 assertContains("scripts/handoff-artifact-manifest.mjs", "zhongcheng-wenshang-miniapp-api-contract-alignment-gate.md");
 assertContains("scripts/handoff-artifact-manifest.mjs", "verify-mock-fallback-boundary.mjs");

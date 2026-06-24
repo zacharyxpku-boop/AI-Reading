@@ -117,4 +117,28 @@ describe("HTTP security boundary", () => {
     assert.equal(Number.isInteger(logs[0].durationMs), true);
     assert.equal(JSON.stringify(logs).includes("13800000009"), false);
   });
+
+  it("sends no-store and nosniff headers on JSON, errors, CSV, and preflight responses", async () => {
+    await withServer({}, async (baseUrl) => {
+      const jsonResponse = await fetch(`${baseUrl}/health`);
+      assert.equal(jsonResponse.headers.get("cache-control"), "no-store");
+      assert.equal(jsonResponse.headers.get("x-content-type-options"), "nosniff");
+      assert.equal(jsonResponse.headers.get("referrer-policy"), "no-referrer");
+
+      const errorResponse = await fetch(`${baseUrl}/missing-route`);
+      assert.equal(errorResponse.status, 404);
+      assert.equal(errorResponse.headers.get("cache-control"), "no-store");
+      assert.equal(errorResponse.headers.get("x-content-type-options"), "nosniff");
+
+      const csvResponse = await fetch(`${baseUrl}/exports/registrations.csv`);
+      assert.equal(csvResponse.status, 401);
+      assert.equal(csvResponse.headers.get("cache-control"), "no-store");
+      assert.equal(csvResponse.headers.get("x-content-type-options"), "nosniff");
+
+      const optionsResponse = await fetch(`${baseUrl}/health`, { method: "OPTIONS" });
+      assert.equal(optionsResponse.status, 204);
+      assert.equal(optionsResponse.headers.get("cache-control"), "no-store");
+      assert.equal(optionsResponse.headers.get("x-content-type-options"), "nosniff");
+    });
+  });
 });

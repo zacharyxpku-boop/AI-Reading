@@ -1,6 +1,6 @@
 # Zhongcheng Wenshang Release Provenance Report
 
-Generated at: 2026-06-24T02:56:46.818Z
+Generated at: 2026-06-24T03:00:55.613Z
 
 Conclusion: RELEASE_PROVENANCE_RECORDED
 
@@ -10,7 +10,7 @@ This report records which local source and handoff artifacts were present when t
 
 - Git root: C:/Users/86136/Documents/Codex/2026-06-23/ai-ai
 - Branch: main
-- Commit: ad5d3927b2e581ec606fa44a2db2d3188cf65bc5
+- Commit: 251e74c873fb5f5750c07866d959160a1ec18d2b
 - Dirty status: DIRTY
 
 ## Gate Snapshot
@@ -31,7 +31,7 @@ This report records which local source and handoff artifacts were present when t
 
 | Artifact | Exists | Bytes | Modified At | Path |
 |---|---|---:|---|---|
-| API package manifest | YES | 1885 | 2026-06-24T02:51:38.724Z | work/zhongcheng-wenshang-api/package.json |
+| API package manifest | YES | 2122 | 2026-06-24T02:58:45.408Z | work/zhongcheng-wenshang-api/package.json |
 | API lockfile | YES | 5708 | 2026-06-23T18:15:02.134Z | work/zhongcheng-wenshang-api/package-lock.json |
 | API Dockerfile | YES | 670 | 2026-06-23T21:21:04.589Z | work/zhongcheng-wenshang-api/Dockerfile |
 | API trial env example | YES | 1211 | 2026-06-23T21:17:18.563Z | work/zhongcheng-wenshang-api/.env.trial.example |

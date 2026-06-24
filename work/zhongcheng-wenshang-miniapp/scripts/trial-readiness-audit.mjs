@@ -116,6 +116,7 @@ const databaseHandoffReportExists = outputExists("zhongcheng-wenshang-database-h
 const apiContractCollectionStatus = outputConclusion("zhongcheng-wenshang-api-contract-collection-gate.md");
 const wechatLoginChainStatus = outputConclusion("zhongcheng-wenshang-wechat-login-chain-gate.md");
 const apiObservabilityHandoffStatus = outputConclusion("zhongcheng-wenshang-api-observability-handoff-gate.md");
+const httpSecurityHeadersStatus = outputConclusion("zhongcheng-wenshang-http-security-headers-gate.md");
 const miniappApiContractAlignmentStatus = outputConclusion("zhongcheng-wenshang-miniapp-api-contract-alignment-gate.md");
 const mockFallbackBoundaryStatus = outputConclusion("zhongcheng-wenshang-mock-fallback-boundary-gate.md");
 const devLoginBoundaryStatus = outputConclusion("zhongcheng-wenshang-dev-login-boundary-gate.md");
@@ -289,6 +290,13 @@ const checks = [
     "API requestId and structured-log handoff gate",
     apiObservabilityHandoffStatus === "API_OBSERVABILITY_HANDOFF_READY" ? "PASS" : "FAIL",
     `outputs/zhongcheng-wenshang-api-observability-handoff-gate.md says ${apiObservabilityHandoffStatus}. This does not prove cloud monitoring, alert routing, log retention, backup, restore, or incident-response evidence.`,
+    false,
+  ),
+  check(
+    "http-security-headers",
+    "HTTP no-store and nosniff security header gate",
+    httpSecurityHeadersStatus === "HTTP_SECURITY_HEADERS_READY" ? "PASS" : "FAIL",
+    `outputs/zhongcheng-wenshang-http-security-headers-gate.md says ${httpSecurityHeadersStatus}. This does not prove HTTPS, WeChat legal-domain setup, legal/privacy approval, or production security review.`,
     false,
   ),
   check(

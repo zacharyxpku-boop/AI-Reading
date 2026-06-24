@@ -1,6 +1,6 @@
 # Zhongcheng Wenshang Unified Trial Gate Report
 
-Generated at: 2026-06-24T02:56:47.196Z
+Generated at: 2026-06-24T03:00:55.980Z
 
 Conclusion: NOT_READY_FOR_REAL_PILOT
 
@@ -15,6 +15,7 @@ This report runs the current API, miniapp, evidence, dashboard, and readiness ga
 | API contract collection gate | 0 | `npm.cmd run verify:api-contract` |
 | WeChat login chain gate | 0 | `npm.cmd run verify:wechat-login-chain` |
 | API observability handoff gate | 0 | `npm.cmd run verify:observability-handoff` |
+| HTTP security headers gate | 0 | `npm.cmd run verify:http-security-headers` |
 | API backend environment gate | 0 | `npm.cmd run verify:trial-backend` |
 | Remote API smoke gate | 0 | `npm.cmd run verify:trial-smoke` |
 | Miniapp scaffold verification | 0 | `C:\Program Files\nodejs\node.exe scripts/verify-miniapp.mjs` |
@@ -57,6 +58,7 @@ This report runs the current API, miniapp, evidence, dashboard, and readiness ga
 | API contract collection | API_CONTRACT_COLLECTION_READY | outputs/zhongcheng-wenshang-api-contract-collection-gate.md |
 | WeChat login chain | WECHAT_LOGIN_CHAIN_READY | outputs/zhongcheng-wenshang-wechat-login-chain-gate.md |
 | API observability handoff | API_OBSERVABILITY_HANDOFF_READY | outputs/zhongcheng-wenshang-api-observability-handoff-gate.md |
+| HTTP security headers | HTTP_SECURITY_HEADERS_READY | outputs/zhongcheng-wenshang-http-security-headers-gate.md |
 | API backend environment | TRIAL_BACKEND_NOT_READY | outputs/zhongcheng-wenshang-trial-backend-gate.md |
 | Remote API smoke | TRIAL_API_SMOKE_NOT_READY | outputs/zhongcheng-wenshang-trial-api-smoke-gate.md |
 | Miniapp API contract alignment | MINIAPP_API_CONTRACT_ALIGNMENT_READY | outputs/zhongcheng-wenshang-miniapp-api-contract-alignment-gate.md |
@@ -191,6 +193,20 @@ Report: C:\Users\86136\Documents\Codex\2026-06-23\ai-ai\outputs\zhongcheng-wensh
 
 ```
 
+### HTTP security headers gate
+
+Exit code: 0
+
+```text
+> zhongcheng-wenshang-api@0.1.0 verify:http-security-headers
+> node scripts/verify-http-security-headers.mjs
+
+HTTP security headers status: HTTP_SECURITY_HEADERS_READY
+Report: C:\Users\86136\Documents\Codex\2026-06-23\ai-ai\outputs\zhongcheng-wenshang-http-security-headers-gate.md
+
+
+```
+
 ### API backend environment gate
 
 Exit code: 0
@@ -314,7 +330,7 @@ Exit code: 0
 
 ```text
 Repository secret redaction status: REPOSITORY_SECRET_REDACTION_GUARD_READY
-Scanned text files: 279
+Scanned text files: 281
 Report: C:\Users\86136\Documents\Codex\2026-06-23\ai-ai\outputs\zhongcheng-wenshang-repository-secret-redaction-gate.md
 
 

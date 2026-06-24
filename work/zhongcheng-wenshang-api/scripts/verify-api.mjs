@@ -42,6 +42,7 @@ const requiredFiles = [
   "scripts/verify-api-contract-collection.mjs",
   "scripts/verify-wechat-login-chain.mjs",
   "scripts/verify-observability-handoff.mjs",
+  "scripts/verify-http-security-headers.mjs",
   "scripts/verify-container-handoff.mjs",
   "scripts/verify-trial-backend.mjs",
   "scripts/verify-trial-smoke.mjs",
@@ -212,7 +213,7 @@ for (const marker of ['"POST", "/learning-items"', '"POST", "/activities"', '"GE
     throw new Error(`HTTP app missing operator create route marker: ${marker}`);
   }
 }
-for (const marker of ["x-request-id", "api.access", "api.error", "durationMs", "repositoryMode", "Internal server error"]) {
+for (const marker of ["x-request-id", "api.access", "api.error", "durationMs", "repositoryMode", "Internal server error", "createSecurityHeaders", "x-content-type-options", "referrer-policy"]) {
   if (!app.includes(marker)) {
     throw new Error(`HTTP app missing observability marker: ${marker}`);
   }
@@ -279,7 +280,7 @@ for (const marker of ["schema_migrations", "applyMigrations", "applySeeds", "BEG
 }
 
 const packageJson = JSON.parse(fs.readFileSync(path.join(root, "package.json"), "utf8"));
-for (const scriptName of ["db:migrate", "db:seed", "verify:postgres", "verify:postgres:local", "verify:database-handoff", "verify:database-handoff:enforce", "verify:api-contract", "verify:api-contract:enforce", "verify:wechat-login-chain", "verify:wechat-login-chain:enforce", "verify:observability-handoff", "verify:observability-handoff:enforce", "verify:trial-backend", "verify:trial-backend:enforce", "verify:trial-smoke", "verify:trial-smoke:enforce"]) {
+for (const scriptName of ["db:migrate", "db:seed", "verify:postgres", "verify:postgres:local", "verify:database-handoff", "verify:database-handoff:enforce", "verify:api-contract", "verify:api-contract:enforce", "verify:wechat-login-chain", "verify:wechat-login-chain:enforce", "verify:observability-handoff", "verify:observability-handoff:enforce", "verify:http-security-headers", "verify:http-security-headers:enforce", "verify:trial-backend", "verify:trial-backend:enforce", "verify:trial-smoke", "verify:trial-smoke:enforce"]) {
   if (!packageJson.scripts?.[scriptName]) {
     throw new Error(`package.json missing script: ${scriptName}`);
   }
@@ -399,6 +400,13 @@ const observabilityVerifier = fs.readFileSync(path.join(root, "scripts/verify-ob
 for (const marker of ["API_OBSERVABILITY_HANDOFF_READY", "x-request-id", "api.access", "api.error", "zhongcheng-wenshang-api-observability-handoff-gate.md"]) {
   if (!observabilityVerifier.includes(marker)) {
     throw new Error(`API observability handoff verifier missing required marker: ${marker}`);
+  }
+}
+
+const httpSecurityHeadersVerifier = fs.readFileSync(path.join(root, "scripts/verify-http-security-headers.mjs"), "utf8");
+for (const marker of ["HTTP_SECURITY_HEADERS_READY", "cache-control", "x-content-type-options", "referrer-policy", "zhongcheng-wenshang-http-security-headers-gate.md"]) {
+  if (!httpSecurityHeadersVerifier.includes(marker)) {
+    throw new Error(`HTTP security headers verifier missing required marker: ${marker}`);
   }
 }
 

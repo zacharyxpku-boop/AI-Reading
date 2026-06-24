@@ -1,6 +1,6 @@
 # Zhongcheng Wenshang Current Status Dashboard
 
-Generated at: 2026-06-24T02:56:47.320Z
+Generated at: 2026-06-24T03:00:56.090Z
 
 Current label: NOT_READY_FOR_REAL_PILOT
 
@@ -25,6 +25,7 @@ This dashboard is generated from existing gate reports and evidence-intake files
 | API contract collection | API_CONTRACT_COLLECTION_READY | outputs/zhongcheng-wenshang-api-contract-collection-gate.md |
 | WeChat login chain | WECHAT_LOGIN_CHAIN_READY | outputs/zhongcheng-wenshang-wechat-login-chain-gate.md |
 | API observability handoff | API_OBSERVABILITY_HANDOFF_READY | outputs/zhongcheng-wenshang-api-observability-handoff-gate.md |
+| HTTP security headers | HTTP_SECURITY_HEADERS_READY | outputs/zhongcheng-wenshang-http-security-headers-gate.md |
 | API backend environment | TRIAL_BACKEND_NOT_READY | outputs/zhongcheng-wenshang-trial-backend-gate.md |
 | Remote API smoke | TRIAL_API_SMOKE_NOT_READY | outputs/zhongcheng-wenshang-trial-api-smoke-gate.md |
 | Miniapp API contract alignment | MINIAPP_API_CONTRACT_ALIGNMENT_READY | outputs/zhongcheng-wenshang-miniapp-api-contract-alignment-gate.md |
@@ -109,6 +110,7 @@ This dashboard is generated from existing gate reports and evidence-intake files
 | API contract collection gate | YES | outputs/zhongcheng-wenshang-api-contract-collection-gate.md |
 | WeChat login chain gate | YES | outputs/zhongcheng-wenshang-wechat-login-chain-gate.md |
 | API observability handoff gate | YES | outputs/zhongcheng-wenshang-api-observability-handoff-gate.md |
+| HTTP security headers gate | YES | outputs/zhongcheng-wenshang-http-security-headers-gate.md |
 | Miniapp API contract alignment gate | YES | outputs/zhongcheng-wenshang-miniapp-api-contract-alignment-gate.md |
 | Mock fallback boundary gate | YES | outputs/zhongcheng-wenshang-mock-fallback-boundary-gate.md |
 | Dev login boundary gate | YES | outputs/zhongcheng-wenshang-dev-login-boundary-gate.md |

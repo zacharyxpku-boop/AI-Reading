@@ -5,11 +5,20 @@ import { createRepositories } from "../data/repositories.mjs";
 import { createMvpService } from "../services/mvpService.mjs";
 import { createCorsHeaders, createRateLimiter, getClientIp } from "./security.mjs";
 
+function createSecurityHeaders() {
+  return {
+    "cache-control": "no-store",
+    "x-content-type-options": "nosniff",
+    "referrer-policy": "no-referrer",
+  };
+}
+
 function json(statusCode, body, corsHeaders = createCorsHeaders()) {
   return {
     statusCode,
     headers: {
       "content-type": "application/json; charset=utf-8",
+      ...createSecurityHeaders(),
       ...corsHeaders,
     },
     body: JSON.stringify(body),
@@ -19,7 +28,10 @@ function json(statusCode, body, corsHeaders = createCorsHeaders()) {
 function empty(statusCode, corsHeaders = createCorsHeaders()) {
   return {
     statusCode,
-    headers: corsHeaders,
+    headers: {
+      ...createSecurityHeaders(),
+      ...corsHeaders,
+    },
     body: "",
   };
 }
@@ -42,7 +54,7 @@ function csv(statusCode, filename, body, corsHeaders = createCorsHeaders()) {
     headers: {
       "content-type": "text/csv; charset=utf-8",
       "content-disposition": `attachment; filename="${filename}"`,
-      "cache-control": "no-store",
+      ...createSecurityHeaders(),
       ...corsHeaders,
     },
     body: `\uFEFF${body}`,
