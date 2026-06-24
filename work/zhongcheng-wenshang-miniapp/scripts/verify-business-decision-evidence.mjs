@@ -62,9 +62,13 @@ const evidence = readFile(evidencePath);
 
 const requiredTemplateSections = [
   "Submission Metadata",
+  "Approval Source Evidence",
   "Required Business Decisions",
+  "First City Scope",
   "Pilot Success Criteria",
+  "Success Criteria Freeze",
   "Required Confirmations",
+  "Boundary Statements",
   "Forbidden Content",
 ];
 
@@ -85,21 +89,75 @@ const requiredConfirmations = [
   "No online payment collection before legal approval",
 ];
 
-const templateReady = Boolean(template) && includesAll(template, requiredTemplateSections) && includesAll(template, requiredDecisions) && includesAll(template, requiredConfirmations);
+const requiredApprovalSourceItems = [
+  "Business owner approval record",
+  "First city scope approval",
+  "No-payment boundary approval",
+  "Organizer boundary approval",
+  "Pilot success criteria approval",
+];
+
+const requiredBoundaryStatements = [
+  "PMF not claimed by business decision alone",
+  "No paid membership approval",
+  "No course payment approval",
+  "No organizer income or regional rights approval",
+  "Legal/privacy sign-off still required",
+];
+
+function sourceRowReady(text, item) {
+  const line = text.split(/\r?\n/).find((entry) => entry.startsWith(`| ${item} |`));
+  if (!line || /TODO|Missing|draft|sample|verbal|informal|pending/i.test(line)) return false;
+  const cells = markdownCells(line);
+  const [, evidenceReference, approver, date, status] = cells;
+  return Boolean(
+    cells.length >= 5 &&
+      evidenceReference &&
+      /approved|final|signed|meeting|decision|review|evidence/i.test(evidenceReference) &&
+      approver &&
+      date &&
+      /^Ready$/i.test(status),
+  );
+}
+
+function boundaryStatementReady(text, item) {
+  const line = text.split(/\r?\n/).find((entry) => entry.startsWith(`| ${item} |`));
+  if (!line || /TODO|Missing/i.test(line)) return false;
+  const cells = markdownCells(line);
+  const [, statement, owner, status] = cells;
+  return Boolean(cells.length >= 4 && /not approved|not claimed|required|excluded/i.test(statement || "") && owner && /^Confirmed$/i.test(status));
+}
+
+const templateReady =
+  Boolean(template) &&
+  includesAll(template, requiredTemplateSections) &&
+  includesAll(template, requiredDecisions) &&
+  includesAll(template, requiredConfirmations) &&
+  includesAll(template, requiredApprovalSourceItems) &&
+  includesAll(template, requiredBoundaryStatements) &&
+  includesAll(template, ["City", "Owner segment", "Excluded scope", "Target freeze date"]);
 const evidenceExists = Boolean(evidence);
 const metadataReady =
   evidenceExists &&
   ["Submitted by", "Role", "Date", "Review meeting", "Related review packet"].every((label) => hasMetadataValue(evidence, label));
+const approvalSourcesReady = evidenceExists && requiredApprovalSourceItems.every((item) => sourceRowReady(evidence, item));
 const decisionsApproved = evidenceExists && requiredDecisions.every((item) => decisionRowApproved(evidence, item));
+const firstCityScopeReady =
+  evidenceExists &&
+  ["City", "Owner segment", "Event type", "Included scope", "Excluded scope", "Scope owner"].every((label) => hasMetadataValue(evidence, label));
 const confirmationsReady = evidenceExists && requiredConfirmations.every((item) => confirmationRowReady(evidence, item));
 const successCriteriaReady =
   evidenceExists &&
   ["Trial city", "Trial period", "Required follow-up SLA", "PMF review date"].every((label) => hasMetadataValue(evidence, label)) &&
   ["Target owner cohort size", "Target event count", "Target registration count", "Target attendance count", "Target course-lead count"].every((label) => hasPositiveNumber(evidence, label));
+const successCriteriaFreezeReady =
+  evidenceExists &&
+  ["Approval date", "Target freeze date", "Metrics owner", "Business reviewer"].every((label) => hasMetadataValue(evidence, label));
+const boundaryStatementsReady = evidenceExists && requiredBoundaryStatements.every((item) => boundaryStatementReady(evidence, item));
 const noPlaceholders = evidenceExists && !/TODO|Missing/i.test(evidence);
 const noForbiddenContent =
   evidenceExists &&
-  !/AppSecret|payment account credentials|raw phone|guaranteed income|team commission|pull-head income|production-ready/i.test(evidence);
+  !/AppSecret|payment account credentials|raw phone|guaranteed income|guaranteed conversion|investment return|team commission|pull-head income|multi-level distribution|permanent regional income|cash-equivalent points|WeChat Pay approved|paid membership approved|course payment approved|production-ready|pilot-ready|sample|draft|verbal approval|informal approval|pending legal/i.test(evidence);
 
 const checks = [
   check(
@@ -121,10 +179,22 @@ const checks = [
     metadataReady ? "Submitted by, role, date, review meeting, and related review packet are present." : "Submission metadata is missing.",
   ),
   check(
+    "approval-source-evidence-ready",
+    "Business approvals are traceable to final decision artifacts",
+    approvalSourcesReady,
+    approvalSourcesReady ? "Approval source rows include evidence reference, approver, date, and exact Ready status." : "One or more approval source rows is missing final evidence, approver, date, or Ready status.",
+  ),
+  check(
     "decisions-approved",
     "Required business decisions are approved with owners and evidence",
     decisionsApproved,
     decisionsApproved ? "All required business decision rows include approved value, evidence reference, owner, and exact Approved status." : "One or more required business decision rows is missing approved value, evidence reference, owner, or exact Approved status.",
+  ),
+  check(
+    "first-city-scope-ready",
+    "First city pilot scope is explicitly bounded",
+    firstCityScopeReady,
+    firstCityScopeReady ? "City, owner segment, event type, included scope, excluded scope, and scope owner are present." : "First city scope metadata is missing.",
   ),
   check(
     "success-criteria-ready",
@@ -133,10 +203,22 @@ const checks = [
     successCriteriaReady ? "Trial city, period, cohort, event, registration, attendance, course-lead, SLA, and PMF review criteria are present." : "One or more pilot success criteria is missing or not numeric where required.",
   ),
   check(
+    "success-criteria-freeze-ready",
+    "Pilot success criteria were approved and frozen before measurement",
+    successCriteriaFreezeReady,
+    successCriteriaFreezeReady ? "Approval date, target freeze date, metrics owner, and business reviewer are present." : "Success criteria freeze evidence is missing.",
+  ),
+  check(
     "confirmations-ready",
     "Required risk confirmations are confirmed with evidence references",
     confirmationsReady,
     confirmationsReady ? "All required confirmations have exact Confirmed status and evidence references." : "One or more required confirmations is missing exact Confirmed status or evidence reference.",
+  ),
+  check(
+    "boundary-statements-ready",
+    "Boundary statements reject overclaiming business approval",
+    boundaryStatementsReady,
+    boundaryStatementsReady ? "PMF, payment, organizer income/regional rights, and legal/privacy boundaries are confirmed." : "One or more boundary statement rows is missing, overbroad, or not Confirmed.",
   ),
   check(
     "no-placeholders",
@@ -174,10 +256,13 @@ const lines = [
   "## Required Evidence",
   "",
   "- Fill `outputs/zhongcheng-wenshang-business-decision-evidence.md` from the template.",
+  "- Complete approval source rows with final decision evidence, approver, date, and exact `Ready` status.",
   "- Mark all required business decisions as exact `Approved` with approved value, evidence reference, and owner.",
+  "- Bound the first-city pilot by city, owner segment, event type, included scope, excluded scope, and owner.",
   "- Provide measurable pilot success criteria.",
+  "- Freeze success criteria before measurement starts.",
   "- Mark all required risk confirmations as exact `Confirmed` with evidence references.",
-  "- Keep AppSecret, payment credentials, raw phone lists, income promises, team commission, pull-head income, and production-ready claims out of the evidence.",
+  "- Keep AppSecret, payment credentials, raw phone lists, sample/draft/verbal approval, payment approval, income promises, team commission, pull-head income, and production/pilot-ready claims out of the evidence.",
   "- Rerun this gate and then rerun `node .\\scripts\\trial-readiness-audit.mjs`.",
   "",
   "## Boundary",

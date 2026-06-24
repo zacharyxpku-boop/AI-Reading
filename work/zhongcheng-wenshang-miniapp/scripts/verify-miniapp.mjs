@@ -609,6 +609,13 @@ assertContains("scripts/verify-go-live-handoff-pack.mjs", "verify:migration-roll
 assertContains("scripts/verify-business-decision-evidence.mjs", "BUSINESS_DECISION_READY");
 assertContains("scripts/verify-business-decision-evidence.mjs", "BUSINESS_DECISION_NOT_READY");
 assertContains("scripts/verify-business-decision-evidence.mjs", "First trial city and scope");
+assertContains("scripts/verify-business-decision-evidence.mjs", "Approval Source Evidence");
+assertContains("scripts/verify-business-decision-evidence.mjs", "first-city-scope-ready");
+assertContains("scripts/verify-business-decision-evidence.mjs", "success-criteria-freeze-ready");
+assertContains("scripts/verify-business-decision-evidence.mjs", "boundary-statements-ready");
+assertContains("../../outputs/zhongcheng-wenshang-business-decision-evidence-template.md", "Approval Source Evidence");
+assertContains("../../outputs/zhongcheng-wenshang-business-decision-evidence-template.md", "First City Scope");
+assertContains("../../outputs/zhongcheng-wenshang-business-decision-evidence-template.md", "Boundary Statements");
 assertContains("scripts/verify-technical-deployment-evidence.mjs", "TECHNICAL_DEPLOYMENT_EVIDENCE_READY");
 assertContains("scripts/verify-technical-deployment-evidence.mjs", "TECHNICAL_DEPLOYMENT_EVIDENCE_NOT_READY");
 assertContains("scripts/verify-technical-deployment-evidence.mjs", "Production HTTPS API URL");
