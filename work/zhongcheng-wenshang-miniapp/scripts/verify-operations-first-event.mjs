@@ -22,9 +22,32 @@ function includesAll(text, markers) {
   return markers.every((marker) => text.includes(marker));
 }
 
-function rowStatus(text, item, expected) {
+function markdownCells(line) {
+  return line.split("|").slice(1, -1).map((cell) => cell.trim());
+}
+
+function eventPlanRowApproved(text, item) {
   const line = text.split(/\r?\n/).find((entry) => entry.startsWith(`| ${item} |`));
-  return Boolean(line && new RegExp(`\\|\\s*${expected}\\s*\\|`, "i").test(line) && !/TODO|Missing/i.test(line));
+  if (!line || /TODO|Missing/i.test(line)) return false;
+  const cells = markdownCells(line);
+  const [, approvedValue, evidenceReference, status] = cells;
+  return Boolean(cells.length >= 4 && approvedValue && evidenceReference && /^Approved$/i.test(status));
+}
+
+function sopRowReady(text, item) {
+  const line = text.split(/\r?\n/).find((entry) => entry.startsWith(`| ${item} |`));
+  if (!line || /TODO|Missing/i.test(line)) return false;
+  const cells = markdownCells(line);
+  const [, evidenceReference, status] = cells;
+  return Boolean(cells.length >= 3 && evidenceReference && /^Ready$/i.test(status));
+}
+
+function boundaryRowConfirmed(text, item) {
+  const line = text.split(/\r?\n/).find((entry) => entry.startsWith(`| ${item} |`));
+  if (!line || /TODO|Missing/i.test(line)) return false;
+  const cells = markdownCells(line);
+  const [, status, evidenceReference] = cells;
+  return Boolean(cells.length >= 3 && /^Confirmed$/i.test(status) && evidenceReference);
 }
 
 function hasMetadataValue(text, label) {
@@ -81,7 +104,7 @@ const evidenceExists = Boolean(evidence);
 const metadataReady =
   evidenceExists &&
   ["Submitted by", "Role", "Date", "Trial city", "Event owner"].every((label) => hasMetadataValue(evidence, label));
-const eventPlanReady = evidenceExists && eventPlanItems.every((item) => rowStatus(evidence, item, "Approved"));
+const eventPlanReady = evidenceExists && eventPlanItems.every((item) => eventPlanRowApproved(evidence, item));
 const seedListReady =
   evidenceExists &&
   hasPositiveNumber(evidence, "Total target owners") &&
@@ -89,8 +112,8 @@ const seedListReady =
   hasPositiveNumber(evidence, "Hotel owners count") &&
   includesAll(evidence, ["City / district coverage:", "Source of list:", "Consent or outreach basis:", "Redacted evidence reference:"]) &&
   !/raw phone|phone list attached|unredacted/i.test(evidence);
-const sopReady = evidenceExists && sopItems.every((item) => rowStatus(evidence, item, "Ready"));
-const boundariesConfirmed = evidenceExists && complianceBoundaries.every((item) => rowStatus(evidence, item, "Confirmed"));
+const sopReady = evidenceExists && sopItems.every((item) => sopRowReady(evidence, item));
+const boundariesConfirmed = evidenceExists && complianceBoundaries.every((item) => boundaryRowConfirmed(evidence, item));
 const noPlaceholders = evidenceExists && !/TODO|Missing/i.test(evidence);
 
 const checks = [
@@ -114,9 +137,9 @@ const checks = [
   ),
   check(
     "event-plan-approved",
-    "Event plan items are approved",
+    "Event plan items are approved with evidence references",
     eventPlanReady,
-    eventPlanReady ? "All event plan rows are marked Approved." : "One or more event plan rows is not marked Approved.",
+    eventPlanReady ? "All event plan rows include approved value, evidence reference, and exact Approved status." : "One or more event plan rows is missing approved value, evidence reference, or exact Approved status.",
   ),
   check(
     "seed-list-redacted",
@@ -126,15 +149,15 @@ const checks = [
   ),
   check(
     "sops-ready",
-    "Scripts and SOPs are ready",
+    "Scripts and SOPs are ready with evidence references",
     sopReady,
-    sopReady ? "All required scripts and SOP rows are marked Ready." : "One or more script/SOP rows is not marked Ready.",
+    sopReady ? "All required scripts and SOP rows include evidence reference and exact Ready status." : "One or more script/SOP rows is missing evidence reference or exact Ready status.",
   ),
   check(
     "boundaries-confirmed",
-    "Compliance boundaries are confirmed",
+    "Compliance boundaries are confirmed with evidence references",
     boundariesConfirmed,
-    boundariesConfirmed ? "All compliance boundaries are marked Confirmed." : "One or more compliance boundary rows is not marked Confirmed.",
+    boundariesConfirmed ? "All compliance boundaries include exact Confirmed status and evidence reference." : "One or more compliance boundary rows is missing exact Confirmed status or evidence reference.",
   ),
   check(
     "no-placeholders",
@@ -166,10 +189,10 @@ const lines = [
   "## Required Evidence",
   "",
   "- Fill `outputs/zhongcheng-wenshang-operations-first-event-evidence.md` from the template.",
-  "- Mark event plan rows as `Approved` with evidence references.",
+  "- Mark event plan rows as exact `Approved` with approved values and evidence references.",
   "- Provide seed owner counts and segmentation without raw phone lists.",
-  "- Mark scripts and SOP rows as `Ready`.",
-  "- Mark compliance boundary rows as `Confirmed`.",
+  "- Mark scripts and SOP rows as exact `Ready` with evidence references.",
+  "- Mark compliance boundary rows as exact `Confirmed` with evidence references.",
   "- Rerun this gate and then rerun `node .\\scripts\\trial-readiness-audit.mjs`.",
   "",
   "## Boundary",

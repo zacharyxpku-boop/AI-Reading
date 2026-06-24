@@ -159,6 +159,8 @@ assertContains("scripts/verify-legal-privacy-signoff.mjs", "personalDataFieldRea
 assertContains("scripts/verify-legal-privacy-signoff.mjs", "markdownCells");
 assertContains("scripts/verify-business-decision-evidence.mjs", "decisionRowApproved");
 assertContains("scripts/verify-business-decision-evidence.mjs", "confirmationRowReady");
+assertContains("scripts/verify-operations-first-event.mjs", "eventPlanRowApproved");
+assertContains("scripts/verify-operations-first-event.mjs", "boundaryRowConfirmed");
 assertContains("services/api/client.js", "API base URL is not configured");
 assertContains("services/api/contracts.js", "devLogin");
 assertContains("services/api/contracts.js", "createLearningItem");
