@@ -1,6 +1,6 @@
 # Zhongcheng Wenshang Current Status Dashboard
 
-Generated at: 2026-06-24T06:49:53.617Z
+Generated at: 2026-06-24T06:57:35.942Z
 
 Current label: NOT_READY_FOR_REAL_PILOT
 
@@ -51,6 +51,7 @@ This dashboard is generated from existing gate reports and evidence-intake files
 | Legal/privacy wording pack | LEGAL_PRIVACY_WORDING_PACK_READY | outputs/zhongcheng-wenshang-legal-privacy-wording-pack-gate.md |
 | Remote repository handoff runbook | REMOTE_REPOSITORY_HANDOFF_RUNBOOK_READY | outputs/zhongcheng-wenshang-remote-repository-handoff-runbook-gate.md |
 | Owner decision runbook | OWNER_DECISION_RUNBOOK_READY | outputs/zhongcheng-wenshang-owner-decision-runbook-gate.md |
+| Business decision sequence | BUSINESS_DECISION_SEQUENCE_READY | outputs/zhongcheng-wenshang-business-decision-sequence-gate.md |
 | Technical deployment runbook | TECHNICAL_DEPLOYMENT_RUNBOOK_READY | outputs/zhongcheng-wenshang-technical-deployment-runbook-gate.md |
 | Technical evidence sequence | TECHNICAL_EVIDENCE_SEQUENCE_READY | outputs/zhongcheng-wenshang-technical-evidence-sequence-gate.md |
 | Accepted evidence template pack | ACCEPTED_EVIDENCE_TEMPLATE_PACK_READY | outputs/zhongcheng-wenshang-accepted-evidence-template-pack-gate.md |
@@ -72,7 +73,7 @@ This dashboard is generated from existing gate reports and evidence-intake files
 | Handoff artifact manifest | HANDOFF_MANIFEST_READY | outputs/zhongcheng-wenshang-handoff-artifact-manifest-gate.md |
 | Technical go-live handoff | GO_LIVE_HANDOFF_PACK_READY | outputs/zhongcheng-wenshang-technical-go-live-handoff-gate.md |
 | Release review packet | RELEASE_REVIEW_PACKET_READY | outputs/zhongcheng-wenshang-release-review-packet-gate.md |
-| Release provenance | RELEASE_PROVENANCE_RECORDED | outputs/zhongcheng-wenshang-release-provenance-report.md |
+| Release provenance | RELEASE_PROVENANCE_INCOMPLETE | outputs/zhongcheng-wenshang-release-provenance-report.md |
 
 ## Intake Status
 
@@ -106,6 +107,8 @@ This dashboard is generated from existing gate reports and evidence-intake files
 | Business decision evidence template | YES | outputs/zhongcheng-wenshang-business-decision-evidence-template.md |
 | Owner decision evidence runbook | YES | outputs/zhongcheng-wenshang-owner-decision-evidence-runbook.md |
 | Owner decision runbook gate | YES | outputs/zhongcheng-wenshang-owner-decision-runbook-gate.md |
+| Business decision sequence | YES | outputs/zhongcheng-wenshang-business-decision-sequence.md |
+| Business decision sequence gate | YES | outputs/zhongcheng-wenshang-business-decision-sequence-gate.md |
 | Technical deployment evidence gate | YES | outputs/zhongcheng-wenshang-technical-deployment-evidence-gate.md |
 | Technical deployment evidence template | YES | outputs/zhongcheng-wenshang-technical-deployment-evidence-template.md |
 | Technical deployment evidence runbook | YES | outputs/zhongcheng-wenshang-technical-deployment-evidence-runbook.md |
@@ -176,6 +179,7 @@ This dashboard is generated from existing gate reports and evidence-intake files
 | Owner | Next Action |
 |---|---|
 | Business | Confirm first city, AppID ownership, no-payment decision, organizer boundary, and success criteria. |
+| Business Sequence | Use the business decision sequence to collect the five Business Owner tasks in dependency order before filling business decision evidence. |
 | Resource Request | Use the first pilot resource request packet as the owner-facing list before filling evidence templates. |
 | Evidence Workbench | Use the owner evidence workbench as the review-meeting board to assign owner packets and map each packet to evidence files and gates. |
 | Evidence Task Board | Use the owner evidence task board to track all 49 evidence tasks by ID, owner, missing status, priority score, blocking gates, and rerun command. |

@@ -151,6 +151,10 @@ Invoke-Step "Owner decision runbook gate" $miniappRoot {
   node .\scripts\verify-owner-decision-runbook.mjs
 }
 
+Invoke-Step "Business decision sequence gate" $miniappRoot {
+  node .\scripts\verify-business-decision-sequence.mjs
+}
+
 Invoke-Step "Technical deployment runbook gate" $miniappRoot {
   node .\scripts\verify-technical-deployment-runbook.mjs
 }

@@ -1,6 +1,6 @@
 # Zhongcheng Wenshang Unified Trial Gate Report
 
-Generated at: 2026-06-24T06:49:53.782Z
+Generated at: 2026-06-24T06:57:35.820Z
 
 Conclusion: NOT_READY_FOR_REAL_PILOT
 
@@ -42,6 +42,7 @@ This report runs the current API, miniapp, evidence, dashboard, and readiness ga
 | Legal/privacy wording pack gate | 0 | `C:\Program Files\nodejs\node.exe scripts/verify-legal-privacy-wording-pack.mjs` |
 | Remote repository handoff runbook gate | 0 | `C:\Program Files\nodejs\node.exe scripts/verify-remote-repository-handoff-runbook.mjs` |
 | Owner decision runbook gate | 0 | `C:\Program Files\nodejs\node.exe scripts/verify-owner-decision-runbook.mjs` |
+| Business decision sequence gate | 0 | `C:\Program Files\nodejs\node.exe scripts/verify-business-decision-sequence.mjs` |
 | Technical deployment runbook gate | 0 | `C:\Program Files\nodejs\node.exe scripts/verify-technical-deployment-runbook.mjs` |
 | Technical evidence sequence gate | 0 | `C:\Program Files\nodejs\node.exe scripts/verify-technical-evidence-sequence.mjs` |
 | Accepted evidence template pack gate | 0 | `C:\Program Files\nodejs\node.exe scripts/verify-accepted-evidence-template-pack.mjs` |
@@ -102,6 +103,7 @@ This report runs the current API, miniapp, evidence, dashboard, and readiness ga
 | Legal/privacy wording pack | LEGAL_PRIVACY_WORDING_PACK_READY | outputs/zhongcheng-wenshang-legal-privacy-wording-pack-gate.md |
 | Remote repository handoff runbook | REMOTE_REPOSITORY_HANDOFF_RUNBOOK_READY | outputs/zhongcheng-wenshang-remote-repository-handoff-runbook-gate.md |
 | Owner decision runbook | OWNER_DECISION_RUNBOOK_READY | outputs/zhongcheng-wenshang-owner-decision-runbook-gate.md |
+| Business decision sequence | BUSINESS_DECISION_SEQUENCE_READY | outputs/zhongcheng-wenshang-business-decision-sequence-gate.md |
 | Technical deployment runbook | TECHNICAL_DEPLOYMENT_RUNBOOK_READY | outputs/zhongcheng-wenshang-technical-deployment-runbook-gate.md |
 | Technical evidence sequence | TECHNICAL_EVIDENCE_SEQUENCE_READY | outputs/zhongcheng-wenshang-technical-evidence-sequence-gate.md |
 | Accepted evidence template pack | ACCEPTED_EVIDENCE_TEMPLATE_PACK_READY | outputs/zhongcheng-wenshang-accepted-evidence-template-pack-gate.md |
@@ -122,7 +124,7 @@ This report runs the current API, miniapp, evidence, dashboard, and readiness ga
 | Handoff artifact manifest | HANDOFF_MANIFEST_READY | outputs/zhongcheng-wenshang-handoff-artifact-manifest-gate.md |
 | Technical go-live handoff | GO_LIVE_HANDOFF_PACK_READY | outputs/zhongcheng-wenshang-technical-go-live-handoff-gate.md |
 | Release review packet | RELEASE_REVIEW_PACKET_READY | outputs/zhongcheng-wenshang-release-review-packet-gate.md |
-| Release provenance | RELEASE_PROVENANCE_RECORDED | outputs/zhongcheng-wenshang-release-provenance-report.md |
+| Release provenance | RELEASE_PROVENANCE_INCOMPLETE | outputs/zhongcheng-wenshang-release-provenance-report.md |
 | Final trial readiness | NOT_READY_FOR_REAL_PILOT | outputs/zhongcheng-wenshang-trial-readiness-gate.md |
 
 ## Evidence Intake
@@ -161,6 +163,7 @@ This report runs the current API, miniapp, evidence, dashboard, and readiness ga
 - API trial compose example reviewed by the technical owner before deployment, without treating it as deployed backend evidence.
 - Backup restore evidence pack template used for restore drill evidence before data protection evidence review, without treating it as real restore proof.
 - Migration rollback runbook reviewed before database migration, without treating it as real restore proof.
+- Business decision sequence used to collect the five Business Owner tasks in dependency order before business decision evidence is filled.
 - Technical evidence sequence used to collect the 29 Technical owner tasks in dependency order before technical evidence is filled.
 - First pilot resource request packet used as the owner-facing checklist for external resources before evidence files are filled.
 - Owner evidence workbench used as the review meeting board for assigning business, technical, WeChat, data-protection, operations, legal, and metrics packets.
@@ -472,7 +475,7 @@ Exit code: 0
 
 ```text
 Repository secret redaction status: REPOSITORY_SECRET_REDACTION_GUARD_READY
-Scanned text files: 333
+Scanned text files: 336
 Report: C:\Users\86136\Documents\Codex\2026-06-23\ai-ai\outputs\zhongcheng-wenshang-repository-secret-redaction-gate.md
 
 
@@ -562,6 +565,18 @@ Exit code: 0
 ```text
 Owner decision runbook status: OWNER_DECISION_RUNBOOK_READY
 Report: C:\Users\86136\Documents\Codex\2026-06-23\ai-ai\outputs\zhongcheng-wenshang-owner-decision-runbook-gate.md
+
+
+```
+
+### Business decision sequence gate
+
+Exit code: 0
+
+```text
+Business decision sequence status: BUSINESS_DECISION_SEQUENCE_READY
+Sequence: C:\Users\86136\Documents\Codex\2026-06-23\ai-ai\outputs\zhongcheng-wenshang-business-decision-sequence.md
+Report: C:\Users\86136\Documents\Codex\2026-06-23\ai-ai\outputs\zhongcheng-wenshang-business-decision-sequence-gate.md
 
 
 ```
@@ -795,7 +810,7 @@ Report: C:\Users\86136\Documents\Codex\2026-06-23\ai-ai\outputs\zhongcheng-wensh
 Exit code: 0
 
 ```text
-Release provenance status: RELEASE_PROVENANCE_RECORDED
+Release provenance status: RELEASE_PROVENANCE_INCOMPLETE
 Report: C:\Users\86136\Documents\Codex\2026-06-23\ai-ai\outputs\zhongcheng-wenshang-release-provenance-report.md
 
 

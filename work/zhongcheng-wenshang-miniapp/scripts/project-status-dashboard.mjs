@@ -62,6 +62,7 @@ const wechatScreenshotManifestGate = readOutput("zhongcheng-wenshang-wechat-scre
 const legalPrivacyWordingPackGate = readOutput("zhongcheng-wenshang-legal-privacy-wording-pack-gate.md");
 const remoteRepositoryHandoffRunbookGate = readOutput("zhongcheng-wenshang-remote-repository-handoff-runbook-gate.md");
 const ownerDecisionRunbookGate = readOutput("zhongcheng-wenshang-owner-decision-runbook-gate.md");
+const businessDecisionSequenceGate = readOutput("zhongcheng-wenshang-business-decision-sequence-gate.md");
 const technicalDeploymentRunbookGate = readOutput("zhongcheng-wenshang-technical-deployment-runbook-gate.md");
 const technicalEvidenceSequenceGate = readOutput("zhongcheng-wenshang-technical-evidence-sequence-gate.md");
 const acceptedEvidenceTemplatePackGate = readOutput("zhongcheng-wenshang-accepted-evidence-template-pack-gate.md");
@@ -253,6 +254,11 @@ const gates = [
     evidence: "outputs/zhongcheng-wenshang-owner-decision-runbook-gate.md",
   },
   {
+    name: "Business decision sequence",
+    status: gateStatus(businessDecisionSequenceGate),
+    evidence: "outputs/zhongcheng-wenshang-business-decision-sequence-gate.md",
+  },
+  {
     name: "Technical deployment runbook",
     status: gateStatus(technicalDeploymentRunbookGate),
     evidence: "outputs/zhongcheng-wenshang-technical-deployment-runbook-gate.md",
@@ -395,6 +401,8 @@ const supportFiles = [
   ["Business decision evidence template", "zhongcheng-wenshang-business-decision-evidence-template.md"],
   ["Owner decision evidence runbook", "zhongcheng-wenshang-owner-decision-evidence-runbook.md"],
   ["Owner decision runbook gate", "zhongcheng-wenshang-owner-decision-runbook-gate.md"],
+  ["Business decision sequence", "zhongcheng-wenshang-business-decision-sequence.md"],
+  ["Business decision sequence gate", "zhongcheng-wenshang-business-decision-sequence-gate.md"],
   ["Technical deployment evidence gate", "zhongcheng-wenshang-technical-deployment-evidence-gate.md"],
   ["Technical deployment evidence template", "zhongcheng-wenshang-technical-deployment-evidence-template.md"],
   ["Technical deployment evidence runbook", "zhongcheng-wenshang-technical-deployment-evidence-runbook.md"],
@@ -463,6 +471,7 @@ const supportFiles = [
 
 const hardBlockers = [
   ["Business", "Confirm first city, AppID ownership, no-payment decision, organizer boundary, and success criteria."],
+  ["Business Sequence", "Use the business decision sequence to collect the five Business Owner tasks in dependency order before filling business decision evidence."],
   ["Resource Request", "Use the first pilot resource request packet as the owner-facing list before filling evidence templates."],
   ["Evidence Workbench", "Use the owner evidence workbench as the review-meeting board to assign owner packets and map each packet to evidence files and gates."],
   ["Evidence Task Board", "Use the owner evidence task board to track all 49 evidence tasks by ID, owner, missing status, priority score, blocking gates, and rerun command."],
