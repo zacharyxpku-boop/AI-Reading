@@ -1,6 +1,6 @@
 # Zhongcheng Wenshang Unified Trial Gate Report
 
-Generated at: 2026-06-24T04:30:36.551Z
+Generated at: 2026-06-24T04:35:57.113Z
 
 Conclusion: NOT_READY_FOR_REAL_PILOT
 
@@ -34,6 +34,7 @@ This report runs the current API, miniapp, evidence, dashboard, and readiness ga
 | WeChat platform runbook gate | 0 | `C:\Program Files\nodejs\node.exe scripts/verify-wechat-platform-runbook.mjs` |
 | Legal/privacy wording pack gate | 0 | `C:\Program Files\nodejs\node.exe scripts/verify-legal-privacy-wording-pack.mjs` |
 | Remote repository handoff runbook gate | 0 | `C:\Program Files\nodejs\node.exe scripts/verify-remote-repository-handoff-runbook.mjs` |
+| Technical deployment runbook gate | 0 | `C:\Program Files\nodejs\node.exe scripts/verify-technical-deployment-runbook.mjs` |
 | Accepted evidence template pack gate | 0 | `C:\Program Files\nodejs\node.exe scripts/verify-accepted-evidence-template-pack.mjs` |
 | Trial config template gate | 0 | `C:\Program Files\nodejs\node.exe scripts/verify-trial-config-template.mjs` |
 | Miniapp trial environment gate | 0 | `C:\Program Files\nodejs\node.exe scripts/verify-trial-environment.mjs` |
@@ -79,6 +80,7 @@ This report runs the current API, miniapp, evidence, dashboard, and readiness ga
 | WeChat platform runbook | WECHAT_PLATFORM_RUNBOOK_READY | outputs/zhongcheng-wenshang-wechat-platform-runbook-gate.md |
 | Legal/privacy wording pack | LEGAL_PRIVACY_WORDING_PACK_READY | outputs/zhongcheng-wenshang-legal-privacy-wording-pack-gate.md |
 | Remote repository handoff runbook | REMOTE_REPOSITORY_HANDOFF_RUNBOOK_READY | outputs/zhongcheng-wenshang-remote-repository-handoff-runbook-gate.md |
+| Technical deployment runbook | TECHNICAL_DEPLOYMENT_RUNBOOK_READY | outputs/zhongcheng-wenshang-technical-deployment-runbook-gate.md |
 | Accepted evidence template pack | ACCEPTED_EVIDENCE_TEMPLATE_PACK_READY | outputs/zhongcheng-wenshang-accepted-evidence-template-pack-gate.md |
 | Trial config template | TRIAL_CONFIG_TEMPLATE_READY | outputs/zhongcheng-wenshang-trial-config-template-gate.md |
 | Miniapp trial environment | TRIAL_ENVIRONMENT_NOT_READY | outputs/zhongcheng-wenshang-trial-environment-gate.md |
@@ -364,7 +366,7 @@ Exit code: 0
 
 ```text
 Repository secret redaction status: REPOSITORY_SECRET_REDACTION_GUARD_READY
-Scanned text files: 290
+Scanned text files: 293
 Report: C:\Users\86136\Documents\Codex\2026-06-23\ai-ai\outputs\zhongcheng-wenshang-repository-secret-redaction-gate.md
 
 
@@ -421,6 +423,17 @@ Exit code: 0
 ```text
 Remote repository handoff runbook status: REMOTE_REPOSITORY_HANDOFF_RUNBOOK_READY
 Report: C:\Users\86136\Documents\Codex\2026-06-23\ai-ai\outputs\zhongcheng-wenshang-remote-repository-handoff-runbook-gate.md
+
+
+```
+
+### Technical deployment runbook gate
+
+Exit code: 0
+
+```text
+Technical deployment runbook status: TECHNICAL_DEPLOYMENT_RUNBOOK_READY
+Report: C:\Users\86136\Documents\Codex\2026-06-23\ai-ai\outputs\zhongcheng-wenshang-technical-deployment-runbook-gate.md
 
 
 ```
