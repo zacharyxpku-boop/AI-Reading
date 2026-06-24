@@ -26,9 +26,26 @@ function hasMetadataValue(text, label) {
   return new RegExp(`^- ${label}:\\s*\\S+`, "im").test(text);
 }
 
+function markdownCells(line) {
+  return line.split("|").slice(1, -1).map((cell) => cell.trim());
+}
+
 function rowStatus(text, item, expected) {
   const line = text.split(/\r?\n/).find((entry) => entry.startsWith(`| ${item} |`));
   return Boolean(line && new RegExp(`\\|\\s*${expected}\\s*\\|`, "i").test(line) && !/TODO|Missing/i.test(line));
+}
+
+function dataProtectionRowReady(text, item) {
+  const line = text.split(/\r?\n/).find((entry) => entry.startsWith(`| ${item} |`));
+  if (!line || /TODO|Missing/i.test(line)) return false;
+  const cells = markdownCells(line);
+  const [, redactedValueOrReference, evidenceFile, status] = cells;
+  return Boolean(
+    cells.length >= 4 &&
+      redactedValueOrReference &&
+      evidenceFile &&
+      /^Ready$/i.test(status),
+  );
 }
 
 function rowStatusAny(text, item, expectedValues) {
@@ -37,7 +54,10 @@ function rowStatusAny(text, item, expectedValues) {
 
 function gateActualResult(text, gate, expected) {
   const line = text.split(/\r?\n/).find((entry) => entry.startsWith(`| ${gate} |`));
-  return Boolean(line && line.includes(`\`${expected}\``) && !/TODO|Missing|UNKNOWN/i.test(line));
+  if (!line || /TODO|Missing|UNKNOWN/i.test(line)) return false;
+  const cells = markdownCells(line);
+  const actualResult = cells[2] ?? "";
+  return actualResult === `\`${expected}\`` || actualResult === expected;
 }
 
 const template = readFile(templatePath);
@@ -118,7 +138,7 @@ const metadataReady =
   ["Submitted by", "Role", "Date", "Trial environment", "Data protection owner", "Incident response owner"].every((label) =>
     hasMetadataValue(evidence, label),
   );
-const protectionEvidenceReady = evidenceExists && protectionItems.every((item) => rowStatus(evidence, item, "Ready"));
+const protectionEvidenceReady = evidenceExists && protectionItems.every((item) => dataProtectionRowReady(evidence, item));
 const commandsPresent = evidenceExists && requiredCommands.every((command) => evidence.includes(command));
 const gateResultsReady = evidenceExists && requiredGates.every(([gate, expected]) => gateActualResult(evidence, gate, expected));
 const redactionReady = evidenceExists && redactionItems.every((item) => rowStatusAny(evidence, item, ["Redacted", "Not Applicable"]));
@@ -146,9 +166,9 @@ const checks = [
   ),
   check(
     "protection-evidence-ready",
-    "Data protection rows are ready",
+    "Data protection rows are ready with references",
     protectionEvidenceReady,
-    protectionEvidenceReady ? "All data protection rows are marked Ready." : "One or more data protection evidence rows is not marked Ready.",
+    protectionEvidenceReady ? "All data protection rows are marked Ready and include redacted value/reference plus evidence file." : "One or more data protection evidence rows is missing Ready status, redacted value/reference, or evidence file.",
   ),
   check(
     "commands-present",
@@ -204,7 +224,7 @@ const lines = [
   "## Required Evidence",
   "",
   "- Fill `outputs/zhongcheng-wenshang-data-protection-evidence.md` from the template.",
-  "- Mark all data-protection rows as `Ready`.",
+  "- Mark all data-protection rows as `Ready` and include both a redacted value/reference and an evidence file.",
   "- Include redacted command outputs for backend, remote smoke, technical deployment evidence, legal/privacy sign-off, and this gate.",
   "- Record `TRIAL_BACKEND_READY`, `TRIAL_API_SMOKE_READY`, `TECHNICAL_DEPLOYMENT_EVIDENCE_READY`, and `LEGAL_PRIVACY_SIGNOFF_READY`.",
   "- Redact database URLs, backup storage details, cloud IDs, tokens, raw phone/openid/unionid/session_key, raw audit log rows, and private incident contacts.",

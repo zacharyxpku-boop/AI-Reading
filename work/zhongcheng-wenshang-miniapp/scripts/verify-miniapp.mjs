@@ -151,6 +151,8 @@ assertContains("scripts/verify-technical-deployment-evidence.mjs", "environmentR
 assertContains("scripts/verify-technical-deployment-evidence.mjs", "actualResult");
 assertContains("scripts/verify-wechat-platform-evidence.mjs", "platformRowReady");
 assertContains("scripts/verify-wechat-platform-evidence.mjs", "actualResult");
+assertContains("scripts/verify-data-protection-evidence.mjs", "dataProtectionRowReady");
+assertContains("scripts/verify-data-protection-evidence.mjs", "actualResult");
 assertContains("services/api/client.js", "API base URL is not configured");
 assertContains("services/api/contracts.js", "devLogin");
 assertContains("services/api/contracts.js", "createLearningItem");
