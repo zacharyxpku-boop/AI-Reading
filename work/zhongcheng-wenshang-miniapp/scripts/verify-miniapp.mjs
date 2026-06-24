@@ -487,6 +487,8 @@ assertContains("scripts/verify-source-control-readiness.mjs", "SOURCE_CONTROL_RE
 assertContains("scripts/verify-source-control-readiness.mjs", "SOURCE_CONTROL_NOT_READY");
 assertContains("scripts/verify-source-control-readiness.mjs", "git status --short");
 assertContains("scripts/verify-source-control-readiness.mjs", "remote origin");
+assertContains("scripts/verify-source-control-readiness.mjs", "generated-outputs-committed");
+assertContains("scripts/verify-source-control-readiness.mjs", "dirty reports are not shareable handoff evidence");
 assertContains("scripts/verify-remote-repository-evidence.mjs", "REMOTE_REPOSITORY_EVIDENCE_READY");
 assertContains("scripts/verify-remote-repository-evidence.mjs", "REMOTE_REPOSITORY_EVIDENCE_NOT_READY");
 assertContains("scripts/verify-remote-repository-evidence.mjs", "Approved remote origin URL");

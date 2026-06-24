@@ -1,6 +1,6 @@
 # Zhongcheng Wenshang Release Provenance Report
 
-Generated at: 2026-06-24T04:05:50.611Z
+Generated at: 2026-06-24T04:08:31.102Z
 
 Conclusion: RELEASE_PROVENANCE_RECORDED
 
@@ -10,7 +10,7 @@ This report records which local source and handoff artifacts were present when t
 
 - Git root: C:/Users/86136/Documents/Codex/2026-06-23/ai-ai
 - Branch: main
-- Commit: 1b3f8f46bd5ab799c72453046c6a01248c6ebe8e
+- Commit: 83d5c6b25f0372e6a411c2e4b8e15607a7dc47db
 - Dirty status: DIRTY
 
 ## Gate Snapshot

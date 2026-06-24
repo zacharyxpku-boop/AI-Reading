@@ -56,6 +56,7 @@ const dirtyPaths = status.status === 0 && status.stdout ? status.stdout.split(/\
 const sourceDirtyPaths = dirtyPaths.filter((filePath) => !isGeneratedOutputPath(filePath));
 const generatedOutputDirtyPaths = dirtyPaths.filter(isGeneratedOutputPath);
 const cleanHandoffSourceTree = status.status === 0 && sourceDirtyPaths.length === 0;
+const cleanGeneratedOutputs = status.status === 0 && generatedOutputDirtyPaths.length === 0;
 const hasOrigin = remote.status === 0 && hasText(remote.stdout);
 const originLooksRemote = /^https?:\/\//.test(remote.stdout) || /^git@/.test(remote.stdout) || /^ssh:\/\//.test(remote.stdout);
 const miniappTracked = trackedMiniapp.status === 0;
@@ -67,11 +68,19 @@ const checks = [
   check("branch", "Named branch exists", hasBranch, hasBranch ? `Branch: ${branch.stdout}` : "No named branch can be resolved, or repository is detached."),
   check(
     "clean-working-tree",
-    "Handoff source tree is clean except regenerated gate outputs",
+    "Handoff source tree is clean outside regenerated gate outputs",
     cleanHandoffSourceTree,
     cleanHandoffSourceTree
       ? `No uncommitted source changes outside outputs/. Regenerated output reports: ${generatedOutputDirtyPaths.length}.`
       : `Uncommitted or untracked non-output changes exist, or git status failed: ${sourceDirtyPaths.join(", ") || status.stderr || status.error}`,
+  ),
+  check(
+    "generated-outputs-committed",
+    "Regenerated gate outputs are committed for handoff",
+    cleanGeneratedOutputs,
+    cleanGeneratedOutputs
+      ? "No regenerated output reports are dirty."
+      : `Regenerated output reports are dirty and must be committed before handoff: ${generatedOutputDirtyPaths.join(", ") || status.stderr || status.error}`,
   ),
   check("origin-remote", "Origin remote exists", hasOrigin, hasOrigin ? `origin: ${remote.stdout}` : "No remote origin URL is configured."),
   check(
@@ -108,8 +117,9 @@ const lines = [
   "- Create or use the real project repository approved by the business owner.",
   "- Commit the API scaffold, miniapp scaffold, scripts, docs, and gate outputs that are intended for handoff.",
   "- Configure a shareable remote origin that the technical team can access.",
-  "- Keep source files clean at the handoff commit; regenerated gate outputs may be refreshed during audit runs and should be committed before final handoff.",
-  "- This gate uses `git status --short` and treats non-output source changes as handoff blockers.",
+  "- Keep source files clean at the handoff commit.",
+  "- Commit regenerated gate outputs before final handoff; dirty reports are not shareable handoff evidence.",
+  "- This gate uses `git status --short` and treats both non-output source changes and uncommitted generated outputs as handoff blockers.",
   "- Rerun `node .\\scripts\\verify-source-control-readiness.mjs --enforce` and `node .\\scripts\\release-provenance-report.mjs`.",
   "",
   "## Boundary",
