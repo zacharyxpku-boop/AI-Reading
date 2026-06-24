@@ -234,6 +234,7 @@ assertContains("../../outputs/zhongcheng-wenshang-wechat-trial-evidence-template
 assertContains("scripts/verify-technical-deployment-evidence.mjs", "environmentRowReady");
 assertContains("scripts/verify-technical-deployment-evidence.mjs", "actualResult");
 assertContains("scripts/verify-wechat-platform-evidence.mjs", "platformRowReady");
+assertContains("scripts/verify-wechat-platform-evidence.mjs", "evidenceRowReady");
 assertContains("scripts/verify-wechat-platform-evidence.mjs", "actualResult");
 assertContains("scripts/verify-data-protection-evidence.mjs", "dataProtectionRowReady");
 assertContains("scripts/verify-data-protection-evidence.mjs", "evidenceRowReady");
@@ -752,6 +753,15 @@ assertContains("scripts/verify-wechat-platform-evidence.mjs", "WECHAT_PLATFORM_E
 assertContains("scripts/verify-wechat-platform-evidence.mjs", "WECHAT_PLATFORM_EVIDENCE_NOT_READY");
 assertContains("scripts/verify-wechat-platform-evidence.mjs", "Request legal domain configured for production HTTPS API");
 assertContains("scripts/verify-wechat-platform-evidence.mjs", "Privacy protection guide configured in WeChat platform");
+assertContains("scripts/verify-wechat-platform-evidence.mjs", "AppID Ownership Evidence");
+assertContains("scripts/verify-wechat-platform-evidence.mjs", "appid-ownership-evidence-ready");
+assertContains("scripts/verify-wechat-platform-evidence.mjs", "domain-https-evidence-ready");
+assertContains("scripts/verify-wechat-platform-evidence.mjs", "privacy-legal-platform-evidence-ready");
+assertContains("scripts/verify-wechat-platform-evidence.mjs", "upload-tester-evidence-ready");
+assertContains("../../outputs/zhongcheng-wenshang-wechat-platform-evidence-template.md", "AppID Ownership Evidence");
+assertContains("../../outputs/zhongcheng-wenshang-wechat-platform-evidence-template.md", "Domain and HTTPS Evidence");
+assertContains("../../outputs/zhongcheng-wenshang-wechat-platform-evidence-template.md", "Privacy and Legal Platform Evidence");
+assertContains("../../outputs/zhongcheng-wenshang-wechat-platform-evidence-template.md", "Upload and Tester Evidence");
 assertContains("scripts/verify-data-protection-evidence.mjs", "DATA_PROTECTION_EVIDENCE_READY");
 assertContains("scripts/verify-data-protection-evidence.mjs", "DATA_PROTECTION_EVIDENCE_NOT_READY");
 assertContains("scripts/verify-data-protection-evidence.mjs", "Restore drill completed on non-production database");

@@ -48,6 +48,20 @@ function platformRowReady(text, item) {
   );
 }
 
+function evidenceRowReady(text, item) {
+  const line = text.split(/\r?\n/).find((entry) => entry.startsWith(`| ${item} |`));
+  if (!line || /TODO|Missing|sample only|template only|draft|pending|not yet verified|TBC/i.test(line)) return false;
+  const cells = markdownCells(line);
+  const [, evidenceReference, reviewer, date, status] = cells;
+  return Boolean(
+    cells.length >= 5 &&
+      /screenshot|record|approval|ticket|console|domain|certificate|upload|audit|review|artifact|evidence/i.test(evidenceReference ?? "") &&
+      reviewer &&
+      /^\d{4}-\d{2}-\d{2}$/.test(date ?? "") &&
+      /^Ready$/i.test(status ?? ""),
+  );
+}
+
 function rowStatusAny(text, item, expectedValues) {
   return expectedValues.some((expected) => rowStatus(text, item, expected));
 }
@@ -66,6 +80,10 @@ const evidence = readFile(evidencePath);
 const requiredTemplateSections = [
   "Submission Metadata",
   "Platform Evidence",
+  "AppID Ownership Evidence",
+  "Domain and HTTPS Evidence",
+  "Privacy and Legal Platform Evidence",
+  "Upload and Tester Evidence",
   "Required Commands",
   "Required Gate Results",
   "Redaction Checklist",
@@ -85,6 +103,36 @@ const platformItems = [
   "Developer and tester roles configured",
   "WeChat DevTools upload version recorded",
   "WeChat Pay disabled for first release or separately approved",
+];
+
+const appIdEvidenceItems = [
+  "Enterprise account ownership screenshot or approval record",
+  "Real AppID redacted reference",
+  "Service category approval record",
+  "Developer role assignment record",
+];
+
+const domainEvidenceItems = [
+  "Request domain console record",
+  "Production HTTPS API URL approval record",
+  "ICP or domain ownership record",
+  "TLS certificate validity record",
+  "Upload download socket domain review record",
+];
+
+const privacyEvidenceItems = [
+  "Privacy protection guide console record",
+  "User agreement URL review record",
+  "Privacy policy URL review record",
+  "Personal data collection field mapping review",
+];
+
+const uploadTesterEvidenceItems = [
+  "WeChat DevTools upload record",
+  "Upload version matches trial config",
+  "Tester role list redacted record",
+  "Phone test evidence packet reference",
+  "Payment disabled or separate approval record",
 ];
 
 const requiredCommands = [
@@ -124,15 +172,22 @@ const forbiddenPatterns = [
   /api[_-]?v3[_-]?key\s*[:=]\s*\S+/i,
   /-----BEGIN (?:PRIVATE KEY|RSA PRIVATE KEY|EC PRIVATE KEY)-----/,
   /touristappid|localhost|127\.0\.0\.1/i,
+  /sample only|template only|draft|pending verification|not yet verified|to be confirmed|TBC/i,
+  /screenshot only|verbal approval|manual note only|fake appid|unapproved domain|test appid/i,
 ];
 
 const templateReady =
   Boolean(template) &&
   includesAll(template, requiredTemplateSections) &&
   includesAll(template, platformItems) &&
+  includesAll(template, appIdEvidenceItems) &&
+  includesAll(template, domainEvidenceItems) &&
+  includesAll(template, privacyEvidenceItems) &&
+  includesAll(template, uploadTesterEvidenceItems) &&
   includesAll(template, requiredCommands) &&
   requiredGates.every(([, expected]) => template.includes(expected)) &&
-  includesAll(template, redactionItems);
+  includesAll(template, redactionItems) &&
+  includesAll(template, ["sample-only", "screenshot-only", "verbal approval", "fake AppID", "unapproved domain"]);
 const evidenceExists = Boolean(evidence);
 const metadataReady =
   evidenceExists &&
@@ -140,6 +195,10 @@ const metadataReady =
     hasMetadataValue(evidence, label),
   );
 const platformEvidenceReady = evidenceExists && platformItems.every((item) => platformRowReady(evidence, item));
+const appIdEvidenceReady = evidenceExists && appIdEvidenceItems.every((item) => evidenceRowReady(evidence, item));
+const domainEvidenceReady = evidenceExists && domainEvidenceItems.every((item) => evidenceRowReady(evidence, item));
+const privacyEvidenceReady = evidenceExists && privacyEvidenceItems.every((item) => evidenceRowReady(evidence, item));
+const uploadTesterEvidenceReady = evidenceExists && uploadTesterEvidenceItems.every((item) => evidenceRowReady(evidence, item));
 const commandsPresent = evidenceExists && requiredCommands.every((command) => evidence.includes(command));
 const gateResultsReady = evidenceExists && requiredGates.every(([gate, expected]) => gateActualResult(evidence, gate, expected));
 const redactionReady = evidenceExists && redactionItems.every((item) => rowStatusAny(evidence, item, ["Redacted", "Not Applicable"]));
@@ -170,6 +229,30 @@ const checks = [
     "WeChat platform setup rows are ready with references",
     platformEvidenceReady,
     platformEvidenceReady ? "All platform rows are marked Ready and include redacted value/reference plus evidence file." : "One or more platform evidence rows is missing Ready status, redacted value/reference, or evidence file.",
+  ),
+  check(
+    "appid-ownership-evidence-ready",
+    "Enterprise AppID ownership evidence is traceable and reviewed",
+    appIdEvidenceReady,
+    appIdEvidenceReady ? "AppID ownership rows include evidence references, reviewers, dates, and Ready status." : "One or more AppID ownership rows is missing traceable evidence, reviewer, date, or Ready status.",
+  ),
+  check(
+    "domain-https-evidence-ready",
+    "Domain and HTTPS evidence is traceable and reviewed",
+    domainEvidenceReady,
+    domainEvidenceReady ? "Domain and HTTPS rows include evidence references, reviewers, dates, and Ready status." : "One or more domain/HTTPS rows is missing traceable evidence, reviewer, date, or Ready status.",
+  ),
+  check(
+    "privacy-legal-platform-evidence-ready",
+    "Privacy and legal platform evidence is traceable and reviewed",
+    privacyEvidenceReady,
+    privacyEvidenceReady ? "Privacy/legal platform rows include evidence references, reviewers, dates, and Ready status." : "One or more privacy/legal platform rows is missing traceable evidence, reviewer, date, or Ready status.",
+  ),
+  check(
+    "upload-tester-evidence-ready",
+    "Upload and tester evidence is traceable and reviewed",
+    uploadTesterEvidenceReady,
+    uploadTesterEvidenceReady ? "Upload/tester rows include evidence references, reviewers, dates, and Ready status." : "One or more upload/tester rows is missing traceable evidence, reviewer, date, or Ready status.",
   ),
   check(
     "commands-present",
@@ -226,10 +309,14 @@ const lines = [
   "",
   "- Fill `outputs/zhongcheng-wenshang-wechat-platform-evidence.md` from the template.",
   "- Mark all platform setup rows as `Ready`.",
+  "- Provide traceable AppID ownership evidence with enterprise ownership, redacted real AppID reference, service category approval, developer role assignment, reviewer, and date.",
+  "- Provide traceable domain/HTTPS evidence with request domain console record, production API URL approval, ICP/domain ownership, TLS certificate validity, upload/download/socket review, reviewer, and date.",
+  "- Provide traceable privacy/legal platform evidence with privacy guide console record, agreement URL review, privacy policy URL review, personal-data field mapping review, reviewer, and date.",
+  "- Provide traceable upload/tester evidence with DevTools upload record, version alignment, tester role list, phone evidence packet, payment-disabled or separate-approval record, reviewer, and date.",
   "- Include redacted command outputs for the required environment, WeChat evidence, legal/privacy, business, and platform gates.",
   "- Record `BUSINESS_DECISION_READY`, `TRIAL_ENVIRONMENT_READY`, `WECHAT_EVIDENCE_READY`, and `LEGAL_PRIVACY_SIGNOFF_READY`.",
   "- Redact AppSecret, tokens, session_key, openid/unionid, private account data, merchant/payment credentials, and tester personal data.",
-  "- Keep tourist AppID, localhost, unapproved domains, and raw screenshots with unrelated account data out of the file.",
+  "- Keep tourist AppID, test AppID, localhost, unapproved domains, raw screenshots with unrelated account data, sample-only, template-only, draft, screenshot-only, verbal-approval, manual-note-only, fake-AppID, and pending-verification evidence out of the file.",
   "- Rerun this gate and then rerun `scripts\\verify.ps1`.",
   "",
   "## Boundary",

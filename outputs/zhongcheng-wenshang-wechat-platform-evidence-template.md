@@ -28,6 +28,52 @@ Status: template. Fill with redacted WeChat platform evidence only. Do not paste
 | WeChat DevTools upload version recorded | TODO | TODO | Missing |
 | WeChat Pay disabled for first release or separately approved | TODO | TODO | Missing |
 
+## AppID Ownership Evidence
+
+Use real redacted WeChat platform evidence. Each row must include a screenshot/record/approval/ticket/console/audit/review/artifact/evidence reference, reviewer, date, and `Ready` status.
+
+| Item | Evidence Reference | Reviewer | Date | Status |
+|---|---|---|---|---|
+| Enterprise account ownership screenshot or approval record | TODO | TODO | TODO | Missing |
+| Real AppID redacted reference | TODO | TODO | TODO | Missing |
+| Service category approval record | TODO | TODO | TODO | Missing |
+| Developer role assignment record | TODO | TODO | TODO | Missing |
+
+## Domain and HTTPS Evidence
+
+Use redacted platform/domain/ICP/TLS evidence for the exact trial backend URL and Mini Program platform settings.
+
+| Item | Evidence Reference | Reviewer | Date | Status |
+|---|---|---|---|---|
+| Request domain console record | TODO | TODO | TODO | Missing |
+| Production HTTPS API URL approval record | TODO | TODO | TODO | Missing |
+| ICP or domain ownership record | TODO | TODO | TODO | Missing |
+| TLS certificate validity record | TODO | TODO | TODO | Missing |
+| Upload download socket domain review record | TODO | TODO | TODO | Missing |
+
+## Privacy and Legal Platform Evidence
+
+Use redacted platform and legal-review evidence for privacy, agreement URLs, and personal-data field mapping.
+
+| Item | Evidence Reference | Reviewer | Date | Status |
+|---|---|---|---|---|
+| Privacy protection guide console record | TODO | TODO | TODO | Missing |
+| User agreement URL review record | TODO | TODO | TODO | Missing |
+| Privacy policy URL review record | TODO | TODO | TODO | Missing |
+| Personal data collection field mapping review | TODO | TODO | TODO | Missing |
+
+## Upload and Tester Evidence
+
+Use redacted upload, version, tester, phone-test, and payment-boundary evidence.
+
+| Item | Evidence Reference | Reviewer | Date | Status |
+|---|---|---|---|---|
+| WeChat DevTools upload record | TODO | TODO | TODO | Missing |
+| Upload version matches trial config | TODO | TODO | TODO | Missing |
+| Tester role list redacted record | TODO | TODO | TODO | Missing |
+| Phone test evidence packet reference | TODO | TODO | TODO | Missing |
+| Payment disabled or separate approval record | TODO | TODO | TODO | Missing |
+
 ## Required Commands
 
 Paste command outputs with secrets redacted.
@@ -75,6 +121,10 @@ Do not include:
 - WeChat Pay merchant secret, certificate, API key, or private key.
 - Screenshots exposing unrelated account, tester, or merchant data.
 - Tourist AppID, localhost, or unapproved domain evidence as real platform evidence.
+- sample-only or template-only evidence.
+- Draft, pending verification, not yet verified, to be confirmed, or TBC evidence.
+- screenshot-only, verbal approval, or manual-note-only evidence.
+- fake AppID, test AppID, or unapproved domain evidence.
 
 ## After Submission
 
