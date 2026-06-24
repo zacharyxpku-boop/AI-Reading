@@ -58,6 +58,16 @@ Confirm each as `Confirmed`.
 | No permanent regional income wording | TODO | TODO |
 | No raw phone list in evidence package | TODO | TODO |
 
+## Forbidden Content
+
+Do not include:
+
+- Raw phone numbers or unredacted owner lists.
+- Income promises, guaranteed conversion, investment return, or permanent regional income wording.
+- Automatic rebate, team commission, multi-level distribution, downline, or headcount recruiting wording.
+- WeChat Pay screenshots, payment screenshots, or paid membership purchase proof.
+- Cash-equivalent points or points-withdrawal wording.
+
 ## Gate Relevance
 
 This evidence supports:

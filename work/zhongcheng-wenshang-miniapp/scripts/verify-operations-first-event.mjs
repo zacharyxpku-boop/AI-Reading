@@ -68,6 +68,7 @@ const requiredTemplateSections = [
   "Seed Owner List Evidence",
   "Scripts And SOPs",
   "Compliance Boundary",
+  "Forbidden Content",
   "Gate Relevance",
 ];
 
@@ -99,6 +100,17 @@ const complianceBoundaries = [
   "No raw phone list in evidence package",
 ];
 
+const forbiddenPatterns = [
+  /\b1[3-9]\d{9}\b/,
+  /raw phone|phone list attached|unredacted phone|unredacted/i,
+  /guaranteed income|income promise|permanent regional income|regional income|保底|收益承诺|永久区域收益/,
+  /automatic rebate|auto rebate|cash rebate|自动返利|返钱|佣金返现/,
+  /team commission|multi-level distribution|downline|团队佣金|多级分销|拉人头/,
+  /investment return|guaranteed conversion|保本回报|投资回报|保证成交/,
+  /WeChat Pay screenshot|payment screenshot|paid membership purchase|微信支付截图|付费会员购买/,
+  /cash-equivalent points|points equal cash|积分等同现金|积分可提现/,
+];
+
 const templateReady = Boolean(template) && includesAll(template, requiredTemplateSections) && includesAll(template, eventPlanItems) && includesAll(template, sopItems) && includesAll(template, complianceBoundaries);
 const evidenceExists = Boolean(evidence);
 const metadataReady =
@@ -115,6 +127,7 @@ const seedListReady =
 const sopReady = evidenceExists && sopItems.every((item) => sopRowReady(evidence, item));
 const boundariesConfirmed = evidenceExists && complianceBoundaries.every((item) => boundaryRowConfirmed(evidence, item));
 const noPlaceholders = evidenceExists && !/TODO|Missing/i.test(evidence);
+const noForbiddenContent = evidenceExists && !forbiddenPatterns.some((pattern) => pattern.test(evidence));
 
 const checks = [
   check(
@@ -165,6 +178,12 @@ const checks = [
     noPlaceholders,
     noPlaceholders ? "No TODO or Missing placeholders found." : "Evidence is absent or still contains TODO/Missing placeholders.",
   ),
+  check(
+    "no-forbidden-content",
+    "Filled evidence does not include raw PII, income promises, rebate, commission, payment, or cash-equivalent claims",
+    noForbiddenContent,
+    noForbiddenContent ? "No forbidden operations evidence patterns found." : "Forbidden content appears, or evidence is absent.",
+  ),
 ];
 
 const failures = checks.filter((entry) => entry.status === "FAIL");
@@ -193,6 +212,7 @@ const lines = [
   "- Provide seed owner counts and segmentation without raw phone lists.",
   "- Mark scripts and SOP rows as exact `Ready` with evidence references.",
   "- Mark compliance boundary rows as exact `Confirmed` with evidence references.",
+  "- Keep raw phone numbers, unredacted owner lists, income promises, automatic rebate, team commission, permanent regional income, payment screenshots, paid membership purchase, and cash-equivalent points out of the file.",
   "- Rerun this gate and then rerun `node .\\scripts\\trial-readiness-audit.mjs`.",
   "",
   "## Boundary",

@@ -642,6 +642,9 @@ assertContains("../../outputs/zhongcheng-wenshang-technical-deployment-evidence-
 assertContains("scripts/verify-operations-first-event.mjs", "OPERATIONS_FIRST_EVENT_READY");
 assertContains("scripts/verify-operations-first-event.mjs", "OPERATIONS_FIRST_EVENT_NOT_READY");
 assertContains("scripts/verify-operations-first-event.mjs", "No income promise in invitation script");
+assertContains("scripts/verify-operations-first-event.mjs", "forbiddenPatterns");
+assertContains("scripts/verify-operations-first-event.mjs", "no-forbidden-content");
+assertContains("../../outputs/zhongcheng-wenshang-operations-first-event-evidence-template.md", "Forbidden Content");
 assertContains("scripts/verify-operations-rehearsal.mjs", "OPERATIONS_REHEARSAL_READY");
 assertContains("scripts/verify-operations-rehearsal.mjs", "api-flow-check.mjs");
 assertContains("scripts/verify-miniapp-api-flow-gate.mjs", "MINIAPP_API_FLOW_READY");
