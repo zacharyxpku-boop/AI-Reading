@@ -241,6 +241,27 @@ const gateStatuses = hardGateMap.map((gate) => {
   return { ...gate, missingBlockers };
 });
 
+const itemGateImpact = new Map();
+for (const gate of hardGateMap) {
+  for (const blocker of gate.blockers) {
+    if (blocker.startsWith("TRIAL_") || blocker.startsWith("WECHAT_")) continue;
+    if (!itemGateImpact.has(blocker)) itemGateImpact.set(blocker, []);
+    itemGateImpact.get(blocker).push(gate.gate);
+  }
+}
+
+const missingRowsWithImpact = missingRows
+  .map((row) => ({
+    ...row,
+    blockedGates: itemGateImpact.get(row.item) ?? [],
+  }))
+  .sort((a, b) => b.blockedGates.length - a.blockedGates.length || a.owner.localeCompare(b.owner) || a.item.localeCompare(b.item));
+
+const ownerActionPacks = ownerSections.map(({ owner }) => ({
+  owner,
+  items: missingRowsWithImpact.filter((row) => row.owner === owner),
+}));
+
 const allEvidenceSubmitted = missingRows.length === 0;
 const conclusion = allEvidenceSubmitted ? "INTAKE_ITEMS_SUBMITTED_RECHECK_GATES" : "INTAKE_EVIDENCE_MISSING";
 
@@ -269,9 +290,32 @@ const lines = [
   "",
   "## Missing Items",
   "",
-  "| Owner | Item | Evidence Needed | Gate To Rerun |",
-  "|---|---|---|---|",
-  ...missingRows.map((row) => `| ${row.owner} | ${row.item} | ${row.evidence.replaceAll("|", "\\|")} | ${row.gateToRun || "Review packet / owner sign-off"} |`),
+  "| Owner | Item | Evidence Needed | Gate To Rerun | Blocking Gates |",
+  "|---|---|---|---|---|",
+  ...missingRowsWithImpact.map((row) => `| ${row.owner} | ${row.item} | ${row.evidence.replaceAll("|", "\\|")} | ${row.gateToRun || "Review packet / owner sign-off"} | ${row.blockedGates.join(", ") || "Owner packet prerequisite"} |`),
+  "",
+  "## Highest Impact Missing Evidence",
+  "",
+  "These are the first intake items to collect because they unblock the most downstream hard gates. A row here is still not accepted evidence until the mapped gate passes.",
+  "",
+  "| Rank | Owner | Item | Blocks | Evidence Needed | Rerun |",
+  "|---:|---|---|---|---|---|",
+  ...missingRowsWithImpact
+    .slice(0, 12)
+    .map((row, index) => `| ${index + 1} | ${row.owner} | ${row.item} | ${row.blockedGates.join(", ") || "Owner packet prerequisite"} | ${row.evidence.replaceAll("|", "\\|")} | ${row.gateToRun || "Review packet / owner sign-off"} |`),
+  "",
+  "## Owner Action Packs",
+  "",
+  ...ownerActionPacks.flatMap((pack) => [
+    `### ${pack.owner}`,
+    "",
+    `Missing: ${pack.items.length}`,
+    "",
+    "| Priority | Item | Evidence Needed | Rerun / Review | Blocks |",
+    "|---:|---|---|---|---|",
+    ...pack.items.map((row, index) => `| ${index + 1} | ${row.item} | ${row.evidence.replaceAll("|", "\\|")} | ${row.gateToRun || "Review packet / owner sign-off"} | ${row.blockedGates.join(", ") || "Owner packet prerequisite"} |`),
+    "",
+  ]),
   "",
   "## Hard Gate Blockers",
   "",
