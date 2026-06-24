@@ -76,6 +76,7 @@ const remoteRepositoryEvidenceGate = readOutput("zhongcheng-wenshang-remote-repo
 const ciReadinessGate = readOutput("zhongcheng-wenshang-ci-readiness-gate.md");
 const handoffManifestGate = readOutput("zhongcheng-wenshang-handoff-artifact-manifest-gate.md");
 const goLiveHandoffGate = readOutput("zhongcheng-wenshang-technical-go-live-handoff-gate.md");
+const releaseReviewPacketGate = readOutput("zhongcheng-wenshang-release-review-packet-gate.md");
 const releaseProvenance = readOutput("zhongcheng-wenshang-release-provenance-report.md");
 const intakeStatus = readOutput("zhongcheng-wenshang-evidence-intake-status-report.md");
 
@@ -316,6 +317,11 @@ const gates = [
     evidence: "outputs/zhongcheng-wenshang-technical-go-live-handoff-gate.md",
   },
   {
+    name: "Release review packet",
+    status: gateStatus(releaseReviewPacketGate),
+    evidence: "outputs/zhongcheng-wenshang-release-review-packet-gate.md",
+  },
+  {
     name: "Release provenance",
     status: gateStatus(releaseProvenance),
     evidence: "outputs/zhongcheng-wenshang-release-provenance-report.md",
@@ -377,6 +383,7 @@ const supportFiles = [
   ["Handoff artifact manifest JSON", "zhongcheng-wenshang-handoff-artifact-manifest.json"],
   ["Technical go-live handoff pack", "zhongcheng-wenshang-technical-go-live-handoff-pack.md"],
   ["Technical go-live handoff gate", "zhongcheng-wenshang-technical-go-live-handoff-gate.md"],
+  ["Release review packet gate", "zhongcheng-wenshang-release-review-packet-gate.md"],
   ["API container handoff gate", "zhongcheng-wenshang-api-container-handoff-gate.md"],
   ["API trial compose gate", "zhongcheng-wenshang-api-trial-compose-gate.md"],
   ["API database handoff gate", "zhongcheng-wenshang-database-handoff-gate.md"],

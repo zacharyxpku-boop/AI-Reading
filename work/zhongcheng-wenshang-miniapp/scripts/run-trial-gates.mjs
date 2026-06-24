@@ -99,6 +99,7 @@ const steps = [
   runStep("Legal/privacy sign-off gate", miniappRoot, process.execPath, ["scripts/verify-legal-privacy-signoff.mjs"]),
   runStep("Source control readiness gate", miniappRoot, process.execPath, ["scripts/verify-source-control-readiness.mjs"]),
   runStep("Technical go-live handoff gate", miniappRoot, process.execPath, ["scripts/verify-go-live-handoff-pack.mjs"]),
+  runStep("Release review packet gate", miniappRoot, process.execPath, ["scripts/verify-release-review-packet.mjs"]),
   runStep("Release provenance report", miniappRoot, process.execPath, ["scripts/release-provenance-report.mjs"]),
   runStep("Handoff artifact manifest gate", miniappRoot, process.execPath, ["scripts/handoff-artifact-manifest.mjs"]),
   runStep("Current status dashboard", miniappRoot, process.execPath, ["scripts/project-status-dashboard.mjs"]),
@@ -150,6 +151,7 @@ const gateRows = [
   ["Source control readiness", gateStatus("zhongcheng-wenshang-source-control-readiness-gate.md"), "outputs/zhongcheng-wenshang-source-control-readiness-gate.md"],
   ["Handoff artifact manifest", gateStatus("zhongcheng-wenshang-handoff-artifact-manifest-gate.md"), "outputs/zhongcheng-wenshang-handoff-artifact-manifest-gate.md"],
   ["Technical go-live handoff", gateStatus("zhongcheng-wenshang-technical-go-live-handoff-gate.md"), "outputs/zhongcheng-wenshang-technical-go-live-handoff-gate.md"],
+  ["Release review packet", gateStatus("zhongcheng-wenshang-release-review-packet-gate.md"), "outputs/zhongcheng-wenshang-release-review-packet-gate.md"],
   ["Release provenance", gateStatus("zhongcheng-wenshang-release-provenance-report.md"), "outputs/zhongcheng-wenshang-release-provenance-report.md"],
   ["Final trial readiness", gateStatus("zhongcheng-wenshang-trial-readiness-gate.md"), "outputs/zhongcheng-wenshang-trial-readiness-gate.md"],
 ];

@@ -69,6 +69,7 @@ const gateRows = [
   ["API container handoff", gateStatus("zhongcheng-wenshang-api-container-handoff-gate.md"), "outputs/zhongcheng-wenshang-api-container-handoff-gate.md"],
   ["Trial config template", gateStatus("zhongcheng-wenshang-trial-config-template-gate.md"), "outputs/zhongcheng-wenshang-trial-config-template-gate.md"],
   ["Trial env file preflight", gateStatus("zhongcheng-wenshang-trial-env-file-gate.md"), "outputs/zhongcheng-wenshang-trial-env-file-gate.md"],
+  ["Release review packet", gateStatus("zhongcheng-wenshang-release-review-packet-gate.md"), "outputs/zhongcheng-wenshang-release-review-packet-gate.md"],
   ["API backend environment", gateStatus("zhongcheng-wenshang-trial-backend-gate.md"), "outputs/zhongcheng-wenshang-trial-backend-gate.md"],
   ["Remote API smoke", gateStatus("zhongcheng-wenshang-trial-api-smoke-gate.md"), "outputs/zhongcheng-wenshang-trial-api-smoke-gate.md"],
   ["Miniapp trial environment", gateStatus("zhongcheng-wenshang-trial-environment-gate.md"), "outputs/zhongcheng-wenshang-trial-environment-gate.md"],
@@ -88,6 +89,7 @@ const trackedFiles = [
   fileStat("Miniapp env config", path.join(root, "config", "env.js")),
   fileStat("Miniapp trial config doc", path.join(root, "docs", "trial-environment-config.md")),
   fileStat("Miniapp WeChat runbook", path.join(root, "docs", "wechat-devtools-trial-runbook.md")),
+  fileStat("Release review packet verifier", path.join(root, "scripts", "verify-release-review-packet.mjs")),
   fileStat("Release review packet", path.join(outputsDir, "zhongcheng-wenshang-release-review-packet-index.md")),
 ];
 
