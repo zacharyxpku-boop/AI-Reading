@@ -1,6 +1,6 @@
 # Zhongcheng Wenshang Current Status Dashboard
 
-Generated at: 2026-06-24T04:35:57.224Z
+Generated at: 2026-06-24T04:41:25.127Z
 
 Current label: NOT_READY_FOR_REAL_PILOT
 
@@ -43,6 +43,7 @@ This dashboard is generated from existing gate reports and evidence-intake files
 | WeChat platform runbook | WECHAT_PLATFORM_RUNBOOK_READY | outputs/zhongcheng-wenshang-wechat-platform-runbook-gate.md |
 | Legal/privacy wording pack | LEGAL_PRIVACY_WORDING_PACK_READY | outputs/zhongcheng-wenshang-legal-privacy-wording-pack-gate.md |
 | Remote repository handoff runbook | REMOTE_REPOSITORY_HANDOFF_RUNBOOK_READY | outputs/zhongcheng-wenshang-remote-repository-handoff-runbook-gate.md |
+| Owner decision runbook | OWNER_DECISION_RUNBOOK_READY | outputs/zhongcheng-wenshang-owner-decision-runbook-gate.md |
 | Technical deployment runbook | TECHNICAL_DEPLOYMENT_RUNBOOK_READY | outputs/zhongcheng-wenshang-technical-deployment-runbook-gate.md |
 | Accepted evidence template pack | ACCEPTED_EVIDENCE_TEMPLATE_PACK_READY | outputs/zhongcheng-wenshang-accepted-evidence-template-pack-gate.md |
 | Trial config template | TRIAL_CONFIG_TEMPLATE_READY | outputs/zhongcheng-wenshang-trial-config-template-gate.md |
@@ -86,6 +87,8 @@ This dashboard is generated from existing gate reports and evidence-intake files
 | CI workflow readiness gate | YES | outputs/zhongcheng-wenshang-ci-readiness-gate.md |
 | Business decision gate | YES | outputs/zhongcheng-wenshang-business-decision-gate.md |
 | Business decision evidence template | YES | outputs/zhongcheng-wenshang-business-decision-evidence-template.md |
+| Owner decision evidence runbook | YES | outputs/zhongcheng-wenshang-owner-decision-evidence-runbook.md |
+| Owner decision runbook gate | YES | outputs/zhongcheng-wenshang-owner-decision-runbook-gate.md |
 | Technical deployment evidence gate | YES | outputs/zhongcheng-wenshang-technical-deployment-evidence-gate.md |
 | Technical deployment evidence template | YES | outputs/zhongcheng-wenshang-technical-deployment-evidence-template.md |
 | Technical deployment evidence runbook | YES | outputs/zhongcheng-wenshang-technical-deployment-evidence-runbook.md |
