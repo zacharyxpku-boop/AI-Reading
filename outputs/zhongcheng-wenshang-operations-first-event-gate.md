@@ -1,6 +1,6 @@
 # Zhongcheng Wenshang Operations First Event Gate
 
-Generated at: 2026-06-24T07:53:42.187Z
+Generated at: 2026-06-24T08:04:42.584Z
 
 Conclusion: OPERATIONS_FIRST_EVENT_NOT_READY
 
@@ -18,6 +18,7 @@ This gate verifies whether operations has enough first-city, first-event evidenc
 | sops-ready | Scripts and SOPs are ready with evidence references | FAIL | One or more script/SOP rows is missing evidence reference or exact Ready status. |
 | boundaries-confirmed | Compliance boundaries are confirmed with evidence references | FAIL | One or more compliance boundary rows is missing exact Confirmed status or evidence reference. |
 | no-placeholders | Filled evidence has no TODO or Missing placeholders | FAIL | Evidence is absent or still contains TODO/Missing placeholders. |
+| no-forbidden-content | Filled evidence does not include raw PII, income promises, rebate, commission, payment, or cash-equivalent claims | FAIL | Forbidden content appears, or evidence is absent. |
 
 ## Required Evidence
 
@@ -26,6 +27,7 @@ This gate verifies whether operations has enough first-city, first-event evidenc
 - Provide seed owner counts and segmentation without raw phone lists.
 - Mark scripts and SOP rows as exact `Ready` with evidence references.
 - Mark compliance boundary rows as exact `Confirmed` with evidence references.
+- Keep raw phone numbers, unredacted owner lists, income promises, automatic rebate, team commission, permanent regional income, payment screenshots, paid membership purchase, and cash-equivalent points out of the file.
 - Rerun this gate and then rerun `node .\scripts\trial-readiness-audit.mjs`.
 
 ## Boundary
