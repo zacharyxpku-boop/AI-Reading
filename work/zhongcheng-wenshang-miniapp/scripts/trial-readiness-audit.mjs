@@ -186,6 +186,8 @@ const ownerEvidenceWorkbenchExists = outputExists("zhongcheng-wenshang-owner-evi
 const ownerEvidenceWorkbenchGateStatus = outputConclusion("zhongcheng-wenshang-owner-evidence-workbench-gate.md");
 const ownerEvidenceTaskBoardExists = outputExists("zhongcheng-wenshang-owner-evidence-task-board.md");
 const ownerEvidenceTaskBoardGateStatus = outputConclusion("zhongcheng-wenshang-owner-evidence-task-board-gate.md");
+const technicalEvidenceSequenceExists = outputExists("zhongcheng-wenshang-technical-evidence-sequence.md");
+const technicalEvidenceSequenceGateStatus = outputConclusion("zhongcheng-wenshang-technical-evidence-sequence-gate.md");
 const fakeEvidenceSamplePackExists = outputExists("zhongcheng-wenshang-fake-evidence-sample-pack.md");
 const currentStatusDashboardExists = outputExists("zhongcheng-wenshang-current-status-dashboard.md");
 
@@ -711,6 +713,15 @@ const checks = [
     false,
   ),
   check(
+    "technical-evidence-sequence",
+    "Technical owner evidence collection sequence",
+    technicalEvidenceSequenceExists && technicalEvidenceSequenceGateStatus === "TECHNICAL_EVIDENCE_SEQUENCE_READY" ? "PASS" : "FAIL",
+    technicalEvidenceSequenceExists
+      ? `outputs/zhongcheng-wenshang-technical-evidence-sequence-gate.md says ${technicalEvidenceSequenceGateStatus}. The sequence orders the 29 Technical owner tasks before evidence collection; it is not accepted deployment evidence.`
+      : "Missing outputs/zhongcheng-wenshang-technical-evidence-sequence.md.",
+    false,
+  ),
+  check(
     "legal-privacy-signoff-gate",
     "Legal/privacy sign-off hard gate",
     legalPrivacyStatus === "LEGAL_PRIVACY_SIGNOFF_READY" ? "PASS" : "FAIL",
@@ -923,6 +934,7 @@ const lines = [
   "- Run API `npm.cmd run verify:trial-backend` before any owner-facing backend deployment.",
   "- Run API `npm.cmd run verify:trial-smoke` against the deployed HTTPS backend before any owner-facing backend deployment.",
   "- Run `node .\\scripts\\verify-wechat-screenshot-manifest.mjs` before assigning screenshot collection.",
+  "- Use `outputs/zhongcheng-wenshang-technical-evidence-sequence.md` to collect the 29 Technical owner tasks in dependency order before filling technical deployment evidence.",
   "- Run `node .\\scripts\\verify-wechat-evidence.mjs` after any DevTools or phone trial evidence is collected.",
   "- Validate privacy-consent and PII-masking mechanics in local API flows.",
   "- Record local PII access requests and exercise time-limited scoped grants before any full-phone export test.",
@@ -940,6 +952,7 @@ const lines = [
   "- First pilot resource request packet reviewed by owners before filling evidence templates.",
   "- Owner evidence workbench reviewed in the evidence kickoff meeting before assigning proof collection.",
   "- Owner evidence task board says `OWNER_EVIDENCE_TASK_BOARD_READY` so all 49 evidence items can be assigned by task ID before collection.",
+  "- Technical evidence sequence says `TECHNICAL_EVIDENCE_SEQUENCE_READY` before technical deployment evidence is filled.",
   "- Pilot metrics runbook reviewed before filling PMF or pilot metric evidence.",
   "- Business decision gate says `BUSINESS_DECISION_READY`.",
   "- Technical deployment evidence gate says `TECHNICAL_DEPLOYMENT_EVIDENCE_READY`.",

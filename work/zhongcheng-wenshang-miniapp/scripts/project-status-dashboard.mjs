@@ -63,6 +63,7 @@ const legalPrivacyWordingPackGate = readOutput("zhongcheng-wenshang-legal-privac
 const remoteRepositoryHandoffRunbookGate = readOutput("zhongcheng-wenshang-remote-repository-handoff-runbook-gate.md");
 const ownerDecisionRunbookGate = readOutput("zhongcheng-wenshang-owner-decision-runbook-gate.md");
 const technicalDeploymentRunbookGate = readOutput("zhongcheng-wenshang-technical-deployment-runbook-gate.md");
+const technicalEvidenceSequenceGate = readOutput("zhongcheng-wenshang-technical-evidence-sequence-gate.md");
 const acceptedEvidenceTemplatePackGate = readOutput("zhongcheng-wenshang-accepted-evidence-template-pack-gate.md");
 const firstPilotResourceRequestGate = readOutput("zhongcheng-wenshang-first-pilot-resource-request-gate.md");
 const ownerEvidenceWorkbenchGate = readOutput("zhongcheng-wenshang-owner-evidence-workbench-gate.md");
@@ -257,6 +258,11 @@ const gates = [
     evidence: "outputs/zhongcheng-wenshang-technical-deployment-runbook-gate.md",
   },
   {
+    name: "Technical evidence sequence",
+    status: gateStatus(technicalEvidenceSequenceGate),
+    evidence: "outputs/zhongcheng-wenshang-technical-evidence-sequence-gate.md",
+  },
+  {
     name: "Accepted evidence template pack",
     status: gateStatus(acceptedEvidenceTemplatePackGate),
     evidence: "outputs/zhongcheng-wenshang-accepted-evidence-template-pack-gate.md",
@@ -393,6 +399,8 @@ const supportFiles = [
   ["Technical deployment evidence template", "zhongcheng-wenshang-technical-deployment-evidence-template.md"],
   ["Technical deployment evidence runbook", "zhongcheng-wenshang-technical-deployment-evidence-runbook.md"],
   ["Technical deployment runbook gate", "zhongcheng-wenshang-technical-deployment-runbook-gate.md"],
+  ["Technical evidence sequence", "zhongcheng-wenshang-technical-evidence-sequence.md"],
+  ["Technical evidence sequence gate", "zhongcheng-wenshang-technical-evidence-sequence-gate.md"],
   ["Legal/privacy sign-off gate", "zhongcheng-wenshang-legal-privacy-signoff-gate.md"],
   ["Legal/privacy sign-off template", "zhongcheng-wenshang-legal-privacy-signoff-template.md"],
   ["Operations first event gate", "zhongcheng-wenshang-operations-first-event-gate.md"],
@@ -463,6 +471,7 @@ const hardBlockers = [
   ["Business Gate", "Fill and approve the business decision evidence file, then rerun the business decision gate."],
   ["Technical", "Provide HTTPS API, PostgreSQL deployment, WeChat credentials, JWT, production miniapp config, candidate env preflight, and gate reports."],
   ["Technical Compose", "Review compose.trial.example.yml as a deployment-shape handoff before filling technical deployment evidence; it is not deployed backend proof."],
+  ["Technical Sequence", "Use the technical evidence sequence to collect the 29 Technical owner tasks in dependency order before filling technical deployment evidence."],
   ["Technical Gate", "Fill and approve the technical deployment evidence file, then rerun the technical deployment evidence gate."],
   ["WeChat Platform", "Provide AppID ownership, service category, legal domains, ICP/domain/HTTPS proof, privacy guide, legal text URLs, tester/developer roles, upload version, and payment boundary evidence."],
   ["WeChat Platform Runbook", "Use the WeChat platform submission runbook before filling platform evidence; the runbook is not platform readiness evidence by itself."],

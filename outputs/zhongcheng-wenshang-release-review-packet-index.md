@@ -21,6 +21,7 @@ It still cannot be used for real external restaurant or hotel owner pilot data b
 | Release review packet | `RELEASE_REVIEW_PACKET_READY` | `outputs/zhongcheng-wenshang-release-review-packet-gate.md` | Owner-facing review index covers required gates, commands, role sections, pass conditions, and false-claim boundaries; this does not approve a pilot. |
 | Evidence intake checklist | `EVIDENCE_INTAKE_CHECKLIST_READY` | `outputs/zhongcheng-wenshang-evidence-intake-checklist-gate.md` | The 49-item external evidence source table is structurally complete; this does not mean any evidence item has been submitted or accepted. |
 | Owner evidence task board | `OWNER_EVIDENCE_TASK_BOARD_READY` | `outputs/zhongcheng-wenshang-owner-evidence-task-board-gate.md` | The 49 external evidence items are trackable by task ID, owner, priority, blocking gates, and rerun command; this does not mean any evidence has been supplied or accepted. |
+| Technical evidence sequence | `TECHNICAL_EVIDENCE_SEQUENCE_READY` | `outputs/zhongcheng-wenshang-technical-evidence-sequence-gate.md` | The 29 Technical owner tasks are ordered by dependency phase for collection; this does not mean technical deployment evidence has been supplied or accepted. |
 | Source control readiness | `SOURCE_CONTROL_NOT_READY` | `outputs/zhongcheng-wenshang-source-control-readiness-gate.md` | Formal technical handoff provenance is blocked until a clean git commit and shareable remote exist. |
 | Remote repository handoff runbook | `REMOTE_REPOSITORY_HANDOFF_RUNBOOK_READY` | `outputs/zhongcheng-wenshang-remote-repository-handoff-runbook-gate.md` | Technical handoff procedure exists for remote setup, push, CI, provenance, redaction, and evidence collection; this is not remote evidence. |
 | Remote repository evidence | `REMOTE_REPOSITORY_EVIDENCE_NOT_READY` | `outputs/zhongcheng-wenshang-remote-repository-evidence-gate.md` | Remote origin, pushed main branch, access, branch rule, CI run URL, and artifacts have not yet been accepted. |
@@ -77,6 +78,7 @@ It still cannot be used for real external restaurant or hotel owner pilot data b
 - Remote repository technical handoff now has a runbook and gate.
 - Evidence intake checklist now has a gate to keep the 49-item owner/technical/operations/legal evidence source table complete.
 - Owner evidence task board now has a gate and JSON export so all 49 missing evidence items can be assigned and tracked by task ID without treating the task board as evidence.
+- Technical evidence sequence now has a gate so the 29 Technical owner tasks can be collected in dependency order before technical deployment evidence is filled.
 - Automated readiness gates exist and currently block real pilot claims.
 
 ## What Is Still Simulated Or Local
@@ -145,6 +147,8 @@ Read these first:
 - `outputs/zhongcheng-wenshang-evidence-intake-checklist.md`
 - `outputs/zhongcheng-wenshang-evidence-intake-status-report.md`
 - `outputs/zhongcheng-wenshang-accepted-evidence-template-pack.md`
+- `outputs/zhongcheng-wenshang-technical-evidence-sequence.md`
+- `outputs/zhongcheng-wenshang-technical-evidence-sequence-gate.md`
 - `outputs/zhongcheng-wenshang-fake-evidence-sample-pack.md`
 - `outputs/zhongcheng-wenshang-trial-readiness-gate.md`
 - `outputs/zhongcheng-wenshang-launch-readiness-review.md`
@@ -320,6 +324,7 @@ Must run before any owner-facing pilot:
 - Miniapp: `node .\scripts\release-provenance-report.mjs`
 - Miniapp: `node .\scripts\verify-release-review-packet.mjs`
 - Miniapp: `node .\scripts\verify-owner-evidence-task-board.mjs`
+- Miniapp: `node .\scripts\verify-technical-evidence-sequence.mjs`
 - Miniapp: `node .\scripts\verify-evidence-intake-checklist.mjs`
 - Miniapp: `node .\scripts\verify-trial-config-template.mjs`
 - API: `npm.cmd run verify`
@@ -356,6 +361,7 @@ Required pass conditions:
 - `RELEASE_PROVENANCE_RECORDED`
 - `RELEASE_REVIEW_PACKET_READY`
 - `OWNER_EVIDENCE_TASK_BOARD_READY`
+- `TECHNICAL_EVIDENCE_SEQUENCE_READY`
 - `EVIDENCE_INTAKE_CHECKLIST_READY`
 - `API_CONTAINER_HANDOFF_READY`
 - `TRIAL_CONFIG_TEMPLATE_READY`
@@ -371,6 +377,7 @@ Required pass conditions:
 - Completed `outputs/zhongcheng-wenshang-evidence-intake-checklist.md` with accountable owners and accepted evidence.
 - Passing evidence intake checklist gate proving the 49-item evidence source table is structurally complete.
 - Passing owner evidence task board gate proving all 49 evidence tasks are trackable by ID, owner, blocking gates, and rerun command.
+- Passing technical evidence sequence gate proving the 29 Technical owner tasks are ordered for collection before filling deployment evidence.
 - Real enterprise WeChat Mini Program AppID.
 - Production HTTPS API URL in miniapp config.
 - Deployed API with `NODE_ENV=production`.
@@ -439,6 +446,7 @@ Do not claim any of the following until the evidence exists:
 | Review migration rollback runbook | Technical | `MIGRATION_ROLLBACK_RUNBOOK_READY` and assigned rollback owner before database migration. |
 | Configure WeChat code2Session credentials | Technical | Backend gate and WeChat login evidence. |
 | Fill technical deployment evidence | Technical | `TECHNICAL_DEPLOYMENT_EVIDENCE_READY` gate report. |
+| Collect the 29 Technical owner evidence tasks in sequence | Technical | `TECHNICAL_EVIDENCE_SEQUENCE_READY` sequence used before filling deployment evidence; actual evidence still must pass the downstream gates. |
 | Put handoff code in real repository | Technical | Source control readiness gate and release provenance report. |
 | Follow remote repository handoff runbook | Technical | `REMOTE_REPOSITORY_HANDOFF_RUNBOOK_READY` and then filled remote repository evidence. |
 | Fill remote repository evidence | Technical | `REMOTE_REPOSITORY_EVIDENCE_READY` gate report. |

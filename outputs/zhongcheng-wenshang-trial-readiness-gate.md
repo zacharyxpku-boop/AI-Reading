@@ -1,6 +1,6 @@
 # Zhongcheng Wenshang Miniapp Trial Readiness Gate
 
-Generated at: 2026-06-24T06:40:06.364Z
+Generated at: 2026-06-24T06:48:49.193Z
 
 Conclusion: NOT_READY_FOR_REAL_PILOT
 
@@ -68,9 +68,10 @@ This gate is deliberately conservative. Passing local integration, API tests, or
 | remote-repository-handoff-runbook-gate | Remote repository handoff runbook | PASS | outputs/zhongcheng-wenshang-remote-repository-handoff-runbook-gate.md says REMOTE_REPOSITORY_HANDOFF_RUNBOOK_READY. |
 | owner-decision-runbook-gate | Owner decision evidence runbook | PASS | outputs/zhongcheng-wenshang-owner-decision-runbook-gate.md says OWNER_DECISION_RUNBOOK_READY. |
 | technical-deployment-runbook-gate | Technical deployment evidence runbook | PASS | outputs/zhongcheng-wenshang-technical-deployment-runbook-gate.md says TECHNICAL_DEPLOYMENT_RUNBOOK_READY. |
+| technical-evidence-sequence | Technical owner evidence collection sequence | PASS | outputs/zhongcheng-wenshang-technical-evidence-sequence-gate.md says TECHNICAL_EVIDENCE_SEQUENCE_READY. The sequence orders the 29 Technical owner tasks before evidence collection; it is not accepted deployment evidence. |
 | legal-privacy-signoff-gate | Legal/privacy sign-off hard gate | FAIL | outputs/zhongcheng-wenshang-legal-privacy-signoff-gate.md says LEGAL_PRIVACY_SIGNOFF_NOT_READY. |
 | source-control-readiness | Source control readiness gate | FAIL | outputs/zhongcheng-wenshang-source-control-readiness-gate.md says SOURCE_CONTROL_NOT_READY. It must say SOURCE_CONTROL_READY before pilot handoff. |
-| release-provenance-report | Release provenance and handoff artifact snapshot | PASS | outputs/zhongcheng-wenshang-release-provenance-report.md says RELEASE_PROVENANCE_RECORDED. It must say RELEASE_PROVENANCE_RECORDED with a clean source tree before pilot handoff. Dirty regenerated outputs remain covered by the source-control readiness gate. |
+| release-provenance-report | Release provenance and handoff artifact snapshot | FAIL | outputs/zhongcheng-wenshang-release-provenance-report.md says RELEASE_PROVENANCE_INCOMPLETE. It must say RELEASE_PROVENANCE_RECORDED with a clean source tree before pilot handoff. Dirty regenerated outputs remain covered by the source-control readiness gate. |
 | evidence-intake-checklist | External evidence intake checklist | PASS | outputs/zhongcheng-wenshang-evidence-intake-checklist.md exists and can collect missing business, technical, operations, and legal evidence. |
 | evidence-intake-status-report | Evidence intake status report | PASS | outputs/zhongcheng-wenshang-evidence-intake-status-report.md exists and summarizes missing owner evidence and hard-gate blockers. |
 | accepted-evidence-template-pack | Accepted evidence template pack | PASS | outputs/zhongcheng-wenshang-accepted-evidence-template-pack-gate.md says ACCEPTED_EVIDENCE_TEMPLATE_PACK_READY. The pack must be structurally verified before it is used for evidence intake. |
@@ -99,6 +100,7 @@ This gate is deliberately conservative. Passing local integration, API tests, or
 - Run API `npm.cmd run verify:trial-backend` before any owner-facing backend deployment.
 - Run API `npm.cmd run verify:trial-smoke` against the deployed HTTPS backend before any owner-facing backend deployment.
 - Run `node .\scripts\verify-wechat-screenshot-manifest.mjs` before assigning screenshot collection.
+- Use `outputs/zhongcheng-wenshang-technical-evidence-sequence.md` to collect the 29 Technical owner tasks in dependency order before filling technical deployment evidence.
 - Run `node .\scripts\verify-wechat-evidence.mjs` after any DevTools or phone trial evidence is collected.
 - Validate privacy-consent and PII-masking mechanics in local API flows.
 - Record local PII access requests and exercise time-limited scoped grants before any full-phone export test.
@@ -116,6 +118,7 @@ This gate is deliberately conservative. Passing local integration, API tests, or
 - First pilot resource request packet reviewed by owners before filling evidence templates.
 - Owner evidence workbench reviewed in the evidence kickoff meeting before assigning proof collection.
 - Owner evidence task board says `OWNER_EVIDENCE_TASK_BOARD_READY` so all 49 evidence items can be assigned by task ID before collection.
+- Technical evidence sequence says `TECHNICAL_EVIDENCE_SEQUENCE_READY` before technical deployment evidence is filled.
 - Pilot metrics runbook reviewed before filling PMF or pilot metric evidence.
 - Business decision gate says `BUSINESS_DECISION_READY`.
 - Technical deployment evidence gate says `TECHNICAL_DEPLOYMENT_EVIDENCE_READY`.

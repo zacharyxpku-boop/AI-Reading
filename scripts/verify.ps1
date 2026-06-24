@@ -155,6 +155,10 @@ Invoke-Step "Technical deployment runbook gate" $miniappRoot {
   node .\scripts\verify-technical-deployment-runbook.mjs
 }
 
+Invoke-Step "Technical evidence sequence gate" $miniappRoot {
+  node .\scripts\verify-technical-evidence-sequence.mjs
+}
+
 Invoke-Step "Accepted evidence template pack gate" $miniappRoot {
   node .\scripts\verify-accepted-evidence-template-pack.mjs
 }

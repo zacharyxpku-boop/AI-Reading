@@ -78,6 +78,7 @@ const gateRows = [
   ["WeChat evidence", gateStatus("zhongcheng-wenshang-wechat-evidence-gate.md"), "outputs/zhongcheng-wenshang-wechat-evidence-gate.md"],
   ["WeChat screenshot manifest", gateStatus("zhongcheng-wenshang-wechat-screenshot-manifest-gate.md"), "outputs/zhongcheng-wenshang-wechat-screenshot-manifest-gate.md"],
   ["Owner evidence task board", gateStatus("zhongcheng-wenshang-owner-evidence-task-board-gate.md"), "outputs/zhongcheng-wenshang-owner-evidence-task-board-gate.md"],
+  ["Technical evidence sequence", gateStatus("zhongcheng-wenshang-technical-evidence-sequence-gate.md"), "outputs/zhongcheng-wenshang-technical-evidence-sequence-gate.md"],
   ["Evidence intake checklist", gateStatus("zhongcheng-wenshang-evidence-intake-checklist-gate.md"), "outputs/zhongcheng-wenshang-evidence-intake-checklist-gate.md"],
   ["Evidence intake", gateStatus("zhongcheng-wenshang-evidence-intake-status-report.md", "INTAKE_STATUS_UNKNOWN"), "outputs/zhongcheng-wenshang-evidence-intake-status-report.md"],
 ];
@@ -101,6 +102,8 @@ const trackedFiles = [
   fileStat("Owner evidence task board verifier", path.join(root, "scripts", "verify-owner-evidence-task-board.mjs")),
   fileStat("Owner evidence task board", path.join(outputsDir, "zhongcheng-wenshang-owner-evidence-task-board.md")),
   fileStat("Owner evidence task board JSON", path.join(outputsDir, "zhongcheng-wenshang-owner-evidence-task-board.json")),
+  fileStat("Technical evidence sequence verifier", path.join(root, "scripts", "verify-technical-evidence-sequence.mjs")),
+  fileStat("Technical evidence sequence", path.join(outputsDir, "zhongcheng-wenshang-technical-evidence-sequence.md")),
   fileStat("Evidence intake checklist verifier", path.join(root, "scripts", "verify-evidence-intake-checklist.mjs")),
   fileStat("Release review packet verifier", path.join(root, "scripts", "verify-release-review-packet.mjs")),
   fileStat("Release review packet", path.join(outputsDir, "zhongcheng-wenshang-release-review-packet-index.md")),

@@ -1,6 +1,6 @@
 # Zhongcheng Wenshang Current Status Dashboard
 
-Generated at: 2026-06-24T06:40:06.082Z
+Generated at: 2026-06-24T06:48:49.359Z
 
 Current label: NOT_READY_FOR_REAL_PILOT
 
@@ -52,6 +52,7 @@ This dashboard is generated from existing gate reports and evidence-intake files
 | Remote repository handoff runbook | REMOTE_REPOSITORY_HANDOFF_RUNBOOK_READY | outputs/zhongcheng-wenshang-remote-repository-handoff-runbook-gate.md |
 | Owner decision runbook | OWNER_DECISION_RUNBOOK_READY | outputs/zhongcheng-wenshang-owner-decision-runbook-gate.md |
 | Technical deployment runbook | TECHNICAL_DEPLOYMENT_RUNBOOK_READY | outputs/zhongcheng-wenshang-technical-deployment-runbook-gate.md |
+| Technical evidence sequence | TECHNICAL_EVIDENCE_SEQUENCE_READY | outputs/zhongcheng-wenshang-technical-evidence-sequence-gate.md |
 | Accepted evidence template pack | ACCEPTED_EVIDENCE_TEMPLATE_PACK_READY | outputs/zhongcheng-wenshang-accepted-evidence-template-pack-gate.md |
 | First pilot resource request | FIRST_PILOT_RESOURCE_REQUEST_READY | outputs/zhongcheng-wenshang-first-pilot-resource-request-gate.md |
 | Owner evidence workbench | OWNER_EVIDENCE_WORKBENCH_READY | outputs/zhongcheng-wenshang-owner-evidence-workbench-gate.md |
@@ -71,7 +72,7 @@ This dashboard is generated from existing gate reports and evidence-intake files
 | Handoff artifact manifest | HANDOFF_MANIFEST_READY | outputs/zhongcheng-wenshang-handoff-artifact-manifest-gate.md |
 | Technical go-live handoff | GO_LIVE_HANDOFF_PACK_READY | outputs/zhongcheng-wenshang-technical-go-live-handoff-gate.md |
 | Release review packet | RELEASE_REVIEW_PACKET_READY | outputs/zhongcheng-wenshang-release-review-packet-gate.md |
-| Release provenance | RELEASE_PROVENANCE_RECORDED | outputs/zhongcheng-wenshang-release-provenance-report.md |
+| Release provenance | RELEASE_PROVENANCE_INCOMPLETE | outputs/zhongcheng-wenshang-release-provenance-report.md |
 
 ## Intake Status
 
@@ -109,6 +110,8 @@ This dashboard is generated from existing gate reports and evidence-intake files
 | Technical deployment evidence template | YES | outputs/zhongcheng-wenshang-technical-deployment-evidence-template.md |
 | Technical deployment evidence runbook | YES | outputs/zhongcheng-wenshang-technical-deployment-evidence-runbook.md |
 | Technical deployment runbook gate | YES | outputs/zhongcheng-wenshang-technical-deployment-runbook-gate.md |
+| Technical evidence sequence | YES | outputs/zhongcheng-wenshang-technical-evidence-sequence.md |
+| Technical evidence sequence gate | YES | outputs/zhongcheng-wenshang-technical-evidence-sequence-gate.md |
 | Legal/privacy sign-off gate | YES | outputs/zhongcheng-wenshang-legal-privacy-signoff-gate.md |
 | Legal/privacy sign-off template | YES | outputs/zhongcheng-wenshang-legal-privacy-signoff-template.md |
 | Operations first event gate | YES | outputs/zhongcheng-wenshang-operations-first-event-gate.md |
@@ -181,6 +184,7 @@ This dashboard is generated from existing gate reports and evidence-intake files
 | Business Gate | Fill and approve the business decision evidence file, then rerun the business decision gate. |
 | Technical | Provide HTTPS API, PostgreSQL deployment, WeChat credentials, JWT, production miniapp config, candidate env preflight, and gate reports. |
 | Technical Compose | Review compose.trial.example.yml as a deployment-shape handoff before filling technical deployment evidence; it is not deployed backend proof. |
+| Technical Sequence | Use the technical evidence sequence to collect the 29 Technical owner tasks in dependency order before filling technical deployment evidence. |
 | Technical Gate | Fill and approve the technical deployment evidence file, then rerun the technical deployment evidence gate. |
 | WeChat Platform | Provide AppID ownership, service category, legal domains, ICP/domain/HTTPS proof, privacy guide, legal text URLs, tester/developer roles, upload version, and payment boundary evidence. |
 | WeChat Platform Runbook | Use the WeChat platform submission runbook before filling platform evidence; the runbook is not platform readiness evidence by itself. |
