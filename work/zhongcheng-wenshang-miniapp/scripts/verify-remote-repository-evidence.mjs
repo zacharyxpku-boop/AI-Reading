@@ -48,6 +48,20 @@ function repositoryRowReady(text, item) {
   );
 }
 
+function evidenceRowReady(text, item) {
+  const line = text.split(/\r?\n/).find((entry) => entry.startsWith(`| ${item} |`));
+  if (!line || /TODO|Missing|sample only|template only|draft|pending|not yet pushed|not yet run|TBC/i.test(line)) return false;
+  const cells = markdownCells(line);
+  const [, evidenceReference, reviewer, date, status] = cells;
+  return Boolean(
+    cells.length >= 5 &&
+      /remote|origin|commit|branch|ci|workflow|run|artifact|access|permission|review|ticket|evidence|report/i.test(evidenceReference ?? "") &&
+      reviewer &&
+      /^\d{4}-\d{2}-\d{2}$/.test(date ?? "") &&
+      /^Ready$/i.test(status ?? ""),
+  );
+}
+
 function rowStatusAny(text, item, expectedValues) {
   return expectedValues.some((expected) => rowStatus(text, item, expected));
 }
@@ -66,6 +80,10 @@ const evidence = readFile(evidencePath);
 const requiredTemplateSections = [
   "Submission Metadata",
   "Remote Repository Evidence",
+  "Remote Origin Evidence",
+  "Commit and Branch Evidence",
+  "CI Run Evidence",
+  "Team Access Evidence",
   "Required Command Outputs",
   "Required Gate Results",
   "Redaction Checklist",
@@ -81,6 +99,34 @@ const repositoryItems = [
   "CI workflow visible on remote",
   "Successful CI run URL",
   "Readiness report artifact available",
+];
+
+const remoteOriginEvidenceItems = [
+  "Approved remote provider and organization",
+  "Origin URL matches approved repository",
+  "Remote repository visibility confirmed",
+  "Default branch is main",
+];
+
+const commitBranchEvidenceItems = [
+  "Local handoff commit hash",
+  "Remote main branch contains handoff commit",
+  "Clean working tree captured after handoff commit",
+  "Protected branch rule evidence",
+];
+
+const ciRunEvidenceItems = [
+  "CI workflow file exists on remote",
+  "Successful CI run URL",
+  "CI run commit matches handoff commit",
+  "CI artifact or log retention reference",
+];
+
+const teamAccessEvidenceItems = [
+  "Technical owner access approved",
+  "Reviewer or maintainer role assigned",
+  "Access invite acceptance confirmed",
+  "Handoff receipt confirmation recorded",
 ];
 
 const requiredCommands = [
@@ -115,20 +161,31 @@ const forbiddenPatterns = [
   /JWT_SECRET\s*=\s*\S+/i,
   /WECHAT_APP_SECRET\s*=\s*\S+/i,
   /\b1[3-9]\d{9}\b/,
+  /sample only|template only|draft|pending access|not yet pushed|not yet run|to be confirmed|TBC/i,
+  /screenshot only|manual note only|local only|local commit only|ci template only|fake remote/i,
 ];
 
 const templateReady =
   Boolean(template) &&
   includesAll(template, requiredTemplateSections) &&
   includesAll(template, repositoryItems) &&
+  includesAll(template, remoteOriginEvidenceItems) &&
+  includesAll(template, commitBranchEvidenceItems) &&
+  includesAll(template, ciRunEvidenceItems) &&
+  includesAll(template, teamAccessEvidenceItems) &&
   includesAll(template, requiredCommands) &&
   requiredGates.every(([, expected]) => template.includes(expected)) &&
-  includesAll(template, redactionItems);
+  includesAll(template, redactionItems) &&
+  includesAll(template, ["sample-only", "local commit only", "CI template only", "fake remote"]);
 const evidenceExists = Boolean(evidence);
 const metadataReady =
   evidenceExists &&
   ["Submitted by", "Role", "Date", "Repository owner", "Related handoff commit"].every((label) => hasMetadataValue(evidence, label));
 const repositoryEvidenceReady = evidenceExists && repositoryItems.every((item) => repositoryRowReady(evidence, item));
+const remoteOriginEvidenceReady = evidenceExists && remoteOriginEvidenceItems.every((item) => evidenceRowReady(evidence, item));
+const commitBranchEvidenceReady = evidenceExists && commitBranchEvidenceItems.every((item) => evidenceRowReady(evidence, item));
+const ciRunEvidenceReady = evidenceExists && ciRunEvidenceItems.every((item) => evidenceRowReady(evidence, item));
+const teamAccessEvidenceReady = evidenceExists && teamAccessEvidenceItems.every((item) => evidenceRowReady(evidence, item));
 const commandsPresent = evidenceExists && requiredCommands.every((command) => evidence.includes(command));
 const gateResultsReady = evidenceExists && requiredGates.every(([gate, expected]) => gateActualResult(evidence, gate, expected));
 const redactionReady = evidenceExists && redactionItems.every((item) => rowStatusAny(evidence, item, ["Redacted", "Not Applicable"]));
@@ -159,6 +216,30 @@ const checks = [
     "Remote repository evidence rows are ready with references",
     repositoryEvidenceReady,
     repositoryEvidenceReady ? "All remote repository rows are marked Ready and include redacted value/reference plus evidence file." : "One or more remote repository rows is missing Ready status, redacted value/reference, or evidence file.",
+  ),
+  check(
+    "remote-origin-evidence-ready",
+    "Remote origin evidence is traceable and reviewed",
+    remoteOriginEvidenceReady,
+    remoteOriginEvidenceReady ? "Remote origin rows include evidence references, reviewers, dates, and Ready status." : "One or more remote origin rows is missing traceable evidence, reviewer, date, or Ready status.",
+  ),
+  check(
+    "commit-branch-evidence-ready",
+    "Commit and branch evidence is traceable and reviewed",
+    commitBranchEvidenceReady,
+    commitBranchEvidenceReady ? "Commit/branch rows include evidence references, reviewers, dates, and Ready status." : "One or more commit/branch rows is missing traceable evidence, reviewer, date, or Ready status.",
+  ),
+  check(
+    "ci-run-evidence-ready",
+    "CI run evidence is traceable and reviewed",
+    ciRunEvidenceReady,
+    ciRunEvidenceReady ? "CI run rows include evidence references, reviewers, dates, and Ready status." : "One or more CI run rows is missing traceable evidence, reviewer, date, or Ready status.",
+  ),
+  check(
+    "team-access-evidence-ready",
+    "Technical team access evidence is traceable and reviewed",
+    teamAccessEvidenceReady,
+    teamAccessEvidenceReady ? "Team access rows include evidence references, reviewers, dates, and Ready status." : "One or more team access rows is missing traceable evidence, reviewer, date, or Ready status.",
   ),
   check(
     "commands-present",
@@ -215,9 +296,14 @@ const lines = [
   "",
   "- Fill `outputs/zhongcheng-wenshang-remote-repository-evidence.md` from the template.",
   "- Mark all remote repository rows as exact `Ready` and include both a redacted value/reference and an evidence file.",
+  "- Provide traceable remote-origin evidence for approved provider/organization, repository URL, visibility, default branch, reviewer, and date.",
+  "- Provide traceable commit/branch evidence for local handoff commit, remote main branch containing that commit, clean working tree, branch protection, reviewer, and date.",
+  "- Provide traceable CI evidence for workflow file on remote, successful CI run URL, matching commit, artifact/log retention, reviewer, and date.",
+  "- Provide traceable team-access evidence for technical owner access, maintainer/reviewer role, invite acceptance, handoff receipt, reviewer, and date.",
   "- Include redacted command output for remote, branch, commit, clean status, remote main branch, and CI readiness gate.",
   "- Record `SOURCE_CONTROL_READY`, `CI_WORKFLOW_READY`, and `RELEASE_PROVENANCE_RECORDED`.",
   "- Redact personal account details, access tokens, CI secrets, deployment credentials, and unrelated private repository data.",
+  "- Keep sample-only, template-only, draft, local-only, local-commit-only, CI-template-only, fake-remote, screenshot-only, manual-note-only, pending-access, not-yet-pushed, and not-yet-run evidence out of the file.",
   "- Rerun this gate and then rerun `scripts\\verify.ps1`.",
   "",
   "## Boundary",

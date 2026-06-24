@@ -23,6 +23,50 @@ Status: template. Fill with redacted remote repository and CI evidence only.
 | Successful CI run URL | TODO | TODO | Missing |
 | Readiness report artifact available | TODO | TODO | Missing |
 
+## Remote Origin Evidence
+
+Use real redacted remote repository evidence. Each row must include a remote/origin/commit/branch/CI/workflow/run/artifact/access/permission/review/ticket/evidence/report reference, reviewer, date, and `Ready` status.
+
+| Item | Evidence Reference | Reviewer | Date | Status |
+|---|---|---|---|---|
+| Approved remote provider and organization | TODO | TODO | TODO | Missing |
+| Origin URL matches approved repository | TODO | TODO | TODO | Missing |
+| Remote repository visibility confirmed | TODO | TODO | TODO | Missing |
+| Default branch is main | TODO | TODO | TODO | Missing |
+
+## Commit and Branch Evidence
+
+Use command output or remote UI evidence proving the actual handoff commit exists on the protected remote branch.
+
+| Item | Evidence Reference | Reviewer | Date | Status |
+|---|---|---|---|---|
+| Local handoff commit hash | TODO | TODO | TODO | Missing |
+| Remote main branch contains handoff commit | TODO | TODO | TODO | Missing |
+| Clean working tree captured after handoff commit | TODO | TODO | TODO | Missing |
+| Protected branch rule evidence | TODO | TODO | TODO | Missing |
+
+## CI Run Evidence
+
+Use the real remote CI run, not only a local workflow file or template.
+
+| Item | Evidence Reference | Reviewer | Date | Status |
+|---|---|---|---|---|
+| CI workflow file exists on remote | TODO | TODO | TODO | Missing |
+| Successful CI run URL | TODO | TODO | TODO | Missing |
+| CI run commit matches handoff commit | TODO | TODO | TODO | Missing |
+| CI artifact or log retention reference | TODO | TODO | TODO | Missing |
+
+## Team Access Evidence
+
+Use redacted evidence that the receiving technical team can actually access and continue the repository.
+
+| Item | Evidence Reference | Reviewer | Date | Status |
+|---|---|---|---|---|
+| Technical owner access approved | TODO | TODO | TODO | Missing |
+| Reviewer or maintainer role assigned | TODO | TODO | TODO | Missing |
+| Access invite acceptance confirmed | TODO | TODO | TODO | Missing |
+| Handoff receipt confirmation recorded | TODO | TODO | TODO | Missing |
+
 ## Required Command Outputs
 
 Paste command outputs with secrets redacted.
@@ -66,6 +110,10 @@ Do not include:
 - Raw deployment credentials.
 - Personal phone numbers or private emails.
 - Screenshots that expose unrelated repositories or personal account data.
+- sample-only or template-only evidence.
+- Draft, pending access, not yet pushed, not yet run, to be confirmed, or TBC evidence.
+- screenshot-only or manual-note-only evidence.
+- local-only, local commit only, CI template only, or fake remote evidence.
 
 ## After Submission
 

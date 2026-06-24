@@ -748,7 +748,17 @@ assertContains("scripts/verify-remote-repository-evidence.mjs", "REMOTE_REPOSITO
 assertContains("scripts/verify-remote-repository-evidence.mjs", "Approved remote origin URL");
 assertContains("scripts/verify-remote-repository-evidence.mjs", "Successful CI run URL");
 assertContains("scripts/verify-remote-repository-evidence.mjs", "repositoryRowReady");
+assertContains("scripts/verify-remote-repository-evidence.mjs", "evidenceRowReady");
 assertContains("scripts/verify-remote-repository-evidence.mjs", "actualResult");
+assertContains("scripts/verify-remote-repository-evidence.mjs", "Remote Origin Evidence");
+assertContains("scripts/verify-remote-repository-evidence.mjs", "remote-origin-evidence-ready");
+assertContains("scripts/verify-remote-repository-evidence.mjs", "commit-branch-evidence-ready");
+assertContains("scripts/verify-remote-repository-evidence.mjs", "ci-run-evidence-ready");
+assertContains("scripts/verify-remote-repository-evidence.mjs", "team-access-evidence-ready");
+assertContains("../../outputs/zhongcheng-wenshang-remote-repository-evidence-template.md", "Remote Origin Evidence");
+assertContains("../../outputs/zhongcheng-wenshang-remote-repository-evidence-template.md", "Commit and Branch Evidence");
+assertContains("../../outputs/zhongcheng-wenshang-remote-repository-evidence-template.md", "CI Run Evidence");
+assertContains("../../outputs/zhongcheng-wenshang-remote-repository-evidence-template.md", "Team Access Evidence");
 assertContains("scripts/verify-wechat-platform-evidence.mjs", "WECHAT_PLATFORM_EVIDENCE_READY");
 assertContains("scripts/verify-wechat-platform-evidence.mjs", "WECHAT_PLATFORM_EVIDENCE_NOT_READY");
 assertContains("scripts/verify-wechat-platform-evidence.mjs", "Request legal domain configured for production HTTPS API");
