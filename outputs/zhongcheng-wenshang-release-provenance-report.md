@@ -1,8 +1,8 @@
 # Zhongcheng Wenshang Release Provenance Report
 
-Generated at: 2026-06-24T07:06:39.417Z
+Generated at: 2026-06-24T07:13:46.637Z
 
-Conclusion: RELEASE_PROVENANCE_RECORDED
+Conclusion: RELEASE_PROVENANCE_INCOMPLETE
 
 This report records which local source and handoff artifacts were present when the readiness reports were generated. It does not prove deployment, WeChat approval, real backend availability, database state, or legal sign-off.
 
@@ -10,19 +10,19 @@ This report records which local source and handoff artifacts were present when t
 
 - Git root: C:/Users/86136/Documents/Codex/2026-06-23/ai-ai
 - Branch: main
-- Commit: 3c01af2bf329a0f044cd1ee061dca42e1dd9a6b2
+- Commit: ad4c9ef90d777c04d4fa5f30c30a874d50d1e547
 - Dirty status: DIRTY
-- Dirty non-output source paths: 0
-- Dirty generated output reports: 57
+- Dirty non-output source paths: 11
+- Dirty generated output reports: 64
 
 ## Provenance Checks
 
 | ID | Check | Status | Evidence |
 |---|---|---|---|
 | git-root | Git repository root is available | PASS | C:/Users/86136/Documents/Codex/2026-06-23/ai-ai |
-| git-commit | Commit hash is available | PASS | 3c01af2bf329a0f044cd1ee061dca42e1dd9a6b2 |
-| clean-source-tree | Source tree is clean outside regenerated output reports | PASS | No non-output source changes. Regenerated output reports currently dirty: 57. |
-| generated-output-state | Regenerated output reports are tracked by source-control readiness | PASS | Dirty generated reports must still be committed before handoff: outputs/zhongcheng-wenshang-accepted-evidence-template-pack-gate.md, outputs/zhongcheng-wenshang-api-container-handoff-gate.md, outputs/zhongcheng-wenshang-api-contract-collection-gate.md, outputs/zhongcheng-wenshang-api-observability-handoff-gate.md, outputs/zhongcheng-wenshang-api-trial-compose-gate.md, outputs/zhongcheng-wenshang-backup-restore-drill-gate.md, outputs/zhongcheng-wenshang-backup-restore-evidence-pack-gate.md, outputs/zhongcheng-wenshang-business-decision-gate.md, outputs/zhongcheng-wenshang-business-decision-sequence-gate.md, outputs/zhongcheng-wenshang-compliance-copy-gate.md, outputs/zhongcheng-wenshang-current-status-dashboard.md, outputs/zhongcheng-wenshang-data-protection-evidence-gate.md, outputs/zhongcheng-wenshang-data-protection-runbook-gate.md, outputs/zhongcheng-wenshang-database-handoff-gate.md, outputs/zhongcheng-wenshang-dev-login-boundary-gate.md, outputs/zhongcheng-wenshang-evidence-intake-checklist-gate.md, outputs/zhongcheng-wenshang-evidence-intake-status-report.md, outputs/zhongcheng-wenshang-external-blocker-dependency-map-gate.md, outputs/zhongcheng-wenshang-first-event-sop-pack-gate.md, outputs/zhongcheng-wenshang-first-pilot-resource-request-gate.md, outputs/zhongcheng-wenshang-handoff-artifact-manifest-gate.md, outputs/zhongcheng-wenshang-handoff-artifact-manifest.json, outputs/zhongcheng-wenshang-http-security-headers-gate.md, outputs/zhongcheng-wenshang-legal-privacy-sequence-gate.md, outputs/zhongcheng-wenshang-legal-privacy-signoff-gate.md, outputs/zhongcheng-wenshang-legal-privacy-wording-pack-gate.md, outputs/zhongcheng-wenshang-migration-rollback-runbook-gate.md, outputs/zhongcheng-wenshang-miniapp-api-contract-alignment-gate.md, outputs/zhongcheng-wenshang-mock-fallback-boundary-gate.md, outputs/zhongcheng-wenshang-operations-first-event-gate.md, outputs/zhongcheng-wenshang-operations-first-event-runbook-gate.md, outputs/zhongcheng-wenshang-operations-rehearsal-gate.md, outputs/zhongcheng-wenshang-owner-decision-runbook-gate.md, outputs/zhongcheng-wenshang-owner-evidence-task-board-gate.md, outputs/zhongcheng-wenshang-owner-evidence-workbench-gate.md, outputs/zhongcheng-wenshang-pilot-metrics-evidence-gate.md, outputs/zhongcheng-wenshang-pilot-metrics-runbook-gate.md, outputs/zhongcheng-wenshang-release-provenance-report.md, outputs/zhongcheng-wenshang-release-review-packet-gate.md, outputs/zhongcheng-wenshang-remote-repository-handoff-runbook-gate.md, outputs/zhongcheng-wenshang-repository-secret-redaction-gate.md, outputs/zhongcheng-wenshang-source-control-readiness-gate.md, outputs/zhongcheng-wenshang-technical-deployment-evidence-gate.md, outputs/zhongcheng-wenshang-technical-deployment-runbook-gate.md, outputs/zhongcheng-wenshang-technical-evidence-sequence-gate.md, outputs/zhongcheng-wenshang-technical-go-live-handoff-gate.md, outputs/zhongcheng-wenshang-trial-api-smoke-gate.md, outputs/zhongcheng-wenshang-trial-backend-gate.md, outputs/zhongcheng-wenshang-trial-config-handoff-gate.md, outputs/zhongcheng-wenshang-trial-config-template-gate.md, outputs/zhongcheng-wenshang-trial-env-file-gate.md, outputs/zhongcheng-wenshang-trial-environment-gate.md, outputs/zhongcheng-wenshang-wechat-evidence-gate.md, outputs/zhongcheng-wenshang-wechat-login-chain-gate.md, outputs/zhongcheng-wenshang-wechat-platform-evidence-gate.md, outputs/zhongcheng-wenshang-wechat-platform-runbook-gate.md, outputs/zhongcheng-wenshang-wechat-screenshot-manifest-gate.md |
+| git-commit | Commit hash is available | PASS | ad4c9ef90d777c04d4fa5f30c30a874d50d1e547 |
+| clean-source-tree | Source tree is clean outside regenerated output reports | FAIL | Non-output source changes exist: .github/workflows/trial-readiness.yml, scripts/verify.ps1, work/zhongcheng-wenshang-miniapp/scripts/handoff-artifact-manifest.mjs, work/zhongcheng-wenshang-miniapp/scripts/project-status-dashboard.mjs, work/zhongcheng-wenshang-miniapp/scripts/release-provenance-report.mjs, work/zhongcheng-wenshang-miniapp/scripts/run-trial-gates.mjs, work/zhongcheng-wenshang-miniapp/scripts/trial-readiness-audit.mjs, work/zhongcheng-wenshang-miniapp/scripts/verify-ci-readiness.mjs, work/zhongcheng-wenshang-miniapp/scripts/verify-miniapp.mjs, work/zhongcheng-wenshang-miniapp/scripts/verify-release-review-packet.mjs, work/zhongcheng-wenshang-miniapp/scripts/verify-operations-evidence-sequence.mjs |
+| generated-output-state | Regenerated output reports are tracked by source-control readiness | PASS | Dirty generated reports must still be committed before handoff: outputs/zhongcheng-wenshang-accepted-evidence-template-pack-gate.md, outputs/zhongcheng-wenshang-api-container-handoff-gate.md, outputs/zhongcheng-wenshang-api-contract-collection-gate.md, outputs/zhongcheng-wenshang-api-observability-handoff-gate.md, outputs/zhongcheng-wenshang-api-trial-compose-gate.md, outputs/zhongcheng-wenshang-backup-restore-drill-gate.md, outputs/zhongcheng-wenshang-backup-restore-evidence-pack-gate.md, outputs/zhongcheng-wenshang-business-decision-gate.md, outputs/zhongcheng-wenshang-business-decision-sequence-gate.md, outputs/zhongcheng-wenshang-ci-readiness-gate.md, outputs/zhongcheng-wenshang-compliance-copy-gate.md, outputs/zhongcheng-wenshang-current-status-dashboard.md, outputs/zhongcheng-wenshang-data-protection-evidence-gate.md, outputs/zhongcheng-wenshang-data-protection-runbook-gate.md, outputs/zhongcheng-wenshang-database-handoff-gate.md, outputs/zhongcheng-wenshang-dev-login-boundary-gate.md, outputs/zhongcheng-wenshang-evidence-intake-checklist-gate.md, outputs/zhongcheng-wenshang-evidence-intake-status-report.md, outputs/zhongcheng-wenshang-external-blocker-dependency-map-gate.md, outputs/zhongcheng-wenshang-first-event-sop-pack-gate.md, outputs/zhongcheng-wenshang-first-pilot-resource-request-gate.md, outputs/zhongcheng-wenshang-handoff-artifact-manifest-gate.md, outputs/zhongcheng-wenshang-handoff-artifact-manifest.json, outputs/zhongcheng-wenshang-http-security-headers-gate.md, outputs/zhongcheng-wenshang-legal-privacy-sequence-gate.md, outputs/zhongcheng-wenshang-legal-privacy-signoff-gate.md, outputs/zhongcheng-wenshang-legal-privacy-wording-pack-gate.md, outputs/zhongcheng-wenshang-migration-rollback-runbook-gate.md, outputs/zhongcheng-wenshang-miniapp-api-contract-alignment-gate.md, outputs/zhongcheng-wenshang-mock-fallback-boundary-gate.md, outputs/zhongcheng-wenshang-operations-first-event-gate.md, outputs/zhongcheng-wenshang-operations-first-event-runbook-gate.md, outputs/zhongcheng-wenshang-operations-rehearsal-gate.md, outputs/zhongcheng-wenshang-owner-decision-runbook-gate.md, outputs/zhongcheng-wenshang-owner-evidence-task-board-gate.md, outputs/zhongcheng-wenshang-owner-evidence-workbench-gate.md, outputs/zhongcheng-wenshang-pilot-metrics-evidence-gate.md, outputs/zhongcheng-wenshang-pilot-metrics-runbook-gate.md, outputs/zhongcheng-wenshang-release-provenance-report.md, outputs/zhongcheng-wenshang-release-review-packet-gate.md, outputs/zhongcheng-wenshang-release-review-packet-index.md, outputs/zhongcheng-wenshang-remote-repository-evidence-gate.md, outputs/zhongcheng-wenshang-remote-repository-handoff-runbook-gate.md, outputs/zhongcheng-wenshang-repository-secret-redaction-gate.md, outputs/zhongcheng-wenshang-source-control-readiness-gate.md, outputs/zhongcheng-wenshang-technical-deployment-evidence-gate.md, outputs/zhongcheng-wenshang-technical-deployment-runbook-gate.md, outputs/zhongcheng-wenshang-technical-evidence-sequence-gate.md, outputs/zhongcheng-wenshang-technical-go-live-handoff-gate.md, outputs/zhongcheng-wenshang-trial-api-smoke-gate.md, outputs/zhongcheng-wenshang-trial-backend-gate.md, outputs/zhongcheng-wenshang-trial-config-handoff-gate.md, outputs/zhongcheng-wenshang-trial-config-template-gate.md, outputs/zhongcheng-wenshang-trial-env-file-gate.md, outputs/zhongcheng-wenshang-trial-environment-gate.md, outputs/zhongcheng-wenshang-trial-readiness-gate.md, outputs/zhongcheng-wenshang-unified-trial-gate-report.md, outputs/zhongcheng-wenshang-wechat-evidence-gate.md, outputs/zhongcheng-wenshang-wechat-login-chain-gate.md, outputs/zhongcheng-wenshang-wechat-platform-evidence-gate.md, outputs/zhongcheng-wenshang-wechat-platform-runbook-gate.md, outputs/zhongcheng-wenshang-wechat-screenshot-manifest-gate.md, outputs/zhongcheng-wenshang-operations-evidence-sequence-gate.md, outputs/zhongcheng-wenshang-operations-evidence-sequence.md |
 | tracked-handoff-files | Tracked handoff files exist | PASS | All tracked handoff files exist. |
 
 ## Gate Snapshot
@@ -42,6 +42,7 @@ This report records which local source and handoff artifacts were present when t
 | Miniapp trial environment | TRIAL_ENVIRONMENT_NOT_READY | outputs/zhongcheng-wenshang-trial-environment-gate.md |
 | WeChat evidence | WECHAT_EVIDENCE_NOT_READY | outputs/zhongcheng-wenshang-wechat-evidence-gate.md |
 | WeChat screenshot manifest | WECHAT_SCREENSHOT_MANIFEST_READY | outputs/zhongcheng-wenshang-wechat-screenshot-manifest-gate.md |
+| Operations evidence sequence | OPERATIONS_EVIDENCE_SEQUENCE_READY | outputs/zhongcheng-wenshang-operations-evidence-sequence-gate.md |
 | Legal/privacy sequence | LEGAL_PRIVACY_SEQUENCE_READY | outputs/zhongcheng-wenshang-legal-privacy-sequence-gate.md |
 | Owner evidence task board | OWNER_EVIDENCE_TASK_BOARD_READY | outputs/zhongcheng-wenshang-owner-evidence-task-board-gate.md |
 | Business decision sequence | BUSINESS_DECISION_SEQUENCE_READY | outputs/zhongcheng-wenshang-business-decision-sequence-gate.md |
@@ -68,18 +69,20 @@ This report records which local source and handoff artifacts were present when t
 | Miniapp trial config doc | YES | 2902 | 2026-06-24T02:36:52.993Z | work/zhongcheng-wenshang-miniapp/docs/trial-environment-config.md |
 | Miniapp WeChat runbook | YES | 11070 | 2026-06-24T06:23:29.229Z | work/zhongcheng-wenshang-miniapp/docs/wechat-devtools-trial-runbook.md |
 | Miniapp WeChat screenshot manifest verifier | YES | 5430 | 2026-06-24T06:23:11.880Z | work/zhongcheng-wenshang-miniapp/scripts/verify-wechat-screenshot-manifest.mjs |
+| Operations evidence sequence verifier | YES | 9696 | 2026-06-24T07:08:44.416Z | work/zhongcheng-wenshang-miniapp/scripts/verify-operations-evidence-sequence.mjs |
+| Operations evidence sequence | YES | 4703 | 2026-06-24T07:13:42.736Z | outputs/zhongcheng-wenshang-operations-evidence-sequence.md |
 | Legal/privacy sequence verifier | YES | 9427 | 2026-06-24T07:00:23.487Z | work/zhongcheng-wenshang-miniapp/scripts/verify-legal-privacy-sequence.mjs |
-| Legal/privacy sequence | YES | 4746 | 2026-06-24T07:06:36.298Z | outputs/zhongcheng-wenshang-legal-privacy-sequence.md |
+| Legal/privacy sequence | YES | 4746 | 2026-06-24T07:13:43.520Z | outputs/zhongcheng-wenshang-legal-privacy-sequence.md |
 | Owner evidence task board verifier | YES | 12547 | 2026-06-24T06:34:29.164Z | work/zhongcheng-wenshang-miniapp/scripts/verify-owner-evidence-task-board.mjs |
-| Owner evidence task board | YES | 15698 | 2026-06-24T07:06:37.101Z | outputs/zhongcheng-wenshang-owner-evidence-task-board.md |
-| Owner evidence task board JSON | YES | 26742 | 2026-06-24T07:06:37.101Z | outputs/zhongcheng-wenshang-owner-evidence-task-board.json |
+| Owner evidence task board | YES | 15698 | 2026-06-24T07:13:44.333Z | outputs/zhongcheng-wenshang-owner-evidence-task-board.md |
+| Owner evidence task board JSON | YES | 26742 | 2026-06-24T07:13:44.334Z | outputs/zhongcheng-wenshang-owner-evidence-task-board.json |
 | Business decision sequence verifier | YES | 9044 | 2026-06-24T06:51:58.391Z | work/zhongcheng-wenshang-miniapp/scripts/verify-business-decision-sequence.mjs |
-| Business decision sequence | YES | 3911 | 2026-06-24T07:06:36.556Z | outputs/zhongcheng-wenshang-business-decision-sequence.md |
+| Business decision sequence | YES | 3911 | 2026-06-24T07:13:43.788Z | outputs/zhongcheng-wenshang-business-decision-sequence.md |
 | Technical evidence sequence verifier | YES | 10696 | 2026-06-24T06:43:15.942Z | work/zhongcheng-wenshang-miniapp/scripts/verify-technical-evidence-sequence.mjs |
-| Technical evidence sequence | YES | 9113 | 2026-06-24T07:06:36.734Z | outputs/zhongcheng-wenshang-technical-evidence-sequence.md |
+| Technical evidence sequence | YES | 9113 | 2026-06-24T07:13:43.965Z | outputs/zhongcheng-wenshang-technical-evidence-sequence.md |
 | Evidence intake checklist verifier | YES | 10262 | 2026-06-24T05:48:50.699Z | work/zhongcheng-wenshang-miniapp/scripts/verify-evidence-intake-checklist.mjs |
-| Release review packet verifier | YES | 7915 | 2026-06-24T07:02:31.170Z | work/zhongcheng-wenshang-miniapp/scripts/verify-release-review-packet.mjs |
-| Release review packet | YES | 35705 | 2026-06-24T07:03:09.379Z | outputs/zhongcheng-wenshang-release-review-packet-index.md |
+| Release review packet verifier | YES | 8066 | 2026-06-24T07:10:56.672Z | work/zhongcheng-wenshang-miniapp/scripts/verify-release-review-packet.mjs |
+| Release review packet | YES | 36380 | 2026-06-24T07:12:27.820Z | outputs/zhongcheng-wenshang-release-review-packet-index.md |
 
 ## Release Claim Boundary
 

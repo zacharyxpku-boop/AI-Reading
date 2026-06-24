@@ -53,6 +53,7 @@ const complianceCopyGate = readOutput("zhongcheng-wenshang-compliance-copy-gate.
 const externalBlockerDependencyMapGate = readOutput("zhongcheng-wenshang-external-blocker-dependency-map-gate.md");
 const firstEventSopPackGate = readOutput("zhongcheng-wenshang-first-event-sop-pack-gate.md");
 const operationsFirstEventRunbookGate = readOutput("zhongcheng-wenshang-operations-first-event-runbook-gate.md");
+const operationsEvidenceSequenceGate = readOutput("zhongcheng-wenshang-operations-evidence-sequence-gate.md");
 const repositorySecretRedactionGate = readOutput("zhongcheng-wenshang-repository-secret-redaction-gate.md");
 const pilotMetricsEvidenceGate = readOutput("zhongcheng-wenshang-pilot-metrics-evidence-gate.md");
 const pilotMetricsRunbookGate = readOutput("zhongcheng-wenshang-pilot-metrics-runbook-gate.md");
@@ -208,6 +209,11 @@ const gates = [
     name: "Operations first-event runbook",
     status: gateStatus(operationsFirstEventRunbookGate),
     evidence: "outputs/zhongcheng-wenshang-operations-first-event-runbook-gate.md",
+  },
+  {
+    name: "Operations evidence sequence",
+    status: gateStatus(operationsEvidenceSequenceGate),
+    evidence: "outputs/zhongcheng-wenshang-operations-evidence-sequence-gate.md",
   },
   {
     name: "Repository secret redaction guard",
@@ -423,6 +429,8 @@ const supportFiles = [
   ["Operations rehearsal gate", "zhongcheng-wenshang-operations-rehearsal-gate.md"],
   ["Operations first-event evidence runbook", "zhongcheng-wenshang-operations-first-event-evidence-runbook.md"],
   ["Operations first-event runbook gate", "zhongcheng-wenshang-operations-first-event-runbook-gate.md"],
+  ["Operations evidence sequence", "zhongcheng-wenshang-operations-evidence-sequence.md"],
+  ["Operations evidence sequence gate", "zhongcheng-wenshang-operations-evidence-sequence-gate.md"],
   ["Compliance copy guard", "zhongcheng-wenshang-compliance-copy-gate.md"],
   ["External blocker dependency map", "zhongcheng-wenshang-external-blocker-dependency-map-gate.md"],
   ["First event SOP pack", "zhongcheng-wenshang-first-event-sop-pack.md"],
@@ -509,6 +517,7 @@ const hardBlockers = [
   ["Go-Live Control", "Use the technical go-live handoff pack as the command order and rollback standard."],
   ["Operations", "Provide first event plan, redacted seed owner summary, invitation script, check-in SOP, and follow-up SOP."],
   ["Operations SOP", "Use the first-event SOP pack for internal rehearsal, then submit filled first-event evidence only after hard gates pass."],
+  ["Operations Sequence", "Use the operations evidence sequence to collect the seven Operations tasks in dependency order before filling first-event evidence."],
   ["Operations Gate", "Fill and approve the first-event evidence file, then rerun the operations first-event gate."],
   ["Legal", "Provide privacy policy, user agreement, data scope, organizer/member wording, points wording, and PII access sign-off."],
   ["Legal Wording", "Review the legal/privacy wording pack before filling final sign-off; the wording pack is not legal approval by itself."],

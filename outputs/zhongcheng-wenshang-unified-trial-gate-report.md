@@ -1,6 +1,6 @@
 # Zhongcheng Wenshang Unified Trial Gate Report
 
-Generated at: 2026-06-24T07:06:39.861Z
+Generated at: 2026-06-24T07:13:47.097Z
 
 Conclusion: NOT_READY_FOR_REAL_PILOT
 
@@ -33,6 +33,7 @@ This report runs the current API, miniapp, evidence, dashboard, and readiness ga
 | External blocker dependency map | 0 | `C:\Program Files\nodejs\node.exe scripts/verify-external-blocker-dependency-map.mjs` |
 | First event SOP pack gate | 0 | `C:\Program Files\nodejs\node.exe scripts/verify-first-event-sop-pack.mjs` |
 | Operations first-event runbook gate | 0 | `C:\Program Files\nodejs\node.exe scripts/verify-operations-first-event-runbook.mjs` |
+| Operations evidence sequence gate | 0 | `C:\Program Files\nodejs\node.exe scripts/verify-operations-evidence-sequence.mjs` |
 | Repository secret redaction guard | 0 | `C:\Program Files\nodejs\node.exe scripts/verify-repository-secret-redaction-guard.mjs` |
 | Pilot metrics evidence gate | 0 | `C:\Program Files\nodejs\node.exe scripts/verify-pilot-metrics-evidence.mjs` |
 | Pilot metrics runbook gate | 0 | `C:\Program Files\nodejs\node.exe scripts/verify-pilot-metrics-runbook.mjs` |
@@ -95,6 +96,7 @@ This report runs the current API, miniapp, evidence, dashboard, and readiness ga
 | External blocker dependency map | BLOCKER_DEPENDENCY_MAP_READY | outputs/zhongcheng-wenshang-external-blocker-dependency-map-gate.md |
 | First event SOP pack | FIRST_EVENT_SOP_PACK_READY | outputs/zhongcheng-wenshang-first-event-sop-pack-gate.md |
 | Operations first-event runbook | OPERATIONS_FIRST_EVENT_RUNBOOK_READY | outputs/zhongcheng-wenshang-operations-first-event-runbook-gate.md |
+| Operations evidence sequence | OPERATIONS_EVIDENCE_SEQUENCE_READY | outputs/zhongcheng-wenshang-operations-evidence-sequence-gate.md |
 | Repository secret redaction guard | REPOSITORY_SECRET_REDACTION_GUARD_READY | outputs/zhongcheng-wenshang-repository-secret-redaction-gate.md |
 | Pilot metrics evidence | PILOT_METRICS_EVIDENCE_NOT_READY | outputs/zhongcheng-wenshang-pilot-metrics-evidence-gate.md |
 | Pilot metrics runbook | PILOT_METRICS_RUNBOOK_READY | outputs/zhongcheng-wenshang-pilot-metrics-runbook-gate.md |
@@ -126,7 +128,7 @@ This report runs the current API, miniapp, evidence, dashboard, and readiness ga
 | Handoff artifact manifest | HANDOFF_MANIFEST_READY | outputs/zhongcheng-wenshang-handoff-artifact-manifest-gate.md |
 | Technical go-live handoff | GO_LIVE_HANDOFF_PACK_READY | outputs/zhongcheng-wenshang-technical-go-live-handoff-gate.md |
 | Release review packet | RELEASE_REVIEW_PACKET_READY | outputs/zhongcheng-wenshang-release-review-packet-gate.md |
-| Release provenance | RELEASE_PROVENANCE_RECORDED | outputs/zhongcheng-wenshang-release-provenance-report.md |
+| Release provenance | RELEASE_PROVENANCE_INCOMPLETE | outputs/zhongcheng-wenshang-release-provenance-report.md |
 | Final trial readiness | NOT_READY_FOR_REAL_PILOT | outputs/zhongcheng-wenshang-trial-readiness-gate.md |
 
 ## Evidence Intake
@@ -155,6 +157,7 @@ This report runs the current API, miniapp, evidence, dashboard, and readiness ga
 - WeChat platform submission runbook must be rehearsed before the WeChat platform evidence file is filled.
 - Filled data-protection evidence for backup, restore drill, RTO/RPO, monitoring, audit retention, PII access expiry/revocation, data deletion/correction, and incident response.
 - Approved first-city event plan, redacted seed-owner evidence, invitation scripts, check-in SOP, and follow-up SOP.
+- Operations evidence sequence used to collect the seven Operations tasks in dependency order before first-event evidence is filled.
 - Legal/privacy sign-off for data collection, member wording, organizer wording, and points wording.
 - Legal/privacy wording pack must be reviewed before the legal/privacy sign-off file is filled.
 - Legal/privacy sequence used to collect the eight Legal And Compliance tasks in dependency order before legal/privacy sign-off evidence is filled.
@@ -472,13 +475,25 @@ Report: C:\Users\86136\Documents\Codex\2026-06-23\ai-ai\outputs\zhongcheng-wensh
 
 ```
 
+### Operations evidence sequence gate
+
+Exit code: 0
+
+```text
+Operations evidence sequence status: OPERATIONS_EVIDENCE_SEQUENCE_READY
+Sequence: C:\Users\86136\Documents\Codex\2026-06-23\ai-ai\outputs\zhongcheng-wenshang-operations-evidence-sequence.md
+Report: C:\Users\86136\Documents\Codex\2026-06-23\ai-ai\outputs\zhongcheng-wenshang-operations-evidence-sequence-gate.md
+
+
+```
+
 ### Repository secret redaction guard
 
 Exit code: 0
 
 ```text
 Repository secret redaction status: REPOSITORY_SECRET_REDACTION_GUARD_READY
-Scanned text files: 339
+Scanned text files: 342
 Report: C:\Users\86136\Documents\Codex\2026-06-23\ai-ai\outputs\zhongcheng-wenshang-repository-secret-redaction-gate.md
 
 
@@ -825,7 +840,7 @@ Report: C:\Users\86136\Documents\Codex\2026-06-23\ai-ai\outputs\zhongcheng-wensh
 Exit code: 0
 
 ```text
-Release provenance status: RELEASE_PROVENANCE_RECORDED
+Release provenance status: RELEASE_PROVENANCE_INCOMPLETE
 Report: C:\Users\86136\Documents\Codex\2026-06-23\ai-ai\outputs\zhongcheng-wenshang-release-provenance-report.md
 
 

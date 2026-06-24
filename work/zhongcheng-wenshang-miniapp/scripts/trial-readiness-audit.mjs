@@ -186,6 +186,8 @@ const ownerEvidenceWorkbenchExists = outputExists("zhongcheng-wenshang-owner-evi
 const ownerEvidenceWorkbenchGateStatus = outputConclusion("zhongcheng-wenshang-owner-evidence-workbench-gate.md");
 const ownerEvidenceTaskBoardExists = outputExists("zhongcheng-wenshang-owner-evidence-task-board.md");
 const ownerEvidenceTaskBoardGateStatus = outputConclusion("zhongcheng-wenshang-owner-evidence-task-board-gate.md");
+const operationsEvidenceSequenceExists = outputExists("zhongcheng-wenshang-operations-evidence-sequence.md");
+const operationsEvidenceSequenceGateStatus = outputConclusion("zhongcheng-wenshang-operations-evidence-sequence-gate.md");
 const legalPrivacySequenceExists = outputExists("zhongcheng-wenshang-legal-privacy-sequence.md");
 const legalPrivacySequenceGateStatus = outputConclusion("zhongcheng-wenshang-legal-privacy-sequence-gate.md");
 const businessDecisionSequenceExists = outputExists("zhongcheng-wenshang-business-decision-sequence.md");
@@ -816,6 +818,15 @@ const checks = [
     false,
   ),
   check(
+    "operations-evidence-sequence",
+    "Operations evidence collection sequence",
+    operationsEvidenceSequenceExists && operationsEvidenceSequenceGateStatus === "OPERATIONS_EVIDENCE_SEQUENCE_READY" ? "PASS" : "FAIL",
+    operationsEvidenceSequenceExists
+      ? `outputs/zhongcheng-wenshang-operations-evidence-sequence-gate.md says ${operationsEvidenceSequenceGateStatus}. The sequence orders the seven Operations tasks before evidence collection; it is not accepted first-event operations evidence.`
+      : "Missing outputs/zhongcheng-wenshang-operations-evidence-sequence.md.",
+    false,
+  ),
+  check(
     "business-decision-sequence",
     "Business owner evidence collection sequence",
     businessDecisionSequenceExists && businessDecisionSequenceGateStatus === "BUSINESS_DECISION_SEQUENCE_READY" ? "PASS" : "FAIL",
@@ -956,6 +967,7 @@ const lines = [
   "- Run API `npm.cmd run verify:trial-backend` before any owner-facing backend deployment.",
   "- Run API `npm.cmd run verify:trial-smoke` against the deployed HTTPS backend before any owner-facing backend deployment.",
   "- Run `node .\\scripts\\verify-wechat-screenshot-manifest.mjs` before assigning screenshot collection.",
+  "- Use `outputs/zhongcheng-wenshang-operations-evidence-sequence.md` to collect the seven Operations tasks in dependency order before filling first-event evidence.",
   "- Use `outputs/zhongcheng-wenshang-legal-privacy-sequence.md` to collect the eight Legal And Compliance tasks in dependency order before filling legal/privacy sign-off evidence.",
   "- Use `outputs/zhongcheng-wenshang-business-decision-sequence.md` to collect the five Business Owner tasks in dependency order before filling business decision evidence.",
   "- Use `outputs/zhongcheng-wenshang-technical-evidence-sequence.md` to collect the 29 Technical owner tasks in dependency order before filling technical deployment evidence.",
@@ -976,6 +988,7 @@ const lines = [
   "- First pilot resource request packet reviewed by owners before filling evidence templates.",
   "- Owner evidence workbench reviewed in the evidence kickoff meeting before assigning proof collection.",
   "- Owner evidence task board says `OWNER_EVIDENCE_TASK_BOARD_READY` so all 49 evidence items can be assigned by task ID before collection.",
+  "- Operations evidence sequence says `OPERATIONS_EVIDENCE_SEQUENCE_READY` before first-event operations evidence is filled.",
   "- Legal/privacy sequence says `LEGAL_PRIVACY_SEQUENCE_READY` before legal/privacy sign-off evidence is filled.",
   "- Business decision sequence says `BUSINESS_DECISION_SEQUENCE_READY` before business decision evidence is filled.",
   "- Technical evidence sequence says `TECHNICAL_EVIDENCE_SEQUENCE_READY` before technical deployment evidence is filled.",

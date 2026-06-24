@@ -115,6 +115,10 @@ Invoke-Step "Operations first-event runbook gate" $miniappRoot {
   node .\scripts\verify-operations-first-event-runbook.mjs
 }
 
+Invoke-Step "Operations evidence sequence gate" $miniappRoot {
+  node .\scripts\verify-operations-evidence-sequence.mjs
+}
+
 Invoke-Step "Repository secret redaction guard" $miniappRoot {
   node .\scripts\verify-repository-secret-redaction-guard.mjs
 }

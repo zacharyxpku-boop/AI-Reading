@@ -1,6 +1,6 @@
 # Zhongcheng Wenshang Current Status Dashboard
 
-Generated at: 2026-06-24T07:06:39.689Z
+Generated at: 2026-06-24T07:13:47.219Z
 
 Current label: NOT_READY_FOR_REAL_PILOT
 
@@ -42,6 +42,7 @@ This dashboard is generated from existing gate reports and evidence-intake files
 | External blocker dependency map | BLOCKER_DEPENDENCY_MAP_READY | outputs/zhongcheng-wenshang-external-blocker-dependency-map-gate.md |
 | First event SOP pack | FIRST_EVENT_SOP_PACK_READY | outputs/zhongcheng-wenshang-first-event-sop-pack-gate.md |
 | Operations first-event runbook | OPERATIONS_FIRST_EVENT_RUNBOOK_READY | outputs/zhongcheng-wenshang-operations-first-event-runbook-gate.md |
+| Operations evidence sequence | OPERATIONS_EVIDENCE_SEQUENCE_READY | outputs/zhongcheng-wenshang-operations-evidence-sequence-gate.md |
 | Repository secret redaction guard | REPOSITORY_SECRET_REDACTION_GUARD_READY | outputs/zhongcheng-wenshang-repository-secret-redaction-gate.md |
 | Pilot metrics evidence | PILOT_METRICS_EVIDENCE_NOT_READY | outputs/zhongcheng-wenshang-pilot-metrics-evidence-gate.md |
 | Pilot metrics runbook | PILOT_METRICS_RUNBOOK_READY | outputs/zhongcheng-wenshang-pilot-metrics-runbook-gate.md |
@@ -74,7 +75,7 @@ This dashboard is generated from existing gate reports and evidence-intake files
 | Handoff artifact manifest | HANDOFF_MANIFEST_READY | outputs/zhongcheng-wenshang-handoff-artifact-manifest-gate.md |
 | Technical go-live handoff | GO_LIVE_HANDOFF_PACK_READY | outputs/zhongcheng-wenshang-technical-go-live-handoff-gate.md |
 | Release review packet | RELEASE_REVIEW_PACKET_READY | outputs/zhongcheng-wenshang-release-review-packet-gate.md |
-| Release provenance | RELEASE_PROVENANCE_RECORDED | outputs/zhongcheng-wenshang-release-provenance-report.md |
+| Release provenance | RELEASE_PROVENANCE_INCOMPLETE | outputs/zhongcheng-wenshang-release-provenance-report.md |
 
 ## Intake Status
 
@@ -124,6 +125,8 @@ This dashboard is generated from existing gate reports and evidence-intake files
 | Operations rehearsal gate | YES | outputs/zhongcheng-wenshang-operations-rehearsal-gate.md |
 | Operations first-event evidence runbook | YES | outputs/zhongcheng-wenshang-operations-first-event-evidence-runbook.md |
 | Operations first-event runbook gate | YES | outputs/zhongcheng-wenshang-operations-first-event-runbook-gate.md |
+| Operations evidence sequence | YES | outputs/zhongcheng-wenshang-operations-evidence-sequence.md |
+| Operations evidence sequence gate | YES | outputs/zhongcheng-wenshang-operations-evidence-sequence-gate.md |
 | Compliance copy guard | YES | outputs/zhongcheng-wenshang-compliance-copy-gate.md |
 | External blocker dependency map | YES | outputs/zhongcheng-wenshang-external-blocker-dependency-map-gate.md |
 | First event SOP pack | YES | outputs/zhongcheng-wenshang-first-event-sop-pack.md |
@@ -212,6 +215,7 @@ This dashboard is generated from existing gate reports and evidence-intake files
 | Go-Live Control | Use the technical go-live handoff pack as the command order and rollback standard. |
 | Operations | Provide first event plan, redacted seed owner summary, invitation script, check-in SOP, and follow-up SOP. |
 | Operations SOP | Use the first-event SOP pack for internal rehearsal, then submit filled first-event evidence only after hard gates pass. |
+| Operations Sequence | Use the operations evidence sequence to collect the seven Operations tasks in dependency order before filling first-event evidence. |
 | Operations Gate | Fill and approve the first-event evidence file, then rerun the operations first-event gate. |
 | Legal | Provide privacy policy, user agreement, data scope, organizer/member wording, points wording, and PII access sign-off. |
 | Legal Wording | Review the legal/privacy wording pack before filling final sign-off; the wording pack is not legal approval by itself. |
