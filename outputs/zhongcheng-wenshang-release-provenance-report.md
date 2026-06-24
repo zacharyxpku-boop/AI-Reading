@@ -1,6 +1,6 @@
 # Zhongcheng Wenshang Release Provenance Report
 
-Generated at: 2026-06-24T05:24:21.240Z
+Generated at: 2026-06-24T05:24:48.059Z
 
 Conclusion: RELEASE_PROVENANCE_RECORDED
 
@@ -10,19 +10,19 @@ This report records which local source and handoff artifacts were present when t
 
 - Git root: C:/Users/86136/Documents/Codex/2026-06-23/ai-ai
 - Branch: main
-- Commit: bdbcbf648c45f6c202b3c6d988ca10b647ca69d1
-- Dirty status: DIRTY
+- Commit: 3a1deb97c1d8b4eecd170a8c58637bff8c321f05
+- Dirty status: CLEAN
 - Dirty non-output source paths: 0
-- Dirty generated output reports: 1
+- Dirty generated output reports: 0
 
 ## Provenance Checks
 
 | ID | Check | Status | Evidence |
 |---|---|---|---|
 | git-root | Git repository root is available | PASS | C:/Users/86136/Documents/Codex/2026-06-23/ai-ai |
-| git-commit | Commit hash is available | PASS | bdbcbf648c45f6c202b3c6d988ca10b647ca69d1 |
-| clean-source-tree | Source tree is clean outside regenerated output reports | PASS | No non-output source changes. Regenerated output reports currently dirty: 1. |
-| generated-output-state | Regenerated output reports are tracked by source-control readiness | PASS | Dirty generated reports must still be committed before handoff: outputs/zhongcheng-wenshang-current-status-dashboard.md |
+| git-commit | Commit hash is available | PASS | 3a1deb97c1d8b4eecd170a8c58637bff8c321f05 |
+| clean-source-tree | Source tree is clean outside regenerated output reports | PASS | No non-output source changes. Regenerated output reports currently dirty: 0. |
+| generated-output-state | Regenerated output reports are tracked by source-control readiness | PASS | No regenerated output reports are dirty at provenance generation time. |
 | tracked-handoff-files | Tracked handoff files exist | PASS | All tracked handoff files exist. |
 
 ## Gate Snapshot
