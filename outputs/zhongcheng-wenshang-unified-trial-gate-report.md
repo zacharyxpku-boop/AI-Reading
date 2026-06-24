@@ -1,6 +1,6 @@
 # Zhongcheng Wenshang Unified Trial Gate Report
 
-Generated at: 2026-06-24T06:48:49.235Z
+Generated at: 2026-06-24T06:49:53.782Z
 
 Conclusion: NOT_READY_FOR_REAL_PILOT
 
@@ -122,7 +122,7 @@ This report runs the current API, miniapp, evidence, dashboard, and readiness ga
 | Handoff artifact manifest | HANDOFF_MANIFEST_READY | outputs/zhongcheng-wenshang-handoff-artifact-manifest-gate.md |
 | Technical go-live handoff | GO_LIVE_HANDOFF_PACK_READY | outputs/zhongcheng-wenshang-technical-go-live-handoff-gate.md |
 | Release review packet | RELEASE_REVIEW_PACKET_READY | outputs/zhongcheng-wenshang-release-review-packet-gate.md |
-| Release provenance | RELEASE_PROVENANCE_INCOMPLETE | outputs/zhongcheng-wenshang-release-provenance-report.md |
+| Release provenance | RELEASE_PROVENANCE_RECORDED | outputs/zhongcheng-wenshang-release-provenance-report.md |
 | Final trial readiness | NOT_READY_FOR_REAL_PILOT | outputs/zhongcheng-wenshang-trial-readiness-gate.md |
 
 ## Evidence Intake
@@ -795,7 +795,7 @@ Report: C:\Users\86136\Documents\Codex\2026-06-23\ai-ai\outputs\zhongcheng-wensh
 Exit code: 0
 
 ```text
-Release provenance status: RELEASE_PROVENANCE_INCOMPLETE
+Release provenance status: RELEASE_PROVENANCE_RECORDED
 Report: C:\Users\86136\Documents\Codex\2026-06-23\ai-ai\outputs\zhongcheng-wenshang-release-provenance-report.md
 
 
