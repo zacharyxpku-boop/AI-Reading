@@ -23,6 +23,18 @@ Status: template. This must be reviewed by the accountable legal/privacy owner. 
 | Course consultation wording | TODO | TODO | Missing |
 | PII access request/review/expiry/revocation process | TODO | TODO | Missing |
 
+## Approval Source Evidence
+
+Each row must point to a final reviewed document, meeting record, approval artifact, or signed evidence reference. Verbal approval, informal approval, draft files, sample files, and pending legal review are not accepted.
+
+| Approval Source | Evidence Reference | Reviewer | Date | Status |
+|---|---|---|---|---|
+| Privacy policy final URL or document | TODO | TODO | TODO | Missing |
+| User agreement final URL or document | TODO | TODO | TODO | Missing |
+| Legal reviewer identity | TODO | TODO | TODO | Missing |
+| Business owner acceptance | TODO | TODO | TODO | Missing |
+| Data protection owner acceptance | TODO | TODO | TODO | Missing |
+
 ## Personal Data Scope
 
 Confirm fields and purposes.
@@ -51,6 +63,17 @@ Each must be `Rejected`.
 | Guaranteed return | TODO | TODO |
 | Cash-equivalent points | TODO | TODO |
 | Automatic settlement | TODO | TODO |
+
+## Forbidden Content
+
+Do not include:
+
+- Raw phone numbers, openid, unionid, session_key, access tokens, or unredacted owner lists.
+- sample, example, draft, placeholder, or template-only evidence as final approval.
+- informal approval, verbal approval, pending legal, TBC, approve later, or launch-first wording.
+- WeChat Pay enabled, paid membership approved, course payment approved, or refund flow approved claims.
+- automatic rebate, team commission, multi-level distribution, downline, pull-head income, or regional income wording.
+- guaranteed return, guaranteed conversion, investment return, cash-equivalent points, or permanent regional income promises.
 
 ## Approval Boundary
 

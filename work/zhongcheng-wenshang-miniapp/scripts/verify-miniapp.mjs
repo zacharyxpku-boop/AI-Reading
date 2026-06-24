@@ -616,6 +616,12 @@ assertContains("scripts/verify-technical-deployment-evidence.mjs", "TRIAL_API_SM
 assertContains("scripts/verify-legal-privacy-signoff.mjs", "LEGAL_PRIVACY_SIGNOFF_READY");
 assertContains("scripts/verify-legal-privacy-signoff.mjs", "LEGAL_PRIVACY_SIGNOFF_NOT_READY");
 assertContains("scripts/verify-legal-privacy-signoff.mjs", "Multi-level distribution");
+assertContains("scripts/verify-legal-privacy-signoff.mjs", "Approval Source Evidence");
+assertContains("scripts/verify-legal-privacy-signoff.mjs", "approvalSourceReady");
+assertContains("scripts/verify-legal-privacy-signoff.mjs", "no-forbidden-content");
+assertContains("../../outputs/zhongcheng-wenshang-legal-privacy-signoff-template.md", "Approval Source Evidence");
+assertContains("../../outputs/zhongcheng-wenshang-legal-privacy-signoff-template.md", "Forbidden Content");
+assertContains("../../outputs/zhongcheng-wenshang-legal-privacy-signoff-template.md", "informal approval");
 assertContains("scripts/verify-legal-privacy-wording-pack.mjs", "LEGAL_PRIVACY_WORDING_PACK_READY");
 assertContains("scripts/verify-legal-privacy-wording-pack.mjs", "It does not mean `LEGAL_PRIVACY_SIGNOFF_READY`");
 assertContains("../../outputs/zhongcheng-wenshang-legal-privacy-wording-pack.md", "Privacy Policy Minimum Wording");

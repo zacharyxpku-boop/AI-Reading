@@ -26,9 +26,12 @@ const template = readFile(templatePath);
 const signoff = readFile(signoffPath);
 
 const requiredSections = [
+  "Submission Metadata",
   "Required Sign-offs",
+  "Approval Source Evidence",
   "Personal Data Scope",
   "Explicit Rejections",
+  "Forbidden Content",
   "Approval Boundary",
   "Gate Relevance",
 ];
@@ -65,8 +68,40 @@ const requiredPersonalDataFields = [
   "Organizer application",
 ];
 
+const requiredApprovalSourceItems = [
+  "Privacy policy final URL or document",
+  "User agreement final URL or document",
+  "Legal reviewer identity",
+  "Business owner acceptance",
+  "Data protection owner acceptance",
+];
+
+const requiredMetadataFields = [
+  "Submitted by",
+  "Role",
+  "Date",
+  "Legal/privacy owner",
+  "Review meeting",
+];
+
+const forbiddenPatterns = [
+  /\bsample\b|\bexample\b|\bdraft\b|\bplaceholder\b|\btemplate only\b/i,
+  /\binformal approval\b|\bverbal approval\b|\bpending legal\b|\bto be confirmed\b|\bTBC\b/i,
+  /\bapprove later\b|\blegal later\b|\bcan launch first\b|\btemporary approval\b/i,
+  /WeChat Pay enabled|paid membership approved|course payment approved|refund flow approved/i,
+  /automatic rebate|team commission|multi-level distribution|downline|regional income/i,
+  /guaranteed return|guaranteed conversion|investment return|cash-equivalent points/i,
+  /\b1[3-9]\d{9}\b/,
+  /\b(?:openid|unionid)\s*[:=]\s*[A-Za-z0-9_-]{8,}/i,
+  /\bsession_key\s*[:=]\s*[A-Za-z0-9+/=_-]{8,}/i,
+];
+
 function markdownCells(line) {
   return line.split("|").slice(1, -1).map((cell) => cell.trim());
+}
+
+function hasMetadataValue(text, label) {
+  return new RegExp(`^- ${label}:\\s*\\S+`, "im").test(text);
 }
 
 function itemApproved(text, item) {
@@ -74,7 +109,13 @@ function itemApproved(text, item) {
   if (!line || /TODO|Missing/i.test(line)) return false;
   const cells = markdownCells(line);
   const [, decision, evidenceReference, status] = cells;
-  return Boolean(cells.length >= 4 && /^Approved$/i.test(decision) && evidenceReference && /^Ready$/i.test(status));
+  return Boolean(
+    cells.length >= 4 &&
+      /^Approved$/i.test(decision) &&
+      evidenceReference &&
+      /approved|final|signed|reviewed|accepted|policy|agreement|evidence/i.test(evidenceReference) &&
+      /^Ready$/i.test(status),
+  );
 }
 
 function personalDataFieldReady(text, item) {
@@ -93,18 +134,46 @@ function mechanismRejected(text, item) {
   return Boolean(cells.length >= 3 && /^Rejected$/i.test(decision) && notes);
 }
 
+function approvalSourceReady(text, item) {
+  const line = text.split(/\r?\n/).find((entry) => entry.startsWith(`| ${item} |`));
+  if (!line || /TODO|Missing/i.test(line)) return false;
+  const cells = markdownCells(line);
+  const [, evidenceReference, reviewer, date, status] = cells;
+  return Boolean(
+    cells.length >= 5 &&
+      evidenceReference &&
+      /approved|final|signed|reviewed|accepted|meeting|document|URL|evidence/i.test(evidenceReference) &&
+      reviewer &&
+      date &&
+      /^Ready$/i.test(status),
+  );
+}
+
 const templateReady =
   Boolean(template) &&
   includesAll(template, requiredSections) &&
   includesAll(template, requiredApprovedItems) &&
   includesAll(template, requiredRejectedMechanisms) &&
-  includesAll(template, requiredPersonalDataFields);
+  includesAll(template, requiredPersonalDataFields) &&
+  includesAll(template, requiredApprovalSourceItems) &&
+  includesAll(template, [
+    "Do not include",
+    "informal approval",
+    "pending legal",
+    "sample",
+    "WeChat Pay",
+    "automatic rebate",
+    "Raw phone numbers",
+  ]);
 const signoffExists = Boolean(signoff);
 const signoffHasNoTodos = signoffExists && !/TODO|Missing/i.test(signoff);
+const metadataReady = signoffExists && requiredMetadataFields.every((label) => hasMetadataValue(signoff, label));
+const approvalSourcesReady = signoffExists && requiredApprovalSourceItems.every((item) => approvalSourceReady(signoff, item));
 const allApproved = signoffExists && requiredApprovedItems.every((item) => itemApproved(signoff, item));
 const personalDataScopeReady = signoffExists && requiredPersonalDataFields.every((item) => personalDataFieldReady(signoff, item));
 const allRejected = signoffExists && requiredRejectedMechanisms.every((item) => mechanismRejected(signoff, item));
 const hasApprover = signoffExists && /Legal\/privacy owner:\s*\S+/i.test(signoff) && /Date:\s*\S+/i.test(signoff);
+const noForbiddenContent = signoffExists && !forbiddenPatterns.some((pattern) => pattern.test(signoff));
 const preservesBoundaries = signoffExists && includesAll(signoff, [
   "Not approved for:",
   "WeChat Pay collection unless separately approved",
@@ -133,6 +202,18 @@ const checks = [
     signoffHasNoTodos ? "No TODO or Missing placeholders found." : "Filled sign-off is absent or still contains TODO/Missing placeholders.",
   ),
   check(
+    "metadata-ready",
+    "Submission metadata is complete",
+    metadataReady,
+    metadataReady ? "Submitter, role, date, legal/privacy owner, and review meeting are present." : "One or more metadata fields is missing.",
+  ),
+  check(
+    "approval-source-evidence-ready",
+    "Final legal/privacy approval sources are traceable",
+    approvalSourcesReady,
+    approvalSourcesReady ? "Approval source rows include evidence reference, reviewer, date, and exact Ready status." : "One or more approval source rows is missing final evidence, reviewer, date, or Ready status.",
+  ),
+  check(
     "required-approvals",
     "All required sign-off items are approved with evidence references",
     allApproved,
@@ -149,6 +230,12 @@ const checks = [
     "All risky mechanisms are explicitly rejected",
     allRejected,
     allRejected ? "All risky mechanisms have Decision=Rejected with notes." : "One or more risky mechanisms is missing Rejected decision or notes.",
+  ),
+  check(
+    "no-forbidden-content",
+    "Filled sign-off does not contain informal approval, sample evidence, raw PII, payment approval, or prohibited benefit claims",
+    noForbiddenContent,
+    noForbiddenContent ? "No forbidden legal/privacy sign-off patterns found." : "Forbidden content appears, or evidence is absent.",
   ),
   check(
     "accountable-owner",
@@ -186,9 +273,11 @@ const lines = [
   "## Required Evidence",
   "",
   "- Fill `outputs/zhongcheng-wenshang-legal-privacy-signoff.md` from the template.",
+  "- Complete metadata and approval-source rows with final document references, reviewer, date, and exact `Ready` status.",
   "- Mark all required sign-off items as `Approved` with evidence references and exact `Ready` status.",
   "- Complete every personal-data scope row with purpose, retention, access role, and exact `Ready` status.",
   "- Mark all risky mechanisms as `Rejected` with notes.",
+  "- Keep sample, draft, verbal, informal, pending, raw PII, payment approval, and prohibited benefit wording out of the sign-off file.",
   "- Keep payment, paid membership, automatic settlement, and permanent regional rights outside approval unless separately reviewed.",
   "- Rerun this gate and then rerun `node .\\scripts\\trial-readiness-audit.mjs`.",
   "",
