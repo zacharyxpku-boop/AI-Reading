@@ -251,6 +251,7 @@ assertContains("scripts/verify-data-protection-evidence.mjs", "evidenceRowReady"
 assertContains("scripts/verify-data-protection-evidence.mjs", "actualResult");
 assertContains("scripts/verify-pilot-metrics-evidence.mjs", "markdownCells");
 assertContains("scripts/verify-pilot-metrics-evidence.mjs", "actualResult");
+assertContains("scripts/verify-pilot-metrics-evidence.mjs", "commandOutputReady");
 assertContains("scripts/verify-legal-privacy-signoff.mjs", "personalDataFieldReady");
 assertContains("scripts/verify-legal-privacy-signoff.mjs", "markdownCells");
 assertContains("scripts/verify-business-decision-evidence.mjs", "decisionRowApproved");
@@ -739,12 +740,17 @@ assertContains("scripts/verify-pilot-metrics-evidence.mjs", "PILOT_METRICS_EVIDE
 assertContains("scripts/verify-pilot-metrics-evidence.mjs", "Do not claim PMF, pilot success");
 assertContains("scripts/verify-pilot-metrics-evidence.mjs", "Pre-Measurement Approval");
 assertContains("scripts/verify-pilot-metrics-evidence.mjs", "sourceExportRowReady");
+assertContains("scripts/verify-pilot-metrics-evidence.mjs", "command-outputs-ready");
 assertContains("scripts/verify-pilot-metrics-evidence.mjs", "no-pmf-overclaim");
 assertContains("scripts/verify-pilot-metrics-runbook.mjs", "PILOT_METRICS_RUNBOOK_READY");
 assertContains("scripts/verify-pilot-metrics-runbook.mjs", "It does not mean `PILOT_METRICS_EVIDENCE_READY`");
 assertContains("../../outputs/zhongcheng-wenshang-pilot-metrics-evidence-template.md", "Pre-Measurement Approval");
 assertContains("../../outputs/zhongcheng-wenshang-pilot-metrics-evidence-template.md", "Source Export References");
 assertContains("../../outputs/zhongcheng-wenshang-pilot-metrics-evidence-template.md", "PMF Review Boundary");
+assertContains("../../outputs/zhongcheng-wenshang-pilot-metrics-evidence-template.md", "Expected status: BUSINESS_DECISION_READY");
+assertContains("../../outputs/zhongcheng-wenshang-pilot-metrics-evidence-template.md", "Expected status: PILOT_METRICS_EVIDENCE_READY");
+assertContains("../../outputs/zhongcheng-wenshang-pilot-metrics-evidence-template.md", "Generated at:");
+assertContains("../../outputs/zhongcheng-wenshang-pilot-metrics-evidence-template.md", "Report:");
 assertContains("../../outputs/zhongcheng-wenshang-pilot-metrics-evidence-runbook.md", "Metric Source Rules");
 assertContains("../../outputs/zhongcheng-wenshang-pilot-metrics-evidence-runbook.md", "Qualified owner registrations");
 assertContains("../../outputs/zhongcheng-wenshang-pilot-metrics-evidence-runbook.md", "It does not claim PMF");

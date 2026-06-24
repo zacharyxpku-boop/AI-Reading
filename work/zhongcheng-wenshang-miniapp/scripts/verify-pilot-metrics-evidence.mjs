@@ -41,12 +41,12 @@ const requiredGates = [
   ["Data protection evidence gate", "DATA_PROTECTION_EVIDENCE_READY"],
 ];
 
-const requiredCommands = [
-  "node .\\scripts\\verify-business-decision-evidence.mjs",
-  "node .\\scripts\\verify-operations-first-event.mjs",
-  "node .\\scripts\\verify-legal-privacy-signoff.mjs",
-  "node .\\scripts\\verify-data-protection-evidence.mjs",
-  "node .\\scripts\\verify-pilot-metrics-evidence.mjs",
+const requiredCommandOutputs = [
+  ["node .\\scripts\\verify-business-decision-evidence.mjs", "BUSINESS_DECISION_READY"],
+  ["node .\\scripts\\verify-operations-first-event.mjs", "OPERATIONS_FIRST_EVENT_READY"],
+  ["node .\\scripts\\verify-legal-privacy-signoff.mjs", "LEGAL_PRIVACY_SIGNOFF_READY"],
+  ["node .\\scripts\\verify-data-protection-evidence.mjs", "DATA_PROTECTION_EVIDENCE_READY"],
+  ["node .\\scripts\\verify-pilot-metrics-evidence.mjs", "PILOT_METRICS_EVIDENCE_READY"],
 ];
 
 const forbiddenPatterns = [
@@ -56,6 +56,8 @@ const forbiddenPatterns = [
   /\bsession_key\s*[:=]\s*[A-Za-z0-9+/=_-]{8,}/i,
   /team commission|automatic rebate|regional income|guaranteed conversion|investment return/i,
   /WeChat Pay screenshot|payment screenshot|paid membership purchase/i,
+  /sample only|template only|draft|pending metrics|not reviewed|not exported|to be confirmed|TBC/i,
+  /screenshot only|manual note only|rehearsal only|mock registration|fake attendance|fake conversion|fake attribution/i,
 ];
 
 function readFile(filePath) {
@@ -131,6 +133,20 @@ function sourceExportRowReady(text, metric) {
   );
 }
 
+function commandOutputReady(text, command, expectedStatus) {
+  const escapedCommand = command.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const blockPattern = new RegExp(`\`\`\`text\\s*${escapedCommand}([\\s\\S]*?)\`\`\``, "i");
+  const match = text.match(blockPattern);
+  if (!match) return false;
+  const body = match[1] || "";
+  return Boolean(
+    !/TODO|Missing|UNKNOWN|sample only|template only|draft|pending|TBC/i.test(body) &&
+      body.includes(expectedStatus) &&
+      /Report:\s*outputs\/zhongcheng-wenshang-|Report:\s*[A-Za-z]:\\/i.test(body) &&
+      /Generated at:|status:/i.test(body),
+  );
+}
+
 function pmfBoundaryReady(text) {
   return (
     evidenceExists &&
@@ -156,11 +172,13 @@ const templateReady =
   includesAll(template, requiredTemplateSections) &&
   includesAll(template, requiredMetrics) &&
   requiredGates.every(([, expected]) => template.includes(expected)) &&
-  includesAll(template, requiredCommands) &&
+  requiredCommandOutputs.every(([command, expected]) => template.includes(command) && template.includes(expected)) &&
   includesAll(template, [
     "Target freeze date",
     "Production Source",
     "Redaction Status",
+    "Generated at:",
+    "Report:",
     "PMF conclusion",
     "Local mock data",
     "Raw phone numbers",
@@ -194,7 +212,7 @@ const metricsReady = evidenceExists && requiredMetrics.every((metric) => metricR
 const targetsReady = evidenceExists && requiredMetrics.every((metric) => positiveNumberTarget(evidence, metric));
 const sourceExportsReady = evidenceExists && requiredMetrics.every((metric) => sourceExportRowReady(evidence, metric));
 const gateResultsReady = evidenceExists && requiredGates.every(([gate, expected]) => gateActualResult(evidence, gate, expected));
-const commandsPresent = evidenceExists && requiredCommands.every((command) => evidence.includes(command));
+const commandOutputsReady = evidenceExists && requiredCommandOutputs.every(([command, expected]) => commandOutputReady(evidence, command, expected));
 const noPlaceholders = evidenceExists && !/TODO|Missing/i.test(evidence);
 const noForbiddenContent = evidenceExists && !forbiddenPatterns.some((pattern) => pattern.test(evidence));
 const noPmfOverclaim = pmfBoundaryReady(evidence);
@@ -249,10 +267,10 @@ const checks = [
     gateResultsReady ? "Required gate rows contain the required ready labels." : "One or more required gate rows is missing or not ready.",
   ),
   check(
-    "commands-present",
-    "Required verification command summaries are present",
-    commandsPresent,
-    commandsPresent ? "All required command labels are present." : "One or more command output blocks is missing.",
+    "command-outputs-ready",
+    "Required verification command outputs include expected status and report paths",
+    commandOutputsReady,
+    commandOutputsReady ? "All required command output blocks include expected status, report path, and generated/status metadata." : "One or more command output blocks is missing expected status, report path, generated/status metadata, or still contains placeholder wording.",
   ),
   check(
     "no-placeholders",
@@ -300,8 +318,9 @@ const lines = [
   "- Add one redacted production export or approved operations-source reference per metric; screenshot-only, local-only, or manually edited numbers cannot pass.",
   "- Mark every metric row as exact `Ready` only with definition, source of truth, denominator, target, baseline, exclusion rule, and accepted business, operations, technical, legal, and data-protection evidence.",
   "- Record `BUSINESS_DECISION_READY`, `TECHNICAL_DEPLOYMENT_EVIDENCE_READY`, `OPERATIONS_FIRST_EVENT_READY`, `LEGAL_PRIVACY_SIGNOFF_READY`, and `DATA_PROTECTION_EVIDENCE_READY`.",
+  "- Paste command output summaries that include the expected status, report path, and generated/status metadata; command labels alone do not pass.",
   "- Keep PMF conclusion, payment validation, organizer qualification, and production readiness as not claimed by the metrics packet alone.",
-  "- Keep local mock data, staff-only rehearsal, raw PII, payment screenshots, and prohibited benefit wording out of the file.",
+  "- Keep local mock data, staff-only rehearsal, sample-only/template-only/draft/pending metrics, screenshot-only/manual-note-only/rehearsal-only proof, fake registrations, fake attendance, fake conversions, fake attribution, raw PII, payment screenshots, and prohibited benefit wording out of the file.",
   "",
   "## Boundary",
   "",

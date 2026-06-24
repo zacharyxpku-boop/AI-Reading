@@ -72,27 +72,37 @@ Paste redacted command summaries only.
 
 ```text
 node .\scripts\verify-business-decision-evidence.mjs
-TODO
+Expected status: BUSINESS_DECISION_READY
+Generated at: TODO
+Report: TODO
 ```
 
 ```text
 node .\scripts\verify-operations-first-event.mjs
-TODO
+Expected status: OPERATIONS_FIRST_EVENT_READY
+Generated at: TODO
+Report: TODO
 ```
 
 ```text
 node .\scripts\verify-legal-privacy-signoff.mjs
-TODO
+Expected status: LEGAL_PRIVACY_SIGNOFF_READY
+Generated at: TODO
+Report: TODO
 ```
 
 ```text
 node .\scripts\verify-data-protection-evidence.mjs
-TODO
+Expected status: DATA_PROTECTION_EVIDENCE_READY
+Generated at: TODO
+Report: TODO
 ```
 
 ```text
 node .\scripts\verify-pilot-metrics-evidence.mjs
-TODO
+Expected status: PILOT_METRICS_EVIDENCE_READY
+Generated at: TODO
+Report: TODO
 ```
 
 ## Forbidden Evidence
@@ -108,6 +118,8 @@ Do not use:
 - WeChat Pay or membership purchase claims
 - team commission, rebate, regional income, guaranteed conversion, or investment return wording
 - Unconsented owner records
+- Sample-only, template-only, draft, pending metrics, not-reviewed, not-exported, to-be-confirmed, or TBC evidence
+- Screenshot-only, manual-note-only, rehearsal-only, mock registration, fake attendance, fake conversion, or fake attribution proof
 
 ## PMF Review Boundary
 
