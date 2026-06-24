@@ -48,6 +48,7 @@ const gitCommit = gitRoot ? gitValue(["rev-parse", "HEAD"]) : "";
 const gitBranch = gitRoot ? gitValue(["rev-parse", "--abbrev-ref", "HEAD"]) : "";
 const gitDirty = gitRoot ? gitValue(["status", "--short"]) : "";
 const hasGitProvenance = Boolean(gitRoot && gitCommit);
+const cleanWorkingTree = hasGitProvenance && gitDirty.length === 0;
 
 const gateRows = [
   ["Final readiness", gateStatus("zhongcheng-wenshang-trial-readiness-gate.md"), "outputs/zhongcheng-wenshang-trial-readiness-gate.md"],
@@ -76,7 +77,29 @@ const trackedFiles = [
 ];
 
 const missingTrackedFiles = trackedFiles.filter((entry) => !entry.exists);
-const status = hasGitProvenance && missingTrackedFiles.length === 0 ? "RELEASE_PROVENANCE_RECORDED" : "RELEASE_PROVENANCE_INCOMPLETE";
+const status =
+  hasGitProvenance && cleanWorkingTree && missingTrackedFiles.length === 0
+    ? "RELEASE_PROVENANCE_RECORDED"
+    : "RELEASE_PROVENANCE_INCOMPLETE";
+
+const provenanceChecks = [
+  ["git-root", "Git repository root is available", hasGitProvenance && Boolean(gitRoot), gitRoot || "Missing git root."],
+  ["git-commit", "Commit hash is available", hasGitProvenance && Boolean(gitCommit), gitCommit || "Missing git commit."],
+  [
+    "clean-working-tree",
+    "Working tree is clean when provenance is recorded",
+    cleanWorkingTree,
+    cleanWorkingTree ? "git status --short returned no changes." : gitDirty || "Git provenance is missing.",
+  ],
+  [
+    "tracked-handoff-files",
+    "Tracked handoff files exist",
+    missingTrackedFiles.length === 0,
+    missingTrackedFiles.length === 0
+      ? "All tracked handoff files exist."
+      : `Missing: ${missingTrackedFiles.map((entry) => path.relative(workspaceRoot, entry.filePath).replaceAll("\\", "/")).join(", ")}`,
+  ],
+];
 
 const lines = [
   "# Zhongcheng Wenshang Release Provenance Report",
@@ -94,6 +117,12 @@ const lines = [
   `- Commit: ${gitCommit || "(missing)"}`,
   `- Dirty status: ${gitDirty ? "DIRTY" : hasGitProvenance ? "CLEAN" : "(unknown)"}`,
   "",
+  "## Provenance Checks",
+  "",
+  "| ID | Check | Status | Evidence |",
+  "|---|---|---|---|",
+  ...provenanceChecks.map(([id, label, pass, evidence]) => `| ${id} | ${label} | ${pass ? "PASS" : "FAIL"} | ${String(evidence).replaceAll("|", "\\|")} |`),
+  "",
   "## Gate Snapshot",
   "",
   "| Gate | Status | Evidence |",
@@ -109,8 +138,9 @@ const lines = [
   "## Release Claim Boundary",
   "",
   "- `RELEASE_PROVENANCE_RECORDED` means this report found git version evidence and the named handoff files.",
+  "- `RELEASE_PROVENANCE_RECORDED` also requires a clean working tree at the moment this report is generated.",
   "- `RELEASE_PROVENANCE_RECORDED` still does not mean pilot-ready or production-ready.",
-  "- If git root or commit is missing, this workspace cannot produce formal version provenance yet.",
+  "- If git root, commit, clean working tree, or tracked handoff files are missing, this workspace cannot produce formal version provenance yet.",
   "- The final product label must remain `NOT_READY_FOR_REAL_PILOT` until the final readiness gate says `READY_FOR_CONTROLLED_WECHAT_TRIAL` with real external evidence.",
   "",
   "## Next Required Provenance Evidence",

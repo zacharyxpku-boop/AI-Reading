@@ -153,6 +153,7 @@ const legalPrivacyWordingPackStatus = outputConclusion("zhongcheng-wenshang-lega
 const remoteRepositoryHandoffRunbookStatus = outputConclusion("zhongcheng-wenshang-remote-repository-handoff-runbook-gate.md");
 const legalPrivacyStatus = outputConclusion("zhongcheng-wenshang-legal-privacy-signoff-gate.md");
 const releaseProvenanceReportExists = outputExists("zhongcheng-wenshang-release-provenance-report.md");
+const releaseProvenanceStatus = outputConclusion("zhongcheng-wenshang-release-provenance-report.md");
 const sourceControlReadinessReportExists = outputExists("zhongcheng-wenshang-source-control-readiness-gate.md");
 const sourceControlReadinessStatus = outputConclusion("zhongcheng-wenshang-source-control-readiness-gate.md");
 const evidenceIntakeChecklistExists = outputExists("zhongcheng-wenshang-evidence-intake-checklist.md");
@@ -628,9 +629,9 @@ const checks = [
   check(
     "release-provenance-report",
     "Release provenance and handoff artifact snapshot",
-    releaseProvenanceReportExists ? "PASS" : "FAIL",
+    releaseProvenanceStatus === "RELEASE_PROVENANCE_RECORDED" ? "PASS" : "FAIL",
     releaseProvenanceReportExists
-      ? "outputs/zhongcheng-wenshang-release-provenance-report.md exists and records git/version availability, gate snapshot, and handoff artifact presence."
+      ? `outputs/zhongcheng-wenshang-release-provenance-report.md says ${releaseProvenanceStatus}. It must say RELEASE_PROVENANCE_RECORDED with a clean working tree before pilot handoff.`
       : "Missing outputs/zhongcheng-wenshang-release-provenance-report.md.",
     false,
   ),
