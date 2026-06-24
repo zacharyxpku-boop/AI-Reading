@@ -29,6 +29,46 @@ Status: template. Fill with redacted data-protection evidence only. Do not paste
 | Incident response contact and escalation path approved | TODO | TODO | Missing |
 | Evidence redaction review completed | TODO | TODO | Missing |
 
+## Restore Drill Evidence
+
+Use real, redacted, non-production restore evidence. Each row must include an evidence/report/artifact/record/query/drill/review/runbook reference, reviewer, date, and `Ready` status.
+
+| Item | Evidence Reference | Reviewer | Date | Status |
+|---|---|---|---|---|
+| Restore drill date | TODO | TODO | TODO | Missing |
+| Source backup reference | TODO | TODO | TODO | Missing |
+| Non-production restore target | TODO | TODO | TODO | Missing |
+| Validation query evidence | TODO | TODO | TODO | Missing |
+| Measured RTO | TODO | TODO | TODO | Missing |
+| Measured RPO | TODO | TODO | TODO | Missing |
+| Cleanup confirmation | TODO | TODO | TODO | Missing |
+
+## PII Lifecycle Evidence
+
+Use redacted operational evidence for personal-data access, expiry, revocation, export, deletion, and correction handling.
+
+| Item | Evidence Reference | Reviewer | Date | Status |
+|---|---|---|---|---|
+| PII access request sample | TODO | TODO | TODO | Missing |
+| PII access approval reviewer | TODO | TODO | TODO | Missing |
+| PII access expiry | TODO | TODO | TODO | Missing |
+| PII role revocation | TODO | TODO | TODO | Missing |
+| Data deletion request workflow | TODO | TODO | TODO | Missing |
+| Data correction request workflow | TODO | TODO | TODO | Missing |
+| PII export audit trail | TODO | TODO | TODO | Missing |
+
+## Incident Response Evidence
+
+Use redacted incident-response drill or approved runbook evidence. Do not use untested plans as proof.
+
+| Item | Evidence Reference | Reviewer | Date | Status |
+|---|---|---|---|---|
+| Incident owner | TODO | TODO | TODO | Missing |
+| Escalation channel | TODO | TODO | TODO | Missing |
+| Response drill date | TODO | TODO | TODO | Missing |
+| Notification decision rule | TODO | TODO | TODO | Missing |
+| Post-incident review owner | TODO | TODO | TODO | Missing |
+
 ## Required Commands
 
 Paste command outputs with secrets redacted.
@@ -79,6 +119,10 @@ Do not include:
 - Full unredacted audit logs.
 - Screenshots exposing real owner personal data.
 - Localhost, memory-mode, or skipped-test evidence as proof of real trial data protection.
+- sample-only or template-only evidence.
+- Draft evidence, pending drill evidence, not yet tested evidence, to be confirmed evidence, or TBC evidence.
+- screenshot-only, manual-note-only, or skipped-test evidence.
+- fake restore or mock backup evidence.
 
 ## After Submission
 

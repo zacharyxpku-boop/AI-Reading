@@ -48,6 +48,20 @@ function dataProtectionRowReady(text, item) {
   );
 }
 
+function evidenceRowReady(text, item) {
+  const line = text.split(/\r?\n/).find((entry) => entry.startsWith(`| ${item} |`));
+  if (!line || /TODO|Missing|sample only|template only|draft|pending|not yet tested|TBC/i.test(line)) return false;
+  const cells = markdownCells(line);
+  const [, evidenceReference, reviewer, date, status] = cells;
+  return Boolean(
+    cells.length >= 5 &&
+      /evidence|report|artifact|record|query|drill|request|audit|review|runbook/i.test(evidenceReference ?? "") &&
+      reviewer &&
+      /^\d{4}-\d{2}-\d{2}$/.test(date ?? "") &&
+      /^Ready$/i.test(status ?? ""),
+  );
+}
+
 function rowStatusAny(text, item, expectedValues) {
   return expectedValues.some((expected) => rowStatus(text, item, expected));
 }
@@ -66,6 +80,9 @@ const evidence = readFile(evidencePath);
 const requiredTemplateSections = [
   "Submission Metadata",
   "Data Protection Evidence",
+  "Restore Drill Evidence",
+  "PII Lifecycle Evidence",
+  "Incident Response Evidence",
   "Required Commands",
   "Required Gate Results",
   "Redaction Checklist",
@@ -86,6 +103,34 @@ const protectionItems = [
   "Data deletion and correction request process approved",
   "Incident response contact and escalation path approved",
   "Evidence redaction review completed",
+];
+
+const restoreDrillItems = [
+  "Restore drill date",
+  "Source backup reference",
+  "Non-production restore target",
+  "Validation query evidence",
+  "Measured RTO",
+  "Measured RPO",
+  "Cleanup confirmation",
+];
+
+const piiLifecycleItems = [
+  "PII access request sample",
+  "PII access approval reviewer",
+  "PII access expiry",
+  "PII role revocation",
+  "Data deletion request workflow",
+  "Data correction request workflow",
+  "PII export audit trail",
+];
+
+const incidentResponseItems = [
+  "Incident owner",
+  "Escalation channel",
+  "Response drill date",
+  "Notification decision rule",
+  "Post-incident review owner",
 ];
 
 const requiredCommands = [
@@ -126,15 +171,21 @@ const forbiddenPatterns = [
   /\b1[3-9]\d{9}\b/,
   /[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i,
   /localhost|127\.0\.0\.1|memory mode|DATA_STORE\s*=\s*memory/i,
+  /sample only|template only|draft|pending drill|not yet tested|to be confirmed|TBC/i,
+  /screenshot only|manual note only|skipped test|fake restore|mock backup/i,
 ];
 
 const templateReady =
   Boolean(template) &&
   includesAll(template, requiredTemplateSections) &&
   includesAll(template, protectionItems) &&
+  includesAll(template, restoreDrillItems) &&
+  includesAll(template, piiLifecycleItems) &&
+  includesAll(template, incidentResponseItems) &&
   includesAll(template, requiredCommands) &&
   requiredGates.every(([, expected]) => template.includes(expected)) &&
-  includesAll(template, redactionItems);
+  includesAll(template, redactionItems) &&
+  includesAll(template, ["sample-only", "pending drill", "screenshot-only", "fake restore"]);
 const evidenceExists = Boolean(evidence);
 const metadataReady =
   evidenceExists &&
@@ -142,6 +193,9 @@ const metadataReady =
     hasMetadataValue(evidence, label),
   );
 const protectionEvidenceReady = evidenceExists && protectionItems.every((item) => dataProtectionRowReady(evidence, item));
+const restoreDrillEvidenceReady = evidenceExists && restoreDrillItems.every((item) => evidenceRowReady(evidence, item));
+const piiLifecycleEvidenceReady = evidenceExists && piiLifecycleItems.every((item) => evidenceRowReady(evidence, item));
+const incidentResponseEvidenceReady = evidenceExists && incidentResponseItems.every((item) => evidenceRowReady(evidence, item));
 const commandsPresent = evidenceExists && requiredCommands.every((command) => evidence.includes(command));
 const gateResultsReady = evidenceExists && requiredGates.every(([gate, expected]) => gateActualResult(evidence, gate, expected));
 const redactionReady = evidenceExists && redactionItems.every((item) => rowStatusAny(evidence, item, ["Redacted", "Not Applicable"]));
@@ -172,6 +226,24 @@ const checks = [
     "Data protection rows are ready with references",
     protectionEvidenceReady,
     protectionEvidenceReady ? "All data protection rows are marked Ready and include redacted value/reference plus evidence file." : "One or more data protection evidence rows is missing Ready status, redacted value/reference, or evidence file.",
+  ),
+  check(
+    "restore-drill-evidence-ready",
+    "Restore drill evidence is traceable and reviewed",
+    restoreDrillEvidenceReady,
+    restoreDrillEvidenceReady ? "Restore drill rows include evidence references, reviewers, dates, and Ready status." : "One or more restore drill rows is missing traceable evidence, reviewer, date, or Ready status.",
+  ),
+  check(
+    "pii-lifecycle-evidence-ready",
+    "PII lifecycle evidence is traceable and reviewed",
+    piiLifecycleEvidenceReady,
+    piiLifecycleEvidenceReady ? "PII lifecycle rows include evidence references, reviewers, dates, and Ready status." : "One or more PII lifecycle rows is missing traceable evidence, reviewer, date, or Ready status.",
+  ),
+  check(
+    "incident-response-evidence-ready",
+    "Incident response evidence is traceable and reviewed",
+    incidentResponseEvidenceReady,
+    incidentResponseEvidenceReady ? "Incident response rows include evidence references, reviewers, dates, and Ready status." : "One or more incident response rows is missing traceable evidence, reviewer, date, or Ready status.",
   ),
   check(
     "commands-present",
@@ -228,10 +300,13 @@ const lines = [
   "",
   "- Fill `outputs/zhongcheng-wenshang-data-protection-evidence.md` from the template.",
   "- Mark all data-protection rows as `Ready` and include both a redacted value/reference and an evidence file.",
+  "- Provide traceable restore drill evidence with source backup reference, non-production target, validation query evidence, measured RTO/RPO, cleanup confirmation, reviewer, and date.",
+  "- Provide traceable PII lifecycle evidence for access request, reviewer approval, expiry, role revocation, deletion/correction workflow, export audit trail, reviewer, and date.",
+  "- Provide traceable incident response evidence for owner, escalation channel, response drill date, notification decision rule, post-incident review owner, reviewer, and date.",
   "- Include redacted command outputs for backend, remote smoke, technical deployment evidence, legal/privacy sign-off, and this gate.",
   "- Record `TRIAL_BACKEND_READY`, `TRIAL_API_SMOKE_READY`, `TECHNICAL_DEPLOYMENT_EVIDENCE_READY`, and `LEGAL_PRIVACY_SIGNOFF_READY`.",
   "- Redact database URLs, backup storage details, cloud IDs, tokens, raw phone/openid/unionid/session_key, raw audit log rows, and private incident contacts.",
-  "- Keep localhost, memory-mode, skipped-test, and unredacted screenshot evidence out of the file.",
+  "- Keep localhost, memory-mode, skipped-test, unredacted screenshot, sample-only, template-only, draft, pending-drill, not-yet-tested, screenshot-only, manual-note-only, fake-restore, and mock-backup evidence out of the file.",
   "- Rerun this gate and then rerun `scripts\\verify.ps1`.",
   "",
   "## Boundary",

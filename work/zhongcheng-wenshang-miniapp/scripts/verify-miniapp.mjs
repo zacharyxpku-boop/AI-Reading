@@ -236,6 +236,7 @@ assertContains("scripts/verify-technical-deployment-evidence.mjs", "actualResult
 assertContains("scripts/verify-wechat-platform-evidence.mjs", "platformRowReady");
 assertContains("scripts/verify-wechat-platform-evidence.mjs", "actualResult");
 assertContains("scripts/verify-data-protection-evidence.mjs", "dataProtectionRowReady");
+assertContains("scripts/verify-data-protection-evidence.mjs", "evidenceRowReady");
 assertContains("scripts/verify-data-protection-evidence.mjs", "actualResult");
 assertContains("scripts/verify-pilot-metrics-evidence.mjs", "markdownCells");
 assertContains("scripts/verify-pilot-metrics-evidence.mjs", "actualResult");
@@ -755,6 +756,13 @@ assertContains("scripts/verify-data-protection-evidence.mjs", "DATA_PROTECTION_E
 assertContains("scripts/verify-data-protection-evidence.mjs", "DATA_PROTECTION_EVIDENCE_NOT_READY");
 assertContains("scripts/verify-data-protection-evidence.mjs", "Restore drill completed on non-production database");
 assertContains("scripts/verify-data-protection-evidence.mjs", "PII access expiry and role revocation process approved");
+assertContains("scripts/verify-data-protection-evidence.mjs", "Restore Drill Evidence");
+assertContains("scripts/verify-data-protection-evidence.mjs", "restore-drill-evidence-ready");
+assertContains("scripts/verify-data-protection-evidence.mjs", "pii-lifecycle-evidence-ready");
+assertContains("scripts/verify-data-protection-evidence.mjs", "incident-response-evidence-ready");
+assertContains("../../outputs/zhongcheng-wenshang-data-protection-evidence-template.md", "Restore Drill Evidence");
+assertContains("../../outputs/zhongcheng-wenshang-data-protection-evidence-template.md", "PII Lifecycle Evidence");
+assertContains("../../outputs/zhongcheng-wenshang-data-protection-evidence-template.md", "Incident Response Evidence");
 assertContains("../../outputs/zhongcheng-wenshang-api-spec.md", "POST `/data-rights-requests`");
 assertContains("../../outputs/zhongcheng-wenshang-api-spec.md", "GET `/ready`");
 assertContains("../../outputs/zhongcheng-wenshang-api-spec.md", "rateLimitsConfigured");
