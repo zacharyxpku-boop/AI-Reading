@@ -1,6 +1,6 @@
 # Zhongcheng Wenshang Legal And Privacy Sign-off Gate
 
-Generated at: 2026-06-24T08:12:18.576Z
+Generated at: 2026-06-24T08:18:32.999Z
 
 Conclusion: LEGAL_PRIVACY_SIGNOFF_NOT_READY
 
@@ -13,18 +13,23 @@ This gate verifies whether the legal/privacy sign-off evidence is complete enoug
 | template-ready | Legal/privacy sign-off template exists and covers required sections | PASS | Template contains required sections, approval items, and rejection mechanisms. |
 | filled-signoff-exists | Filled legal/privacy sign-off exists | FAIL | Missing outputs/zhongcheng-wenshang-legal-privacy-signoff.md. |
 | no-placeholder-values | Filled sign-off has no TODO or Missing placeholders | FAIL | Filled sign-off is absent or still contains TODO/Missing placeholders. |
+| metadata-ready | Submission metadata is complete | FAIL | One or more metadata fields is missing. |
+| approval-source-evidence-ready | Final legal/privacy approval sources are traceable | FAIL | One or more approval source rows is missing final evidence, reviewer, date, or Ready status. |
 | required-approvals | All required sign-off items are approved with evidence references | FAIL | One or more required sign-off rows is missing Approved decision, evidence reference, or Ready status. |
 | personal-data-scope-ready | Personal data scope rows are complete and ready | FAIL | One or more personal data rows is missing purpose, retention, access role, or Ready status. |
 | risky-mechanisms-rejected | All risky mechanisms are explicitly rejected | FAIL | One or more risky mechanisms is missing Rejected decision or notes. |
+| no-forbidden-content | Filled sign-off does not contain informal approval, sample evidence, raw PII, payment approval, or prohibited benefit claims | FAIL | Forbidden content appears, or evidence is absent. |
 | accountable-owner | Accountable legal/privacy owner and date are present | FAIL | Legal/privacy owner or date is missing. |
 | approval-boundary | Approval boundary preserves payment and regional-benefit restrictions | FAIL | Required payment, settlement, and regional-benefit boundary language is missing. |
 
 ## Required Evidence
 
 - Fill `outputs/zhongcheng-wenshang-legal-privacy-signoff.md` from the template.
+- Complete metadata and approval-source rows with final document references, reviewer, date, and exact `Ready` status.
 - Mark all required sign-off items as `Approved` with evidence references and exact `Ready` status.
 - Complete every personal-data scope row with purpose, retention, access role, and exact `Ready` status.
 - Mark all risky mechanisms as `Rejected` with notes.
+- Keep sample, draft, verbal, informal, pending, raw PII, payment approval, and prohibited benefit wording out of the sign-off file.
 - Keep payment, paid membership, automatic settlement, and permanent regional rights outside approval unless separately reviewed.
 - Rerun this gate and then rerun `node .\scripts\trial-readiness-audit.mjs`.
 
