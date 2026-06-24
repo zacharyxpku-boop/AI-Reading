@@ -28,7 +28,7 @@ describe("runtime configuration", () => {
   });
 
   it("exposes repository mode in health check", async () => {
-    const server = createServer({ repositoryMode: "memory" });
+    const server = createServer({ repositoryMode: "memory", accessLogger: () => {}, errorLogger: () => {} });
     await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
     const { port } = server.address();
     const response = await fetch(`http://127.0.0.1:${port}/health`);

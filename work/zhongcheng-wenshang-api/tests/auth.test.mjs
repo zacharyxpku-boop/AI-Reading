@@ -16,7 +16,7 @@ async function json(baseUrl, pathName, { method = "GET", token, body } = {}) {
 }
 
 async function withServer(options, run) {
-  const server = createServer(options);
+  const server = createServer({ accessLogger: () => {}, errorLogger: () => {}, ...options });
   await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
   const { port } = server.address();
   try {

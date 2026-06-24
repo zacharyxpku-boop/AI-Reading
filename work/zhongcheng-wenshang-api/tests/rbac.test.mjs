@@ -36,7 +36,7 @@ async function expectStatus(label, path, token, expectedStatus, options = {}) {
 
 describe("role-based access control", () => {
   before(async () => {
-    server = createServer();
+    server = createServer({ accessLogger: () => {}, errorLogger: () => {} });
     await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
     const address = server.address();
     baseUrl = `http://127.0.0.1:${address.port}`;

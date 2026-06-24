@@ -41,7 +41,7 @@ function installMiniappRuntime(apiBaseUrl) {
 }
 
 async function main() {
-  server = createServer();
+  server = createServer({ accessLogger: () => {}, errorLogger: () => {} });
   await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
   const { port } = server.address();
   const app = installMiniappRuntime(`http://127.0.0.1:${port}`);

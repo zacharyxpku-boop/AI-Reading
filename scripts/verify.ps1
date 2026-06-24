@@ -47,6 +47,10 @@ Invoke-Step "WeChat login chain gate" $apiRoot {
   npm.cmd run verify:wechat-login-chain
 }
 
+Invoke-Step "API observability handoff gate" $apiRoot {
+  npm.cmd run verify:observability-handoff
+}
+
 Invoke-Step "Miniapp scaffold verification" $miniappRoot {
   node .\scripts\verify-miniapp.mjs
 }

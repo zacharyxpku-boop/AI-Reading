@@ -1,6 +1,6 @@
 # Zhongcheng Wenshang Release Provenance Report
 
-Generated at: 2026-06-24T02:48:14.317Z
+Generated at: 2026-06-24T02:56:46.818Z
 
 Conclusion: RELEASE_PROVENANCE_RECORDED
 
@@ -10,7 +10,7 @@ This report records which local source and handoff artifacts were present when t
 
 - Git root: C:/Users/86136/Documents/Codex/2026-06-23/ai-ai
 - Branch: main
-- Commit: 263b86a3475174caf9fdb4e8ec571e0d2a9b1f81
+- Commit: ad5d3927b2e581ec606fa44a2db2d3188cf65bc5
 - Dirty status: DIRTY
 
 ## Gate Snapshot
@@ -31,11 +31,11 @@ This report records which local source and handoff artifacts were present when t
 
 | Artifact | Exists | Bytes | Modified At | Path |
 |---|---|---:|---|---|
-| API package manifest | YES | 1648 | 2026-06-24T02:44:56.134Z | work/zhongcheng-wenshang-api/package.json |
+| API package manifest | YES | 1885 | 2026-06-24T02:51:38.724Z | work/zhongcheng-wenshang-api/package.json |
 | API lockfile | YES | 5708 | 2026-06-23T18:15:02.134Z | work/zhongcheng-wenshang-api/package-lock.json |
 | API Dockerfile | YES | 670 | 2026-06-23T21:21:04.589Z | work/zhongcheng-wenshang-api/Dockerfile |
 | API trial env example | YES | 1211 | 2026-06-23T21:17:18.563Z | work/zhongcheng-wenshang-api/.env.trial.example |
-| API trial deployment handoff | YES | 7935 | 2026-06-23T22:36:47.249Z | work/zhongcheng-wenshang-api/docs/trial-deployment-handoff.md |
+| API trial deployment handoff | YES | 8441 | 2026-06-24T02:53:59.556Z | work/zhongcheng-wenshang-api/docs/trial-deployment-handoff.md |
 | API container deployment handoff | YES | 2695 | 2026-06-23T21:21:04.590Z | work/zhongcheng-wenshang-api/docs/container-deployment.md |
 | Miniapp project config | YES | 549 | 2026-06-23T17:54:44.172Z | work/zhongcheng-wenshang-miniapp/project.config.json |
 | Miniapp env config | YES | 580 | 2026-06-24T02:36:52.991Z | work/zhongcheng-wenshang-miniapp/config/env.js |

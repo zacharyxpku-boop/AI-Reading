@@ -1,4 +1,5 @@
 import http from "node:http";
+import crypto from "node:crypto";
 import { createDatabase } from "../data/inMemoryDatabase.mjs";
 import { createRepositories } from "../data/repositories.mjs";
 import { createMvpService } from "../services/mvpService.mjs";
@@ -107,6 +108,8 @@ export function createApp({
   rateLimitMax = 120,
   authRateLimitMax = 20,
   rateLimiter: injectedRateLimiter,
+  accessLogger = (entry) => console.log(JSON.stringify(entry)),
+  errorLogger = (entry) => console.error(JSON.stringify(entry)),
 } = {}) {
   const repositories = injectedRepositories ?? createRepositories(database);
   const service = createMvpService(repositories);
@@ -214,25 +217,39 @@ export function createApp({
   ];
 
   return async function app(req, res) {
+    const startedAt = Date.now();
+    const requestId = req.headers["x-request-id"]?.toString() || crypto.randomUUID();
     const corsHeaders = createCorsHeaders({ corsOrigin }, req.headers.origin);
+    let statusForLog = 500;
+    let pathnameForLog = "";
+
+    function send(response) {
+      statusForLog = response.statusCode;
+      res.writeHead(response.statusCode, {
+        ...response.headers,
+        "x-request-id": requestId,
+      });
+      res.end(response.body);
+    }
+
     try {
       if (req.method === "OPTIONS") {
         const response = empty(204, corsHeaders);
-        res.writeHead(response.statusCode, response.headers);
-        res.end(response.body);
+        send(response);
         return;
       }
 
       const url = new URL(req.url, "http://localhost");
+      pathnameForLog = url.pathname;
       const limiterKey = `${getClientIp(req)}:${url.pathname.startsWith("/auth/") ? "auth" : "api"}`;
       const limiterResult = rateLimiter.check(limiterKey, url.pathname.startsWith("/auth/") ? authRateLimitMax : rateLimitMax);
       if (!limiterResult.allowed) {
         const response = json(429, { ok: false, error: "Too many requests" }, corsHeaders);
-        res.writeHead(response.statusCode, {
+        response.headers = {
           ...response.headers,
           "retry-after": String(Math.max(Math.ceil((limiterResult.resetAt - Date.now()) / 1000), 1)),
-        });
-        res.end(response.body);
+        };
+        send(response);
         return;
       }
 
@@ -243,8 +260,7 @@ export function createApp({
 
       if (!route) {
         const response = json(404, { ok: false, error: "Route not found" }, corsHeaders);
-        res.writeHead(response.statusCode, response.headers);
-        res.end(response.body);
+        send(response);
         return;
       }
 
@@ -252,13 +268,34 @@ export function createApp({
       const user = await getUserFromRequest(req, repositories, tokenService);
       const query = Object.fromEntries(url.searchParams.entries());
       const response = await route.handler({ req, user, body, params: route.matched.params, query, corsHeaders });
-      res.writeHead(response.statusCode, response.headers);
-      res.end(response.body);
+      send(response);
     } catch (error) {
       const statusCode = error.statusCode ?? 500;
-      const response = json(statusCode, { ok: false, error: error.message ?? "Internal server error" }, corsHeaders);
-      res.writeHead(response.statusCode, response.headers);
-      res.end(response.body);
+      if (statusCode >= 500) {
+        errorLogger({
+          level: "error",
+          event: "api.error",
+          requestId,
+          method: req.method,
+          path: pathnameForLog || new URL(req.url, "http://localhost").pathname,
+          statusCode,
+          errorType: error.name ?? "Error",
+        });
+      }
+      const errorMessage = statusCode === 500 ? "Internal server error" : (error.message ?? "Internal server error");
+      const response = json(statusCode, { ok: false, error: errorMessage, requestId }, corsHeaders);
+      send(response);
+    } finally {
+      accessLogger({
+        level: "info",
+        event: "api.access",
+        requestId,
+        method: req.method,
+        path: pathnameForLog || new URL(req.url, "http://localhost").pathname,
+        statusCode: statusForLog,
+        durationMs: Date.now() - startedAt,
+        repositoryMode,
+      });
     }
   };
 }

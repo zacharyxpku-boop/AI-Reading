@@ -44,6 +44,7 @@ Technical owner must provide:
 - Strong `JWT_SECRET`.
 - Approved `CORS_ORIGIN`.
 - Backup and rollback contact.
+- API health/error monitoring owner.
 - Log retention and incident contact.
 
 Operations owner must provide:
@@ -119,7 +120,13 @@ $env:TRIAL_EXPECTED_CORS_ORIGIN="https://<approved-trial-origin>"
    - Do not seed real phone numbers unless privacy approval is complete.
    - Prefer controlled test accounts first.
 
-6. Start the backend.
+6. Configure operational monitoring.
+   - Configure API health/error monitoring for `/health`, `/auth/wechat-login`, and 5xx responses.
+   - Confirm deployed logs include `requestId`, method, path, statusCode, durationMs, and repositoryMode.
+   - Confirm logs do not include request body, full query string, phone, openid, unionid, session_key, JWT, database URL, or secrets.
+   - Record alert owner, backup owner, incident escalation path, and log retention period.
+
+7. Start the backend.
 
    ```powershell
    npm.cmd start
@@ -131,7 +138,7 @@ $env:TRIAL_EXPECTED_CORS_ORIGIN="https://<approved-trial-origin>"
    - Repository mode log.
    - Deployment URL.
 
-7. Run local process gate on the target environment.
+8. Run local process gate on the target environment.
 
    ```powershell
    npm.cmd run verify:trial-backend
@@ -141,7 +148,7 @@ $env:TRIAL_EXPECTED_CORS_ORIGIN="https://<approved-trial-origin>"
 
    - `outputs/zhongcheng-wenshang-trial-backend-gate.md` shows `TRIAL_BACKEND_READY`.
 
-8. Run deployed API smoke gate from a machine outside the backend process.
+9. Run deployed API smoke gate from a machine outside the backend process.
 
    ```powershell
    npm.cmd run verify:trial-smoke
@@ -151,12 +158,12 @@ $env:TRIAL_EXPECTED_CORS_ORIGIN="https://<approved-trial-origin>"
 
    - `outputs/zhongcheng-wenshang-trial-api-smoke-gate.md` shows `TRIAL_API_SMOKE_READY`.
 
-9. Configure the miniapp environment.
+10. Configure the miniapp environment.
    - Set miniapp production API base URL to the deployed HTTPS API.
    - Use the real enterprise AppID.
    - Confirm selected environment is production for the trial build.
 
-10. Run miniapp environment gate.
+11. Run miniapp environment gate.
 
     ```powershell
     node .\scripts\verify-trial-environment.mjs
@@ -166,13 +173,13 @@ $env:TRIAL_EXPECTED_CORS_ORIGIN="https://<approved-trial-origin>"
 
     - `outputs/zhongcheng-wenshang-trial-environment-gate.md` shows `TRIAL_ENVIRONMENT_READY`.
 
-11. Run WeChat DevTools and phone evidence flow.
+12. Run WeChat DevTools and phone evidence flow.
     - Use `work/zhongcheng-wenshang-miniapp/docs/wechat-devtools-trial-runbook.md`.
     - Fill `outputs/zhongcheng-wenshang-wechat-trial-evidence.md` from the v2 template.
     - Capture at least 10 screenshot references.
     - Redact all PII and secrets.
 
-12. Run WeChat evidence gate.
+13. Run WeChat evidence gate.
 
     ```powershell
     node .\scripts\verify-wechat-evidence.mjs
@@ -182,7 +189,7 @@ $env:TRIAL_EXPECTED_CORS_ORIGIN="https://<approved-trial-origin>"
 
     - `outputs/zhongcheng-wenshang-wechat-evidence-gate.md` shows `WECHAT_EVIDENCE_READY`.
 
-13. Run final readiness audit.
+14. Run final readiness audit.
 
     ```powershell
     node .\scripts\trial-readiness-audit.mjs

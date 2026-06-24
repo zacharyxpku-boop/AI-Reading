@@ -5,7 +5,7 @@ import { createServer } from "../src/http/app.mjs";
 import { createRateLimiter } from "../src/http/security.mjs";
 
 async function withServer(options, callback) {
-  const server = createServer(options);
+  const server = createServer({ accessLogger: () => {}, errorLogger: () => {}, ...options });
   await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
   const { port } = server.address();
   try {
@@ -80,5 +80,41 @@ describe("HTTP security boundary", () => {
       assert.equal(second.status, 429);
       assert.equal(second.headers.get("retry-after"), "1");
     });
+  });
+
+  it("adds request IDs and structured access logs without query strings or request body", async () => {
+    const logs = [];
+    await withServer({ accessLogger: (entry) => logs.push(entry), errorLogger: (entry) => logs.push(entry) }, async (baseUrl) => {
+      const response = await fetch(`${baseUrl}/health?phone=13800000009`, {
+        headers: { "x-request-id": "req-test-001" },
+      });
+      const payload = await response.json();
+
+      assert.equal(response.status, 200);
+      assert.equal(response.headers.get("x-request-id"), "req-test-001");
+      assert.equal(payload.ok, true);
+    });
+
+    assert.equal(logs.length, 1);
+    assert.deepEqual(
+      {
+        event: logs[0].event,
+        requestId: logs[0].requestId,
+        method: logs[0].method,
+        path: logs[0].path,
+        statusCode: logs[0].statusCode,
+        repositoryMode: logs[0].repositoryMode,
+      },
+      {
+        event: "api.access",
+        requestId: "req-test-001",
+        method: "GET",
+        path: "/health",
+        statusCode: 200,
+        repositoryMode: "memory",
+      },
+    );
+    assert.equal(Number.isInteger(logs[0].durationMs), true);
+    assert.equal(JSON.stringify(logs).includes("13800000009"), false);
   });
 });
