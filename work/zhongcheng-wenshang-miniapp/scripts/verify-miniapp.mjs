@@ -45,9 +45,55 @@ function assertJavaScriptSyntax(relativePath) {
   }
 }
 
+function walkFiles(directory, extensions, result = []) {
+  for (const entry of fs.readdirSync(path.join(root, directory), { withFileTypes: true })) {
+    if (entry.name === "node_modules" || entry.name === ".git") continue;
+    const relativePath = path.join(directory, entry.name);
+    if (entry.isDirectory()) {
+      walkFiles(relativePath, extensions, result);
+      continue;
+    }
+    if (extensions.some((extension) => entry.name.endsWith(extension))) {
+      result.push(relativePath);
+    }
+  }
+  return result;
+}
+
+function assertNoKnownMojibake() {
+  const knownBrokenFragments = [
+    "涓垚",
+    "鏂囧晢",
+    "涔﹂櫌",
+    "鍛ㄥ彛",
+    "寰俊",
+    "璇剧▼",
+    "鎴愪氦",
+    "楠ㄦ灦",
+  ];
+  const scannedFiles = walkFiles(".", [".js", ".mjs", ".json", ".wxml", ".wxss", ".md"]);
+  const violations = [];
+
+  for (const relativePath of scannedFiles) {
+    if (relativePath === "scripts\\verify-miniapp.mjs" || relativePath === "scripts/verify-miniapp.mjs") continue;
+    const content = fs.readFileSync(path.join(root, relativePath), "utf8");
+    for (const fragment of knownBrokenFragments) {
+      if (content.includes(fragment)) {
+        violations.push(`${relativePath}: ${fragment}`);
+      }
+    }
+  }
+
+  if (violations.length > 0) {
+    throw new Error(`Known mojibake fragments found:\n${violations.join("\n")}`);
+  }
+}
+
 const appJson = readJson("app.json");
 readJson("project.config.json");
 readJson("sitemap.json");
+
+assertNoKnownMojibake();
 
 for (const page of appJson.pages) {
   for (const ext of ["js", "json", "wxml", "wxss"]) {

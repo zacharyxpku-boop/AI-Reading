@@ -199,7 +199,7 @@ async function main() {
   assert.equal(app.globalData.authRole, "operator");
 
   const application = await dataSource.submitOrganizerApplication({
-    city: "鍛ㄥ彛",
+    city: "Zhoukou",
     note: "Can help organize local reading events and store visits.",
     privacyConsent: true,
   });
