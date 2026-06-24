@@ -612,7 +612,7 @@ describe("Zhongcheng Wenshang API scaffold", () => {
       body: { status: "completed", resolutionNote: "self review must be blocked" },
     });
     assert.equal(deniedDataRightsSelfReview.response.status, 403);
-    assert.match(deniedDataRightsSelfReview.payload.error, /self-reviewed/);
+    assert.match(deniedDataRightsSelfReview.payload.error, /Data rights request cannot be self-reviewed/);
 
     const completedDataRightsRequest = await json(`/data-rights-requests/${dataRightsRequest.payload.data.id}/review`, {
       method: "POST",
