@@ -54,20 +54,55 @@ const requiredRejectedMechanisms = [
   "Automatic settlement",
 ];
 
+const requiredPersonalDataFields = [
+  "Name",
+  "Phone",
+  "Business name",
+  "City",
+  "WeChat openid/unionid",
+  "Activity registration",
+  "Course lead",
+  "Organizer application",
+];
+
+function markdownCells(line) {
+  return line.split("|").slice(1, -1).map((cell) => cell.trim());
+}
+
 function itemApproved(text, item) {
   const line = text.split(/\r?\n/).find((entry) => entry.startsWith(`| ${item} |`));
-  return Boolean(line && /\|\s*Approved\s*\|/i.test(line) && !/TODO|Missing/i.test(line));
+  if (!line || /TODO|Missing/i.test(line)) return false;
+  const cells = markdownCells(line);
+  const [, decision, evidenceReference, status] = cells;
+  return Boolean(cells.length >= 4 && /^Approved$/i.test(decision) && evidenceReference && /^Ready$/i.test(status));
+}
+
+function personalDataFieldReady(text, item) {
+  const line = text.split(/\r?\n/).find((entry) => entry.startsWith(`| ${item} |`));
+  if (!line || /TODO|Missing/i.test(line)) return false;
+  const cells = markdownCells(line);
+  const [, purpose, retention, accessRole, status] = cells;
+  return Boolean(cells.length >= 5 && purpose && retention && accessRole && /^Ready$/i.test(status));
 }
 
 function mechanismRejected(text, item) {
   const line = text.split(/\r?\n/).find((entry) => entry.startsWith(`| ${item} |`));
-  return Boolean(line && /\|\s*Rejected\s*\|/i.test(line) && !/TODO/i.test(line));
+  if (!line || /TODO|Missing/i.test(line)) return false;
+  const cells = markdownCells(line);
+  const [, decision, notes] = cells;
+  return Boolean(cells.length >= 3 && /^Rejected$/i.test(decision) && notes);
 }
 
-const templateReady = Boolean(template) && includesAll(template, requiredSections) && includesAll(template, requiredApprovedItems) && includesAll(template, requiredRejectedMechanisms);
+const templateReady =
+  Boolean(template) &&
+  includesAll(template, requiredSections) &&
+  includesAll(template, requiredApprovedItems) &&
+  includesAll(template, requiredRejectedMechanisms) &&
+  includesAll(template, requiredPersonalDataFields);
 const signoffExists = Boolean(signoff);
 const signoffHasNoTodos = signoffExists && !/TODO|Missing/i.test(signoff);
 const allApproved = signoffExists && requiredApprovedItems.every((item) => itemApproved(signoff, item));
+const personalDataScopeReady = signoffExists && requiredPersonalDataFields.every((item) => personalDataFieldReady(signoff, item));
 const allRejected = signoffExists && requiredRejectedMechanisms.every((item) => mechanismRejected(signoff, item));
 const hasApprover = signoffExists && /Legal\/privacy owner:\s*\S+/i.test(signoff) && /Date:\s*\S+/i.test(signoff);
 const preservesBoundaries = signoffExists && includesAll(signoff, [
@@ -99,15 +134,21 @@ const checks = [
   ),
   check(
     "required-approvals",
-    "All required sign-off items are approved",
+    "All required sign-off items are approved with evidence references",
     allApproved,
-    allApproved ? "All required sign-off rows are marked Approved." : "One or more required sign-off rows is not marked Approved.",
+    allApproved ? "All required sign-off rows have Decision=Approved, a non-empty evidence reference, and Status=Ready." : "One or more required sign-off rows is missing Approved decision, evidence reference, or Ready status.",
+  ),
+  check(
+    "personal-data-scope-ready",
+    "Personal data scope rows are complete and ready",
+    personalDataScopeReady,
+    personalDataScopeReady ? "All personal data rows include purpose, retention, access role, and Ready status." : "One or more personal data rows is missing purpose, retention, access role, or Ready status.",
   ),
   check(
     "risky-mechanisms-rejected",
     "All risky mechanisms are explicitly rejected",
     allRejected,
-    allRejected ? "All risky mechanisms are marked Rejected." : "One or more risky mechanisms is not marked Rejected.",
+    allRejected ? "All risky mechanisms have Decision=Rejected with notes." : "One or more risky mechanisms is missing Rejected decision or notes.",
   ),
   check(
     "accountable-owner",
@@ -145,8 +186,9 @@ const lines = [
   "## Required Evidence",
   "",
   "- Fill `outputs/zhongcheng-wenshang-legal-privacy-signoff.md` from the template.",
-  "- Mark all required sign-off items as `Approved` with evidence references.",
-  "- Mark all risky mechanisms as `Rejected`.",
+  "- Mark all required sign-off items as `Approved` with evidence references and exact `Ready` status.",
+  "- Complete every personal-data scope row with purpose, retention, access role, and exact `Ready` status.",
+  "- Mark all risky mechanisms as `Rejected` with notes.",
   "- Keep payment, paid membership, automatic settlement, and permanent regional rights outside approval unless separately reviewed.",
   "- Rerun this gate and then rerun `node .\\scripts\\trial-readiness-audit.mjs`.",
   "",
