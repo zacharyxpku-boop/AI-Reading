@@ -1,6 +1,6 @@
 # Zhongcheng Wenshang Miniapp Trial Environment Gate
 
-Generated at: 2026-06-24T08:18:32.156Z
+Generated at: 2026-06-24T08:31:19.228Z
 
 Conclusion: TRIAL_ENVIRONMENT_NOT_READY
 
