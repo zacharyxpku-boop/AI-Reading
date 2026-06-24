@@ -1,6 +1,6 @@
 # Zhongcheng Wenshang Unified Trial Gate Report
 
-Generated at: 2026-06-24T04:54:16.698Z
+Generated at: 2026-06-24T05:00:00.434Z
 
 Conclusion: NOT_READY_FOR_REAL_PILOT
 
@@ -31,6 +31,7 @@ This report runs the current API, miniapp, evidence, dashboard, and readiness ga
 | Operations first-event runbook gate | 0 | `C:\Program Files\nodejs\node.exe scripts/verify-operations-first-event-runbook.mjs` |
 | Repository secret redaction guard | 0 | `C:\Program Files\nodejs\node.exe scripts/verify-repository-secret-redaction-guard.mjs` |
 | Pilot metrics evidence gate | 0 | `C:\Program Files\nodejs\node.exe scripts/verify-pilot-metrics-evidence.mjs` |
+| Pilot metrics runbook gate | 0 | `C:\Program Files\nodejs\node.exe scripts/verify-pilot-metrics-runbook.mjs` |
 | Data protection runbook gate | 0 | `C:\Program Files\nodejs\node.exe scripts/verify-data-protection-runbook.mjs` |
 | WeChat platform runbook gate | 0 | `C:\Program Files\nodejs\node.exe scripts/verify-wechat-platform-runbook.mjs` |
 | Legal/privacy wording pack gate | 0 | `C:\Program Files\nodejs\node.exe scripts/verify-legal-privacy-wording-pack.mjs` |
@@ -80,6 +81,7 @@ This report runs the current API, miniapp, evidence, dashboard, and readiness ga
 | Operations first-event runbook | OPERATIONS_FIRST_EVENT_RUNBOOK_READY | outputs/zhongcheng-wenshang-operations-first-event-runbook-gate.md |
 | Repository secret redaction guard | REPOSITORY_SECRET_REDACTION_GUARD_READY | outputs/zhongcheng-wenshang-repository-secret-redaction-gate.md |
 | Pilot metrics evidence | PILOT_METRICS_EVIDENCE_NOT_READY | outputs/zhongcheng-wenshang-pilot-metrics-evidence-gate.md |
+| Pilot metrics runbook | PILOT_METRICS_RUNBOOK_READY | outputs/zhongcheng-wenshang-pilot-metrics-runbook-gate.md |
 | Data protection runbook | DATA_PROTECTION_RUNBOOK_READY | outputs/zhongcheng-wenshang-data-protection-runbook-gate.md |
 | WeChat platform runbook | WECHAT_PLATFORM_RUNBOOK_READY | outputs/zhongcheng-wenshang-wechat-platform-runbook-gate.md |
 | Legal/privacy wording pack | LEGAL_PRIVACY_WORDING_PACK_READY | outputs/zhongcheng-wenshang-legal-privacy-wording-pack-gate.md |
@@ -135,6 +137,7 @@ This report runs the current API, miniapp, evidence, dashboard, and readiness ga
 - Handoff artifact manifest with checksums regenerated after final changes.
 - Technical go-live handoff pack with environment matrix, command order, rollback, and evidence rules.
 - First pilot resource request packet used as the owner-facing checklist for external resources before evidence files are filled.
+- Pilot metrics runbook used before filling the metrics evidence file so PMF, conversion, organizer, attribution, and follow-up signals are not confused with mock or staff-only evidence.
 
 ## Raw Output Summary
 
@@ -384,7 +387,7 @@ Exit code: 0
 
 ```text
 Repository secret redaction status: REPOSITORY_SECRET_REDACTION_GUARD_READY
-Scanned text files: 302
+Scanned text files: 305
 Report: C:\Users\86136\Documents\Codex\2026-06-23\ai-ai\outputs\zhongcheng-wenshang-repository-secret-redaction-gate.md
 
 
@@ -397,6 +400,17 @@ Exit code: 0
 ```text
 Pilot metrics evidence status: PILOT_METRICS_EVIDENCE_NOT_READY
 Report: C:\Users\86136\Documents\Codex\2026-06-23\ai-ai\outputs\zhongcheng-wenshang-pilot-metrics-evidence-gate.md
+
+
+```
+
+### Pilot metrics runbook gate
+
+Exit code: 0
+
+```text
+Pilot metrics runbook status: PILOT_METRICS_RUNBOOK_READY
+Report: C:\Users\86136\Documents\Codex\2026-06-23\ai-ai\outputs\zhongcheng-wenshang-pilot-metrics-runbook-gate.md
 
 
 ```

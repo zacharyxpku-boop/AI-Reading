@@ -148,6 +148,7 @@ const firstEventSopPackStatus = outputConclusion("zhongcheng-wenshang-first-even
 const operationsFirstEventRunbookStatus = outputConclusion("zhongcheng-wenshang-operations-first-event-runbook-gate.md");
 const repositorySecretRedactionStatus = outputConclusion("zhongcheng-wenshang-repository-secret-redaction-gate.md");
 const pilotMetricsEvidenceStatus = outputConclusion("zhongcheng-wenshang-pilot-metrics-evidence-gate.md");
+const pilotMetricsRunbookStatus = outputConclusion("zhongcheng-wenshang-pilot-metrics-runbook-gate.md");
 const dataProtectionRunbookStatus = outputConclusion("zhongcheng-wenshang-data-protection-runbook-gate.md");
 const wechatPlatformRunbookStatus = outputConclusion("zhongcheng-wenshang-wechat-platform-runbook-gate.md");
 const legalPrivacyWordingPackStatus = outputConclusion("zhongcheng-wenshang-legal-privacy-wording-pack-gate.md");
@@ -598,6 +599,13 @@ const checks = [
     true,
   ),
   check(
+    "pilot-metrics-runbook-gate",
+    "Pilot metrics evidence runbook",
+    pilotMetricsRunbookStatus === "PILOT_METRICS_RUNBOOK_READY" ? "PASS" : "FAIL",
+    `outputs/zhongcheng-wenshang-pilot-metrics-runbook-gate.md says ${pilotMetricsRunbookStatus}.`,
+    false,
+  ),
+  check(
     "data-protection-runbook-gate",
     "Data protection rehearsal runbook",
     dataProtectionRunbookStatus === "DATA_PROTECTION_RUNBOOK_READY" && includesAll(backupRestoreDrillGate, ["BACKUP_RESTORE_DRILL_PACK_READY", "docs/backup-restore-drill.md", "data_rights_requests"]) ? "PASS" : "FAIL",
@@ -836,6 +844,7 @@ const lines = [
   "",
   "- Real enterprise WeChat Mini Program AppID.",
   "- First pilot resource request packet reviewed by owners before filling evidence templates.",
+  "- Pilot metrics runbook reviewed before filling PMF or pilot metric evidence.",
   "- Business decision gate says `BUSINESS_DECISION_READY`.",
   "- Technical deployment evidence gate says `TECHNICAL_DEPLOYMENT_EVIDENCE_READY`.",
   "- HTTPS backend API domain.",

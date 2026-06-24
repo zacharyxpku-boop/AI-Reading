@@ -107,6 +107,10 @@ Invoke-Step "Pilot metrics evidence gate" $miniappRoot {
   node .\scripts\verify-pilot-metrics-evidence.mjs
 }
 
+Invoke-Step "Pilot metrics runbook gate" $miniappRoot {
+  node .\scripts\verify-pilot-metrics-runbook.mjs
+}
+
 Invoke-Step "Data protection runbook gate" $miniappRoot {
   node .\scripts\verify-data-protection-runbook.mjs
 }

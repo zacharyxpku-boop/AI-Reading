@@ -51,6 +51,7 @@ const firstEventSopPackGate = readOutput("zhongcheng-wenshang-first-event-sop-pa
 const operationsFirstEventRunbookGate = readOutput("zhongcheng-wenshang-operations-first-event-runbook-gate.md");
 const repositorySecretRedactionGate = readOutput("zhongcheng-wenshang-repository-secret-redaction-gate.md");
 const pilotMetricsEvidenceGate = readOutput("zhongcheng-wenshang-pilot-metrics-evidence-gate.md");
+const pilotMetricsRunbookGate = readOutput("zhongcheng-wenshang-pilot-metrics-runbook-gate.md");
 const dataProtectionRunbookGate = readOutput("zhongcheng-wenshang-data-protection-runbook-gate.md");
 const wechatPlatformRunbookGate = readOutput("zhongcheng-wenshang-wechat-platform-runbook-gate.md");
 const legalPrivacyWordingPackGate = readOutput("zhongcheng-wenshang-legal-privacy-wording-pack-gate.md");
@@ -185,6 +186,11 @@ const gates = [
     name: "Pilot metrics evidence",
     status: gateStatus(pilotMetricsEvidenceGate),
     evidence: "outputs/zhongcheng-wenshang-pilot-metrics-evidence-gate.md",
+  },
+  {
+    name: "Pilot metrics runbook",
+    status: gateStatus(pilotMetricsRunbookGate),
+    evidence: "outputs/zhongcheng-wenshang-pilot-metrics-runbook-gate.md",
   },
   {
     name: "Data protection runbook",
@@ -342,6 +348,8 @@ const supportFiles = [
   ["Repository secret redaction guard", "zhongcheng-wenshang-repository-secret-redaction-gate.md"],
   ["Pilot metrics evidence template", "zhongcheng-wenshang-pilot-metrics-evidence-template.md"],
   ["Pilot metrics evidence gate", "zhongcheng-wenshang-pilot-metrics-evidence-gate.md"],
+  ["Pilot metrics evidence runbook", "zhongcheng-wenshang-pilot-metrics-evidence-runbook.md"],
+  ["Pilot metrics runbook gate", "zhongcheng-wenshang-pilot-metrics-runbook-gate.md"],
   ["Data protection runbook gate", "zhongcheng-wenshang-data-protection-runbook-gate.md"],
   ["WeChat platform submission runbook", "zhongcheng-wenshang-wechat-platform-runbook-gate.md"],
   ["Legal/privacy wording pack", "zhongcheng-wenshang-legal-privacy-wording-pack.md"],
@@ -379,6 +387,7 @@ const hardBlockers = [
   ["Business", "Confirm first city, AppID ownership, no-payment decision, organizer boundary, and success criteria."],
   ["Resource Request", "Use the first pilot resource request packet as the owner-facing list before filling evidence templates."],
   ["Metrics", "Fill the pilot metrics evidence file with first-city measurement window, targets, denominators, baselines, and exclusion rules after hard gates pass."],
+  ["Metrics Runbook", "Use the pilot metrics runbook before filling metrics evidence so mock data, staff rehearsals, and prohibited benefit claims stay out of PMF review."],
   ["Business Gate", "Fill and approve the business decision evidence file, then rerun the business decision gate."],
   ["Technical", "Provide HTTPS API, PostgreSQL deployment, WeChat credentials, JWT, production miniapp config, and gate reports."],
   ["Technical Gate", "Fill and approve the technical deployment evidence file, then rerun the technical deployment evidence gate."],

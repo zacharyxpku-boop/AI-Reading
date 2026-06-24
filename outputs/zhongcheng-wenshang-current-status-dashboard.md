@@ -1,6 +1,6 @@
 # Zhongcheng Wenshang Current Status Dashboard
 
-Generated at: 2026-06-24T04:54:45.747Z
+Generated at: 2026-06-24T05:00:00.553Z
 
 Current label: NOT_READY_FOR_REAL_PILOT
 
@@ -40,6 +40,7 @@ This dashboard is generated from existing gate reports and evidence-intake files
 | Operations first-event runbook | OPERATIONS_FIRST_EVENT_RUNBOOK_READY | outputs/zhongcheng-wenshang-operations-first-event-runbook-gate.md |
 | Repository secret redaction guard | REPOSITORY_SECRET_REDACTION_GUARD_READY | outputs/zhongcheng-wenshang-repository-secret-redaction-gate.md |
 | Pilot metrics evidence | PILOT_METRICS_EVIDENCE_NOT_READY | outputs/zhongcheng-wenshang-pilot-metrics-evidence-gate.md |
+| Pilot metrics runbook | PILOT_METRICS_RUNBOOK_READY | outputs/zhongcheng-wenshang-pilot-metrics-runbook-gate.md |
 | Data protection runbook | DATA_PROTECTION_RUNBOOK_READY | outputs/zhongcheng-wenshang-data-protection-runbook-gate.md |
 | WeChat platform runbook | WECHAT_PLATFORM_RUNBOOK_READY | outputs/zhongcheng-wenshang-wechat-platform-runbook-gate.md |
 | Legal/privacy wording pack | LEGAL_PRIVACY_WORDING_PACK_READY | outputs/zhongcheng-wenshang-legal-privacy-wording-pack-gate.md |
@@ -108,6 +109,8 @@ This dashboard is generated from existing gate reports and evidence-intake files
 | Repository secret redaction guard | YES | outputs/zhongcheng-wenshang-repository-secret-redaction-gate.md |
 | Pilot metrics evidence template | YES | outputs/zhongcheng-wenshang-pilot-metrics-evidence-template.md |
 | Pilot metrics evidence gate | YES | outputs/zhongcheng-wenshang-pilot-metrics-evidence-gate.md |
+| Pilot metrics evidence runbook | YES | outputs/zhongcheng-wenshang-pilot-metrics-evidence-runbook.md |
+| Pilot metrics runbook gate | YES | outputs/zhongcheng-wenshang-pilot-metrics-runbook-gate.md |
 | Data protection runbook gate | YES | outputs/zhongcheng-wenshang-data-protection-runbook-gate.md |
 | WeChat platform submission runbook | YES | outputs/zhongcheng-wenshang-wechat-platform-runbook-gate.md |
 | Legal/privacy wording pack | YES | outputs/zhongcheng-wenshang-legal-privacy-wording-pack.md |
@@ -147,6 +150,7 @@ This dashboard is generated from existing gate reports and evidence-intake files
 | Business | Confirm first city, AppID ownership, no-payment decision, organizer boundary, and success criteria. |
 | Resource Request | Use the first pilot resource request packet as the owner-facing list before filling evidence templates. |
 | Metrics | Fill the pilot metrics evidence file with first-city measurement window, targets, denominators, baselines, and exclusion rules after hard gates pass. |
+| Metrics Runbook | Use the pilot metrics runbook before filling metrics evidence so mock data, staff rehearsals, and prohibited benefit claims stay out of PMF review. |
 | Business Gate | Fill and approve the business decision evidence file, then rerun the business decision gate. |
 | Technical | Provide HTTPS API, PostgreSQL deployment, WeChat credentials, JWT, production miniapp config, and gate reports. |
 | Technical Gate | Fill and approve the technical deployment evidence file, then rerun the technical deployment evidence gate. |

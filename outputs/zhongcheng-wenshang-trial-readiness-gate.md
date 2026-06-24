@@ -1,6 +1,6 @@
 # Zhongcheng Wenshang Miniapp Trial Readiness Gate
 
-Generated at: 2026-06-24T04:54:16.669Z
+Generated at: 2026-06-24T05:00:00.398Z
 
 Conclusion: NOT_READY_FOR_REAL_PILOT
 
@@ -57,6 +57,7 @@ This gate is deliberately conservative. Passing local integration, API tests, or
 | operations-first-event-runbook-gate | Operations first-event evidence runbook | PASS | outputs/zhongcheng-wenshang-operations-first-event-runbook-gate.md says OPERATIONS_FIRST_EVENT_RUNBOOK_READY. |
 | repository-secret-redaction-guard | Repository secret redaction guard | PASS | outputs/zhongcheng-wenshang-repository-secret-redaction-gate.md says REPOSITORY_SECRET_REDACTION_GUARD_READY. |
 | pilot-metrics-evidence-gate | Pilot metrics evidence gate | FAIL | outputs/zhongcheng-wenshang-pilot-metrics-evidence-gate.md says PILOT_METRICS_EVIDENCE_NOT_READY. |
+| pilot-metrics-runbook-gate | Pilot metrics evidence runbook | PASS | outputs/zhongcheng-wenshang-pilot-metrics-runbook-gate.md says PILOT_METRICS_RUNBOOK_READY. |
 | data-protection-runbook-gate | Data protection rehearsal runbook | PASS | outputs/zhongcheng-wenshang-data-protection-runbook-gate.md says DATA_PROTECTION_RUNBOOK_READY; backup restore drill pack says BACKUP_RESTORE_DRILL_PACK_READY. |
 | wechat-platform-runbook-gate | WeChat platform submission runbook | PASS | outputs/zhongcheng-wenshang-wechat-platform-runbook-gate.md says WECHAT_PLATFORM_RUNBOOK_READY. |
 | legal-privacy-wording-pack-gate | Legal/privacy wording pack | PASS | outputs/zhongcheng-wenshang-legal-privacy-wording-pack-gate.md says LEGAL_PRIVACY_WORDING_PACK_READY. |
@@ -105,6 +106,7 @@ This gate is deliberately conservative. Passing local integration, API tests, or
 
 - Real enterprise WeChat Mini Program AppID.
 - First pilot resource request packet reviewed by owners before filling evidence templates.
+- Pilot metrics runbook reviewed before filling PMF or pilot metric evidence.
 - Business decision gate says `BUSINESS_DECISION_READY`.
 - Technical deployment evidence gate says `TECHNICAL_DEPLOYMENT_EVIDENCE_READY`.
 - HTTPS backend API domain.
