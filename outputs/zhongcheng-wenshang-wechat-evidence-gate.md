@@ -1,6 +1,6 @@
 # Zhongcheng Wenshang WeChat Evidence Gate
 
-Generated at: 2026-06-24T03:35:19.260Z
+Generated at: 2026-06-24T03:38:49.376Z
 
 Conclusion: WECHAT_EVIDENCE_NOT_READY
 
@@ -11,10 +11,10 @@ This gate checks the written WeChat DevTools/phone evidence package. It cannot o
 | ID | Check | Status | Evidence |
 |---|---|---|---|
 | evidence-file | Filled evidence file exists | FAIL | Filled evidence file is missing. |
-| template-v2 | Stable evidence template exists | PASS | outputs/zhongcheng-wenshang-wechat-trial-evidence-template-v2.md exists. |
+| template-v2 | Stable evidence template exists and covers privacy governance flows | PASS | outputs/zhongcheng-wenshang-wechat-trial-evidence-template-v2.md exists and includes PII access plus data rights request evidence rows. |
 | not-template | Evidence is not an unfilled template | FAIL | No evidence file to inspect. |
 | screenshot-count | At least 10 screenshot references | FAIL | Found 0 screenshot references. |
-| flow-pass-count | Required flow rows are marked PASS | FAIL | Found 0 required flow PASS rows; expected at least 15. |
+| flow-pass-count | Required flow rows are marked PASS | FAIL | Found 0 required flow PASS rows; expected at least 18. |
 | hard-stop-confirmation | Hard stop confirmations are marked PASS | FAIL | Found 0 PASS rows in evidence tables; hard stops must be explicitly cleared. |
 | gate-results | Environment/backend gate results are recorded | FAIL | Missing trial environment/backend gate status. |
 | repository-mode | Repository mode is recorded | FAIL | Missing repository mode evidence. |
@@ -26,7 +26,7 @@ This gate checks the written WeChat DevTools/phone evidence package. It cannot o
 
 - Fill `outputs/zhongcheng-wenshang-wechat-trial-evidence.md` from a real DevTools or phone run.
 - Include at least 10 screenshot references.
-- Mark all required flows PASS or explicitly keep the final conclusion as not ready.
+- Mark all 18 required flows PASS or explicitly keep the final conclusion as not ready.
 - Record trial environment/backend gate results and repository mode.
 - Redact phone numbers, openid, unionid, secrets, and access tokens.
 

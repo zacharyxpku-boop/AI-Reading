@@ -14,6 +14,7 @@ The runbook must produce evidence for:
 - Operator can create learning content and an activity.
 - Member can complete learning, share, register, submit a course lead, and apply for organizer review.
 - Operator can check in, mark course lead follow-up, record conversion, and review organizer application.
+- Operations can record PII access requests and data deletion/correction/withdrawal requests without granting self-review or automatic legal fulfillment.
 - PMF metrics update from actual API state.
 
 ## Hard Stop Conditions
@@ -251,6 +252,22 @@ Pass:
 
 - Application state is persisted.
 - Approval does not promise permanent regional income.
+
+### 10. Privacy Governance Requests
+
+- Open admin privacy/governance controls.
+- Record a PII access request and confirm it does not grant full-phone export by itself.
+- Approve a scoped PII grant only with a separate reviewer account.
+- Revoke the scoped PII grant after the test.
+- Record a data deletion/correction/withdrawal request.
+- Complete manual handling with a separate reviewer account.
+
+Pass:
+
+- PII access request, approval, grant, and revocation are persisted through API.
+- Data rights request is persisted through API.
+- The same user cannot self-review either PII access or data rights requests.
+- Evidence notes clearly state data rights handling is manual and does not prove legal fulfillment until approved data-protection evidence and legal/privacy sign-off exist.
 
 ## Phone Preview
 

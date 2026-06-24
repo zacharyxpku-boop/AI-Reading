@@ -530,6 +530,7 @@ assertContains("docs/wechat-devtools-trial-runbook.md", "verify-trial-environmen
 assertContains("docs/wechat-devtools-trial-runbook.md", "verify-wechat-evidence.mjs");
 assertContains("docs/wechat-devtools-trial-runbook.md", "verify:trial-smoke");
 assertContains("docs/wechat-devtools-trial-runbook.md", "zhongcheng-wenshang-wechat-trial-evidence-template-v2.md");
+assertContains("docs/wechat-devtools-trial-runbook.md", "data deletion/correction/withdrawal");
 assertContains("docs/wechat-devtools-trial-runbook.md", "TRIAL_BACKEND_READY");
 assertContains("docs/wechat-devtools-trial-runbook.md", "TRIAL_ENVIRONMENT_READY");
 assertContains("docs/wechat-devtools-trial-runbook.md", "TRIAL_API_SMOKE_READY");

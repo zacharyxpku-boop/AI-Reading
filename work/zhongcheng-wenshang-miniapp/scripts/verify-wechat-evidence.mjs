@@ -28,6 +28,13 @@ const template = readIfExists(templateFile);
 const hasEvidence = Boolean(evidence);
 const isTemplateOnly = evidence.includes("TEMPLATE_NOT_FILLED") || evidence.includes("TODO");
 const requiredStatement = "This is not production-ready unless all hard stop conditions are cleared.";
+const requiredFlowCount = 18;
+const requiredTemplateMarkers = [
+  "F17",
+  "PII access request is recorded but does not grant full export",
+  "F18",
+  "Data deletion/correction/withdrawal request is recorded and manually reviewed",
+];
 const screenshotRefs = countMatches(evidence, /screenshot\s*:/gi);
 const passRows = countMatches(evidence, /\|\s*F\d+\s*\|[^|\n]+\|\s*PASS\s*\|/gi);
 const hardStopPassRows = countMatches(evidence, /\|\s*[^|\n]+\|\s*PASS\s*\|[^|\n]*\|/gi);
@@ -53,9 +60,11 @@ const checks = [
   ),
   check(
     "template-v2",
-    "Stable evidence template exists",
-    template ? "PASS" : "FAIL",
-    template ? "outputs/zhongcheng-wenshang-wechat-trial-evidence-template-v2.md exists." : "Stable evidence template is missing.",
+    "Stable evidence template exists and covers privacy governance flows",
+    template && requiredTemplateMarkers.every((marker) => template.includes(marker)) ? "PASS" : "FAIL",
+    template
+      ? "outputs/zhongcheng-wenshang-wechat-trial-evidence-template-v2.md exists and includes PII access plus data rights request evidence rows."
+      : "Stable evidence template is missing.",
     false,
   ),
   check(
@@ -73,8 +82,8 @@ const checks = [
   check(
     "flow-pass-count",
     "Required flow rows are marked PASS",
-    passRows >= 15 ? "PASS" : "FAIL",
-    `Found ${passRows} required flow PASS rows; expected at least 15.`,
+    passRows >= requiredFlowCount ? "PASS" : "FAIL",
+    `Found ${passRows} required flow PASS rows; expected at least ${requiredFlowCount}.`,
   ),
   check(
     "hard-stop-confirmation",
@@ -138,7 +147,7 @@ const lines = [
   "",
   "- Fill `outputs/zhongcheng-wenshang-wechat-trial-evidence.md` from a real DevTools or phone run.",
   "- Include at least 10 screenshot references.",
-  "- Mark all required flows PASS or explicitly keep the final conclusion as not ready.",
+  `- Mark all ${requiredFlowCount} required flows PASS or explicitly keep the final conclusion as not ready.`,
   "- Record trial environment/backend gate results and repository mode.",
   "- Redact phone numbers, openid, unionid, secrets, and access tokens.",
   "",

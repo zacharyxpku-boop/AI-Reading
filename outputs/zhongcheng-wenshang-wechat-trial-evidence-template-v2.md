@@ -56,6 +56,7 @@ Use PASS, FAIL, or NOT_RUN. Real pilot requires PASS for every required flow.
 | F15 | PMF metrics update from API state | TODO | screenshot: | |
 | F16 | Audit logs contain key actions and no PII leak | TODO | screenshot: | |
 | F17 | PII access request is recorded but does not grant full export | TODO | screenshot: | |
+| F18 | Data deletion/correction/withdrawal request is recorded and manually reviewed | TODO | screenshot: | |
 
 ## Screenshot Inventory
 
