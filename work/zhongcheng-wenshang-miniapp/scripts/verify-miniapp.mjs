@@ -479,6 +479,14 @@ assertContains("scripts/verify-data-protection-evidence.mjs", "DATA_PROTECTION_E
 assertContains("scripts/verify-data-protection-evidence.mjs", "DATA_PROTECTION_EVIDENCE_NOT_READY");
 assertContains("scripts/verify-data-protection-evidence.mjs", "Restore drill completed on non-production database");
 assertContains("scripts/verify-data-protection-evidence.mjs", "PII access expiry and role revocation process approved");
+assertContains("../../outputs/zhongcheng-wenshang-api-spec.md", "POST `/data-rights-requests`");
+assertContains("../../outputs/zhongcheng-wenshang-api-spec.md", "dataRights:request");
+assertContains("../../outputs/zhongcheng-wenshang-api-spec.md", "dataRights.review");
+assertContains("../../outputs/zhongcheng-wenshang-api-spec.md", "manual handling only");
+assertContains("../../outputs/zhongcheng-wenshang-database-schema.md", "data_rights_requests");
+assertContains("../../outputs/zhongcheng-wenshang-database-schema.md", "data_rights_request_type");
+assertContains("../../outputs/zhongcheng-wenshang-database-schema.md", "CHECK (requester_id <> handled_by)");
+assertContains("../../outputs/zhongcheng-wenshang-database-schema.md", "does not automatically delete or correct source records");
 assertContains("scripts/verify-ci-readiness.mjs", "CI_WORKFLOW_READY");
 assertContains("scripts/verify-ci-readiness.mjs", "CI_WORKFLOW_NOT_READY");
 assertContains("scripts/verify-ci-readiness.mjs", "trial-readiness.yml");

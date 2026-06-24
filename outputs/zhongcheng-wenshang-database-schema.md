@@ -335,5 +335,78 @@
 - `share_link_funnel_summary`
 - `course_lead_conversion_summary`
 
-这些表从真实事件和业务表计算，不允许用 mock 数据判断 PMF。
+## 11. Privacy Governance Tables Addendum
 
+The implemented PostgreSQL migration set now includes privacy governance tables beyond the original logical schema. These tables are required for controlled-trial handoff, but they do not prove legal/privacy approval or real data-protection evidence.
+
+### pii_access_requests
+
+Purpose: record operator requests for temporary unmasked PII export access.
+
+| Field | Type | Notes |
+|---|---|---|
+| id | uuid | Request ID |
+| requester_id | text | Operator requesting access |
+| dataset | pii_dataset | `registrations` or `course-leads` |
+| fields | text[] | Currently used for `phone` |
+| date_range_from | timestamptz | Required lower bound |
+| date_range_to | timestamptz | Required upper bound |
+| reason | text | Operational reason |
+| status | pii_access_request_status | `pending`, `approved`, `rejected` |
+| reviewed_by | text nullable | Separate reviewer |
+| reviewed_at | timestamptz nullable | Review time |
+| review_note | text | Review evidence |
+| created_at | timestamptz | Creation time |
+| updated_at | timestamptz | Update time |
+
+Constraint: `CHECK (reviewed_by IS NULL OR reviewed_by <> requester_id)`.
+
+### pii_access_grants
+
+Purpose: store approved, scoped, time-limited grants for unmasked export.
+
+| Field | Type | Notes |
+|---|---|---|
+| id | uuid | Grant ID |
+| request_id | uuid | Source PII request |
+| grantee_id | text | Operator receiving access |
+| dataset | pii_dataset | Dataset scope |
+| fields | text[] | Field scope |
+| date_range_from | timestamptz | Data scope lower bound |
+| date_range_to | timestamptz | Data scope upper bound |
+| expires_at | timestamptz | Required expiry |
+| revoked_at | timestamptz nullable | Revocation time |
+| revoked_by | text nullable | Reviewer revoking access |
+| revoke_reason | text | Revocation evidence |
+| created_at | timestamptz | Creation time |
+
+### data_rights_requests
+
+Purpose: record manual deletion, correction, withdrawal, and export-question handling. This table tracks review and manual handling evidence only; it does not automatically delete or correct source records.
+
+| Field | Type | Notes |
+|---|---|---|
+| id | uuid | Request ID |
+| requester_id | text | Operator recording the verified request |
+| request_type | data_rights_request_type | `deletion`, `correction`, `withdrawal`, `export_question` |
+| subject_name | text | Data subject name |
+| subject_phone | text nullable | Optional phone; avoid copying into audit details |
+| target_dataset | text | Source dataset or table |
+| target_record_id | text nullable | Source record ID when known |
+| requested_change | text | Requested deletion/correction/withdrawal detail |
+| verification_note | text | Identity verification evidence without raw recordings |
+| status | data_rights_request_status | `pending`, `in_review`, `completed`, `rejected` |
+| resolution_note | text | Manual handling outcome |
+| handled_by | text nullable | Separate reviewer/handler |
+| handled_at | timestamptz nullable | Handling time |
+| created_at | timestamptz | Creation time |
+| updated_at | timestamptz | Update time |
+
+Constraint: `CHECK (requester_id <> handled_by)`.
+
+Indexes:
+
+- `idx_data_rights_requests_status_created_at`
+- `idx_data_rights_requests_requester_created_at`
+
+这些表从真实事件和业务表计算，不允许用 mock 数据判断 PMF。

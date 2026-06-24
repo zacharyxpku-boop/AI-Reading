@@ -596,3 +596,61 @@ Body:
 ```
 
 Revocation writes `piiAccess.revoke` to audit logs and prevents later `includePii=true` exports from using the grant.
+
+## 15. Data Rights Request Addendum
+
+The implemented MVP now includes a manual data-rights request workflow for deletion, correction, withdrawal, and export-question handling. This is an operational tracking workflow only. It does not automatically delete records, correct source tables, notify users, or prove legal fulfillment without approved data-protection evidence and legal/privacy sign-off.
+
+### POST `/data-rights-requests`
+
+Permission: `dataRights:request`
+
+Body:
+
+```json
+{
+  "requestType": "correction",
+  "subjectName": "Trial Owner",
+  "subjectPhone": "13800000009",
+  "targetDataset": "registrations",
+  "targetRecordId": "reg_001",
+  "requestedChange": "Correct business name spelling after verified owner request.",
+  "verificationNote": "Phone callback verified by operator; no raw recording stored."
+}
+```
+
+Allowed `requestType` values:
+
+- `deletion`
+- `correction`
+- `withdrawal`
+- `export_question`
+
+The endpoint creates a pending request and writes `dataRights.request` to audit logs. Audit details must not include raw phone numbers.
+
+### GET `/data-rights-requests`
+
+Permission: `dataRights:review`
+
+Returns recorded data-rights requests for operator/compliance review. Member self-service is not enabled in this MVP; the operator records verified requests.
+
+### POST `/data-rights-requests/:requestId/review`
+
+Permission: `dataRights:review`
+
+Body:
+
+```json
+{
+  "status": "completed",
+  "resolutionNote": "Manual correction completed in source system; audit retained."
+}
+```
+
+Allowed `status` values:
+
+- `in_review`
+- `completed`
+- `rejected`
+
+Self-review is blocked. A review writes `dataRights.review` to audit logs and returns a warning that this records manual handling only. Production use still requires a reviewed owner notification process, retention policy, deletion/correction SOP, incident process, and legal/privacy approval.
