@@ -24,6 +24,28 @@ Each row must point to a final approved decision artifact. Drafts, samples, verb
 | Organizer boundary approval | TODO | TODO | TODO | Missing |
 | Pilot success criteria approval | TODO | TODO | TODO | Missing |
 
+## Decision Authority Evidence
+
+Each row must identify who is allowed to make the decision and why. Verbal approval, informal approval, draft notes, samples, pending legal review, and TBC authority are not accepted.
+
+| Authority Item | Decision Owner | Authority Basis | Evidence Reference | Status |
+|---|---|---|---|---|
+| Pilot scope decision authority | TODO | TODO | TODO | Missing |
+| Payment exclusion decision authority | TODO | TODO | TODO | Missing |
+| Organizer boundary decision authority | TODO | TODO | TODO | Missing |
+| Success criteria decision authority | TODO | TODO | TODO | Missing |
+
+## Decision Meeting Record
+
+Each row must point to a signed meeting record, decision memo, or final change log.
+
+| Meeting Item | Evidence Reference | Attendees | Date | Status |
+|---|---|---|---|---|
+| Decision meeting minutes | TODO | TODO | TODO | Missing |
+| Attendee sign-off record | TODO | TODO | TODO | Missing |
+| Risk acceptance memo | TODO | TODO | TODO | Missing |
+| Decision change log | TODO | TODO | TODO | Missing |
+
 ## Required Business Decisions
 
 | Decision | Approved Value | Evidence Reference | Owner | Status |

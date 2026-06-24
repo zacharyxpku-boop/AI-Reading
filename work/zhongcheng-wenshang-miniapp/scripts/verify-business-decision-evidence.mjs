@@ -48,6 +48,34 @@ function confirmationRowReady(text, item) {
   return Boolean(cells.length >= 3 && /^Confirmed$/i.test(status) && evidenceReference);
 }
 
+function authorityRowReady(text, item) {
+  const line = text.split(/\r?\n/).find((entry) => entry.startsWith(`| ${item} |`));
+  if (!line || /TODO|Missing|draft|sample|verbal|informal|pending|TBC/i.test(line)) return false;
+  const cells = markdownCells(line);
+  const [, decisionOwner, authorityBasis, evidenceReference, status] = cells;
+  return Boolean(
+    cells.length >= 5 &&
+      decisionOwner &&
+      /founder|business owner|authorized approver|board|legal representative|general manager/i.test(authorityBasis || "") &&
+      /signed|approved|authority|resolution|decision|meeting|evidence/i.test(evidenceReference || "") &&
+      /^Ready$/i.test(status),
+  );
+}
+
+function meetingRecordReady(text, item) {
+  const line = text.split(/\r?\n/).find((entry) => entry.startsWith(`| ${item} |`));
+  if (!line || /TODO|Missing|draft|sample|verbal|informal|pending|TBC/i.test(line)) return false;
+  const cells = markdownCells(line);
+  const [, evidenceReference, attendees, date, status] = cells;
+  return Boolean(
+    cells.length >= 5 &&
+      /minutes|meeting|memo|decision|record|evidence|signed/i.test(evidenceReference || "") &&
+      attendees &&
+      date &&
+      /^Ready$/i.test(status),
+  );
+}
+
 function hasMetadataValue(text, label) {
   return new RegExp(`^- ${label}:\\s*\\S+`, "im").test(text);
 }
@@ -63,6 +91,8 @@ const evidence = readFile(evidencePath);
 const requiredTemplateSections = [
   "Submission Metadata",
   "Approval Source Evidence",
+  "Decision Authority Evidence",
+  "Decision Meeting Record",
   "Required Business Decisions",
   "First City Scope",
   "Pilot Success Criteria",
@@ -95,6 +125,20 @@ const requiredApprovalSourceItems = [
   "No-payment boundary approval",
   "Organizer boundary approval",
   "Pilot success criteria approval",
+];
+
+const requiredAuthorityItems = [
+  "Pilot scope decision authority",
+  "Payment exclusion decision authority",
+  "Organizer boundary decision authority",
+  "Success criteria decision authority",
+];
+
+const requiredMeetingRecordItems = [
+  "Decision meeting minutes",
+  "Attendee sign-off record",
+  "Risk acceptance memo",
+  "Decision change log",
 ];
 
 const requiredBoundaryStatements = [
@@ -134,13 +178,17 @@ const templateReady =
   includesAll(template, requiredDecisions) &&
   includesAll(template, requiredConfirmations) &&
   includesAll(template, requiredApprovalSourceItems) &&
+  includesAll(template, requiredAuthorityItems) &&
+  includesAll(template, requiredMeetingRecordItems) &&
   includesAll(template, requiredBoundaryStatements) &&
-  includesAll(template, ["City", "Owner segment", "Excluded scope", "Target freeze date"]);
+  includesAll(template, ["City", "Owner segment", "Excluded scope", "Target freeze date", "Authority Basis", "Attendees"]);
 const evidenceExists = Boolean(evidence);
 const metadataReady =
   evidenceExists &&
   ["Submitted by", "Role", "Date", "Review meeting", "Related review packet"].every((label) => hasMetadataValue(evidence, label));
 const approvalSourcesReady = evidenceExists && requiredApprovalSourceItems.every((item) => sourceRowReady(evidence, item));
+const authorityEvidenceReady = evidenceExists && requiredAuthorityItems.every((item) => authorityRowReady(evidence, item));
+const meetingRecordReadyResult = evidenceExists && requiredMeetingRecordItems.every((item) => meetingRecordReady(evidence, item));
 const decisionsApproved = evidenceExists && requiredDecisions.every((item) => decisionRowApproved(evidence, item));
 const firstCityScopeReady =
   evidenceExists &&
@@ -183,6 +231,18 @@ const checks = [
     "Business approvals are traceable to final decision artifacts",
     approvalSourcesReady,
     approvalSourcesReady ? "Approval source rows include evidence reference, approver, date, and exact Ready status." : "One or more approval source rows is missing final evidence, approver, date, or Ready status.",
+  ),
+  check(
+    "decision-authority-evidence-ready",
+    "Business decision authority is explicit and traceable",
+    authorityEvidenceReady,
+    authorityEvidenceReady ? "Decision authority rows include decision owner, authority basis, evidence reference, and exact Ready status." : "One or more authority rows is missing decision owner, authority basis, evidence reference, or exact Ready status.",
+  ),
+  check(
+    "decision-meeting-record-ready",
+    "Decision meeting record is traceable and signed off",
+    meetingRecordReadyResult,
+    meetingRecordReadyResult ? "Meeting record rows include evidence reference, attendees, date, and exact Ready status." : "One or more meeting record rows is missing evidence reference, attendees, date, or exact Ready status.",
   ),
   check(
     "decisions-approved",
@@ -257,6 +317,8 @@ const lines = [
   "",
   "- Fill `outputs/zhongcheng-wenshang-business-decision-evidence.md` from the template.",
   "- Complete approval source rows with final decision evidence, approver, date, and exact `Ready` status.",
+  "- Complete decision authority rows with owner, authority basis, evidence reference, and exact `Ready` status.",
+  "- Complete meeting record rows with meeting/minutes evidence, attendees, date, and exact `Ready` status.",
   "- Mark all required business decisions as exact `Approved` with approved value, evidence reference, and owner.",
   "- Bound the first-city pilot by city, owner segment, event type, included scope, excluded scope, and owner.",
   "- Provide measurable pilot success criteria.",

@@ -256,6 +256,8 @@ assertContains("scripts/verify-legal-privacy-signoff.mjs", "personalDataFieldRea
 assertContains("scripts/verify-legal-privacy-signoff.mjs", "markdownCells");
 assertContains("scripts/verify-business-decision-evidence.mjs", "decisionRowApproved");
 assertContains("scripts/verify-business-decision-evidence.mjs", "confirmationRowReady");
+assertContains("scripts/verify-business-decision-evidence.mjs", "authorityRowReady");
+assertContains("scripts/verify-business-decision-evidence.mjs", "meetingRecordReady");
 assertContains("scripts/verify-operations-first-event.mjs", "eventPlanRowApproved");
 assertContains("scripts/verify-operations-first-event.mjs", "boundaryRowConfirmed");
 assertContains("scripts/verify-operations-first-event.mjs", "evidenceRowReady");
@@ -624,10 +626,16 @@ assertContains("scripts/verify-business-decision-evidence.mjs", "BUSINESS_DECISI
 assertContains("scripts/verify-business-decision-evidence.mjs", "BUSINESS_DECISION_NOT_READY");
 assertContains("scripts/verify-business-decision-evidence.mjs", "First trial city and scope");
 assertContains("scripts/verify-business-decision-evidence.mjs", "Approval Source Evidence");
+assertContains("scripts/verify-business-decision-evidence.mjs", "Decision Authority Evidence");
+assertContains("scripts/verify-business-decision-evidence.mjs", "Decision Meeting Record");
+assertContains("scripts/verify-business-decision-evidence.mjs", "decision-authority-evidence-ready");
+assertContains("scripts/verify-business-decision-evidence.mjs", "decision-meeting-record-ready");
 assertContains("scripts/verify-business-decision-evidence.mjs", "first-city-scope-ready");
 assertContains("scripts/verify-business-decision-evidence.mjs", "success-criteria-freeze-ready");
 assertContains("scripts/verify-business-decision-evidence.mjs", "boundary-statements-ready");
 assertContains("../../outputs/zhongcheng-wenshang-business-decision-evidence-template.md", "Approval Source Evidence");
+assertContains("../../outputs/zhongcheng-wenshang-business-decision-evidence-template.md", "Decision Authority Evidence");
+assertContains("../../outputs/zhongcheng-wenshang-business-decision-evidence-template.md", "Decision Meeting Record");
 assertContains("../../outputs/zhongcheng-wenshang-business-decision-evidence-template.md", "First City Scope");
 assertContains("../../outputs/zhongcheng-wenshang-business-decision-evidence-template.md", "Boundary Statements");
 assertContains("scripts/verify-technical-deployment-evidence.mjs", "TECHNICAL_DEPLOYMENT_EVIDENCE_READY");
