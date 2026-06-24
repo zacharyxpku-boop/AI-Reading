@@ -15,6 +15,7 @@ docker build -t zhongcheng-wenshang-api:trial .
 ## Required Runtime Environment
 
 Use a secret manager or deployment-platform environment variables. Do not bake real values into the image.
+Use `docs/trial-config-handoff.md` and run `npm.cmd run verify:trial-config-handoff` before setting real deployment values.
 
 Required values:
 
@@ -64,12 +65,14 @@ The image includes a `/health` healthcheck, but that only proves the process res
 Required external evidence:
 
 ```powershell
+npm.cmd run verify:trial-config-handoff
 npm.cmd run verify:trial-backend
 npm.cmd run verify:trial-smoke
 ```
 
 Required pass conditions:
 
+- `TRIAL_CONFIG_HANDOFF_READY`
 - `TRIAL_BACKEND_READY`
 - `TRIAL_API_SMOKE_READY`
 

@@ -84,6 +84,9 @@ const databaseHandoffVerifier = exists("scripts/verify-database-handoff.mjs", ap
 const trialBackendGate = exists("scripts/verify-trial-backend.mjs", apiRoot)
   ? readText("scripts/verify-trial-backend.mjs", apiRoot)
   : "";
+const trialConfigHandoffGate = exists("scripts/verify-trial-config-handoff.mjs", apiRoot)
+  ? readText("scripts/verify-trial-config-handoff.mjs", apiRoot)
+  : "";
 const trialApiSmokeGate = exists("scripts/verify-trial-smoke.mjs", apiRoot)
   ? readText("scripts/verify-trial-smoke.mjs", apiRoot)
   : "";
@@ -117,6 +120,7 @@ const apiContractCollectionStatus = outputConclusion("zhongcheng-wenshang-api-co
 const wechatLoginChainStatus = outputConclusion("zhongcheng-wenshang-wechat-login-chain-gate.md");
 const apiObservabilityHandoffStatus = outputConclusion("zhongcheng-wenshang-api-observability-handoff-gate.md");
 const httpSecurityHeadersStatus = outputConclusion("zhongcheng-wenshang-http-security-headers-gate.md");
+const trialConfigHandoffStatus = outputConclusion("zhongcheng-wenshang-trial-config-handoff-gate.md");
 const miniappApiContractAlignmentStatus = outputConclusion("zhongcheng-wenshang-miniapp-api-contract-alignment-gate.md");
 const mockFallbackBoundaryStatus = outputConclusion("zhongcheng-wenshang-mock-fallback-boundary-gate.md");
 const devLoginBoundaryStatus = outputConclusion("zhongcheng-wenshang-dev-login-boundary-gate.md");
@@ -300,6 +304,13 @@ const checks = [
     false,
   ),
   check(
+    "trial-config-handoff-gate",
+    "API trial config handoff gate",
+    trialConfigHandoffStatus === "TRIAL_CONFIG_HANDOFF_READY" ? "PASS" : "FAIL",
+    `outputs/zhongcheng-wenshang-trial-config-handoff-gate.md says ${trialConfigHandoffStatus}. This proves only config checklist handoff, not real deployed values.`,
+    false,
+  ),
+  check(
     "miniapp-api-contract-alignment",
     "Miniapp API wrapper and backend contract alignment",
     miniappApiContractAlignmentStatus === "MINIAPP_API_CONTRACT_ALIGNMENT_READY" ? "PASS" : "FAIL",
@@ -360,6 +371,7 @@ const checks = [
     "trial-config-template",
     "Trial API and miniapp config templates",
     includesAll(apiTrialEnvTemplate, ["NODE_ENV=production", "DATA_STORE=postgres", "DEV_LOGIN_ENABLED=false", "WECHAT_APP_ID=wx<real-miniapp-appid>"]) &&
+      includesAll(trialConfigHandoffGate, ["TRIAL_CONFIG_HANDOFF_READY", "docs/trial-config-handoff.md"]) &&
       includesAll(trialEnvironmentConfigDoc, ["production.apiBaseUrl", "getEnvironment()", "TRIAL_API_SMOKE_READY"]) &&
       includesAll(trialConfigTemplateGate, ["TRIAL_CONFIG_TEMPLATE_READY", "zhongcheng-wenshang-trial-config-template-gate.md"])
       ? "PASS"

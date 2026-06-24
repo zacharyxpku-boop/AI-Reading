@@ -13,6 +13,7 @@ const requiredFiles = [
   "Dockerfile",
   "docker-compose.yml",
   "docs/container-deployment.md",
+  "docs/trial-config-handoff.md",
   "docs/trial-deployment-handoff.md",
   "db/README.md",
   "db/migrations/001_initial_schema.sql",
@@ -43,6 +44,7 @@ const requiredFiles = [
   "scripts/verify-wechat-login-chain.mjs",
   "scripts/verify-observability-handoff.mjs",
   "scripts/verify-http-security-headers.mjs",
+  "scripts/verify-trial-config-handoff.mjs",
   "scripts/verify-container-handoff.mjs",
   "scripts/verify-trial-backend.mjs",
   "scripts/verify-trial-smoke.mjs",
@@ -89,6 +91,9 @@ for (const marker of [
   "WECHAT_APP_ID",
   "WECHAT_APP_SECRET",
   "JWT_SECRET",
+  "docs/trial-config-handoff.md",
+  "npm.cmd run verify:trial-config-handoff",
+  "TRIAL_CONFIG_HANDOFF_READY",
   "npm.cmd run db:migrate",
   "npm.cmd run verify:trial-backend",
   "TRIAL_BACKEND_READY",
@@ -280,7 +285,7 @@ for (const marker of ["schema_migrations", "applyMigrations", "applySeeds", "BEG
 }
 
 const packageJson = JSON.parse(fs.readFileSync(path.join(root, "package.json"), "utf8"));
-for (const scriptName of ["db:migrate", "db:seed", "verify:postgres", "verify:postgres:local", "verify:database-handoff", "verify:database-handoff:enforce", "verify:api-contract", "verify:api-contract:enforce", "verify:wechat-login-chain", "verify:wechat-login-chain:enforce", "verify:observability-handoff", "verify:observability-handoff:enforce", "verify:http-security-headers", "verify:http-security-headers:enforce", "verify:trial-backend", "verify:trial-backend:enforce", "verify:trial-smoke", "verify:trial-smoke:enforce"]) {
+for (const scriptName of ["db:migrate", "db:seed", "verify:postgres", "verify:postgres:local", "verify:database-handoff", "verify:database-handoff:enforce", "verify:api-contract", "verify:api-contract:enforce", "verify:wechat-login-chain", "verify:wechat-login-chain:enforce", "verify:observability-handoff", "verify:observability-handoff:enforce", "verify:http-security-headers", "verify:http-security-headers:enforce", "verify:trial-config-handoff", "verify:trial-config-handoff:enforce", "verify:trial-backend", "verify:trial-backend:enforce", "verify:trial-smoke", "verify:trial-smoke:enforce"]) {
   if (!packageJson.scripts?.[scriptName]) {
     throw new Error(`package.json missing script: ${scriptName}`);
   }
@@ -407,6 +412,20 @@ const httpSecurityHeadersVerifier = fs.readFileSync(path.join(root, "scripts/ver
 for (const marker of ["HTTP_SECURITY_HEADERS_READY", "cache-control", "x-content-type-options", "referrer-policy", "zhongcheng-wenshang-http-security-headers-gate.md"]) {
   if (!httpSecurityHeadersVerifier.includes(marker)) {
     throw new Error(`HTTP security headers verifier missing required marker: ${marker}`);
+  }
+}
+
+const trialConfigHandoff = fs.readFileSync(path.join(root, "docs/trial-config-handoff.md"), "utf8");
+for (const marker of ["Required Runtime Variables", "Forbidden Values", "Setup Order", "Redaction Rules", "TRIAL_API_BASE_URL", "TRIAL_EXPECTED_CORS_ORIGIN", "NOT_READY_FOR_REAL_PILOT"]) {
+  if (!trialConfigHandoff.includes(marker)) {
+    throw new Error(`Trial config handoff missing required marker: ${marker}`);
+  }
+}
+
+const trialConfigHandoffVerifier = fs.readFileSync(path.join(root, "scripts/verify-trial-config-handoff.mjs"), "utf8");
+for (const marker of ["TRIAL_CONFIG_HANDOFF_READY", "docs/trial-config-handoff.md", "verify:trial-backend", "verify:trial-smoke", "zhongcheng-wenshang-trial-config-handoff-gate.md"]) {
+  if (!trialConfigHandoffVerifier.includes(marker)) {
+    throw new Error(`Trial config handoff verifier missing required marker: ${marker}`);
   }
 }
 

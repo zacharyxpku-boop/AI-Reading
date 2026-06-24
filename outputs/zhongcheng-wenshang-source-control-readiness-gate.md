@@ -1,6 +1,6 @@
 # Zhongcheng Wenshang Source Control Readiness Gate
 
-Generated at: 2026-06-24T03:00:55.090Z
+Generated at: 2026-06-24T03:08:46.658Z
 
 Conclusion: SOURCE_CONTROL_NOT_READY
 
@@ -11,9 +11,9 @@ This gate protects technical handoff provenance. A local generated folder is not
 | ID | Check | Status | Evidence |
 |---|---|---|---|
 | git-root | Git repository root exists | PASS | Git root: C:/Users/86136/Documents/Codex/2026-06-23/ai-ai |
-| commit | Release commit exists | PASS | HEAD: 251e74c873fb5f5750c07866d959160a1ec18d2b |
+| commit | Release commit exists | PASS | HEAD: 4c2977d3af215ff239722f40e233f51aaa355e73 |
 | branch | Named branch exists | PASS | Branch: main |
-| clean-working-tree | Handoff source tree is clean except regenerated gate outputs | FAIL | Uncommitted or untracked non-output changes exist, or git status failed: scripts/verify.ps1, work/zhongcheng-wenshang-api/package.json, work/zhongcheng-wenshang-api/scripts/verify-api.mjs, work/zhongcheng-wenshang-api/src/http/app.mjs, work/zhongcheng-wenshang-api/tests/security.test.mjs, work/zhongcheng-wenshang-miniapp/scripts/handoff-artifact-manifest.mjs, work/zhongcheng-wenshang-miniapp/scripts/project-status-dashboard.mjs, work/zhongcheng-wenshang-miniapp/scripts/run-trial-gates.mjs, work/zhongcheng-wenshang-miniapp/scripts/trial-readiness-audit.mjs, work/zhongcheng-wenshang-miniapp/scripts/verify-miniapp.mjs, work/zhongcheng-wenshang-api/scripts/verify-http-security-headers.mjs |
+| clean-working-tree | Handoff source tree is clean except regenerated gate outputs | FAIL | Uncommitted or untracked non-output changes exist, or git status failed: scripts/verify.ps1, work/zhongcheng-wenshang-api/README.md, work/zhongcheng-wenshang-api/docs/container-deployment.md, work/zhongcheng-wenshang-api/docs/trial-deployment-handoff.md, work/zhongcheng-wenshang-api/package.json, work/zhongcheng-wenshang-api/scripts/verify-api.mjs, work/zhongcheng-wenshang-miniapp/scripts/handoff-artifact-manifest.mjs, work/zhongcheng-wenshang-miniapp/scripts/project-status-dashboard.mjs, work/zhongcheng-wenshang-miniapp/scripts/run-trial-gates.mjs, work/zhongcheng-wenshang-miniapp/scripts/trial-readiness-audit.mjs, work/zhongcheng-wenshang-miniapp/scripts/verify-miniapp.mjs, work/zhongcheng-wenshang-api/docs/trial-config-handoff.md, work/zhongcheng-wenshang-api/scripts/verify-trial-config-handoff.mjs |
 | origin-remote | Origin remote exists | FAIL | No remote origin URL is configured. |
 | origin-remote-url | Origin remote is a shareable URL | FAIL | origin remote is missing or does not look like a shareable remote URL. |
 | miniapp-tracked | Miniapp handoff files are tracked | PASS | Miniapp app.json is tracked by git. |

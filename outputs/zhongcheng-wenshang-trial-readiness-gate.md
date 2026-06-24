@@ -1,6 +1,6 @@
 # Zhongcheng Wenshang Miniapp Trial Readiness Gate
 
-Generated at: 2026-06-24T03:00:55.947Z
+Generated at: 2026-06-24T03:08:52.525Z
 
 Conclusion: NOT_READY_FOR_REAL_PILOT
 
@@ -23,6 +23,7 @@ This gate is deliberately conservative. Passing local integration, API tests, or
 | wechat-login-chain | Backend WeChat login chain structural gate | PASS | outputs/zhongcheng-wenshang-wechat-login-chain-gate.md says WECHAT_LOGIN_CHAIN_READY. This does not prove a real AppID, deployed HTTPS backend, WeChat platform setup, or phone login evidence. |
 | api-observability-handoff | API requestId and structured-log handoff gate | PASS | outputs/zhongcheng-wenshang-api-observability-handoff-gate.md says API_OBSERVABILITY_HANDOFF_READY. This does not prove cloud monitoring, alert routing, log retention, backup, restore, or incident-response evidence. |
 | http-security-headers | HTTP no-store and nosniff security header gate | PASS | outputs/zhongcheng-wenshang-http-security-headers-gate.md says HTTP_SECURITY_HEADERS_READY. This does not prove HTTPS, WeChat legal-domain setup, legal/privacy approval, or production security review. |
+| trial-config-handoff-gate | API trial config handoff gate | PASS | outputs/zhongcheng-wenshang-trial-config-handoff-gate.md says TRIAL_CONFIG_HANDOFF_READY. This proves only config checklist handoff, not real deployed values. |
 | miniapp-api-contract-alignment | Miniapp API wrapper and backend contract alignment | PASS | outputs/zhongcheng-wenshang-miniapp-api-contract-alignment-gate.md says MINIAPP_API_CONTRACT_ALIGNMENT_READY. |
 | mock-fallback-boundary | Mock fallback disabled outside development | PASS | outputs/zhongcheng-wenshang-mock-fallback-boundary-gate.md says MOCK_FALLBACK_BOUNDARY_READY. |
 | dev-login-boundary | Development login disabled outside development | PASS | outputs/zhongcheng-wenshang-dev-login-boundary-gate.md says DEV_LOGIN_BOUNDARY_READY. |

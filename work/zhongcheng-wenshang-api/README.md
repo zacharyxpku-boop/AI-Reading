@@ -38,6 +38,7 @@ Do not use the in-memory repository for real users.
 Trial deployment handoff:
 
 - Use `docs/trial-deployment-handoff.md` before preparing any owner-facing backend.
+- Use `docs/trial-config-handoff.md` before copying any trial runtime variables into a deployment platform.
 - Use `docs/container-deployment.md` and `Dockerfile` when packaging a controlled-trial API image.
 - The handoff defines hard stops, required environment variables, migration order, backend gate, remote smoke gate, miniapp environment gate, WeChat evidence gate, final readiness audit, rollback, and data-handling rules.
 - If any required gate is missing or not ready, the correct label remains `NOT_READY_FOR_REAL_PILOT`.
@@ -78,6 +79,15 @@ npm.cmd run verify:trial-backend:enforce
 ```
 
 This writes `outputs/zhongcheng-wenshang-trial-backend-gate.md`. It should currently report `TRIAL_BACKEND_NOT_READY` unless the process is configured with production mode, PostgreSQL, a non-local `DATABASE_URL`, explicit HTTPS `CORS_ORIGIN`, real WeChat credentials, and a strong `JWT_SECRET`.
+
+Trial config handoff gate:
+
+```powershell
+npm.cmd run verify:trial-config-handoff
+npm.cmd run verify:trial-config-handoff:enforce
+```
+
+This writes `outputs/zhongcheng-wenshang-trial-config-handoff-gate.md`. It checks that the repository has a reviewable production/trial configuration handoff, forbidden-value list, setup order, redaction rules, and links to runtime backend and smoke gates. Passing this gate does not prove that real values have been provisioned or approved.
 
 Container handoff gate:
 

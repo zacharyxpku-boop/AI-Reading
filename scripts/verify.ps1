@@ -55,6 +55,10 @@ Invoke-Step "HTTP security headers gate" $apiRoot {
   npm.cmd run verify:http-security-headers
 }
 
+Invoke-Step "Trial config handoff gate" $apiRoot {
+  npm.cmd run verify:trial-config-handoff
+}
+
 Invoke-Step "Miniapp scaffold verification" $miniappRoot {
   node .\scripts\verify-miniapp.mjs
 }

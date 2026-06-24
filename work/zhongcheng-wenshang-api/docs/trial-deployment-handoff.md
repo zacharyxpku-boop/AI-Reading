@@ -8,6 +8,8 @@ Use this runbook when the technical team is preparing a real HTTPS backend for t
 
 The goal is to prove the backend can support a controlled single-city internal or invited-owner trial without relying on localhost, in-memory data, fake WeChat login, or development login.
 
+Use `docs/trial-config-handoff.md` as the source of truth for runtime variables, forbidden values, redaction rules, and setup order before copying any values into the deployment platform.
+
 ## Hard Stop Conditions
 
 Stop and do not invite restaurant or hotel owners if any item below is true:
@@ -102,7 +104,17 @@ $env:TRIAL_EXPECTED_CORS_ORIGIN="https://<approved-trial-origin>"
    - Store `DATABASE_URL`, `WECHAT_APP_SECRET`, and `JWT_SECRET` in the deployment platform secret store.
    - Do not paste secret values into chat, evidence files, screenshots, or logs.
 
-4. Run migrations.
+4. Verify the configuration handoff before provisioning real values.
+
+   ```powershell
+   npm.cmd run verify:trial-config-handoff
+   ```
+
+   Required pass condition:
+
+   - `outputs/zhongcheng-wenshang-trial-config-handoff-gate.md` shows `TRIAL_CONFIG_HANDOFF_READY`.
+
+5. Run migrations.
 
    ```powershell
    npm.cmd ci
@@ -115,18 +127,18 @@ $env:TRIAL_EXPECTED_CORS_ORIGIN="https://<approved-trial-origin>"
    - Applied migration list or platform migration log.
    - Confirmation that `schema_migrations` exists.
 
-5. Seed only approved trial data.
+6. Seed only approved trial data.
    - Do not seed fake production users.
    - Do not seed real phone numbers unless privacy approval is complete.
    - Prefer controlled test accounts first.
 
-6. Configure operational monitoring.
+7. Configure operational monitoring.
    - Configure API health/error monitoring for `/health`, `/auth/wechat-login`, and 5xx responses.
    - Confirm deployed logs include `requestId`, method, path, statusCode, durationMs, and repositoryMode.
    - Confirm logs do not include request body, full query string, phone, openid, unionid, session_key, JWT, database URL, or secrets.
    - Record alert owner, backup owner, incident escalation path, and log retention period.
 
-7. Start the backend.
+8. Start the backend.
 
    ```powershell
    npm.cmd start
@@ -138,7 +150,7 @@ $env:TRIAL_EXPECTED_CORS_ORIGIN="https://<approved-trial-origin>"
    - Repository mode log.
    - Deployment URL.
 
-8. Run local process gate on the target environment.
+9. Run local process gate on the target environment.
 
    ```powershell
    npm.cmd run verify:trial-backend
@@ -148,7 +160,7 @@ $env:TRIAL_EXPECTED_CORS_ORIGIN="https://<approved-trial-origin>"
 
    - `outputs/zhongcheng-wenshang-trial-backend-gate.md` shows `TRIAL_BACKEND_READY`.
 
-9. Run deployed API smoke gate from a machine outside the backend process.
+10. Run deployed API smoke gate from a machine outside the backend process.
 
    ```powershell
    npm.cmd run verify:trial-smoke
@@ -158,12 +170,12 @@ $env:TRIAL_EXPECTED_CORS_ORIGIN="https://<approved-trial-origin>"
 
    - `outputs/zhongcheng-wenshang-trial-api-smoke-gate.md` shows `TRIAL_API_SMOKE_READY`.
 
-10. Configure the miniapp environment.
+11. Configure the miniapp environment.
    - Set miniapp production API base URL to the deployed HTTPS API.
    - Use the real enterprise AppID.
    - Confirm selected environment is production for the trial build.
 
-11. Run miniapp environment gate.
+12. Run miniapp environment gate.
 
     ```powershell
     node .\scripts\verify-trial-environment.mjs
@@ -173,13 +185,13 @@ $env:TRIAL_EXPECTED_CORS_ORIGIN="https://<approved-trial-origin>"
 
     - `outputs/zhongcheng-wenshang-trial-environment-gate.md` shows `TRIAL_ENVIRONMENT_READY`.
 
-12. Run WeChat DevTools and phone evidence flow.
+13. Run WeChat DevTools and phone evidence flow.
     - Use `work/zhongcheng-wenshang-miniapp/docs/wechat-devtools-trial-runbook.md`.
     - Fill `outputs/zhongcheng-wenshang-wechat-trial-evidence.md` from the v2 template.
     - Capture at least 10 screenshot references.
     - Redact all PII and secrets.
 
-13. Run WeChat evidence gate.
+14. Run WeChat evidence gate.
 
     ```powershell
     node .\scripts\verify-wechat-evidence.mjs
@@ -189,7 +201,7 @@ $env:TRIAL_EXPECTED_CORS_ORIGIN="https://<approved-trial-origin>"
 
     - `outputs/zhongcheng-wenshang-wechat-evidence-gate.md` shows `WECHAT_EVIDENCE_READY`.
 
-14. Run final readiness audit.
+15. Run final readiness audit.
 
     ```powershell
     node .\scripts\trial-readiness-audit.mjs
@@ -203,6 +215,7 @@ $env:TRIAL_EXPECTED_CORS_ORIGIN="https://<approved-trial-origin>"
 
 Attach these files to the trial review packet:
 
+- `outputs/zhongcheng-wenshang-trial-config-handoff-gate.md`
 - `outputs/zhongcheng-wenshang-trial-backend-gate.md`
 - `outputs/zhongcheng-wenshang-trial-api-smoke-gate.md`
 - `outputs/zhongcheng-wenshang-trial-environment-gate.md`
