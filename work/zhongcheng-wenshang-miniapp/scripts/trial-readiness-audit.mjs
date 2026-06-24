@@ -631,7 +631,7 @@ const checks = [
     "Release provenance and handoff artifact snapshot",
     releaseProvenanceStatus === "RELEASE_PROVENANCE_RECORDED" ? "PASS" : "FAIL",
     releaseProvenanceReportExists
-      ? `outputs/zhongcheng-wenshang-release-provenance-report.md says ${releaseProvenanceStatus}. It must say RELEASE_PROVENANCE_RECORDED with a clean working tree before pilot handoff.`
+      ? `outputs/zhongcheng-wenshang-release-provenance-report.md says ${releaseProvenanceStatus}. It must say RELEASE_PROVENANCE_RECORDED with a clean source tree before pilot handoff. Dirty regenerated outputs remain covered by the source-control readiness gate.`
       : "Missing outputs/zhongcheng-wenshang-release-provenance-report.md.",
     false,
   ),

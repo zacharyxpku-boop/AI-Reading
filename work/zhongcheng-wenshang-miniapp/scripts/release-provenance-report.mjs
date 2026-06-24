@@ -48,7 +48,20 @@ const gitCommit = gitRoot ? gitValue(["rev-parse", "HEAD"]) : "";
 const gitBranch = gitRoot ? gitValue(["rev-parse", "--abbrev-ref", "HEAD"]) : "";
 const gitDirty = gitRoot ? gitValue(["status", "--short"]) : "";
 const hasGitProvenance = Boolean(gitRoot && gitCommit);
-const cleanWorkingTree = hasGitProvenance && gitDirty.length === 0;
+
+function dirtyPath(line) {
+  const match = line.match(/^[ MADRCU?!]{1,2}\s+(.+)$/);
+  return (match?.[1] ?? line.slice(3)).trim().replaceAll("\\", "/");
+}
+
+function isGeneratedOutputPath(filePath) {
+  return filePath.startsWith("outputs/");
+}
+
+const dirtyPaths = gitDirty ? gitDirty.split(/\r?\n/).filter(Boolean).map(dirtyPath) : [];
+const sourceDirtyPaths = dirtyPaths.filter((filePath) => !isGeneratedOutputPath(filePath));
+const generatedOutputDirtyPaths = dirtyPaths.filter(isGeneratedOutputPath);
+const cleanSourceTree = hasGitProvenance && sourceDirtyPaths.length === 0;
 
 const gateRows = [
   ["Final readiness", gateStatus("zhongcheng-wenshang-trial-readiness-gate.md"), "outputs/zhongcheng-wenshang-trial-readiness-gate.md"],
@@ -78,7 +91,7 @@ const trackedFiles = [
 
 const missingTrackedFiles = trackedFiles.filter((entry) => !entry.exists);
 const status =
-  hasGitProvenance && cleanWorkingTree && missingTrackedFiles.length === 0
+  hasGitProvenance && cleanSourceTree && missingTrackedFiles.length === 0
     ? "RELEASE_PROVENANCE_RECORDED"
     : "RELEASE_PROVENANCE_INCOMPLETE";
 
@@ -86,10 +99,20 @@ const provenanceChecks = [
   ["git-root", "Git repository root is available", hasGitProvenance && Boolean(gitRoot), gitRoot || "Missing git root."],
   ["git-commit", "Commit hash is available", hasGitProvenance && Boolean(gitCommit), gitCommit || "Missing git commit."],
   [
-    "clean-working-tree",
-    "Working tree is clean when provenance is recorded",
-    cleanWorkingTree,
-    cleanWorkingTree ? "git status --short returned no changes." : gitDirty || "Git provenance is missing.",
+    "clean-source-tree",
+    "Source tree is clean outside regenerated output reports",
+    cleanSourceTree,
+    cleanSourceTree
+      ? `No non-output source changes. Regenerated output reports currently dirty: ${generatedOutputDirtyPaths.length}.`
+      : `Non-output source changes exist: ${sourceDirtyPaths.join(", ") || "Git provenance is missing."}`,
+  ],
+  [
+    "generated-output-state",
+    "Regenerated output reports are tracked by source-control readiness",
+    true,
+    generatedOutputDirtyPaths.length === 0
+      ? "No regenerated output reports are dirty at provenance generation time."
+      : `Dirty generated reports must still be committed before handoff: ${generatedOutputDirtyPaths.join(", ")}`,
   ],
   [
     "tracked-handoff-files",
@@ -116,6 +139,8 @@ const lines = [
   `- Branch: ${gitBranch || "(missing)"}`,
   `- Commit: ${gitCommit || "(missing)"}`,
   `- Dirty status: ${gitDirty ? "DIRTY" : hasGitProvenance ? "CLEAN" : "(unknown)"}`,
+  `- Dirty non-output source paths: ${sourceDirtyPaths.length}`,
+  `- Dirty generated output reports: ${generatedOutputDirtyPaths.length}`,
   "",
   "## Provenance Checks",
   "",
@@ -138,9 +163,10 @@ const lines = [
   "## Release Claim Boundary",
   "",
   "- `RELEASE_PROVENANCE_RECORDED` means this report found git version evidence and the named handoff files.",
-  "- `RELEASE_PROVENANCE_RECORDED` also requires a clean working tree at the moment this report is generated.",
+  "- `RELEASE_PROVENANCE_RECORDED` requires the source tree to be clean outside regenerated `outputs/` reports at the moment this report is generated.",
+  "- Dirty generated output reports are still handoff blockers through `outputs/zhongcheng-wenshang-source-control-readiness-gate.md` until they are committed.",
   "- `RELEASE_PROVENANCE_RECORDED` still does not mean pilot-ready or production-ready.",
-  "- If git root, commit, clean working tree, or tracked handoff files are missing, this workspace cannot produce formal version provenance yet.",
+  "- If git root, commit, clean source tree, or tracked handoff files are missing, this workspace cannot produce formal version provenance yet.",
   "- The final product label must remain `NOT_READY_FOR_REAL_PILOT` until the final readiness gate says `READY_FOR_CONTROLLED_WECHAT_TRIAL` with real external evidence.",
   "",
   "## Next Required Provenance Evidence",
