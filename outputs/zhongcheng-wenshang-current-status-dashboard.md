@@ -1,6 +1,6 @@
 # Zhongcheng Wenshang Current Status Dashboard
 
-Generated at: 2026-06-24T02:16:10.636Z
+Generated at: 2026-06-24T02:24:22.019Z
 
 Current label: NOT_READY_FOR_REAL_PILOT
 
@@ -22,6 +22,7 @@ This dashboard is generated from existing gate reports and evidence-intake files
 | Miniapp environment | TRIAL_ENVIRONMENT_NOT_READY | outputs/zhongcheng-wenshang-trial-environment-gate.md |
 | API container handoff | API_CONTAINER_HANDOFF_READY | outputs/zhongcheng-wenshang-api-container-handoff-gate.md |
 | API database handoff | DATABASE_HANDOFF_READY | outputs/zhongcheng-wenshang-database-handoff-gate.md |
+| API contract collection | API_CONTRACT_COLLECTION_READY | outputs/zhongcheng-wenshang-api-contract-collection-gate.md |
 | API backend environment | TRIAL_BACKEND_NOT_READY | outputs/zhongcheng-wenshang-trial-backend-gate.md |
 | Remote API smoke | TRIAL_API_SMOKE_NOT_READY | outputs/zhongcheng-wenshang-trial-api-smoke-gate.md |
 | Operations rehearsal | OPERATIONS_REHEARSAL_READY | outputs/zhongcheng-wenshang-operations-rehearsal-gate.md |
@@ -99,6 +100,8 @@ This dashboard is generated from existing gate reports and evidence-intake files
 | Technical go-live handoff gate | YES | outputs/zhongcheng-wenshang-technical-go-live-handoff-gate.md |
 | API container handoff gate | YES | outputs/zhongcheng-wenshang-api-container-handoff-gate.md |
 | API database handoff gate | YES | outputs/zhongcheng-wenshang-database-handoff-gate.md |
+| API contract collection | YES | outputs/zhongcheng-wenshang-api-contract-collection.json |
+| API contract collection gate | YES | outputs/zhongcheng-wenshang-api-contract-collection-gate.md |
 | Trial config template gate | YES | outputs/zhongcheng-wenshang-trial-config-template-gate.md |
 | Release provenance report | YES | outputs/zhongcheng-wenshang-release-provenance-report.md |
 | Evidence intake checklist | YES | outputs/zhongcheng-wenshang-evidence-intake-checklist.md |

@@ -113,6 +113,7 @@ const filledEvidenceExists = outputExists("zhongcheng-wenshang-wechat-trial-evid
 const trialApiSmokeReportExists = outputExists("zhongcheng-wenshang-trial-api-smoke-gate.md");
 const apiContainerHandoffReportExists = outputExists("zhongcheng-wenshang-api-container-handoff-gate.md");
 const databaseHandoffReportExists = outputExists("zhongcheng-wenshang-database-handoff-gate.md");
+const apiContractCollectionStatus = outputConclusion("zhongcheng-wenshang-api-contract-collection-gate.md");
 const trialConfigTemplateReportExists = outputExists("zhongcheng-wenshang-trial-config-template-gate.md");
 const releaseReviewPacketExists = outputExists("zhongcheng-wenshang-release-review-packet-index.md");
 const unifiedTrialGateReportExists = outputExists("zhongcheng-wenshang-unified-trial-gate-report.md");
@@ -262,6 +263,13 @@ const checks = [
     databaseHandoffReportExists
       ? "outputs/zhongcheng-wenshang-database-handoff-gate.md exists."
       : "Missing outputs/zhongcheng-wenshang-database-handoff-gate.md.",
+    false,
+  ),
+  check(
+    "api-contract-collection",
+    "Implemented API contract collection",
+    apiContractCollectionStatus === "API_CONTRACT_COLLECTION_READY" ? "PASS" : "FAIL",
+    `outputs/zhongcheng-wenshang-api-contract-collection-gate.md says ${apiContractCollectionStatus}.`,
     false,
   ),
   check(

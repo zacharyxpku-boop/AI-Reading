@@ -39,6 +39,7 @@ const requiredFiles = [
   "scripts/db-seed.mjs",
   "scripts/verify-postgres-local.mjs",
   "scripts/verify-database-handoff.mjs",
+  "scripts/verify-api-contract-collection.mjs",
   "scripts/verify-container-handoff.mjs",
   "scripts/verify-trial-backend.mjs",
   "scripts/verify-trial-smoke.mjs",
@@ -46,6 +47,7 @@ const requiredFiles = [
   "tests/api.test.mjs",
   "tests/postgresIntegration.test.mjs",
   "tests/postgresRepository.test.mjs",
+  "tests/rbac.test.mjs",
   "tests/runtimeConfig.test.mjs",
 ];
 
@@ -267,7 +269,7 @@ for (const marker of ["schema_migrations", "applyMigrations", "applySeeds", "BEG
 }
 
 const packageJson = JSON.parse(fs.readFileSync(path.join(root, "package.json"), "utf8"));
-for (const scriptName of ["db:migrate", "db:seed", "verify:postgres", "verify:postgres:local", "verify:database-handoff", "verify:database-handoff:enforce", "verify:trial-backend", "verify:trial-backend:enforce", "verify:trial-smoke", "verify:trial-smoke:enforce"]) {
+for (const scriptName of ["db:migrate", "db:seed", "verify:postgres", "verify:postgres:local", "verify:database-handoff", "verify:database-handoff:enforce", "verify:api-contract", "verify:api-contract:enforce", "verify:trial-backend", "verify:trial-backend:enforce", "verify:trial-smoke", "verify:trial-smoke:enforce"]) {
   if (!packageJson.scripts?.[scriptName]) {
     throw new Error(`package.json missing script: ${scriptName}`);
   }

@@ -1,6 +1,6 @@
 # Zhongcheng Wenshang Miniapp Trial Readiness Gate
 
-Generated at: 2026-06-24T02:16:10.493Z
+Generated at: 2026-06-24T02:24:21.888Z
 
 Conclusion: NOT_READY_FOR_REAL_PILOT
 
@@ -19,6 +19,7 @@ This gate is deliberately conservative. Passing local integration, API tests, or
 | api-container-handoff-report | API container handoff gate report | PASS | outputs/zhongcheng-wenshang-api-container-handoff-gate.md exists. |
 | database-handoff | Database migration and seed handoff | PASS | API scripts/verify-database-handoff.mjs exists and checks migration order, runner, seed boundary, local PostgreSQL verification, and database handoff docs. |
 | database-handoff-report | Database handoff gate report | PASS | outputs/zhongcheng-wenshang-database-handoff-gate.md exists. |
+| api-contract-collection | Implemented API contract collection | PASS | outputs/zhongcheng-wenshang-api-contract-collection-gate.md says API_CONTRACT_COLLECTION_READY. |
 | trial-api-smoke-gate | Remote trial API smoke gate | PASS | API scripts/verify-trial-smoke.mjs exists and can verify deployed HTTPS health, PostgreSQL mode, CORS, dev-login boundary, WeChat login boundary, and public leak checks. |
 | trial-api-smoke-report | Remote trial API smoke evidence report | PASS | outputs/zhongcheng-wenshang-trial-api-smoke-gate.md exists. |
 | trial-deployment-handoff | Trial deployment handoff runbook | PASS | API docs/trial-deployment-handoff.md exists and covers deployment gates, rollback, and data handling. |

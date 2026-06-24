@@ -1,0 +1,324 @@
+{
+  "name": "zhongcheng-wenshang-implemented-api-contract",
+  "version": "0.1.0",
+  "generatedFor": "controlled-trial-handoff",
+  "basePath": "/",
+  "statusBoundary": {
+    "label": "API_CONTRACT_COLLECTION_READY is not pilot-ready",
+    "notProductionReady": true,
+    "notes": [
+      "This collection documents implemented local API routes for technical handoff.",
+      "It does not prove deployed HTTPS service, real WeChat login, real PostgreSQL evidence, legal sign-off, or real pilot readiness.",
+      "Dev login must remain disabled in production."
+    ]
+  },
+  "roles": ["member", "operator", "organizer", "compliance"],
+  "privacyRules": {
+    "personalDataCollectionRequiresPrivacyConsent": true,
+    "exportsMaskedByDefault": true,
+    "fullPhoneExportRequiresIncludePiiAndActiveGrant": true,
+    "exportCacheControl": "no-store",
+    "piiGrantControls": ["separate reviewer", "expiresAt", "dataset", "fields", "date range", "revocation", "audit log"]
+  },
+  "endpoints": [
+    {
+      "id": "health",
+      "method": "GET",
+      "path": "/health",
+      "auth": false,
+      "roles": [],
+      "purpose": "Service health check and repository mode disclosure.",
+      "response": "JSON { ok, service, repositoryMode }"
+    },
+    {
+      "id": "auth.devLogin",
+      "method": "POST",
+      "path": "/auth/dev-login",
+      "auth": false,
+      "roles": [],
+      "purpose": "Development-only token bootstrap by role.",
+      "bodyExample": { "role": "operator" },
+      "boundary": "Must return 404 when DEV_LOGIN_ENABLED=false in production."
+    },
+    {
+      "id": "auth.wechatLogin",
+      "method": "POST",
+      "path": "/auth/wechat-login",
+      "auth": false,
+      "roles": [],
+      "purpose": "Exchange WeChat login code through code2Session and issue application token.",
+      "bodyExample": { "code": "wx.login code" },
+      "boundary": "Requires real WECHAT_APP_ID, WECHAT_APP_SECRET, and JWT_SECRET for external trial."
+    },
+    {
+      "id": "mvp.homeSummary",
+      "method": "GET",
+      "path": "/mvp/home-summary",
+      "auth": false,
+      "roles": ["member", "operator", "organizer", "compliance"],
+      "purpose": "Home summary and optional user-specific context."
+    },
+    {
+      "id": "learning.list",
+      "method": "GET",
+      "path": "/learning-items",
+      "auth": false,
+      "roles": ["member", "operator", "organizer", "compliance"],
+      "purpose": "List learning items."
+    },
+    {
+      "id": "learning.create",
+      "method": "POST",
+      "path": "/learning-items",
+      "auth": true,
+      "roles": ["operator"],
+      "purpose": "Operator creates learning content.",
+      "bodyExample": { "title": "Owner reading session", "summary": "Learning note", "durationMinutes": 15 }
+    },
+    {
+      "id": "learning.complete",
+      "method": "POST",
+      "path": "/learning-items/:itemId/complete",
+      "auth": true,
+      "roles": ["member", "operator", "organizer"],
+      "purpose": "Record a member learning completion."
+    },
+    {
+      "id": "shares.create",
+      "method": "POST",
+      "path": "/shares",
+      "auth": true,
+      "roles": ["member", "operator", "organizer"],
+      "purpose": "Create a one-level source attribution share code.",
+      "bodyExample": { "targetType": "activity", "targetId": "activity_001" },
+      "compliance": "No multi-level distribution, team commission, or automatic rebate."
+    },
+    {
+      "id": "shares.resolve",
+      "method": "GET",
+      "path": "/shares/:sourceCode",
+      "auth": false,
+      "roles": [],
+      "purpose": "Resolve a source attribution code."
+    },
+    {
+      "id": "activities.list",
+      "method": "GET",
+      "path": "/activities",
+      "auth": false,
+      "roles": ["member", "operator", "organizer", "compliance"],
+      "purpose": "List offline activities."
+    },
+    {
+      "id": "activities.create",
+      "method": "POST",
+      "path": "/activities",
+      "auth": true,
+      "roles": ["operator"],
+      "purpose": "Operator creates an offline activity.",
+      "bodyExample": { "title": "Zhoukou owner reading event", "city": "Zhoukou", "capacity": 30 }
+    },
+    {
+      "id": "registrations.create",
+      "method": "POST",
+      "path": "/activities/:activityId/registrations",
+      "auth": true,
+      "roles": ["member", "operator", "organizer"],
+      "purpose": "Register for an activity.",
+      "bodyExample": { "name": "Redacted Owner", "phone": "13800000000", "businessName": "Redacted Restaurant", "privacyConsent": true },
+      "privacyConsent": true
+    },
+    {
+      "id": "registrations.list",
+      "method": "GET",
+      "path": "/registrations",
+      "auth": true,
+      "roles": ["operator"],
+      "purpose": "Operator views all registrations."
+    },
+    {
+      "id": "registrations.checkIn",
+      "method": "POST",
+      "path": "/registrations/:registrationId/check-in",
+      "auth": true,
+      "roles": ["operator"],
+      "purpose": "Operator marks activity check-in."
+    },
+    {
+      "id": "organizer.registrations",
+      "method": "GET",
+      "path": "/organizer/registrations",
+      "auth": true,
+      "roles": ["organizer"],
+      "purpose": "Organizer views city-scoped registrations only."
+    },
+    {
+      "id": "organizer.assistCheckIn",
+      "method": "POST",
+      "path": "/organizer/registrations/:registrationId/check-in",
+      "auth": true,
+      "roles": ["organizer"],
+      "purpose": "Organizer assists city-scoped check-in.",
+      "compliance": "City organizer is event-service scope, not regional income or settlement right."
+    },
+    {
+      "id": "courses.list",
+      "method": "GET",
+      "path": "/courses",
+      "auth": false,
+      "roles": ["member", "operator", "organizer", "compliance"],
+      "purpose": "List courses and member price display."
+    },
+    {
+      "id": "courseLeads.create",
+      "method": "POST",
+      "path": "/courses/:courseId/leads",
+      "auth": true,
+      "roles": ["member", "operator", "organizer"],
+      "purpose": "Submit course consultation interest.",
+      "bodyExample": { "name": "Redacted Owner", "phone": "13800000000", "businessName": "Redacted Hotel", "privacyConsent": true },
+      "privacyConsent": true,
+      "compliance": "Interest and manual follow-up only; no payment flow in this MVP."
+    },
+    {
+      "id": "courseLeads.list",
+      "method": "GET",
+      "path": "/course-leads",
+      "auth": true,
+      "roles": ["operator"],
+      "purpose": "Operator views course leads."
+    },
+    {
+      "id": "courseLeads.updateStatus",
+      "method": "PATCH",
+      "path": "/course-leads/:leadId/status",
+      "auth": true,
+      "roles": ["operator"],
+      "purpose": "Operator records follow-up status."
+    },
+    {
+      "id": "courseLeads.recordConversion",
+      "method": "POST",
+      "path": "/course-leads/:leadId/conversion",
+      "auth": true,
+      "roles": ["operator"],
+      "purpose": "Operator records manual conversion after compliant offline process.",
+      "compliance": "No automatic settlement, rebate, or payment capture."
+    },
+    {
+      "id": "organizerApplications.list",
+      "method": "GET",
+      "path": "/organizer-applications",
+      "auth": true,
+      "roles": ["operator"],
+      "purpose": "Operator views organizer applications."
+    },
+    {
+      "id": "organizerApplications.create",
+      "method": "POST",
+      "path": "/organizer-applications",
+      "auth": true,
+      "roles": ["member", "operator", "organizer"],
+      "purpose": "Member submits city organizer candidate application.",
+      "privacyConsent": true,
+      "compliance": "Application only; headquarters review required."
+    },
+    {
+      "id": "organizerApplications.review",
+      "method": "POST",
+      "path": "/organizer-applications/:applicationId/review",
+      "auth": true,
+      "roles": ["operator"],
+      "purpose": "Operator approves or rejects organizer application."
+    },
+    {
+      "id": "piiAccessRequests.list",
+      "method": "GET",
+      "path": "/pii-access-requests",
+      "auth": true,
+      "roles": ["operator", "compliance"],
+      "purpose": "List PII access requests for requester/reviewer workflow."
+    },
+    {
+      "id": "piiAccessRequests.create",
+      "method": "POST",
+      "path": "/pii-access-requests",
+      "auth": true,
+      "roles": ["operator"],
+      "purpose": "Operator requests temporary scoped PII export access.",
+      "bodyExample": { "dataset": "registrations", "fields": ["phone"], "reason": "event-day callback", "fromDate": "2026-07-01", "toDate": "2026-07-02" }
+    },
+    {
+      "id": "piiAccessRequests.review",
+      "method": "POST",
+      "path": "/pii-access-requests/:requestId/review",
+      "auth": true,
+      "roles": ["compliance"],
+      "purpose": "Compliance reviews PII request and creates active grant on approval.",
+      "boundary": "Self-review is blocked."
+    },
+    {
+      "id": "piiAccessGrants.revoke",
+      "method": "POST",
+      "path": "/pii-access-grants/:grantId/revoke",
+      "auth": true,
+      "roles": ["compliance"],
+      "purpose": "Compliance revokes active PII grant."
+    },
+    {
+      "id": "member.contribution",
+      "method": "GET",
+      "path": "/member/contribution",
+      "auth": true,
+      "roles": ["member", "operator", "organizer"],
+      "purpose": "View learning/share/event contribution points.",
+      "compliance": "Points are not cash equivalent."
+    },
+    {
+      "id": "analytics.pmf",
+      "method": "GET",
+      "path": "/analytics/pmf",
+      "auth": true,
+      "roles": ["operator"],
+      "purpose": "Operator views PMF metrics from current data."
+    },
+    {
+      "id": "analytics.attribution",
+      "method": "GET",
+      "path": "/analytics/attribution",
+      "auth": true,
+      "roles": ["operator"],
+      "purpose": "Operator views one-level source attribution summary."
+    },
+    {
+      "id": "auditLogs.list",
+      "method": "GET",
+      "path": "/audit-logs",
+      "auth": true,
+      "roles": ["operator", "compliance"],
+      "purpose": "Review audit logs for sensitive business and PII actions."
+    },
+    {
+      "id": "exports.registrations",
+      "method": "GET",
+      "path": "/exports/registrations.csv",
+      "auth": true,
+      "roles": ["operator"],
+      "purpose": "Export registrations CSV.",
+      "query": ["includePii"],
+      "privacy": "Masked by default. Full phone requires includePii=true and active PII grant.",
+      "headers": { "cache-control": "no-store" }
+    },
+    {
+      "id": "exports.courseLeads",
+      "method": "GET",
+      "path": "/exports/course-leads.csv",
+      "auth": true,
+      "roles": ["operator"],
+      "purpose": "Export course leads CSV.",
+      "query": ["includePii"],
+      "privacy": "Masked by default. Full phone requires includePii=true and active PII grant.",
+      "headers": { "cache-control": "no-store" }
+    }
+  ]
+}

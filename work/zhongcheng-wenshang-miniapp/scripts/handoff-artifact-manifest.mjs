@@ -27,6 +27,7 @@ const requiredArtifacts = [
   ["api", "work/zhongcheng-wenshang-api/db/README.md"],
   ["api", "work/zhongcheng-wenshang-api/src/data/migrationRunner.mjs"],
   ["api", "work/zhongcheng-wenshang-api/scripts/verify-database-handoff.mjs"],
+  ["api", "work/zhongcheng-wenshang-api/scripts/verify-api-contract-collection.mjs"],
   ["miniapp", "work/zhongcheng-wenshang-miniapp/app.json"],
   ["miniapp", "work/zhongcheng-wenshang-miniapp/project.config.json"],
   ["miniapp", "work/zhongcheng-wenshang-miniapp/config/env.js"],
@@ -78,6 +79,8 @@ const requiredArtifacts = [
   ["outputs", "outputs/zhongcheng-wenshang-technical-go-live-handoff-pack.md"],
   ["outputs", "outputs/zhongcheng-wenshang-technical-go-live-handoff-gate.md"],
   ["outputs", "outputs/zhongcheng-wenshang-database-handoff-gate.md"],
+  ["outputs", "outputs/zhongcheng-wenshang-api-contract-collection.json"],
+  ["outputs", "outputs/zhongcheng-wenshang-api-contract-collection-gate.md"],
   ["outputs", "outputs/zhongcheng-wenshang-legal-privacy-signoff-template.md"],
   ["outputs", "outputs/zhongcheng-wenshang-legal-privacy-signoff-gate.md"],
   ["outputs", "outputs/zhongcheng-wenshang-legal-privacy-wording-pack.md"],
@@ -182,6 +185,7 @@ const reportLines = [
   "- The WeChat platform runbook gate only proves a submission procedure exists; it does not prove real WeChat AppID, domain, privacy guide, upload, or platform evidence.",
   "- The legal/privacy wording pack gate only proves review-preparation wording exists; it does not prove legal/privacy sign-off.",
   "- The remote repository handoff runbook gate only proves a source-control handoff procedure exists; it does not prove a remote repository, branch protection, access, or CI run URL.",
+  "- The API contract collection gate only proves implemented route documentation is machine-checkable; it does not prove deployment or pilot readiness.",
   "",
 ];
 
