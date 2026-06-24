@@ -34,11 +34,13 @@ const environments = {
   development: {
     apiBaseUrl: "http://127.0.0.1:8787",
     mode: "development",
+    allowMockFallback: true,
     warning: "Development API only. Do not use for real user pilot.",
   },
   production: {
     apiBaseUrl: "https://<deployed-api-origin>",
     mode: "production",
+    allowMockFallback: false,
     warning: "Production API URL must be used only after backend, domain, HTTPS, privacy, and compliance are ready.",
   },
 };
@@ -53,6 +55,7 @@ function getEnvironment() {
 - `project.config.json` still uses `touristappid`.
 - `production.apiBaseUrl` is empty, HTTP, localhost, or an example domain.
 - `getEnvironment()` still returns the development environment for the trial build.
+- `allowMockFallback` is true in the production environment.
 - API smoke gate does not show `TRIAL_API_SMOKE_READY`.
 - WeChat DevTools or phone evidence is not filled.
 - Legal/privacy sign-off is missing.

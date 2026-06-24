@@ -10,6 +10,11 @@ function apiUnavailableMessage(error) {
   return `API 不可用，已回退 mock：${error.message || "unknown error"}`;
 }
 
+function mockFallbackAllowed() {
+  const app = getApp();
+  return app.globalData.mode === "development" && app.globalData.allowMockFallback === true;
+}
+
 async function withFallback(loadApi, loadMock) {
   try {
     const data = unwrap(await loadApi());
@@ -19,6 +24,9 @@ async function withFallback(loadApi, loadMock) {
       data,
     };
   } catch (error) {
+    if (!mockFallbackAllowed()) {
+      throw new Error(`API unavailable and mock fallback is disabled for this environment: ${error.message || "unknown error"}`);
+    }
     return {
       sourceLabel: "MOCK",
       sourceWarning: apiUnavailableMessage(error),

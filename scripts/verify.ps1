@@ -51,6 +51,10 @@ Invoke-Step "Miniapp API contract alignment gate" $miniappRoot {
   node .\scripts\verify-miniapp-api-contract-alignment.mjs
 }
 
+Invoke-Step "Mock fallback boundary gate" $miniappRoot {
+  node .\scripts\verify-mock-fallback-boundary.mjs
+}
+
 Invoke-Step "Operations rehearsal gate" $miniappRoot {
   node .\scripts\verify-operations-rehearsal.mjs
 }

@@ -115,6 +115,7 @@ const apiContainerHandoffReportExists = outputExists("zhongcheng-wenshang-api-co
 const databaseHandoffReportExists = outputExists("zhongcheng-wenshang-database-handoff-gate.md");
 const apiContractCollectionStatus = outputConclusion("zhongcheng-wenshang-api-contract-collection-gate.md");
 const miniappApiContractAlignmentStatus = outputConclusion("zhongcheng-wenshang-miniapp-api-contract-alignment-gate.md");
+const mockFallbackBoundaryStatus = outputConclusion("zhongcheng-wenshang-mock-fallback-boundary-gate.md");
 const trialConfigTemplateReportExists = outputExists("zhongcheng-wenshang-trial-config-template-gate.md");
 const releaseReviewPacketExists = outputExists("zhongcheng-wenshang-release-review-packet-index.md");
 const unifiedTrialGateReportExists = outputExists("zhongcheng-wenshang-unified-trial-gate-report.md");
@@ -278,6 +279,13 @@ const checks = [
     "Miniapp API wrapper and backend contract alignment",
     miniappApiContractAlignmentStatus === "MINIAPP_API_CONTRACT_ALIGNMENT_READY" ? "PASS" : "FAIL",
     `outputs/zhongcheng-wenshang-miniapp-api-contract-alignment-gate.md says ${miniappApiContractAlignmentStatus}.`,
+    false,
+  ),
+  check(
+    "mock-fallback-boundary",
+    "Mock fallback disabled outside development",
+    mockFallbackBoundaryStatus === "MOCK_FALLBACK_BOUNDARY_READY" ? "PASS" : "FAIL",
+    `outputs/zhongcheng-wenshang-mock-fallback-boundary-gate.md says ${mockFallbackBoundaryStatus}.`,
     false,
   ),
   check(

@@ -37,6 +37,8 @@ const productionApiIsPlaceholder =
   productionApiBaseUrl.includes("127.0.0.1") ||
   productionApiBaseUrl.includes("example.com");
 const selectedModeIsProduction = selectedEnvironment?.mode === "production";
+const productionMockFallbackMatch = envConfigText.match(/production:\s*\{[\s\S]*?allowMockFallback:\s*(true|false)/);
+const productionMockFallbackDisabled = productionMockFallbackMatch?.[1] === "false";
 const selectedApiIsProductionHttps = String(selectedEnvironment?.apiBaseUrl || "").startsWith("https://");
 const selectedApiIsLocalhost =
   String(selectedEnvironment?.apiBaseUrl || "").includes("localhost") ||
@@ -66,6 +68,15 @@ const checks = [
     selectedModeIsProduction
       ? "getEnvironment() returns production mode."
       : `getEnvironment() returns mode=${selectedEnvironment?.mode || "(missing)"}.`,
+  ),
+  check(
+    "production-mock-fallback-disabled",
+    "Production mock fallback is disabled",
+    productionMockFallbackDisabled ? "PASS" : "FAIL",
+    productionMockFallbackDisabled
+      ? "production.allowMockFallback=false."
+      : "production.allowMockFallback is not explicitly false.",
+    false,
   ),
   check(
     "selected-production-api",
@@ -115,6 +126,7 @@ const lines = [
   "- Replace `touristappid` with the company's real WeChat Mini Program AppID.",
   "- Configure `production.apiBaseUrl` with the approved HTTPS backend domain.",
   "- Make `getEnvironment()` select the production environment only for the controlled trial build.",
+  "- Keep `production.allowMockFallback=false`; mock fallback is development-only and cannot be used for trial evidence.",
   "- Keep localhost and development warnings out of any real owner-facing pilot build.",
   "",
 ];

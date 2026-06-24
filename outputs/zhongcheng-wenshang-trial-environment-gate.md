@@ -1,6 +1,6 @@
 # Zhongcheng Wenshang Miniapp Trial Environment Gate
 
-Generated at: 2026-06-24T02:29:09.499Z
+Generated at: 2026-06-24T02:35:32.420Z
 
 Conclusion: TRIAL_ENVIRONMENT_NOT_READY
 
@@ -13,6 +13,7 @@ This gate checks whether the miniapp is configured for a real controlled WeChat 
 | real-appid | Real enterprise WeChat AppID | FAIL | project.config.json appid=touristappid is not a real enterprise AppID. |
 | production-api-https | Configured production HTTPS API | FAIL | production.apiBaseUrl=(empty) is not a usable HTTPS backend. |
 | selected-production-mode | Selected runtime mode is production | FAIL | getEnvironment() returns mode=development. |
+| production-mock-fallback-disabled | Production mock fallback is disabled | PASS | production.allowMockFallback=false. |
 | selected-production-api | Selected runtime API is production HTTPS | FAIL | selected apiBaseUrl=http://127.0.0.1:8787 is not production HTTPS. |
 | environment-warnings | Development and production warnings exist | PASS | config/env.js explicitly warns about development API and production readiness. |
 
@@ -26,5 +27,6 @@ This gate checks whether the miniapp is configured for a real controlled WeChat 
 - Replace `touristappid` with the company's real WeChat Mini Program AppID.
 - Configure `production.apiBaseUrl` with the approved HTTPS backend domain.
 - Make `getEnvironment()` select the production environment only for the controlled trial build.
+- Keep `production.allowMockFallback=false`; mock fallback is development-only and cannot be used for trial evidence.
 - Keep localhost and development warnings out of any real owner-facing pilot build.
 
