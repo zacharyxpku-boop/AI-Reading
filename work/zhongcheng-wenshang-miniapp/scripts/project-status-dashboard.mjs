@@ -48,6 +48,7 @@ const operationsRehearsalGate = readOutput("zhongcheng-wenshang-operations-rehea
 const complianceCopyGate = readOutput("zhongcheng-wenshang-compliance-copy-gate.md");
 const externalBlockerDependencyMapGate = readOutput("zhongcheng-wenshang-external-blocker-dependency-map-gate.md");
 const firstEventSopPackGate = readOutput("zhongcheng-wenshang-first-event-sop-pack-gate.md");
+const operationsFirstEventRunbookGate = readOutput("zhongcheng-wenshang-operations-first-event-runbook-gate.md");
 const repositorySecretRedactionGate = readOutput("zhongcheng-wenshang-repository-secret-redaction-gate.md");
 const pilotMetricsEvidenceGate = readOutput("zhongcheng-wenshang-pilot-metrics-evidence-gate.md");
 const dataProtectionRunbookGate = readOutput("zhongcheng-wenshang-data-protection-runbook-gate.md");
@@ -168,6 +169,11 @@ const gates = [
     name: "First event SOP pack",
     status: gateStatus(firstEventSopPackGate),
     evidence: "outputs/zhongcheng-wenshang-first-event-sop-pack-gate.md",
+  },
+  {
+    name: "Operations first-event runbook",
+    status: gateStatus(operationsFirstEventRunbookGate),
+    evidence: "outputs/zhongcheng-wenshang-operations-first-event-runbook-gate.md",
   },
   {
     name: "Repository secret redaction guard",
@@ -321,6 +327,8 @@ const supportFiles = [
   ["Legal/privacy sign-off template", "zhongcheng-wenshang-legal-privacy-signoff-template.md"],
   ["Operations first event gate", "zhongcheng-wenshang-operations-first-event-gate.md"],
   ["Operations rehearsal gate", "zhongcheng-wenshang-operations-rehearsal-gate.md"],
+  ["Operations first-event evidence runbook", "zhongcheng-wenshang-operations-first-event-evidence-runbook.md"],
+  ["Operations first-event runbook gate", "zhongcheng-wenshang-operations-first-event-runbook-gate.md"],
   ["Compliance copy guard", "zhongcheng-wenshang-compliance-copy-gate.md"],
   ["External blocker dependency map", "zhongcheng-wenshang-external-blocker-dependency-map-gate.md"],
   ["First event SOP pack", "zhongcheng-wenshang-first-event-sop-pack.md"],

@@ -145,6 +145,7 @@ const operationsRehearsalStatus = outputConclusion("zhongcheng-wenshang-operatio
 const complianceCopyStatus = outputConclusion("zhongcheng-wenshang-compliance-copy-gate.md");
 const externalBlockerDependencyMapStatus = outputConclusion("zhongcheng-wenshang-external-blocker-dependency-map-gate.md");
 const firstEventSopPackStatus = outputConclusion("zhongcheng-wenshang-first-event-sop-pack-gate.md");
+const operationsFirstEventRunbookStatus = outputConclusion("zhongcheng-wenshang-operations-first-event-runbook-gate.md");
 const repositorySecretRedactionStatus = outputConclusion("zhongcheng-wenshang-repository-secret-redaction-gate.md");
 const pilotMetricsEvidenceStatus = outputConclusion("zhongcheng-wenshang-pilot-metrics-evidence-gate.md");
 const dataProtectionRunbookStatus = outputConclusion("zhongcheng-wenshang-data-protection-runbook-gate.md");
@@ -571,6 +572,13 @@ const checks = [
     "First event SOP pack",
     firstEventSopPackStatus === "FIRST_EVENT_SOP_PACK_READY" ? "PASS" : "FAIL",
     `outputs/zhongcheng-wenshang-first-event-sop-pack-gate.md says ${firstEventSopPackStatus}.`,
+    false,
+  ),
+  check(
+    "operations-first-event-runbook-gate",
+    "Operations first-event evidence runbook",
+    operationsFirstEventRunbookStatus === "OPERATIONS_FIRST_EVENT_RUNBOOK_READY" ? "PASS" : "FAIL",
+    `outputs/zhongcheng-wenshang-operations-first-event-runbook-gate.md says ${operationsFirstEventRunbookStatus}.`,
     false,
   ),
   check(

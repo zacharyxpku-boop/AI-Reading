@@ -95,6 +95,10 @@ Invoke-Step "First event SOP pack gate" $miniappRoot {
   node .\scripts\verify-first-event-sop-pack.mjs
 }
 
+Invoke-Step "Operations first-event runbook gate" $miniappRoot {
+  node .\scripts\verify-operations-first-event-runbook.mjs
+}
+
 Invoke-Step "Repository secret redaction guard" $miniappRoot {
   node .\scripts\verify-repository-secret-redaction-guard.mjs
 }
