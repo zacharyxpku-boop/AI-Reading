@@ -1,6 +1,6 @@
 # Zhongcheng Wenshang Source Control Readiness Gate
 
-Generated at: 2026-06-24T02:40:23.170Z
+Generated at: 2026-06-24T02:48:42.132Z
 
 Conclusion: SOURCE_CONTROL_NOT_READY
 
@@ -11,9 +11,9 @@ This gate protects technical handoff provenance. A local generated folder is not
 | ID | Check | Status | Evidence |
 |---|---|---|---|
 | git-root | Git repository root exists | PASS | Git root: C:/Users/86136/Documents/Codex/2026-06-23/ai-ai |
-| commit | Release commit exists | PASS | HEAD: d6de2862baee2d0c139f925897a49037a7e9cb12 |
+| commit | Release commit exists | PASS | HEAD: bdf17cca54c517f18497e9e0c8320a37ca4142d7 |
 | branch | Named branch exists | PASS | Branch: main |
-| clean-working-tree | Handoff source tree is clean except regenerated gate outputs | FAIL | Uncommitted or untracked non-output changes exist, or git status failed: scripts/verify.ps1, work/zhongcheng-wenshang-miniapp/config/env.js, work/zhongcheng-wenshang-miniapp/docs/trial-environment-config.md, work/zhongcheng-wenshang-miniapp/scripts/api-flow-check.mjs, work/zhongcheng-wenshang-miniapp/scripts/handoff-artifact-manifest.mjs, work/zhongcheng-wenshang-miniapp/scripts/project-status-dashboard.mjs, work/zhongcheng-wenshang-miniapp/scripts/run-trial-gates.mjs, work/zhongcheng-wenshang-miniapp/scripts/trial-readiness-audit.mjs, work/zhongcheng-wenshang-miniapp/scripts/verify-miniapp.mjs, work/zhongcheng-wenshang-miniapp/scripts/verify-trial-environment.mjs, work/zhongcheng-wenshang-miniapp/services/data/mvp-data-source.js, work/zhongcheng-wenshang-miniapp/scripts/verify-dev-login-boundary.mjs |
+| clean-working-tree | Handoff source tree is clean except regenerated gate outputs | PASS | No uncommitted source changes outside outputs/. Regenerated output reports: 2. |
 | origin-remote | Origin remote exists | FAIL | No remote origin URL is configured. |
 | origin-remote-url | Origin remote is a shareable URL | FAIL | origin remote is missing or does not look like a shareable remote URL. |
 | miniapp-tracked | Miniapp handoff files are tracked | PASS | Miniapp app.json is tracked by git. |

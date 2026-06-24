@@ -114,6 +114,7 @@ const trialApiSmokeReportExists = outputExists("zhongcheng-wenshang-trial-api-sm
 const apiContainerHandoffReportExists = outputExists("zhongcheng-wenshang-api-container-handoff-gate.md");
 const databaseHandoffReportExists = outputExists("zhongcheng-wenshang-database-handoff-gate.md");
 const apiContractCollectionStatus = outputConclusion("zhongcheng-wenshang-api-contract-collection-gate.md");
+const wechatLoginChainStatus = outputConclusion("zhongcheng-wenshang-wechat-login-chain-gate.md");
 const miniappApiContractAlignmentStatus = outputConclusion("zhongcheng-wenshang-miniapp-api-contract-alignment-gate.md");
 const mockFallbackBoundaryStatus = outputConclusion("zhongcheng-wenshang-mock-fallback-boundary-gate.md");
 const devLoginBoundaryStatus = outputConclusion("zhongcheng-wenshang-dev-login-boundary-gate.md");
@@ -273,6 +274,13 @@ const checks = [
     "Implemented API contract collection",
     apiContractCollectionStatus === "API_CONTRACT_COLLECTION_READY" ? "PASS" : "FAIL",
     `outputs/zhongcheng-wenshang-api-contract-collection-gate.md says ${apiContractCollectionStatus}.`,
+    false,
+  ),
+  check(
+    "wechat-login-chain",
+    "Backend WeChat login chain structural gate",
+    wechatLoginChainStatus === "WECHAT_LOGIN_CHAIN_READY" ? "PASS" : "FAIL",
+    `outputs/zhongcheng-wenshang-wechat-login-chain-gate.md says ${wechatLoginChainStatus}. This does not prove a real AppID, deployed HTTPS backend, WeChat platform setup, or phone login evidence.`,
     false,
   ),
   check(

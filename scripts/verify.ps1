@@ -43,6 +43,10 @@ Invoke-Step "API contract collection gate" $apiRoot {
   npm.cmd run verify:api-contract
 }
 
+Invoke-Step "WeChat login chain gate" $apiRoot {
+  npm.cmd run verify:wechat-login-chain
+}
+
 Invoke-Step "Miniapp scaffold verification" $miniappRoot {
   node .\scripts\verify-miniapp.mjs
 }

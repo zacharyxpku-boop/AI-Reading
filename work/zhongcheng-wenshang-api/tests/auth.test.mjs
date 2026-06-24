@@ -67,6 +67,16 @@ describe("authentication", () => {
       assert.equal(login.response.status, 200);
       assert.equal(login.payload.data.user.role, "guest");
       assert.equal(Boolean(login.payload.data.token), true);
+      assert.equal(Object.hasOwn(login.payload.data.user, "openid"), false);
+      assert.equal(Object.hasOwn(login.payload.data.user, "unionid"), false);
+      assert.equal(Object.hasOwn(login.payload.data.user, "sessionKey"), false);
+
+      const serializedLogin = JSON.stringify(login.payload);
+      assert.equal(serializedLogin.includes("server-only-session-key"), false);
+      assert.equal(serializedLogin.includes("sessionKey"), false);
+      assert.equal(serializedLogin.includes("session_key"), false);
+      assert.equal(serializedLogin.includes("openid-from-test"), false);
+      assert.equal(serializedLogin.includes("unionid-from-test"), false);
 
       const tokenPayload = tokenService.verify(login.payload.data.token);
       assert.equal(tokenPayload.authProvider, "wechat");

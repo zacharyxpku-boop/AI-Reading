@@ -97,6 +97,15 @@ function applyExportPrivacy(rows, { includePii = false } = {}) {
   }));
 }
 
+function publicUser(user) {
+  return {
+    id: user.id,
+    name: user.name,
+    role: user.role,
+    city: user.city,
+  };
+}
+
 async function resolveSourcePayload(repositories, payload) {
   if (!payload?.sourceCode || payload.sourceMemberId) return payload;
 
@@ -115,7 +124,7 @@ export function createMvpService(repositories) {
       const token = Buffer.from(JSON.stringify({ userId: user.id, role: user.role })).toString("base64url");
       return {
         token,
-        user,
+        user: publicUser(user),
         warning: "Development token only. Replace with WeChat code2Session before real pilot.",
       };
     },
@@ -138,8 +147,8 @@ export function createMvpService(repositories) {
 
       return {
         token,
-        user,
-        warning: "WeChat login token issued by backend. Do not expose session_key to the client.",
+        user: publicUser(user),
+        warning: "WeChat login token issued by backend. Do not expose WeChat session key to the client.",
       };
     },
 

@@ -34,6 +34,7 @@ const environmentGate = readOutput("zhongcheng-wenshang-trial-environment-gate.m
 const containerHandoffGate = readOutput("zhongcheng-wenshang-api-container-handoff-gate.md");
 const databaseHandoffGate = readOutput("zhongcheng-wenshang-database-handoff-gate.md");
 const apiContractCollectionGate = readOutput("zhongcheng-wenshang-api-contract-collection-gate.md");
+const wechatLoginChainGate = readOutput("zhongcheng-wenshang-wechat-login-chain-gate.md");
 const backendGate = readOutput("zhongcheng-wenshang-trial-backend-gate.md");
 const smokeGate = readOutput("zhongcheng-wenshang-trial-api-smoke-gate.md");
 const miniappApiContractAlignmentGate = readOutput("zhongcheng-wenshang-miniapp-api-contract-alignment-gate.md");
@@ -90,6 +91,11 @@ const gates = [
     name: "API contract collection",
     status: gateStatus(apiContractCollectionGate),
     evidence: "outputs/zhongcheng-wenshang-api-contract-collection-gate.md",
+  },
+  {
+    name: "WeChat login chain",
+    status: gateStatus(wechatLoginChainGate),
+    evidence: "outputs/zhongcheng-wenshang-wechat-login-chain-gate.md",
   },
   {
     name: "API backend environment",
@@ -289,6 +295,7 @@ const supportFiles = [
   ["API database handoff gate", "zhongcheng-wenshang-database-handoff-gate.md"],
   ["API contract collection", "zhongcheng-wenshang-api-contract-collection.json"],
   ["API contract collection gate", "zhongcheng-wenshang-api-contract-collection-gate.md"],
+  ["WeChat login chain gate", "zhongcheng-wenshang-wechat-login-chain-gate.md"],
   ["Miniapp API contract alignment gate", "zhongcheng-wenshang-miniapp-api-contract-alignment-gate.md"],
   ["Mock fallback boundary gate", "zhongcheng-wenshang-mock-fallback-boundary-gate.md"],
   ["Dev login boundary gate", "zhongcheng-wenshang-dev-login-boundary-gate.md"],

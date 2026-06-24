@@ -1,6 +1,6 @@
 # Zhongcheng Wenshang Unified Trial Gate Report
 
-Generated at: 2026-06-24T02:40:24.065Z
+Generated at: 2026-06-24T02:48:14.683Z
 
 Conclusion: NOT_READY_FOR_REAL_PILOT
 
@@ -13,6 +13,7 @@ This report runs the current API, miniapp, evidence, dashboard, and readiness ga
 | API container handoff gate | 0 | `npm.cmd run verify:container-handoff` |
 | API database handoff gate | 0 | `npm.cmd run verify:database-handoff` |
 | API contract collection gate | 0 | `npm.cmd run verify:api-contract` |
+| WeChat login chain gate | 0 | `npm.cmd run verify:wechat-login-chain` |
 | API backend environment gate | 0 | `npm.cmd run verify:trial-backend` |
 | Remote API smoke gate | 0 | `npm.cmd run verify:trial-smoke` |
 | Miniapp scaffold verification | 0 | `C:\Program Files\nodejs\node.exe scripts/verify-miniapp.mjs` |
@@ -53,6 +54,7 @@ This report runs the current API, miniapp, evidence, dashboard, and readiness ga
 | API container handoff | API_CONTAINER_HANDOFF_READY | outputs/zhongcheng-wenshang-api-container-handoff-gate.md |
 | API database handoff | DATABASE_HANDOFF_READY | outputs/zhongcheng-wenshang-database-handoff-gate.md |
 | API contract collection | API_CONTRACT_COLLECTION_READY | outputs/zhongcheng-wenshang-api-contract-collection-gate.md |
+| WeChat login chain | WECHAT_LOGIN_CHAIN_READY | outputs/zhongcheng-wenshang-wechat-login-chain-gate.md |
 | API backend environment | TRIAL_BACKEND_NOT_READY | outputs/zhongcheng-wenshang-trial-backend-gate.md |
 | Remote API smoke | TRIAL_API_SMOKE_NOT_READY | outputs/zhongcheng-wenshang-trial-api-smoke-gate.md |
 | Miniapp API contract alignment | MINIAPP_API_CONTRACT_ALIGNMENT_READY | outputs/zhongcheng-wenshang-miniapp-api-contract-alignment-gate.md |
@@ -155,6 +157,20 @@ Exit code: 0
 
 API contract collection status: API_CONTRACT_COLLECTION_READY
 Report: C:\Users\86136\Documents\Codex\2026-06-23\ai-ai\outputs\zhongcheng-wenshang-api-contract-collection-gate.md
+
+
+```
+
+### WeChat login chain gate
+
+Exit code: 0
+
+```text
+> zhongcheng-wenshang-api@0.1.0 verify:wechat-login-chain
+> node scripts/verify-wechat-login-chain.mjs
+
+WeChat login chain status: WECHAT_LOGIN_CHAIN_READY
+Report: C:\Users\86136\Documents\Codex\2026-06-23\ai-ai\outputs\zhongcheng-wenshang-wechat-login-chain-gate.md
 
 
 ```
@@ -282,7 +298,7 @@ Exit code: 0
 
 ```text
 Repository secret redaction status: REPOSITORY_SECRET_REDACTION_GUARD_READY
-Scanned text files: 275
+Scanned text files: 277
 Report: C:\Users\86136\Documents\Codex\2026-06-23\ai-ai\outputs\zhongcheng-wenshang-repository-secret-redaction-gate.md
 
 

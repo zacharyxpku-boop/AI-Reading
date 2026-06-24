@@ -40,6 +40,7 @@ const requiredFiles = [
   "scripts/verify-postgres-local.mjs",
   "scripts/verify-database-handoff.mjs",
   "scripts/verify-api-contract-collection.mjs",
+  "scripts/verify-wechat-login-chain.mjs",
   "scripts/verify-container-handoff.mjs",
   "scripts/verify-trial-backend.mjs",
   "scripts/verify-trial-smoke.mjs",
@@ -178,6 +179,9 @@ for (const marker of [
   "exportCourseLeads",
   "normalizeExportFilters",
   "applyExportPrivacy",
+  "publicUser",
+  "user: publicUser(user)",
+  "Do not expose WeChat session key",
   "maskPhone",
   "includePii",
   "requireActivePiiGrantIfNeeded",
@@ -269,7 +273,7 @@ for (const marker of ["schema_migrations", "applyMigrations", "applySeeds", "BEG
 }
 
 const packageJson = JSON.parse(fs.readFileSync(path.join(root, "package.json"), "utf8"));
-for (const scriptName of ["db:migrate", "db:seed", "verify:postgres", "verify:postgres:local", "verify:database-handoff", "verify:database-handoff:enforce", "verify:api-contract", "verify:api-contract:enforce", "verify:trial-backend", "verify:trial-backend:enforce", "verify:trial-smoke", "verify:trial-smoke:enforce"]) {
+for (const scriptName of ["db:migrate", "db:seed", "verify:postgres", "verify:postgres:local", "verify:database-handoff", "verify:database-handoff:enforce", "verify:api-contract", "verify:api-contract:enforce", "verify:wechat-login-chain", "verify:wechat-login-chain:enforce", "verify:trial-backend", "verify:trial-backend:enforce", "verify:trial-smoke", "verify:trial-smoke:enforce"]) {
   if (!packageJson.scripts?.[scriptName]) {
     throw new Error(`package.json missing script: ${scriptName}`);
   }
@@ -375,6 +379,13 @@ const tokenService = fs.readFileSync(path.join(root, "src/services/tokenService.
 for (const marker of ["HS256", "timingSafeEqual", "JWT_SECRET"]) {
   if (!tokenService.includes(marker)) {
     throw new Error(`Token service missing required marker: ${marker}`);
+  }
+}
+
+const wechatLoginChainVerifier = fs.readFileSync(path.join(root, "scripts/verify-wechat-login-chain.mjs"), "utf8");
+for (const marker of ["WECHAT_LOGIN_CHAIN_READY", "publicUser", "session_key", "openid-from-test", "unionid-from-test", "zhongcheng-wenshang-wechat-login-chain-gate.md"]) {
+  if (!wechatLoginChainVerifier.includes(marker)) {
+    throw new Error(`WeChat login chain verifier missing required marker: ${marker}`);
   }
 }
 
