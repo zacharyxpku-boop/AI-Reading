@@ -58,6 +58,50 @@ Use PASS, FAIL, or NOT_RUN. Real pilot requires PASS for every required flow.
 | F17 | PII access request is recorded but does not grant full export | TODO | screenshot: | |
 | F18 | Data deletion/correction/withdrawal request is recorded and manually reviewed | TODO | screenshot: | |
 
+## Device and Build Evidence
+
+Use real WeChat DevTools or phone preview evidence. Each row must include a screenshot/device/devtools/phone/preview/evidence/review reference, reviewer, date, and `Ready` status.
+
+| Item | Evidence Reference | Reviewer | Date | Status |
+|---|---|---|---|---|
+| WeChat DevTools version and project import evidence | TODO | TODO | TODO | Missing |
+| Phone preview device model or emulator profile | TODO | TODO | TODO | Missing |
+| Miniapp upload or preview version evidence | TODO | TODO | TODO | Missing |
+| Evidence reviewer confirms screenshots belong to this build | TODO | TODO | TODO | Missing |
+
+## API and Data Source Evidence
+
+Use redacted console, network, backend gate, or screenshot evidence that the miniapp is using the intended API path.
+
+| Item | Evidence Reference | Reviewer | Date | Status |
+|---|---|---|---|---|
+| API base URL visible or recorded as production HTTPS | TODO | TODO | TODO | Missing |
+| Home page data source shows API not MOCK | TODO | TODO | TODO | Missing |
+| Network evidence for login or auth boundary | TODO | TODO | TODO | Missing |
+| Backend /health repository mode captured | TODO | TODO | TODO | Missing |
+
+## Share Attribution Evidence
+
+Use evidence from the actual share/QR entry path and operator attribution view.
+
+| Item | Evidence Reference | Reviewer | Date | Status |
+|---|---|---|---|---|
+| Share link or QR entry contains source attribution | TODO | TODO | TODO | Missing |
+| New user entry preserves source member | TODO | TODO | TODO | Missing |
+| Registration record shows attribution source | TODO | TODO | TODO | Missing |
+| Operator dashboard shows attribution update | TODO | TODO | TODO | Missing |
+
+## Privacy and Data Rights Evidence
+
+Use evidence that privacy consent and manual data-rights flows are shown and audited without exposing raw PII.
+
+| Item | Evidence Reference | Reviewer | Date | Status |
+|---|---|---|---|---|
+| Activity registration privacy consent captured | TODO | TODO | TODO | Missing |
+| Course lead privacy consent captured | TODO | TODO | TODO | Missing |
+| PII access request limited and audited | TODO | TODO | TODO | Missing |
+| Deletion correction withdrawal request reviewed manually | TODO | TODO | TODO | Missing |
+
 ## Screenshot Inventory
 
 Real pilot evidence requires at least 10 screenshot references. Use redacted filenames or local secure storage paths, not images that expose phone/openid/unionid.
@@ -112,3 +156,7 @@ This is not production-ready unless all hard stop conditions are cleared.
 Evidence owner signature:
 
 Business owner acknowledgement:
+
+## Forbidden Evidence
+
+Do not use sample-only, template-only, draft, screenshot-only, manual-note-only, local H5 screenshot, mock data source, or Playwright-only proof as real WeChat evidence.
