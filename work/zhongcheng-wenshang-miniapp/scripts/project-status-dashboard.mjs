@@ -54,6 +54,7 @@ const dataProtectionRunbookGate = readOutput("zhongcheng-wenshang-data-protectio
 const wechatPlatformRunbookGate = readOutput("zhongcheng-wenshang-wechat-platform-runbook-gate.md");
 const legalPrivacyWordingPackGate = readOutput("zhongcheng-wenshang-legal-privacy-wording-pack-gate.md");
 const remoteRepositoryHandoffRunbookGate = readOutput("zhongcheng-wenshang-remote-repository-handoff-runbook-gate.md");
+const technicalDeploymentRunbookGate = readOutput("zhongcheng-wenshang-technical-deployment-runbook-gate.md");
 const acceptedEvidenceTemplatePackGate = readOutput("zhongcheng-wenshang-accepted-evidence-template-pack-gate.md");
 const configTemplateGate = readOutput("zhongcheng-wenshang-trial-config-template-gate.md");
 const wechatEvidenceGate = readOutput("zhongcheng-wenshang-wechat-evidence-gate.md");
@@ -198,6 +199,11 @@ const gates = [
     evidence: "outputs/zhongcheng-wenshang-remote-repository-handoff-runbook-gate.md",
   },
   {
+    name: "Technical deployment runbook",
+    status: gateStatus(technicalDeploymentRunbookGate),
+    evidence: "outputs/zhongcheng-wenshang-technical-deployment-runbook-gate.md",
+  },
+  {
     name: "Accepted evidence template pack",
     status: gateStatus(acceptedEvidenceTemplatePackGate),
     evidence: "outputs/zhongcheng-wenshang-accepted-evidence-template-pack-gate.md",
@@ -301,6 +307,8 @@ const supportFiles = [
   ["Business decision evidence template", "zhongcheng-wenshang-business-decision-evidence-template.md"],
   ["Technical deployment evidence gate", "zhongcheng-wenshang-technical-deployment-evidence-gate.md"],
   ["Technical deployment evidence template", "zhongcheng-wenshang-technical-deployment-evidence-template.md"],
+  ["Technical deployment evidence runbook", "zhongcheng-wenshang-technical-deployment-evidence-runbook.md"],
+  ["Technical deployment runbook gate", "zhongcheng-wenshang-technical-deployment-runbook-gate.md"],
   ["Legal/privacy sign-off gate", "zhongcheng-wenshang-legal-privacy-signoff-gate.md"],
   ["Legal/privacy sign-off template", "zhongcheng-wenshang-legal-privacy-signoff-template.md"],
   ["Operations first event gate", "zhongcheng-wenshang-operations-first-event-gate.md"],
