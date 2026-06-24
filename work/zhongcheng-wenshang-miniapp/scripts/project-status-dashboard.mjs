@@ -46,6 +46,7 @@ const migrationRollbackRunbookGate = readOutput("zhongcheng-wenshang-migration-r
 const backendGate = readOutput("zhongcheng-wenshang-trial-backend-gate.md");
 const smokeGate = readOutput("zhongcheng-wenshang-trial-api-smoke-gate.md");
 const miniappApiContractAlignmentGate = readOutput("zhongcheng-wenshang-miniapp-api-contract-alignment-gate.md");
+const miniappApiFlowGate = readOutput("zhongcheng-wenshang-miniapp-api-flow-gate.md");
 const mockFallbackBoundaryGate = readOutput("zhongcheng-wenshang-mock-fallback-boundary-gate.md");
 const devLoginBoundaryGate = readOutput("zhongcheng-wenshang-dev-login-boundary-gate.md");
 const operationsRehearsalGate = readOutput("zhongcheng-wenshang-operations-rehearsal-gate.md");
@@ -175,6 +176,11 @@ const gates = [
     name: "Miniapp API contract alignment",
     status: gateStatus(miniappApiContractAlignmentGate),
     evidence: "outputs/zhongcheng-wenshang-miniapp-api-contract-alignment-gate.md",
+  },
+  {
+    name: "Miniapp API flow",
+    status: gateStatus(miniappApiFlowGate),
+    evidence: "outputs/zhongcheng-wenshang-miniapp-api-flow-gate.md",
   },
   {
     name: "Mock fallback boundary",
@@ -471,6 +477,7 @@ const supportFiles = [
   ["Backup restore evidence pack gate", "zhongcheng-wenshang-backup-restore-evidence-pack-gate.md"],
   ["Migration rollback runbook gate", "zhongcheng-wenshang-migration-rollback-runbook-gate.md"],
   ["Miniapp API contract alignment gate", "zhongcheng-wenshang-miniapp-api-contract-alignment-gate.md"],
+  ["Miniapp API flow gate", "zhongcheng-wenshang-miniapp-api-flow-gate.md"],
   ["Mock fallback boundary gate", "zhongcheng-wenshang-mock-fallback-boundary-gate.md"],
   ["Dev login boundary gate", "zhongcheng-wenshang-dev-login-boundary-gate.md"],
   ["Trial config template gate", "zhongcheng-wenshang-trial-config-template-gate.md"],
