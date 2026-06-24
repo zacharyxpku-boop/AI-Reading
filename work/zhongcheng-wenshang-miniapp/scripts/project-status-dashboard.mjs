@@ -60,6 +60,7 @@ const ownerDecisionRunbookGate = readOutput("zhongcheng-wenshang-owner-decision-
 const technicalDeploymentRunbookGate = readOutput("zhongcheng-wenshang-technical-deployment-runbook-gate.md");
 const acceptedEvidenceTemplatePackGate = readOutput("zhongcheng-wenshang-accepted-evidence-template-pack-gate.md");
 const firstPilotResourceRequestGate = readOutput("zhongcheng-wenshang-first-pilot-resource-request-gate.md");
+const ownerEvidenceWorkbenchGate = readOutput("zhongcheng-wenshang-owner-evidence-workbench-gate.md");
 const configTemplateGate = readOutput("zhongcheng-wenshang-trial-config-template-gate.md");
 const wechatEvidenceGate = readOutput("zhongcheng-wenshang-wechat-evidence-gate.md");
 const wechatPlatformEvidenceGate = readOutput("zhongcheng-wenshang-wechat-platform-evidence-gate.md");
@@ -233,6 +234,11 @@ const gates = [
     evidence: "outputs/zhongcheng-wenshang-first-pilot-resource-request-gate.md",
   },
   {
+    name: "Owner evidence workbench",
+    status: gateStatus(ownerEvidenceWorkbenchGate),
+    evidence: "outputs/zhongcheng-wenshang-owner-evidence-workbench-gate.md",
+  },
+  {
     name: "Trial config template",
     status: gateStatus(configTemplateGate),
     evidence: "outputs/zhongcheng-wenshang-trial-config-template-gate.md",
@@ -379,6 +385,8 @@ const supportFiles = [
   ["Accepted evidence template pack gate", "zhongcheng-wenshang-accepted-evidence-template-pack-gate.md"],
   ["First pilot resource request", "zhongcheng-wenshang-first-pilot-resource-request.md"],
   ["First pilot resource request gate", "zhongcheng-wenshang-first-pilot-resource-request-gate.md"],
+  ["Owner evidence workbench", "zhongcheng-wenshang-owner-evidence-workbench.md"],
+  ["Owner evidence workbench gate", "zhongcheng-wenshang-owner-evidence-workbench-gate.md"],
   ["Fake evidence sample pack", "zhongcheng-wenshang-fake-evidence-sample-pack.md"],
   ["Trial deployment handoff closure", "zhongcheng-wenshang-trial-deployment-handoff-closure.md"],
 ];
@@ -386,6 +394,7 @@ const supportFiles = [
 const hardBlockers = [
   ["Business", "Confirm first city, AppID ownership, no-payment decision, organizer boundary, and success criteria."],
   ["Resource Request", "Use the first pilot resource request packet as the owner-facing list before filling evidence templates."],
+  ["Evidence Workbench", "Use the owner evidence workbench as the review-meeting board to assign owner packets and map each packet to evidence files and gates."],
   ["Metrics", "Fill the pilot metrics evidence file with first-city measurement window, targets, denominators, baselines, and exclusion rules after hard gates pass."],
   ["Metrics Runbook", "Use the pilot metrics runbook before filling metrics evidence so mock data, staff rehearsals, and prohibited benefit claims stay out of PMF review."],
   ["Business Gate", "Fill and approve the business decision evidence file, then rerun the business decision gate."],

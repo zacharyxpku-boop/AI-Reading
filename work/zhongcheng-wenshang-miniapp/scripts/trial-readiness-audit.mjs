@@ -166,6 +166,8 @@ const acceptedEvidenceTemplatePackExists = outputExists("zhongcheng-wenshang-acc
 const acceptedEvidenceTemplatePackGateStatus = outputConclusion("zhongcheng-wenshang-accepted-evidence-template-pack-gate.md");
 const firstPilotResourceRequestExists = outputExists("zhongcheng-wenshang-first-pilot-resource-request.md");
 const firstPilotResourceRequestGateStatus = outputConclusion("zhongcheng-wenshang-first-pilot-resource-request-gate.md");
+const ownerEvidenceWorkbenchExists = outputExists("zhongcheng-wenshang-owner-evidence-workbench.md");
+const ownerEvidenceWorkbenchGateStatus = outputConclusion("zhongcheng-wenshang-owner-evidence-workbench-gate.md");
 const fakeEvidenceSamplePackExists = outputExists("zhongcheng-wenshang-fake-evidence-sample-pack.md");
 const currentStatusDashboardExists = outputExists("zhongcheng-wenshang-current-status-dashboard.md");
 
@@ -711,6 +713,15 @@ const checks = [
     false,
   ),
   check(
+    "owner-evidence-workbench",
+    "Owner-facing evidence collection workbench",
+    ownerEvidenceWorkbenchExists && ownerEvidenceWorkbenchGateStatus === "OWNER_EVIDENCE_WORKBENCH_READY" ? "PASS" : "FAIL",
+    ownerEvidenceWorkbenchExists
+      ? `outputs/zhongcheng-wenshang-owner-evidence-workbench-gate.md says ${ownerEvidenceWorkbenchGateStatus}. The workbench must stay structurally verified before owner evidence review meetings.`
+      : "Missing outputs/zhongcheng-wenshang-owner-evidence-workbench.md.",
+    false,
+  ),
+  check(
     "fake-evidence-sample-pack",
     "Fake filled evidence sample pack",
     fakeEvidenceSamplePackExists ? "PASS" : "FAIL",
@@ -844,6 +855,7 @@ const lines = [
   "",
   "- Real enterprise WeChat Mini Program AppID.",
   "- First pilot resource request packet reviewed by owners before filling evidence templates.",
+  "- Owner evidence workbench reviewed in the evidence kickoff meeting before assigning proof collection.",
   "- Pilot metrics runbook reviewed before filling PMF or pilot metric evidence.",
   "- Business decision gate says `BUSINESS_DECISION_READY`.",
   "- Technical deployment evidence gate says `TECHNICAL_DEPLOYMENT_EVIDENCE_READY`.",

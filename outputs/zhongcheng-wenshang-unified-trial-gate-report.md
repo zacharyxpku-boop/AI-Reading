@@ -1,6 +1,6 @@
 # Zhongcheng Wenshang Unified Trial Gate Report
 
-Generated at: 2026-06-24T05:00:00.434Z
+Generated at: 2026-06-24T05:08:31.255Z
 
 Conclusion: NOT_READY_FOR_REAL_PILOT
 
@@ -40,6 +40,7 @@ This report runs the current API, miniapp, evidence, dashboard, and readiness ga
 | Technical deployment runbook gate | 0 | `C:\Program Files\nodejs\node.exe scripts/verify-technical-deployment-runbook.mjs` |
 | Accepted evidence template pack gate | 0 | `C:\Program Files\nodejs\node.exe scripts/verify-accepted-evidence-template-pack.mjs` |
 | First pilot resource request gate | 0 | `C:\Program Files\nodejs\node.exe scripts/verify-first-pilot-resource-request.mjs` |
+| Owner evidence workbench gate | 0 | `C:\Program Files\nodejs\node.exe scripts/verify-owner-evidence-workbench.mjs` |
 | Trial config template gate | 0 | `C:\Program Files\nodejs\node.exe scripts/verify-trial-config-template.mjs` |
 | Miniapp trial environment gate | 0 | `C:\Program Files\nodejs\node.exe scripts/verify-trial-environment.mjs` |
 | WeChat evidence gate | 0 | `C:\Program Files\nodejs\node.exe scripts/verify-wechat-evidence.mjs` |
@@ -90,6 +91,7 @@ This report runs the current API, miniapp, evidence, dashboard, and readiness ga
 | Technical deployment runbook | TECHNICAL_DEPLOYMENT_RUNBOOK_READY | outputs/zhongcheng-wenshang-technical-deployment-runbook-gate.md |
 | Accepted evidence template pack | ACCEPTED_EVIDENCE_TEMPLATE_PACK_READY | outputs/zhongcheng-wenshang-accepted-evidence-template-pack-gate.md |
 | First pilot resource request | FIRST_PILOT_RESOURCE_REQUEST_READY | outputs/zhongcheng-wenshang-first-pilot-resource-request-gate.md |
+| Owner evidence workbench | OWNER_EVIDENCE_WORKBENCH_READY | outputs/zhongcheng-wenshang-owner-evidence-workbench-gate.md |
 | Trial config template | TRIAL_CONFIG_TEMPLATE_READY | outputs/zhongcheng-wenshang-trial-config-template-gate.md |
 | Miniapp trial environment | TRIAL_ENVIRONMENT_NOT_READY | outputs/zhongcheng-wenshang-trial-environment-gate.md |
 | WeChat evidence | WECHAT_EVIDENCE_NOT_READY | outputs/zhongcheng-wenshang-wechat-evidence-gate.md |
@@ -137,6 +139,7 @@ This report runs the current API, miniapp, evidence, dashboard, and readiness ga
 - Handoff artifact manifest with checksums regenerated after final changes.
 - Technical go-live handoff pack with environment matrix, command order, rollback, and evidence rules.
 - First pilot resource request packet used as the owner-facing checklist for external resources before evidence files are filled.
+- Owner evidence workbench used as the review meeting board for assigning business, technical, WeChat, data-protection, operations, legal, and metrics packets.
 - Pilot metrics runbook used before filling the metrics evidence file so PMF, conversion, organizer, attribution, and follow-up signals are not confused with mock or staff-only evidence.
 
 ## Raw Output Summary
@@ -387,7 +390,7 @@ Exit code: 0
 
 ```text
 Repository secret redaction status: REPOSITORY_SECRET_REDACTION_GUARD_READY
-Scanned text files: 305
+Scanned text files: 308
 Report: C:\Users\86136\Documents\Codex\2026-06-23\ai-ai\outputs\zhongcheng-wenshang-repository-secret-redaction-gate.md
 
 
@@ -499,6 +502,17 @@ Exit code: 0
 ```text
 First pilot resource request status: FIRST_PILOT_RESOURCE_REQUEST_READY
 Report: C:\Users\86136\Documents\Codex\2026-06-23\ai-ai\outputs\zhongcheng-wenshang-first-pilot-resource-request-gate.md
+
+
+```
+
+### Owner evidence workbench gate
+
+Exit code: 0
+
+```text
+Owner evidence workbench status: OWNER_EVIDENCE_WORKBENCH_READY
+Report: C:\Users\86136\Documents\Codex\2026-06-23\ai-ai\outputs\zhongcheng-wenshang-owner-evidence-workbench-gate.md
 
 
 ```

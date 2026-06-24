@@ -1,6 +1,6 @@
 # Zhongcheng Wenshang Current Status Dashboard
 
-Generated at: 2026-06-24T05:00:23.254Z
+Generated at: 2026-06-24T05:08:31.368Z
 
 Current label: NOT_READY_FOR_REAL_PILOT
 
@@ -49,6 +49,7 @@ This dashboard is generated from existing gate reports and evidence-intake files
 | Technical deployment runbook | TECHNICAL_DEPLOYMENT_RUNBOOK_READY | outputs/zhongcheng-wenshang-technical-deployment-runbook-gate.md |
 | Accepted evidence template pack | ACCEPTED_EVIDENCE_TEMPLATE_PACK_READY | outputs/zhongcheng-wenshang-accepted-evidence-template-pack-gate.md |
 | First pilot resource request | FIRST_PILOT_RESOURCE_REQUEST_READY | outputs/zhongcheng-wenshang-first-pilot-resource-request-gate.md |
+| Owner evidence workbench | OWNER_EVIDENCE_WORKBENCH_READY | outputs/zhongcheng-wenshang-owner-evidence-workbench-gate.md |
 | Trial config template | TRIAL_CONFIG_TEMPLATE_READY | outputs/zhongcheng-wenshang-trial-config-template-gate.md |
 | WeChat evidence | WECHAT_EVIDENCE_NOT_READY | outputs/zhongcheng-wenshang-wechat-evidence-gate.md |
 | WeChat platform evidence | WECHAT_PLATFORM_EVIDENCE_NOT_READY | outputs/zhongcheng-wenshang-wechat-platform-evidence-gate.md |
@@ -140,6 +141,8 @@ This dashboard is generated from existing gate reports and evidence-intake files
 | Accepted evidence template pack gate | YES | outputs/zhongcheng-wenshang-accepted-evidence-template-pack-gate.md |
 | First pilot resource request | YES | outputs/zhongcheng-wenshang-first-pilot-resource-request.md |
 | First pilot resource request gate | YES | outputs/zhongcheng-wenshang-first-pilot-resource-request-gate.md |
+| Owner evidence workbench | YES | outputs/zhongcheng-wenshang-owner-evidence-workbench.md |
+| Owner evidence workbench gate | YES | outputs/zhongcheng-wenshang-owner-evidence-workbench-gate.md |
 | Fake evidence sample pack | YES | outputs/zhongcheng-wenshang-fake-evidence-sample-pack.md |
 | Trial deployment handoff closure | YES | outputs/zhongcheng-wenshang-trial-deployment-handoff-closure.md |
 
@@ -149,6 +152,7 @@ This dashboard is generated from existing gate reports and evidence-intake files
 |---|---|
 | Business | Confirm first city, AppID ownership, no-payment decision, organizer boundary, and success criteria. |
 | Resource Request | Use the first pilot resource request packet as the owner-facing list before filling evidence templates. |
+| Evidence Workbench | Use the owner evidence workbench as the review-meeting board to assign owner packets and map each packet to evidence files and gates. |
 | Metrics | Fill the pilot metrics evidence file with first-city measurement window, targets, denominators, baselines, and exclusion rules after hard gates pass. |
 | Metrics Runbook | Use the pilot metrics runbook before filling metrics evidence so mock data, staff rehearsals, and prohibited benefit claims stay out of PMF review. |
 | Business Gate | Fill and approve the business decision evidence file, then rerun the business decision gate. |

@@ -143,6 +143,10 @@ Invoke-Step "First pilot resource request gate" $miniappRoot {
   node .\scripts\verify-first-pilot-resource-request.mjs
 }
 
+Invoke-Step "Owner evidence workbench gate" $miniappRoot {
+  node .\scripts\verify-owner-evidence-workbench.mjs
+}
+
 Invoke-Step "Source control readiness gate" $miniappRoot {
   node .\scripts\verify-source-control-readiness.mjs
 }

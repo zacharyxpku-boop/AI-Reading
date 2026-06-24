@@ -1,6 +1,6 @@
 # Zhongcheng Wenshang Miniapp Trial Readiness Gate
 
-Generated at: 2026-06-24T05:00:00.398Z
+Generated at: 2026-06-24T05:08:31.223Z
 
 Conclusion: NOT_READY_FOR_REAL_PILOT
 
@@ -71,6 +71,7 @@ This gate is deliberately conservative. Passing local integration, API tests, or
 | evidence-intake-status-report | Evidence intake status report | PASS | outputs/zhongcheng-wenshang-evidence-intake-status-report.md exists and summarizes missing owner evidence and hard-gate blockers. |
 | accepted-evidence-template-pack | Accepted evidence template pack | PASS | outputs/zhongcheng-wenshang-accepted-evidence-template-pack-gate.md says ACCEPTED_EVIDENCE_TEMPLATE_PACK_READY. The pack must be structurally verified before it is used for evidence intake. |
 | first-pilot-resource-request | First pilot external resource request packet | PASS | outputs/zhongcheng-wenshang-first-pilot-resource-request-gate.md says FIRST_PILOT_RESOURCE_REQUEST_READY. The packet must stay structurally verified before owner evidence intake. |
+| owner-evidence-workbench | Owner-facing evidence collection workbench | PASS | outputs/zhongcheng-wenshang-owner-evidence-workbench-gate.md says OWNER_EVIDENCE_WORKBENCH_READY. The workbench must stay structurally verified before owner evidence review meetings. |
 | fake-evidence-sample-pack | Fake filled evidence sample pack | PASS | outputs/zhongcheng-wenshang-fake-evidence-sample-pack.md exists and is marked as NON_EVIDENCE_SAMPLE. |
 | current-status-dashboard | Current project status dashboard | PASS | outputs/zhongcheng-wenshang-current-status-dashboard.md exists and summarizes gates, intake, support packs, and next owner actions. |
 | readiness-checklist | Miniapp pre-launch checklist | PASS | docs/miniapp-readiness-checklist.md exists. |
@@ -106,6 +107,7 @@ This gate is deliberately conservative. Passing local integration, API tests, or
 
 - Real enterprise WeChat Mini Program AppID.
 - First pilot resource request packet reviewed by owners before filling evidence templates.
+- Owner evidence workbench reviewed in the evidence kickoff meeting before assigning proof collection.
 - Pilot metrics runbook reviewed before filling PMF or pilot metric evidence.
 - Business decision gate says `BUSINESS_DECISION_READY`.
 - Technical deployment evidence gate says `TECHNICAL_DEPLOYMENT_EVIDENCE_READY`.
