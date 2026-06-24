@@ -1,6 +1,6 @@
 # Zhongcheng Wenshang Miniapp Trial Readiness Gate
 
-Generated at: 2026-06-24T04:24:06.846Z
+Generated at: 2026-06-24T04:30:36.525Z
 
 Conclusion: NOT_READY_FOR_REAL_PILOT
 
@@ -65,7 +65,7 @@ This gate is deliberately conservative. Passing local integration, API tests, or
 | release-provenance-report | Release provenance and handoff artifact snapshot | PASS | outputs/zhongcheng-wenshang-release-provenance-report.md says RELEASE_PROVENANCE_RECORDED. It must say RELEASE_PROVENANCE_RECORDED with a clean source tree before pilot handoff. Dirty regenerated outputs remain covered by the source-control readiness gate. |
 | evidence-intake-checklist | External evidence intake checklist | PASS | outputs/zhongcheng-wenshang-evidence-intake-checklist.md exists and can collect missing business, technical, operations, and legal evidence. |
 | evidence-intake-status-report | Evidence intake status report | PASS | outputs/zhongcheng-wenshang-evidence-intake-status-report.md exists and summarizes missing owner evidence and hard-gate blockers. |
-| accepted-evidence-template-pack | Accepted evidence template pack | PASS | outputs/zhongcheng-wenshang-accepted-evidence-template-pack.md exists and links templates for business, technical, operations, and legal evidence. |
+| accepted-evidence-template-pack | Accepted evidence template pack | PASS | outputs/zhongcheng-wenshang-accepted-evidence-template-pack-gate.md says ACCEPTED_EVIDENCE_TEMPLATE_PACK_READY. The pack must be structurally verified before it is used for evidence intake. |
 | fake-evidence-sample-pack | Fake filled evidence sample pack | PASS | outputs/zhongcheng-wenshang-fake-evidence-sample-pack.md exists and is marked as NON_EVIDENCE_SAMPLE. |
 | current-status-dashboard | Current project status dashboard | PASS | outputs/zhongcheng-wenshang-current-status-dashboard.md exists and summarizes gates, intake, support packs, and next owner actions. |
 | readiness-checklist | Miniapp pre-launch checklist | PASS | docs/miniapp-readiness-checklist.md exists. |

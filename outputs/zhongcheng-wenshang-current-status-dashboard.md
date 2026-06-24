@@ -1,6 +1,6 @@
 # Zhongcheng Wenshang Current Status Dashboard
 
-Generated at: 2026-06-24T04:24:06.988Z
+Generated at: 2026-06-24T04:30:36.670Z
 
 Current label: NOT_READY_FOR_REAL_PILOT
 
@@ -43,6 +43,7 @@ This dashboard is generated from existing gate reports and evidence-intake files
 | WeChat platform runbook | WECHAT_PLATFORM_RUNBOOK_READY | outputs/zhongcheng-wenshang-wechat-platform-runbook-gate.md |
 | Legal/privacy wording pack | LEGAL_PRIVACY_WORDING_PACK_READY | outputs/zhongcheng-wenshang-legal-privacy-wording-pack-gate.md |
 | Remote repository handoff runbook | REMOTE_REPOSITORY_HANDOFF_RUNBOOK_READY | outputs/zhongcheng-wenshang-remote-repository-handoff-runbook-gate.md |
+| Accepted evidence template pack | ACCEPTED_EVIDENCE_TEMPLATE_PACK_READY | outputs/zhongcheng-wenshang-accepted-evidence-template-pack-gate.md |
 | Trial config template | TRIAL_CONFIG_TEMPLATE_READY | outputs/zhongcheng-wenshang-trial-config-template-gate.md |
 | WeChat evidence | WECHAT_EVIDENCE_NOT_READY | outputs/zhongcheng-wenshang-wechat-evidence-gate.md |
 | WeChat platform evidence | WECHAT_PLATFORM_EVIDENCE_NOT_READY | outputs/zhongcheng-wenshang-wechat-platform-evidence-gate.md |
@@ -123,6 +124,7 @@ This dashboard is generated from existing gate reports and evidence-intake files
 | Evidence intake checklist | YES | outputs/zhongcheng-wenshang-evidence-intake-checklist.md |
 | Evidence intake status report | YES | outputs/zhongcheng-wenshang-evidence-intake-status-report.md |
 | Accepted evidence template pack | YES | outputs/zhongcheng-wenshang-accepted-evidence-template-pack.md |
+| Accepted evidence template pack gate | YES | outputs/zhongcheng-wenshang-accepted-evidence-template-pack-gate.md |
 | Fake evidence sample pack | YES | outputs/zhongcheng-wenshang-fake-evidence-sample-pack.md |
 | Trial deployment handoff closure | YES | outputs/zhongcheng-wenshang-trial-deployment-handoff-closure.md |
 
