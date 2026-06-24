@@ -1,0 +1,1060 @@
+{
+  "status": "OWNER_EVIDENCE_PACKET_MAP_READY",
+  "source": "outputs/zhongcheng-wenshang-owner-evidence-task-board.json",
+  "taskCount": 49,
+  "uniqueTaskCount": 49,
+  "targetGates": [
+    "BUSINESS_DECISION_READY",
+    "DATA_PROTECTION_EVIDENCE_READY",
+    "LEGAL_PRIVACY_SIGNOFF_READY",
+    "OPERATIONS_FIRST_EVENT_READY",
+    "TECHNICAL_DEPLOYMENT_EVIDENCE_READY",
+    "TRIAL_API_SMOKE_READY",
+    "WECHAT_EVIDENCE_READY",
+    "WECHAT_PLATFORM_EVIDENCE_READY"
+  ],
+  "evidenceFiles": [
+    "outputs/zhongcheng-wenshang-business-decision-evidence.md",
+    "outputs/zhongcheng-wenshang-data-protection-evidence.md",
+    "outputs/zhongcheng-wenshang-legal-privacy-signoff.md",
+    "outputs/zhongcheng-wenshang-operations-first-event-evidence.md",
+    "outputs/zhongcheng-wenshang-technical-deployment-evidence.md",
+    "outputs/zhongcheng-wenshang-wechat-platform-evidence.md",
+    "outputs/zhongcheng-wenshang-wechat-trial-evidence.md"
+  ],
+  "verifierCommands": [
+    "node .\\scripts\\verify-business-decision-evidence.mjs",
+    "node .\\scripts\\verify-data-protection-evidence.mjs",
+    "node .\\scripts\\verify-legal-privacy-signoff.mjs",
+    "node .\\scripts\\verify-operations-first-event.mjs",
+    "node .\\scripts\\verify-technical-deployment-evidence.mjs",
+    "node .\\scripts\\verify-wechat-evidence.mjs",
+    "node .\\scripts\\verify-wechat-platform-evidence.mjs"
+  ],
+  "rows": [
+    {
+      "taskId": "BUS-02",
+      "owner": "Business Owner",
+      "item": "WeChat Mini Program AppID ownership",
+      "packet": "Business decision packet",
+      "evidenceFile": "outputs/zhongcheng-wenshang-business-decision-evidence.md",
+      "verifier": "node .\\scripts\\verify-business-decision-evidence.mjs",
+      "targetGate": "BUSINESS_DECISION_READY",
+      "reviewer": "Business Owner",
+      "redaction": "Use accountable decision notes; do not paste payment credentials, private contracts, or raw owner contact lists.",
+      "blockingGates": [
+        "BUSINESS_DECISION_READY",
+        "TRIAL_ENVIRONMENT_READY",
+        "TECHNICAL_DEPLOYMENT_EVIDENCE_READY",
+        "WECHAT_PLATFORM_EVIDENCE_READY"
+      ],
+      "effectiveBlockingGates": [
+        "BUSINESS_DECISION_READY",
+        "TRIAL_ENVIRONMENT_READY",
+        "TECHNICAL_DEPLOYMENT_EVIDENCE_READY",
+        "WECHAT_PLATFORM_EVIDENCE_READY"
+      ],
+      "acceptableEvidence": "Redacted AppID screenshot or platform note.",
+      "requiredInput": "Confirm enterprise AppID belongs to the correct business entity.",
+      "checklistStatus": "Missing"
+    },
+    {
+      "taskId": "LEGAL-01",
+      "owner": "Legal And Compliance",
+      "item": "Privacy policy",
+      "packet": "Legal/privacy sign-off packet",
+      "evidenceFile": "outputs/zhongcheng-wenshang-legal-privacy-signoff.md",
+      "verifier": "node .\\scripts\\verify-legal-privacy-signoff.mjs",
+      "targetGate": "LEGAL_PRIVACY_SIGNOFF_READY",
+      "reviewer": "Legal And Compliance",
+      "redaction": "Use approved public/legal text references or redacted approvals; do not paste private legal drafts, raw phone numbers, openid, unionid, or session_key.",
+      "blockingGates": [
+        "WECHAT_PLATFORM_EVIDENCE_READY",
+        "LEGAL_PRIVACY_SIGNOFF_READY",
+        "READY_FOR_CONTROLLED_WECHAT_TRIAL"
+      ],
+      "effectiveBlockingGates": [
+        "WECHAT_PLATFORM_EVIDENCE_READY",
+        "LEGAL_PRIVACY_SIGNOFF_READY",
+        "READY_FOR_CONTROLLED_WECHAT_TRIAL"
+      ],
+      "acceptableEvidence": "Signed or accountable approval note.",
+      "requiredInput": "Approve personal-information collection and usage.",
+      "checklistStatus": "Missing"
+    },
+    {
+      "taskId": "LEGAL-02",
+      "owner": "Legal And Compliance",
+      "item": "User agreement",
+      "packet": "Legal/privacy sign-off packet",
+      "evidenceFile": "outputs/zhongcheng-wenshang-legal-privacy-signoff.md",
+      "verifier": "node .\\scripts\\verify-legal-privacy-signoff.mjs",
+      "targetGate": "LEGAL_PRIVACY_SIGNOFF_READY",
+      "reviewer": "Legal And Compliance",
+      "redaction": "Use approved public/legal text references or redacted approvals; do not paste private legal drafts, raw phone numbers, openid, unionid, or session_key.",
+      "blockingGates": [
+        "WECHAT_PLATFORM_EVIDENCE_READY",
+        "LEGAL_PRIVACY_SIGNOFF_READY",
+        "READY_FOR_CONTROLLED_WECHAT_TRIAL"
+      ],
+      "effectiveBlockingGates": [
+        "WECHAT_PLATFORM_EVIDENCE_READY",
+        "LEGAL_PRIVACY_SIGNOFF_READY",
+        "READY_FOR_CONTROLLED_WECHAT_TRIAL"
+      ],
+      "acceptableEvidence": "Signed or accountable approval note.",
+      "requiredInput": "Approve miniapp terms.",
+      "checklistStatus": "Missing"
+    },
+    {
+      "taskId": "TECH-01",
+      "owner": "Technical",
+      "item": "Production HTTPS API URL",
+      "packet": "Technical deployment packet",
+      "evidenceFile": "outputs/zhongcheng-wenshang-technical-deployment-evidence.md",
+      "verifier": "node .\\scripts\\verify-technical-deployment-evidence.mjs",
+      "targetGate": "TECHNICAL_DEPLOYMENT_EVIDENCE_READY",
+      "reviewer": "Technical Owner",
+      "redaction": "Use redacted URLs/config summaries and command outputs; do not paste AppSecret, JWT secrets, database passwords, access tokens, or session_key.",
+      "blockingGates": [
+        "TRIAL_API_SMOKE_READY",
+        "TRIAL_ENVIRONMENT_READY",
+        "TECHNICAL_DEPLOYMENT_EVIDENCE_READY"
+      ],
+      "effectiveBlockingGates": [
+        "TRIAL_API_SMOKE_READY",
+        "TRIAL_ENVIRONMENT_READY",
+        "TECHNICAL_DEPLOYMENT_EVIDENCE_READY"
+      ],
+      "acceptableEvidence": "Redacted URL note and smoke gate report.",
+      "requiredInput": "Deployed HTTPS API base URL.",
+      "checklistStatus": "Missing"
+    },
+    {
+      "taskId": "TECH-07",
+      "owner": "Technical",
+      "item": "Miniapp production config",
+      "packet": "WeChat trial evidence packet",
+      "evidenceFile": "outputs/zhongcheng-wenshang-wechat-trial-evidence.md",
+      "verifier": "node .\\scripts\\verify-wechat-evidence.mjs",
+      "targetGate": "WECHAT_EVIDENCE_READY",
+      "reviewer": "WeChat Platform Owner + Technical Owner",
+      "redaction": "Use screenshots with secrets and PII masked; do not paste raw phone numbers, openid, unionid, access tokens, session_key, or AppSecret.",
+      "blockingGates": [
+        "TRIAL_ENVIRONMENT_READY",
+        "TECHNICAL_DEPLOYMENT_EVIDENCE_READY",
+        "WECHAT_EVIDENCE_READY"
+      ],
+      "effectiveBlockingGates": [
+        "TRIAL_ENVIRONMENT_READY",
+        "TECHNICAL_DEPLOYMENT_EVIDENCE_READY",
+        "WECHAT_EVIDENCE_READY"
+      ],
+      "acceptableEvidence": "Environment gate report.",
+      "requiredInput": "Real AppID and production HTTPS API selected.",
+      "checklistStatus": "Missing"
+    },
+    {
+      "taskId": "BUS-01",
+      "owner": "Business Owner",
+      "item": "First trial city",
+      "packet": "Business decision packet",
+      "evidenceFile": "outputs/zhongcheng-wenshang-business-decision-evidence.md",
+      "verifier": "node .\\scripts\\verify-business-decision-evidence.mjs",
+      "targetGate": "BUSINESS_DECISION_READY",
+      "reviewer": "Business Owner",
+      "redaction": "Use accountable decision notes; do not paste payment credentials, private contracts, or raw owner contact lists.",
+      "blockingGates": [
+        "BUSINESS_DECISION_READY",
+        "READY_FOR_CONTROLLED_WECHAT_TRIAL"
+      ],
+      "effectiveBlockingGates": [
+        "BUSINESS_DECISION_READY",
+        "READY_FOR_CONTROLLED_WECHAT_TRIAL"
+      ],
+      "acceptableEvidence": "Written decision note.",
+      "requiredInput": "Confirm first city and scope.",
+      "checklistStatus": "Missing"
+    },
+    {
+      "taskId": "BUS-05",
+      "owner": "Business Owner",
+      "item": "Pilot success criteria",
+      "packet": "Business decision packet",
+      "evidenceFile": "outputs/zhongcheng-wenshang-business-decision-evidence.md",
+      "verifier": "node .\\scripts\\verify-business-decision-evidence.mjs",
+      "targetGate": "BUSINESS_DECISION_READY",
+      "reviewer": "Business Owner",
+      "redaction": "Use accountable decision notes; do not paste payment credentials, private contracts, or raw owner contact lists.",
+      "blockingGates": [
+        "BUSINESS_DECISION_READY",
+        "READY_FOR_CONTROLLED_WECHAT_TRIAL"
+      ],
+      "effectiveBlockingGates": [
+        "BUSINESS_DECISION_READY",
+        "READY_FOR_CONTROLLED_WECHAT_TRIAL"
+      ],
+      "acceptableEvidence": "Written metric note.",
+      "requiredInput": "Confirm target owner cohort, event count, registration target, attendance target, course-lead target, and follow-up SLA.",
+      "checklistStatus": "Missing"
+    },
+    {
+      "taskId": "LEGAL-05",
+      "owner": "Legal And Compliance",
+      "item": "Organizer agreement",
+      "packet": "Legal/privacy sign-off packet",
+      "evidenceFile": "outputs/zhongcheng-wenshang-legal-privacy-signoff.md",
+      "verifier": "node .\\scripts\\verify-legal-privacy-signoff.mjs",
+      "targetGate": "LEGAL_PRIVACY_SIGNOFF_READY",
+      "reviewer": "Legal And Compliance",
+      "redaction": "Use approved public/legal text references or redacted approvals; do not paste private legal drafts, raw phone numbers, openid, unionid, or session_key.",
+      "blockingGates": [
+        "LEGAL_PRIVACY_SIGNOFF_READY",
+        "READY_FOR_CONTROLLED_WECHAT_TRIAL"
+      ],
+      "effectiveBlockingGates": [
+        "LEGAL_PRIVACY_SIGNOFF_READY",
+        "READY_FOR_CONTROLLED_WECHAT_TRIAL"
+      ],
+      "acceptableEvidence": "Approval note.",
+      "requiredInput": "Approve organizer service/review role and exit mechanism.",
+      "checklistStatus": "Missing"
+    },
+    {
+      "taskId": "LEGAL-08",
+      "owner": "Legal And Compliance",
+      "item": "PII access process",
+      "packet": "Legal/privacy sign-off packet",
+      "evidenceFile": "outputs/zhongcheng-wenshang-legal-privacy-signoff.md",
+      "verifier": "node .\\scripts\\verify-legal-privacy-signoff.mjs",
+      "targetGate": "LEGAL_PRIVACY_SIGNOFF_READY",
+      "reviewer": "Legal And Compliance",
+      "redaction": "Use approved public/legal text references or redacted approvals; do not paste private legal drafts, raw phone numbers, openid, unionid, or session_key.",
+      "blockingGates": [
+        "LEGAL_PRIVACY_SIGNOFF_READY",
+        "READY_FOR_CONTROLLED_WECHAT_TRIAL"
+      ],
+      "effectiveBlockingGates": [
+        "LEGAL_PRIVACY_SIGNOFF_READY",
+        "READY_FOR_CONTROLLED_WECHAT_TRIAL"
+      ],
+      "acceptableEvidence": "Approval note.",
+      "requiredInput": "Approve full-phone access request, review, expiry, and revocation process.",
+      "checklistStatus": "Missing"
+    },
+    {
+      "taskId": "OPS-01",
+      "owner": "Operations",
+      "item": "First event topic",
+      "packet": "Operations first-event packet",
+      "evidenceFile": "outputs/zhongcheng-wenshang-operations-first-event-evidence.md",
+      "verifier": "node .\\scripts\\verify-operations-first-event.mjs",
+      "targetGate": "OPERATIONS_FIRST_EVENT_READY",
+      "reviewer": "Operations Owner",
+      "redaction": "Use event briefs, redacted counts, and SOP references; do not paste raw phone lists, private owner names, or unredacted venue contracts.",
+      "blockingGates": [
+        "WECHAT_EVIDENCE_READY",
+        "OPERATIONS_FIRST_EVENT_READY"
+      ],
+      "effectiveBlockingGates": [
+        "WECHAT_EVIDENCE_READY",
+        "OPERATIONS_FIRST_EVENT_READY"
+      ],
+      "acceptableEvidence": "Event brief.",
+      "requiredInput": "Confirm event title and owner pain point.",
+      "checklistStatus": "Missing"
+    },
+    {
+      "taskId": "OPS-02",
+      "owner": "Operations",
+      "item": "Venue and host",
+      "packet": "Operations first-event packet",
+      "evidenceFile": "outputs/zhongcheng-wenshang-operations-first-event-evidence.md",
+      "verifier": "node .\\scripts\\verify-operations-first-event.mjs",
+      "targetGate": "OPERATIONS_FIRST_EVENT_READY",
+      "reviewer": "Operations Owner",
+      "redaction": "Use event briefs, redacted counts, and SOP references; do not paste raw phone lists, private owner names, or unredacted venue contracts.",
+      "blockingGates": [
+        "WECHAT_EVIDENCE_READY",
+        "OPERATIONS_FIRST_EVENT_READY"
+      ],
+      "effectiveBlockingGates": [
+        "WECHAT_EVIDENCE_READY",
+        "OPERATIONS_FIRST_EVENT_READY"
+      ],
+      "acceptableEvidence": "Event plan note.",
+      "requiredInput": "Confirm venue, host, date, capacity, and city.",
+      "checklistStatus": "Missing"
+    },
+    {
+      "taskId": "OPS-05",
+      "owner": "Operations",
+      "item": "Check-in SOP",
+      "packet": "Operations first-event packet",
+      "evidenceFile": "outputs/zhongcheng-wenshang-operations-first-event-evidence.md",
+      "verifier": "node .\\scripts\\verify-operations-first-event.mjs",
+      "targetGate": "OPERATIONS_FIRST_EVENT_READY",
+      "reviewer": "Operations Owner",
+      "redaction": "Use event briefs, redacted counts, and SOP references; do not paste raw phone lists, private owner names, or unredacted venue contracts.",
+      "blockingGates": [
+        "WECHAT_EVIDENCE_READY",
+        "OPERATIONS_FIRST_EVENT_READY"
+      ],
+      "effectiveBlockingGates": [
+        "WECHAT_EVIDENCE_READY",
+        "OPERATIONS_FIRST_EVENT_READY"
+      ],
+      "acceptableEvidence": "SOP note.",
+      "requiredInput": "Define check-in owner, method, and exception handling.",
+      "checklistStatus": "Missing"
+    },
+    {
+      "taskId": "OPS-06",
+      "owner": "Operations",
+      "item": "Follow-up SOP",
+      "packet": "Operations first-event packet",
+      "evidenceFile": "outputs/zhongcheng-wenshang-operations-first-event-evidence.md",
+      "verifier": "node .\\scripts\\verify-operations-first-event.mjs",
+      "targetGate": "OPERATIONS_FIRST_EVENT_READY",
+      "reviewer": "Operations Owner",
+      "redaction": "Use event briefs, redacted counts, and SOP references; do not paste raw phone lists, private owner names, or unredacted venue contracts.",
+      "blockingGates": [
+        "WECHAT_EVIDENCE_READY",
+        "OPERATIONS_FIRST_EVENT_READY"
+      ],
+      "effectiveBlockingGates": [
+        "WECHAT_EVIDENCE_READY",
+        "OPERATIONS_FIRST_EVENT_READY"
+      ],
+      "acceptableEvidence": "SOP note.",
+      "requiredInput": "Define 24-hour course-lead follow-up process.",
+      "checklistStatus": "Missing"
+    },
+    {
+      "taskId": "TECH-02",
+      "owner": "Technical",
+      "item": "Approved CORS origin",
+      "packet": "Technical deployment packet",
+      "evidenceFile": "outputs/zhongcheng-wenshang-technical-deployment-evidence.md",
+      "verifier": "node .\\scripts\\verify-technical-deployment-evidence.mjs",
+      "targetGate": "TECHNICAL_DEPLOYMENT_EVIDENCE_READY",
+      "reviewer": "Technical Owner",
+      "redaction": "Use redacted URLs/config summaries and command outputs; do not paste AppSecret, JWT secrets, database passwords, access tokens, or session_key.",
+      "blockingGates": [
+        "TRIAL_API_SMOKE_READY",
+        "TECHNICAL_DEPLOYMENT_EVIDENCE_READY"
+      ],
+      "effectiveBlockingGates": [
+        "TRIAL_API_SMOKE_READY",
+        "TECHNICAL_DEPLOYMENT_EVIDENCE_READY"
+      ],
+      "acceptableEvidence": "Environment summary with secrets redacted.",
+      "requiredInput": "Approved HTTPS miniapp/web origin.",
+      "checklistStatus": "Missing"
+    },
+    {
+      "taskId": "TECH-03",
+      "owner": "Technical",
+      "item": "PostgreSQL database",
+      "packet": "Technical deployment packet",
+      "evidenceFile": "outputs/zhongcheng-wenshang-technical-deployment-evidence.md",
+      "verifier": "node .\\scripts\\verify-technical-deployment-evidence.mjs",
+      "targetGate": "TECHNICAL_DEPLOYMENT_EVIDENCE_READY",
+      "reviewer": "Technical Owner",
+      "redaction": "Use redacted URLs/config summaries and command outputs; do not paste AppSecret, JWT secrets, database passwords, access tokens, or session_key.",
+      "blockingGates": [
+        "TRIAL_BACKEND_READY",
+        "TECHNICAL_DEPLOYMENT_EVIDENCE_READY"
+      ],
+      "effectiveBlockingGates": [
+        "TRIAL_BACKEND_READY",
+        "TECHNICAL_DEPLOYMENT_EVIDENCE_READY"
+      ],
+      "acceptableEvidence": "Migration log and backend gate report.",
+      "requiredInput": "Non-local trial database.",
+      "checklistStatus": "Missing"
+    },
+    {
+      "taskId": "TECH-04",
+      "owner": "Technical",
+      "item": "Production runtime config",
+      "packet": "Technical deployment packet",
+      "evidenceFile": "outputs/zhongcheng-wenshang-technical-deployment-evidence.md",
+      "verifier": "node .\\scripts\\verify-technical-deployment-evidence.mjs",
+      "targetGate": "TECHNICAL_DEPLOYMENT_EVIDENCE_READY",
+      "reviewer": "Technical Owner",
+      "redaction": "Use redacted URLs/config summaries and command outputs; do not paste AppSecret, JWT secrets, database passwords, access tokens, or session_key.",
+      "blockingGates": [
+        "TRIAL_BACKEND_READY",
+        "TECHNICAL_DEPLOYMENT_EVIDENCE_READY"
+      ],
+      "effectiveBlockingGates": [
+        "TRIAL_BACKEND_READY",
+        "TECHNICAL_DEPLOYMENT_EVIDENCE_READY"
+      ],
+      "acceptableEvidence": "Backend gate report.",
+      "requiredInput": "`NODE_ENV=production`, `DATA_STORE=postgres`, `DEV_LOGIN_ENABLED=false`.",
+      "checklistStatus": "Missing"
+    },
+    {
+      "taskId": "TECH-05",
+      "owner": "Technical",
+      "item": "WeChat login credentials",
+      "packet": "Technical deployment packet",
+      "evidenceFile": "outputs/zhongcheng-wenshang-technical-deployment-evidence.md",
+      "verifier": "node .\\scripts\\verify-technical-deployment-evidence.mjs",
+      "targetGate": "TECHNICAL_DEPLOYMENT_EVIDENCE_READY",
+      "reviewer": "Technical Owner",
+      "redaction": "Use redacted URLs/config summaries and command outputs; do not paste AppSecret, JWT secrets, database passwords, access tokens, or session_key.",
+      "blockingGates": [
+        "TRIAL_BACKEND_READY",
+        "TECHNICAL_DEPLOYMENT_EVIDENCE_READY"
+      ],
+      "effectiveBlockingGates": [
+        "TRIAL_BACKEND_READY",
+        "TECHNICAL_DEPLOYMENT_EVIDENCE_READY"
+      ],
+      "acceptableEvidence": "Backend gate report and WeChat login evidence, values redacted.",
+      "requiredInput": "Real `WECHAT_APP_ID` and `WECHAT_APP_SECRET` configured in secret store.",
+      "checklistStatus": "Missing"
+    },
+    {
+      "taskId": "TECH-06",
+      "owner": "Technical",
+      "item": "JWT secret",
+      "packet": "Technical deployment packet",
+      "evidenceFile": "outputs/zhongcheng-wenshang-technical-deployment-evidence.md",
+      "verifier": "node .\\scripts\\verify-technical-deployment-evidence.mjs",
+      "targetGate": "TECHNICAL_DEPLOYMENT_EVIDENCE_READY",
+      "reviewer": "Technical Owner",
+      "redaction": "Use redacted URLs/config summaries and command outputs; do not paste AppSecret, JWT secrets, database passwords, access tokens, or session_key.",
+      "blockingGates": [
+        "TRIAL_BACKEND_READY",
+        "TECHNICAL_DEPLOYMENT_EVIDENCE_READY"
+      ],
+      "effectiveBlockingGates": [
+        "TRIAL_BACKEND_READY",
+        "TECHNICAL_DEPLOYMENT_EVIDENCE_READY"
+      ],
+      "acceptableEvidence": "Backend gate report, value redacted.",
+      "requiredInput": "Strong `JWT_SECRET` in secret store.",
+      "checklistStatus": "Missing"
+    },
+    {
+      "taskId": "BUS-03",
+      "owner": "Business Owner",
+      "item": "No-payment first release decision",
+      "packet": "Business decision packet",
+      "evidenceFile": "outputs/zhongcheng-wenshang-business-decision-evidence.md",
+      "verifier": "node .\\scripts\\verify-business-decision-evidence.mjs",
+      "targetGate": "BUSINESS_DECISION_READY",
+      "reviewer": "Business Owner",
+      "redaction": "Use accountable decision notes; do not paste payment credentials, private contracts, or raw owner contact lists.",
+      "blockingGates": [
+        "BUSINESS_DECISION_READY"
+      ],
+      "effectiveBlockingGates": [
+        "BUSINESS_DECISION_READY"
+      ],
+      "acceptableEvidence": "Written decision note.",
+      "requiredInput": "Confirm whether first release excludes WeChat Pay, paid membership, and online course payment.",
+      "checklistStatus": "Missing"
+    },
+    {
+      "taskId": "BUS-04",
+      "owner": "Business Owner",
+      "item": "Organizer boundary",
+      "packet": "Business decision packet",
+      "evidenceFile": "outputs/zhongcheng-wenshang-business-decision-evidence.md",
+      "verifier": "node .\\scripts\\verify-business-decision-evidence.mjs",
+      "targetGate": "BUSINESS_DECISION_READY",
+      "reviewer": "Business Owner",
+      "redaction": "Use accountable decision notes; do not paste payment credentials, private contracts, or raw owner contact lists.",
+      "blockingGates": [
+        "BUSINESS_DECISION_READY"
+      ],
+      "effectiveBlockingGates": [
+        "BUSINESS_DECISION_READY"
+      ],
+      "acceptableEvidence": "Written decision note aligned with compliance review.",
+      "requiredInput": "Confirm organizer is service/review role, not automatic agent or regional income role.",
+      "checklistStatus": "Missing"
+    },
+    {
+      "taskId": "LEGAL-04",
+      "owner": "Legal And Compliance",
+      "item": "Member benefit wording",
+      "packet": "Legal/privacy sign-off packet",
+      "evidenceFile": "outputs/zhongcheng-wenshang-legal-privacy-signoff.md",
+      "verifier": "node .\\scripts\\verify-legal-privacy-signoff.mjs",
+      "targetGate": "LEGAL_PRIVACY_SIGNOFF_READY",
+      "reviewer": "Legal And Compliance",
+      "redaction": "Use approved public/legal text references or redacted approvals; do not paste private legal drafts, raw phone numbers, openid, unionid, or session_key.",
+      "blockingGates": [
+        "LEGAL_PRIVACY_SIGNOFF_READY"
+      ],
+      "effectiveBlockingGates": [
+        "LEGAL_PRIVACY_SIGNOFF_READY"
+      ],
+      "acceptableEvidence": "Approval note.",
+      "requiredInput": "Approve discount and learning benefit wording.",
+      "checklistStatus": "Missing"
+    },
+    {
+      "taskId": "LEGAL-06",
+      "owner": "Legal And Compliance",
+      "item": "Points/contribution wording",
+      "packet": "Legal/privacy sign-off packet",
+      "evidenceFile": "outputs/zhongcheng-wenshang-legal-privacy-signoff.md",
+      "verifier": "node .\\scripts\\verify-legal-privacy-signoff.mjs",
+      "targetGate": "LEGAL_PRIVACY_SIGNOFF_READY",
+      "reviewer": "Legal And Compliance",
+      "redaction": "Use approved public/legal text references or redacted approvals; do not paste private legal drafts, raw phone numbers, openid, unionid, or session_key.",
+      "blockingGates": [
+        "LEGAL_PRIVACY_SIGNOFF_READY"
+      ],
+      "effectiveBlockingGates": [
+        "LEGAL_PRIVACY_SIGNOFF_READY"
+      ],
+      "acceptableEvidence": "Approval note.",
+      "requiredInput": "Confirm points are not cash-equivalent and not rebate settlement.",
+      "checklistStatus": "Missing"
+    },
+    {
+      "taskId": "OPS-03",
+      "owner": "Operations",
+      "item": "Seed owner list",
+      "packet": "Operations first-event packet",
+      "evidenceFile": "outputs/zhongcheng-wenshang-operations-first-event-evidence.md",
+      "verifier": "node .\\scripts\\verify-operations-first-event.mjs",
+      "targetGate": "OPERATIONS_FIRST_EVENT_READY",
+      "reviewer": "Operations Owner",
+      "redaction": "Use event briefs, redacted counts, and SOP references; do not paste raw phone lists, private owner names, or unredacted venue contracts.",
+      "blockingGates": [
+        "OPERATIONS_FIRST_EVENT_READY"
+      ],
+      "effectiveBlockingGates": [
+        "OPERATIONS_FIRST_EVENT_READY"
+      ],
+      "acceptableEvidence": "Redacted count and segmentation note, not raw phone list.",
+      "requiredInput": "Prepare target restaurant/hotel owner list.",
+      "checklistStatus": "Missing"
+    },
+    {
+      "taskId": "OPS-04",
+      "owner": "Operations",
+      "item": "Invitation script",
+      "packet": "Operations first-event packet",
+      "evidenceFile": "outputs/zhongcheng-wenshang-operations-first-event-evidence.md",
+      "verifier": "node .\\scripts\\verify-operations-first-event.mjs",
+      "targetGate": "OPERATIONS_FIRST_EVENT_READY",
+      "reviewer": "Operations Owner",
+      "redaction": "Use event briefs, redacted counts, and SOP references; do not paste raw phone lists, private owner names, or unredacted venue contracts.",
+      "blockingGates": [
+        "OPERATIONS_FIRST_EVENT_READY"
+      ],
+      "effectiveBlockingGates": [
+        "OPERATIONS_FIRST_EVENT_READY"
+      ],
+      "acceptableEvidence": "Script document.",
+      "requiredInput": "Prepare invitation copy for owner outreach.",
+      "checklistStatus": "Missing"
+    },
+    {
+      "taskId": "OPS-07",
+      "owner": "Operations",
+      "item": "Organizer candidate criteria",
+      "packet": "Operations first-event packet",
+      "evidenceFile": "outputs/zhongcheng-wenshang-operations-first-event-evidence.md",
+      "verifier": "node .\\scripts\\verify-operations-first-event.mjs",
+      "targetGate": "OPERATIONS_FIRST_EVENT_READY",
+      "reviewer": "Operations Owner",
+      "redaction": "Use event briefs, redacted counts, and SOP references; do not paste raw phone lists, private owner names, or unredacted venue contracts.",
+      "blockingGates": [
+        "OPERATIONS_FIRST_EVENT_READY"
+      ],
+      "effectiveBlockingGates": [
+        "OPERATIONS_FIRST_EVENT_READY"
+      ],
+      "acceptableEvidence": "Criteria note aligned with compliance review.",
+      "requiredInput": "Define service-based candidate criteria.",
+      "checklistStatus": "Missing"
+    },
+    {
+      "taskId": "TECH-08",
+      "owner": "Technical",
+      "item": "Mini Program category",
+      "packet": "WeChat platform packet",
+      "evidenceFile": "outputs/zhongcheng-wenshang-wechat-platform-evidence.md",
+      "verifier": "node .\\scripts\\verify-wechat-platform-evidence.mjs",
+      "targetGate": "WECHAT_PLATFORM_EVIDENCE_READY",
+      "reviewer": "WeChat Platform Owner",
+      "redaction": "Use redacted platform screenshots and approval notes; do not paste AppSecret, access tokens, openid, unionid, or payment credentials.",
+      "blockingGates": [
+        "WECHAT_PLATFORM_EVIDENCE_READY"
+      ],
+      "effectiveBlockingGates": [
+        "WECHAT_PLATFORM_EVIDENCE_READY"
+      ],
+      "acceptableEvidence": "Redacted platform note or screenshot reference.",
+      "requiredInput": "Confirm WeChat service category fits the first release business model.",
+      "checklistStatus": "Missing"
+    },
+    {
+      "taskId": "TECH-09",
+      "owner": "Technical",
+      "item": "WeChat legal domain",
+      "packet": "WeChat platform packet",
+      "evidenceFile": "outputs/zhongcheng-wenshang-wechat-platform-evidence.md",
+      "verifier": "node .\\scripts\\verify-wechat-platform-evidence.mjs",
+      "targetGate": "WECHAT_PLATFORM_EVIDENCE_READY",
+      "reviewer": "WeChat Platform Owner",
+      "redaction": "Use redacted platform screenshots and approval notes; do not paste AppSecret, access tokens, openid, unionid, or payment credentials.",
+      "blockingGates": [
+        "WECHAT_PLATFORM_EVIDENCE_READY"
+      ],
+      "effectiveBlockingGates": [
+        "WECHAT_PLATFORM_EVIDENCE_READY"
+      ],
+      "acceptableEvidence": "Redacted WeChat platform domain note.",
+      "requiredInput": "Configure production HTTPS API under request legal domain.",
+      "checklistStatus": "Missing"
+    },
+    {
+      "taskId": "TECH-10",
+      "owner": "Technical",
+      "item": "ICP/domain/HTTPS evidence",
+      "packet": "WeChat platform packet",
+      "evidenceFile": "outputs/zhongcheng-wenshang-wechat-platform-evidence.md",
+      "verifier": "node .\\scripts\\verify-wechat-platform-evidence.mjs",
+      "targetGate": "WECHAT_PLATFORM_EVIDENCE_READY",
+      "reviewer": "WeChat Platform Owner",
+      "redaction": "Use redacted platform screenshots and approval notes; do not paste AppSecret, access tokens, openid, unionid, or payment credentials.",
+      "blockingGates": [
+        "WECHAT_PLATFORM_EVIDENCE_READY"
+      ],
+      "effectiveBlockingGates": [
+        "WECHAT_PLATFORM_EVIDENCE_READY"
+      ],
+      "acceptableEvidence": "Redacted domain/ICP/certificate note.",
+      "requiredInput": "Confirm domain ownership, ICP requirement/status, and valid HTTPS certificate.",
+      "checklistStatus": "Missing"
+    },
+    {
+      "taskId": "TECH-11",
+      "owner": "Technical",
+      "item": "WeChat privacy guide",
+      "packet": "WeChat platform packet",
+      "evidenceFile": "outputs/zhongcheng-wenshang-wechat-platform-evidence.md",
+      "verifier": "node .\\scripts\\verify-wechat-platform-evidence.mjs",
+      "targetGate": "WECHAT_PLATFORM_EVIDENCE_READY",
+      "reviewer": "WeChat Platform Owner",
+      "redaction": "Use redacted platform screenshots and approval notes; do not paste AppSecret, access tokens, openid, unionid, or payment credentials.",
+      "blockingGates": [
+        "WECHAT_PLATFORM_EVIDENCE_READY"
+      ],
+      "effectiveBlockingGates": [
+        "WECHAT_PLATFORM_EVIDENCE_READY"
+      ],
+      "acceptableEvidence": "Redacted platform note or screenshot reference.",
+      "requiredInput": "Configure WeChat privacy protection guide for collected personal data.",
+      "checklistStatus": "Missing"
+    },
+    {
+      "taskId": "TECH-12",
+      "owner": "Technical",
+      "item": "Developer/tester roles",
+      "packet": "WeChat platform packet",
+      "evidenceFile": "outputs/zhongcheng-wenshang-wechat-platform-evidence.md",
+      "verifier": "node .\\scripts\\verify-wechat-platform-evidence.mjs",
+      "targetGate": "WECHAT_PLATFORM_EVIDENCE_READY",
+      "reviewer": "WeChat Platform Owner",
+      "redaction": "Use redacted platform screenshots and approval notes; do not paste AppSecret, access tokens, openid, unionid, or payment credentials.",
+      "blockingGates": [
+        "WECHAT_PLATFORM_EVIDENCE_READY"
+      ],
+      "effectiveBlockingGates": [
+        "WECHAT_PLATFORM_EVIDENCE_READY"
+      ],
+      "acceptableEvidence": "Redacted role list by role name only.",
+      "requiredInput": "Add required developer and tester accounts for internal trial.",
+      "checklistStatus": "Missing"
+    },
+    {
+      "taskId": "TECH-13",
+      "owner": "Technical",
+      "item": "Upload version",
+      "packet": "WeChat platform packet",
+      "evidenceFile": "outputs/zhongcheng-wenshang-wechat-platform-evidence.md",
+      "verifier": "node .\\scripts\\verify-wechat-platform-evidence.mjs",
+      "targetGate": "WECHAT_PLATFORM_EVIDENCE_READY",
+      "reviewer": "WeChat Platform Owner",
+      "redaction": "Use redacted platform screenshots and approval notes; do not paste AppSecret, access tokens, openid, unionid, or payment credentials.",
+      "blockingGates": [
+        "WECHAT_PLATFORM_EVIDENCE_READY"
+      ],
+      "effectiveBlockingGates": [
+        "WECHAT_PLATFORM_EVIDENCE_READY"
+      ],
+      "acceptableEvidence": "Version note and redacted upload screenshot reference.",
+      "requiredInput": "Record DevTools upload version for review and rollback reference.",
+      "checklistStatus": "Missing"
+    },
+    {
+      "taskId": "TECH-14",
+      "owner": "Technical",
+      "item": "WeChat Pay boundary",
+      "packet": "WeChat platform packet",
+      "evidenceFile": "outputs/zhongcheng-wenshang-wechat-platform-evidence.md",
+      "verifier": "node .\\scripts\\verify-wechat-platform-evidence.mjs",
+      "targetGate": "WECHAT_PLATFORM_EVIDENCE_READY",
+      "reviewer": "WeChat Platform Owner",
+      "redaction": "Use redacted platform screenshots and approval notes; do not paste AppSecret, access tokens, openid, unionid, or payment credentials.",
+      "blockingGates": [
+        "WECHAT_PLATFORM_EVIDENCE_READY"
+      ],
+      "effectiveBlockingGates": [
+        "WECHAT_PLATFORM_EVIDENCE_READY"
+      ],
+      "acceptableEvidence": "Business/legal decision note and platform evidence.",
+      "requiredInput": "Confirm WeChat Pay is disabled for first release or separately approved.",
+      "checklistStatus": "Missing"
+    },
+    {
+      "taskId": "TECH-15",
+      "owner": "Technical",
+      "item": "Dev login disabled",
+      "packet": "Remote smoke evidence packet",
+      "evidenceFile": "outputs/zhongcheng-wenshang-technical-deployment-evidence.md",
+      "verifier": "node .\\scripts\\verify-technical-deployment-evidence.mjs",
+      "targetGate": "TRIAL_API_SMOKE_READY",
+      "reviewer": "Technical Owner",
+      "redaction": "Use remote command outputs with secrets masked; do not paste raw environment variables, bearer tokens, AppSecret, or database credentials.",
+      "blockingGates": [
+        "TRIAL_API_SMOKE_READY"
+      ],
+      "effectiveBlockingGates": [
+        "TRIAL_API_SMOKE_READY"
+      ],
+      "acceptableEvidence": "Smoke gate report.",
+      "requiredInput": "`/auth/dev-login` does not return usable token.",
+      "checklistStatus": "Missing"
+    },
+    {
+      "taskId": "TECH-16",
+      "owner": "Technical",
+      "item": "Repository mode",
+      "packet": "Remote smoke evidence packet",
+      "evidenceFile": "outputs/zhongcheng-wenshang-technical-deployment-evidence.md",
+      "verifier": "node .\\scripts\\verify-technical-deployment-evidence.mjs",
+      "targetGate": "TRIAL_API_SMOKE_READY",
+      "reviewer": "Technical Owner",
+      "redaction": "Use remote command outputs with secrets masked; do not paste raw environment variables, bearer tokens, AppSecret, or database credentials.",
+      "blockingGates": [
+        "TRIAL_API_SMOKE_READY"
+      ],
+      "effectiveBlockingGates": [
+        "TRIAL_API_SMOKE_READY"
+      ],
+      "acceptableEvidence": "Smoke gate report.",
+      "requiredInput": "`/health` reports `repositoryMode=postgres`.",
+      "checklistStatus": "Missing"
+    },
+    {
+      "taskId": "TECH-17",
+      "owner": "Technical",
+      "item": "Backup policy",
+      "packet": "Data protection packet",
+      "evidenceFile": "outputs/zhongcheng-wenshang-data-protection-evidence.md",
+      "verifier": "node .\\scripts\\verify-data-protection-evidence.mjs",
+      "targetGate": "DATA_PROTECTION_EVIDENCE_READY",
+      "reviewer": "Data Protection Owner",
+      "redaction": "Use policy IDs, redacted drill notes, and review dates; do not paste raw owner PII, backup secrets, database passwords, or incident private data.",
+      "blockingGates": [
+        "DATA_PROTECTION_EVIDENCE_READY"
+      ],
+      "effectiveBlockingGates": [
+        "DATA_PROTECTION_EVIDENCE_READY"
+      ],
+      "acceptableEvidence": "Redacted backup policy note.",
+      "requiredInput": "Trial database backup policy and owner.",
+      "checklistStatus": "Missing"
+    },
+    {
+      "taskId": "TECH-18",
+      "owner": "Technical",
+      "item": "Backup retention",
+      "packet": "Data protection packet",
+      "evidenceFile": "outputs/zhongcheng-wenshang-data-protection-evidence.md",
+      "verifier": "node .\\scripts\\verify-data-protection-evidence.mjs",
+      "targetGate": "DATA_PROTECTION_EVIDENCE_READY",
+      "reviewer": "Data Protection Owner",
+      "redaction": "Use policy IDs, redacted drill notes, and review dates; do not paste raw owner PII, backup secrets, database passwords, or incident private data.",
+      "blockingGates": [
+        "DATA_PROTECTION_EVIDENCE_READY"
+      ],
+      "effectiveBlockingGates": [
+        "DATA_PROTECTION_EVIDENCE_READY"
+      ],
+      "acceptableEvidence": "Redacted platform or owner note.",
+      "requiredInput": "Backup schedule and retention period.",
+      "checklistStatus": "Missing"
+    },
+    {
+      "taskId": "TECH-19",
+      "owner": "Technical",
+      "item": "Restore drill",
+      "packet": "Data protection packet",
+      "evidenceFile": "outputs/zhongcheng-wenshang-data-protection-evidence.md",
+      "verifier": "node .\\scripts\\verify-data-protection-evidence.mjs",
+      "targetGate": "DATA_PROTECTION_EVIDENCE_READY",
+      "reviewer": "Data Protection Owner",
+      "redaction": "Use policy IDs, redacted drill notes, and review dates; do not paste raw owner PII, backup secrets, database passwords, or incident private data.",
+      "blockingGates": [
+        "DATA_PROTECTION_EVIDENCE_READY"
+      ],
+      "effectiveBlockingGates": [
+        "DATA_PROTECTION_EVIDENCE_READY"
+      ],
+      "acceptableEvidence": "Redacted restore drill log.",
+      "requiredInput": "Restore drill completed on non-production database.",
+      "checklistStatus": "Missing"
+    },
+    {
+      "taskId": "TECH-20",
+      "owner": "Technical",
+      "item": "RTO/RPO",
+      "packet": "Data protection packet",
+      "evidenceFile": "outputs/zhongcheng-wenshang-data-protection-evidence.md",
+      "verifier": "node .\\scripts\\verify-data-protection-evidence.mjs",
+      "targetGate": "DATA_PROTECTION_EVIDENCE_READY",
+      "reviewer": "Data Protection Owner",
+      "redaction": "Use policy IDs, redacted drill notes, and review dates; do not paste raw owner PII, backup secrets, database passwords, or incident private data.",
+      "blockingGates": [
+        "DATA_PROTECTION_EVIDENCE_READY"
+      ],
+      "effectiveBlockingGates": [
+        "DATA_PROTECTION_EVIDENCE_READY"
+      ],
+      "acceptableEvidence": "Written decision note.",
+      "requiredInput": "Business and technical owners accept recovery objectives.",
+      "checklistStatus": "Missing"
+    },
+    {
+      "taskId": "TECH-21",
+      "owner": "Technical",
+      "item": "Monitoring owner",
+      "packet": "Data protection packet",
+      "evidenceFile": "outputs/zhongcheng-wenshang-data-protection-evidence.md",
+      "verifier": "node .\\scripts\\verify-data-protection-evidence.mjs",
+      "targetGate": "DATA_PROTECTION_EVIDENCE_READY",
+      "reviewer": "Data Protection Owner",
+      "redaction": "Use policy IDs, redacted drill notes, and review dates; do not paste raw owner PII, backup secrets, database passwords, or incident private data.",
+      "blockingGates": [
+        "DATA_PROTECTION_EVIDENCE_READY"
+      ],
+      "effectiveBlockingGates": [
+        "DATA_PROTECTION_EVIDENCE_READY"
+      ],
+      "acceptableEvidence": "Owner note with private contact redacted.",
+      "requiredInput": "Monitoring and alert owner assigned.",
+      "checklistStatus": "Missing"
+    },
+    {
+      "taskId": "TECH-22",
+      "owner": "Technical",
+      "item": "API health/error monitoring",
+      "packet": "Data protection packet",
+      "evidenceFile": "outputs/zhongcheng-wenshang-data-protection-evidence.md",
+      "verifier": "node .\\scripts\\verify-data-protection-evidence.mjs",
+      "targetGate": "DATA_PROTECTION_EVIDENCE_READY",
+      "reviewer": "Data Protection Owner",
+      "redaction": "Use policy IDs, redacted drill notes, and review dates; do not paste raw owner PII, backup secrets, database passwords, or incident private data.",
+      "blockingGates": [
+        "DATA_PROTECTION_EVIDENCE_READY"
+      ],
+      "effectiveBlockingGates": [
+        "DATA_PROTECTION_EVIDENCE_READY"
+      ],
+      "acceptableEvidence": "Redacted monitoring note or dashboard reference.",
+      "requiredInput": "API health and error monitoring configured.",
+      "checklistStatus": "Missing"
+    },
+    {
+      "taskId": "TECH-23",
+      "owner": "Technical",
+      "item": "Audit log retention",
+      "packet": "Data protection packet",
+      "evidenceFile": "outputs/zhongcheng-wenshang-data-protection-evidence.md",
+      "verifier": "node .\\scripts\\verify-data-protection-evidence.mjs",
+      "targetGate": "DATA_PROTECTION_EVIDENCE_READY",
+      "reviewer": "Data Protection Owner",
+      "redaction": "Use policy IDs, redacted drill notes, and review dates; do not paste raw owner PII, backup secrets, database passwords, or incident private data.",
+      "blockingGates": [
+        "DATA_PROTECTION_EVIDENCE_READY"
+      ],
+      "effectiveBlockingGates": [
+        "DATA_PROTECTION_EVIDENCE_READY"
+      ],
+      "acceptableEvidence": "Legal/technical retention note.",
+      "requiredInput": "Audit log retention period approved.",
+      "checklistStatus": "Missing"
+    },
+    {
+      "taskId": "TECH-24",
+      "owner": "Technical",
+      "item": "PII export tracking",
+      "packet": "Data protection packet",
+      "evidenceFile": "outputs/zhongcheng-wenshang-data-protection-evidence.md",
+      "verifier": "node .\\scripts\\verify-data-protection-evidence.mjs",
+      "targetGate": "DATA_PROTECTION_EVIDENCE_READY",
+      "reviewer": "Data Protection Owner",
+      "redaction": "Use policy IDs, redacted drill notes, and review dates; do not paste raw owner PII, backup secrets, database passwords, or incident private data.",
+      "blockingGates": [
+        "DATA_PROTECTION_EVIDENCE_READY"
+      ],
+      "effectiveBlockingGates": [
+        "DATA_PROTECTION_EVIDENCE_READY"
+      ],
+      "acceptableEvidence": "Process note aligned with PII access workflow.",
+      "requiredInput": "PII export/download tracking process approved.",
+      "checklistStatus": "Missing"
+    },
+    {
+      "taskId": "TECH-25",
+      "owner": "Technical",
+      "item": "PII expiry/revocation",
+      "packet": "Data protection packet",
+      "evidenceFile": "outputs/zhongcheng-wenshang-data-protection-evidence.md",
+      "verifier": "node .\\scripts\\verify-data-protection-evidence.mjs",
+      "targetGate": "DATA_PROTECTION_EVIDENCE_READY",
+      "reviewer": "Data Protection Owner",
+      "redaction": "Use policy IDs, redacted drill notes, and review dates; do not paste raw owner PII, backup secrets, database passwords, or incident private data.",
+      "blockingGates": [
+        "DATA_PROTECTION_EVIDENCE_READY"
+      ],
+      "effectiveBlockingGates": [
+        "DATA_PROTECTION_EVIDENCE_READY"
+      ],
+      "acceptableEvidence": "Approval note.",
+      "requiredInput": "PII access expiry and role revocation process approved.",
+      "checklistStatus": "Missing"
+    },
+    {
+      "taskId": "TECH-26",
+      "owner": "Technical",
+      "item": "Data deletion/correction process",
+      "packet": "Data protection packet",
+      "evidenceFile": "outputs/zhongcheng-wenshang-data-protection-evidence.md",
+      "verifier": "node .\\scripts\\verify-data-protection-evidence.mjs",
+      "targetGate": "DATA_PROTECTION_EVIDENCE_READY",
+      "reviewer": "Data Protection Owner",
+      "redaction": "Use policy IDs, redacted drill notes, and review dates; do not paste raw owner PII, backup secrets, database passwords, or incident private data.",
+      "blockingGates": [
+        "DATA_PROTECTION_EVIDENCE_READY"
+      ],
+      "effectiveBlockingGates": [
+        "DATA_PROTECTION_EVIDENCE_READY"
+      ],
+      "acceptableEvidence": "Process note and owner assignment.",
+      "requiredInput": "Owner request handling for deletion or correction.",
+      "checklistStatus": "Missing"
+    },
+    {
+      "taskId": "TECH-27",
+      "owner": "Technical",
+      "item": "Incident escalation",
+      "packet": "Data protection packet",
+      "evidenceFile": "outputs/zhongcheng-wenshang-data-protection-evidence.md",
+      "verifier": "node .\\scripts\\verify-data-protection-evidence.mjs",
+      "targetGate": "DATA_PROTECTION_EVIDENCE_READY",
+      "reviewer": "Data Protection Owner",
+      "redaction": "Use policy IDs, redacted drill notes, and review dates; do not paste raw owner PII, backup secrets, database passwords, or incident private data.",
+      "blockingGates": [
+        "DATA_PROTECTION_EVIDENCE_READY"
+      ],
+      "effectiveBlockingGates": [
+        "DATA_PROTECTION_EVIDENCE_READY"
+      ],
+      "acceptableEvidence": "Redacted escalation note.",
+      "requiredInput": "Incident response contact and escalation path.",
+      "checklistStatus": "Missing"
+    },
+    {
+      "taskId": "TECH-28",
+      "owner": "Technical",
+      "item": "Redaction review",
+      "packet": "Data protection packet",
+      "evidenceFile": "outputs/zhongcheng-wenshang-data-protection-evidence.md",
+      "verifier": "node .\\scripts\\verify-data-protection-evidence.mjs",
+      "targetGate": "DATA_PROTECTION_EVIDENCE_READY",
+      "reviewer": "Data Protection Owner",
+      "redaction": "Use policy IDs, redacted drill notes, and review dates; do not paste raw owner PII, backup secrets, database passwords, or incident private data.",
+      "blockingGates": [
+        "DATA_PROTECTION_EVIDENCE_READY"
+      ],
+      "effectiveBlockingGates": [
+        "DATA_PROTECTION_EVIDENCE_READY"
+      ],
+      "acceptableEvidence": "Review note.",
+      "requiredInput": "Evidence package redaction review completed.",
+      "checklistStatus": "Missing"
+    },
+    {
+      "taskId": "TECH-29",
+      "owner": "Technical",
+      "item": "WeChat evidence package",
+      "packet": "WeChat trial evidence packet",
+      "evidenceFile": "outputs/zhongcheng-wenshang-wechat-trial-evidence.md",
+      "verifier": "node .\\scripts\\verify-wechat-evidence.mjs",
+      "targetGate": "WECHAT_EVIDENCE_READY",
+      "reviewer": "WeChat Platform Owner + Technical Owner",
+      "redaction": "Use screenshots with secrets and PII masked; do not paste raw phone numbers, openid, unionid, access tokens, session_key, or AppSecret.",
+      "blockingGates": [
+        "WECHAT_EVIDENCE_READY"
+      ],
+      "effectiveBlockingGates": [
+        "WECHAT_EVIDENCE_READY"
+      ],
+      "acceptableEvidence": "`outputs/zhongcheng-wenshang-wechat-trial-evidence.md`.",
+      "requiredInput": "Filled DevTools or phone evidence file.",
+      "checklistStatus": "Missing"
+    },
+    {
+      "taskId": "LEGAL-03",
+      "owner": "Legal And Compliance",
+      "item": "Personal-data scope",
+      "packet": "Legal/privacy sign-off packet",
+      "evidenceFile": "outputs/zhongcheng-wenshang-legal-privacy-signoff.md",
+      "verifier": "node .\\scripts\\verify-legal-privacy-signoff.mjs",
+      "targetGate": "LEGAL_PRIVACY_SIGNOFF_READY",
+      "reviewer": "Legal And Compliance",
+      "redaction": "Use approved public/legal text references or redacted approvals; do not paste private legal drafts, raw phone numbers, openid, unionid, or session_key.",
+      "blockingGates": [],
+      "effectiveBlockingGates": [
+        "LEGAL_PRIVACY_SIGNOFF_READY"
+      ],
+      "acceptableEvidence": "Data scope approval note.",
+      "requiredInput": "Confirm fields collected for registration, course leads, and organizer applications.",
+      "checklistStatus": "Missing"
+    },
+    {
+      "taskId": "LEGAL-07",
+      "owner": "Legal And Compliance",
+      "item": "Course consultation wording",
+      "packet": "Legal/privacy sign-off packet",
+      "evidenceFile": "outputs/zhongcheng-wenshang-legal-privacy-signoff.md",
+      "verifier": "node .\\scripts\\verify-legal-privacy-signoff.mjs",
+      "targetGate": "LEGAL_PRIVACY_SIGNOFF_READY",
+      "reviewer": "Legal And Compliance",
+      "redaction": "Use approved public/legal text references or redacted approvals; do not paste private legal drafts, raw phone numbers, openid, unionid, or session_key.",
+      "blockingGates": [],
+      "effectiveBlockingGates": [
+        "LEGAL_PRIVACY_SIGNOFF_READY"
+      ],
+      "acceptableEvidence": "Approval note.",
+      "requiredInput": "Confirm no payment/refund promise is enabled in first release.",
+      "checklistStatus": "Missing"
+    }
+  ]
+}

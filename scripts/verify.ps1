@@ -187,6 +187,10 @@ Invoke-Step "Owner evidence task board gate" $miniappRoot {
   node .\scripts\verify-owner-evidence-task-board.mjs
 }
 
+Invoke-Step "Owner evidence packet map gate" $miniappRoot {
+  node .\scripts\verify-owner-evidence-packet-map.mjs
+}
+
 Invoke-Step "Evidence intake checklist gate" $miniappRoot {
   node .\scripts\verify-evidence-intake-checklist.mjs
 }

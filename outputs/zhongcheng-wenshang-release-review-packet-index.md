@@ -21,6 +21,7 @@ It still cannot be used for real external restaurant or hotel owner pilot data b
 | Release review packet | `RELEASE_REVIEW_PACKET_READY` | `outputs/zhongcheng-wenshang-release-review-packet-gate.md` | Owner-facing review index covers required gates, commands, role sections, pass conditions, and false-claim boundaries; this does not approve a pilot. |
 | Evidence intake checklist | `EVIDENCE_INTAKE_CHECKLIST_READY` | `outputs/zhongcheng-wenshang-evidence-intake-checklist-gate.md` | The 49-item external evidence source table is structurally complete; this does not mean any evidence item has been submitted or accepted. |
 | Owner evidence task board | `OWNER_EVIDENCE_TASK_BOARD_READY` | `outputs/zhongcheng-wenshang-owner-evidence-task-board-gate.md` | The 49 external evidence items are trackable by task ID, owner, priority, blocking gates, and rerun command; this does not mean any evidence has been supplied or accepted. |
+| Owner evidence packet map | `OWNER_EVIDENCE_PACKET_MAP_READY` | `outputs/zhongcheng-wenshang-owner-evidence-packet-map-gate.md` | The 49 external evidence items are routed to packet files, verifier commands, target gates, reviewers, and redaction rules; this does not mean any evidence has been supplied or accepted. |
 | Operations evidence sequence | `OPERATIONS_EVIDENCE_SEQUENCE_READY` | `outputs/zhongcheng-wenshang-operations-evidence-sequence-gate.md` | The seven Operations tasks are ordered by first-event dependency phase for collection; this does not mean first-event operations evidence has been supplied or accepted. |
 | Legal/privacy sequence | `LEGAL_PRIVACY_SEQUENCE_READY` | `outputs/zhongcheng-wenshang-legal-privacy-sequence-gate.md` | The eight Legal And Compliance tasks are ordered by dependency phase for collection; this does not mean legal/privacy evidence has been supplied or accepted. |
 | Business decision sequence | `BUSINESS_DECISION_SEQUENCE_READY` | `outputs/zhongcheng-wenshang-business-decision-sequence-gate.md` | The five Business Owner tasks are ordered by dependency phase for collection; this does not mean business decision evidence has been supplied or accepted. |
@@ -81,6 +82,7 @@ It still cannot be used for real external restaurant or hotel owner pilot data b
 - Remote repository technical handoff now has a runbook and gate.
 - Evidence intake checklist now has a gate to keep the 49-item owner/technical/operations/legal evidence source table complete.
 - Owner evidence task board now has a gate and JSON export so all 49 missing evidence items can be assigned and tracked by task ID without treating the task board as evidence.
+- Owner evidence packet map now has a gate and JSON export so all 49 missing evidence items can be routed to packet-level evidence files, verifier commands, reviewers, target gates, and redaction rules.
 - Operations evidence sequence now has a gate so the seven Operations tasks can be collected in dependency order before first-event evidence is filled.
 - Legal/privacy sequence now has a gate so the eight Legal And Compliance tasks can be collected in dependency order before legal/privacy sign-off evidence is filled.
 - Business decision sequence now has a gate so the five Business Owner tasks can be collected in dependency order before business decision evidence is filled.
@@ -334,6 +336,7 @@ Must run before any owner-facing pilot:
 - Miniapp: `node .\scripts\release-provenance-report.mjs`
 - Miniapp: `node .\scripts\verify-release-review-packet.mjs`
 - Miniapp: `node .\scripts\verify-owner-evidence-task-board.mjs`
+- Miniapp: `node .\scripts\verify-owner-evidence-packet-map.mjs`
 - Miniapp: `node .\scripts\verify-operations-evidence-sequence.mjs`
 - Miniapp: `node .\scripts\verify-legal-privacy-sequence.mjs`
 - Miniapp: `node .\scripts\verify-business-decision-sequence.mjs`
@@ -392,6 +395,7 @@ Required pass conditions:
 - Completed `outputs/zhongcheng-wenshang-evidence-intake-checklist.md` with accountable owners and accepted evidence.
 - Passing evidence intake checklist gate proving the 49-item evidence source table is structurally complete.
 - Passing owner evidence task board gate proving all 49 evidence tasks are trackable by ID, owner, blocking gates, and rerun command.
+- Passing owner evidence packet map gate proving all 49 evidence tasks are routed to evidence packet files, verifier commands, reviewers, target gates, and redaction rules.
 - Passing operations evidence sequence gate proving the seven Operations tasks are ordered for collection before filling first-event evidence.
 - Passing legal/privacy sequence gate proving the eight Legal And Compliance tasks are ordered for collection before filling legal/privacy sign-off evidence.
 - Passing business decision sequence gate proving the five Business Owner tasks are ordered for collection before filling business decision evidence.
@@ -453,6 +457,7 @@ Do not claim any of the following until the evidence exists:
 | Action | Owner | Evidence Needed |
 |---|---|---|
 | Assign all 49 evidence tasks from the owner evidence task board | Business/Technical/Operations/Legal | `outputs/zhongcheng-wenshang-owner-evidence-task-board.md` and JSON export reviewed in kickoff meeting. |
+| Route all 49 evidence tasks through packet files and verifiers | Business/Technical/Operations/Legal | `OWNER_EVIDENCE_PACKET_MAP_READY` map reviewed so every task has evidence file, verifier, reviewer, target gate, and redaction rule before evidence collection. |
 | Collect the eight Legal And Compliance tasks in sequence | Legal | `LEGAL_PRIVACY_SEQUENCE_READY` sequence used before filling legal/privacy sign-off evidence; actual legal/privacy evidence still must pass the downstream gate. |
 | Collect the five Business Owner decisions in sequence | Business | `BUSINESS_DECISION_SEQUENCE_READY` sequence used before filling business decision evidence; actual owner evidence still must pass the downstream gate. |
 | Provide real WeChat Mini Program AppID | Business/Technical | Updated project config and environment gate report. |

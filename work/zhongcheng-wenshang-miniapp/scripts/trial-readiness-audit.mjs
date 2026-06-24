@@ -186,6 +186,8 @@ const ownerEvidenceWorkbenchExists = outputExists("zhongcheng-wenshang-owner-evi
 const ownerEvidenceWorkbenchGateStatus = outputConclusion("zhongcheng-wenshang-owner-evidence-workbench-gate.md");
 const ownerEvidenceTaskBoardExists = outputExists("zhongcheng-wenshang-owner-evidence-task-board.md");
 const ownerEvidenceTaskBoardGateStatus = outputConclusion("zhongcheng-wenshang-owner-evidence-task-board-gate.md");
+const ownerEvidencePacketMapExists = outputExists("zhongcheng-wenshang-owner-evidence-packet-map.md");
+const ownerEvidencePacketMapGateStatus = outputConclusion("zhongcheng-wenshang-owner-evidence-packet-map-gate.md");
 const operationsEvidenceSequenceExists = outputExists("zhongcheng-wenshang-operations-evidence-sequence.md");
 const operationsEvidenceSequenceGateStatus = outputConclusion("zhongcheng-wenshang-operations-evidence-sequence-gate.md");
 const legalPrivacySequenceExists = outputExists("zhongcheng-wenshang-legal-privacy-sequence.md");
@@ -809,6 +811,15 @@ const checks = [
     false,
   ),
   check(
+    "owner-evidence-packet-map",
+    "Owner-facing 49-item evidence packet map",
+    ownerEvidencePacketMapExists && ownerEvidencePacketMapGateStatus === "OWNER_EVIDENCE_PACKET_MAP_READY" ? "PASS" : "FAIL",
+    ownerEvidencePacketMapExists
+      ? `outputs/zhongcheng-wenshang-owner-evidence-packet-map-gate.md says ${ownerEvidencePacketMapGateStatus}. The map must stay structurally verified before routing owner evidence tasks into packet files and verifier commands.`
+      : "Missing outputs/zhongcheng-wenshang-owner-evidence-packet-map.md.",
+    false,
+  ),
+  check(
     "fake-evidence-sample-pack",
     "Fake filled evidence sample pack",
     fakeEvidenceSamplePackExists ? "PASS" : "FAIL",
@@ -988,6 +999,7 @@ const lines = [
   "- First pilot resource request packet reviewed by owners before filling evidence templates.",
   "- Owner evidence workbench reviewed in the evidence kickoff meeting before assigning proof collection.",
   "- Owner evidence task board says `OWNER_EVIDENCE_TASK_BOARD_READY` so all 49 evidence items can be assigned by task ID before collection.",
+  "- Owner evidence packet map says `OWNER_EVIDENCE_PACKET_MAP_READY` so all 49 evidence items can be routed to packet files, verifier commands, reviewers, target gates, and redaction rules before collection.",
   "- Operations evidence sequence says `OPERATIONS_EVIDENCE_SEQUENCE_READY` before first-event operations evidence is filled.",
   "- Legal/privacy sequence says `LEGAL_PRIVACY_SEQUENCE_READY` before legal/privacy sign-off evidence is filled.",
   "- Business decision sequence says `BUSINESS_DECISION_SEQUENCE_READY` before business decision evidence is filled.",

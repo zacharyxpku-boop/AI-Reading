@@ -1,6 +1,6 @@
 # Zhongcheng Wenshang Migration Rollback Runbook Gate
 
-Generated at: 2026-06-24T07:14:14.970Z
+Generated at: 2026-06-24T07:23:41.552Z
 
 Conclusion: MIGRATION_ROLLBACK_RUNBOOK_READY
 

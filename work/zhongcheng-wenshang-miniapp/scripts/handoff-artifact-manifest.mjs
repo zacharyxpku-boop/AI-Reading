@@ -74,6 +74,7 @@ const requiredArtifacts = [
   ["miniapp", "work/zhongcheng-wenshang-miniapp/scripts/verify-first-pilot-resource-request.mjs"],
   ["miniapp", "work/zhongcheng-wenshang-miniapp/scripts/verify-owner-evidence-workbench.mjs"],
   ["miniapp", "work/zhongcheng-wenshang-miniapp/scripts/verify-owner-evidence-task-board.mjs"],
+  ["miniapp", "work/zhongcheng-wenshang-miniapp/scripts/verify-owner-evidence-packet-map.mjs"],
   ["miniapp", "work/zhongcheng-wenshang-miniapp/scripts/verify-evidence-intake-checklist.mjs"],
   ["miniapp", "work/zhongcheng-wenshang-miniapp/scripts/verify-release-review-packet.mjs"],
   ["miniapp", "work/zhongcheng-wenshang-miniapp/scripts/run-trial-gates.mjs"],
@@ -184,6 +185,9 @@ const requiredArtifacts = [
   ["outputs", "outputs/zhongcheng-wenshang-owner-evidence-task-board.md"],
   ["outputs", "outputs/zhongcheng-wenshang-owner-evidence-task-board.json"],
   ["outputs", "outputs/zhongcheng-wenshang-owner-evidence-task-board-gate.md"],
+  ["outputs", "outputs/zhongcheng-wenshang-owner-evidence-packet-map.md"],
+  ["outputs", "outputs/zhongcheng-wenshang-owner-evidence-packet-map.json"],
+  ["outputs", "outputs/zhongcheng-wenshang-owner-evidence-packet-map-gate.md"],
   ["outputs", "outputs/zhongcheng-wenshang-fake-evidence-sample-pack.md"],
 ];
 
@@ -265,6 +269,7 @@ const reportLines = [
   "- The first pilot resource request gate only proves an owner-facing external resource checklist exists; it does not prove any external evidence has been supplied.",
   "- The owner evidence workbench gate only proves a review-meeting board exists; it does not fill evidence, approve legal documents, deploy infrastructure, or authorize a real external pilot.",
   "- The owner evidence task board gate only proves the 49 external evidence tasks are trackable by owner, ID, priority, blocking gates, and rerun command; it does not prove any task evidence has been supplied or accepted.",
+  "- The owner evidence packet map gate only proves the 49 external evidence tasks are routed to packet files, verifier commands, target gates, reviewers, and redaction rules; it does not prove any task evidence has been supplied or accepted.",
   "- The API contract collection gate only proves implemented route documentation is machine-checkable; it does not prove deployment or pilot readiness.",
   "- The WeChat login chain gate only proves local backend structure and auth-response leak controls; it does not prove a real AppID, WeChat platform setup, deployed HTTPS backend, or phone login evidence.",
   "- The API observability handoff gate only proves local requestId and structured-log handoff controls; it does not prove cloud monitoring, alerts, log retention, or incident response evidence.",
