@@ -1,8 +1,8 @@
 # Zhongcheng Wenshang Release Provenance Report
 
-Generated at: 2026-06-24T06:00:02.303Z
+Generated at: 2026-06-24T06:00:29.516Z
 
-Conclusion: RELEASE_PROVENANCE_INCOMPLETE
+Conclusion: RELEASE_PROVENANCE_RECORDED
 
 This report records which local source and handoff artifacts were present when the readiness reports were generated. It does not prove deployment, WeChat approval, real backend availability, database state, or legal sign-off.
 
@@ -10,19 +10,19 @@ This report records which local source and handoff artifacts were present when t
 
 - Git root: C:/Users/86136/Documents/Codex/2026-06-23/ai-ai
 - Branch: main
-- Commit: ebc2054cc972f8b1676d0e7e2ad34b6a673f8645
-- Dirty status: DIRTY
-- Dirty non-output source paths: 4
-- Dirty generated output reports: 50
+- Commit: 6d8972c96ec3ff4f8df4f02f097a3b9a43749fd9
+- Dirty status: CLEAN
+- Dirty non-output source paths: 0
+- Dirty generated output reports: 0
 
 ## Provenance Checks
 
 | ID | Check | Status | Evidence |
 |---|---|---|---|
 | git-root | Git repository root is available | PASS | C:/Users/86136/Documents/Codex/2026-06-23/ai-ai |
-| git-commit | Commit hash is available | PASS | ebc2054cc972f8b1676d0e7e2ad34b6a673f8645 |
-| clean-source-tree | Source tree is clean outside regenerated output reports | FAIL | Non-output source changes exist: .github/workflows/trial-readiness.yml, work/zhongcheng-wenshang-miniapp/scripts/verify-ci-readiness.mjs, work/zhongcheng-wenshang-miniapp/scripts/verify-go-live-handoff-pack.mjs, work/zhongcheng-wenshang-miniapp/scripts/verify-miniapp.mjs |
-| generated-output-state | Regenerated output reports are tracked by source-control readiness | PASS | Dirty generated reports must still be committed before handoff: outputs/zhongcheng-wenshang-accepted-evidence-template-pack-gate.md, outputs/zhongcheng-wenshang-api-container-handoff-gate.md, outputs/zhongcheng-wenshang-api-contract-collection-gate.md, outputs/zhongcheng-wenshang-api-observability-handoff-gate.md, outputs/zhongcheng-wenshang-api-trial-compose-gate.md, outputs/zhongcheng-wenshang-backup-restore-drill-gate.md, outputs/zhongcheng-wenshang-business-decision-gate.md, outputs/zhongcheng-wenshang-ci-readiness-gate.md, outputs/zhongcheng-wenshang-compliance-copy-gate.md, outputs/zhongcheng-wenshang-data-protection-evidence-gate.md, outputs/zhongcheng-wenshang-data-protection-runbook-gate.md, outputs/zhongcheng-wenshang-database-handoff-gate.md, outputs/zhongcheng-wenshang-dev-login-boundary-gate.md, outputs/zhongcheng-wenshang-evidence-intake-checklist-gate.md, outputs/zhongcheng-wenshang-evidence-intake-status-report.md, outputs/zhongcheng-wenshang-external-blocker-dependency-map-gate.md, outputs/zhongcheng-wenshang-first-event-sop-pack-gate.md, outputs/zhongcheng-wenshang-first-pilot-resource-request-gate.md, outputs/zhongcheng-wenshang-http-security-headers-gate.md, outputs/zhongcheng-wenshang-legal-privacy-signoff-gate.md, outputs/zhongcheng-wenshang-legal-privacy-wording-pack-gate.md, outputs/zhongcheng-wenshang-miniapp-api-contract-alignment-gate.md, outputs/zhongcheng-wenshang-mock-fallback-boundary-gate.md, outputs/zhongcheng-wenshang-operations-first-event-gate.md, outputs/zhongcheng-wenshang-operations-first-event-runbook-gate.md, outputs/zhongcheng-wenshang-operations-rehearsal-gate.md, outputs/zhongcheng-wenshang-owner-decision-runbook-gate.md, outputs/zhongcheng-wenshang-owner-evidence-workbench-gate.md, outputs/zhongcheng-wenshang-pilot-metrics-evidence-gate.md, outputs/zhongcheng-wenshang-pilot-metrics-runbook-gate.md, outputs/zhongcheng-wenshang-release-provenance-report.md, outputs/zhongcheng-wenshang-release-review-packet-gate.md, outputs/zhongcheng-wenshang-remote-repository-evidence-gate.md, outputs/zhongcheng-wenshang-remote-repository-handoff-runbook-gate.md, outputs/zhongcheng-wenshang-repository-secret-redaction-gate.md, outputs/zhongcheng-wenshang-source-control-readiness-gate.md, outputs/zhongcheng-wenshang-technical-deployment-evidence-gate.md, outputs/zhongcheng-wenshang-technical-deployment-runbook-gate.md, outputs/zhongcheng-wenshang-technical-go-live-handoff-gate.md, outputs/zhongcheng-wenshang-technical-go-live-handoff-pack.md, outputs/zhongcheng-wenshang-trial-api-smoke-gate.md, outputs/zhongcheng-wenshang-trial-backend-gate.md, outputs/zhongcheng-wenshang-trial-config-handoff-gate.md, outputs/zhongcheng-wenshang-trial-config-template-gate.md, outputs/zhongcheng-wenshang-trial-env-file-gate.md, outputs/zhongcheng-wenshang-trial-environment-gate.md, outputs/zhongcheng-wenshang-wechat-evidence-gate.md, outputs/zhongcheng-wenshang-wechat-login-chain-gate.md, outputs/zhongcheng-wenshang-wechat-platform-evidence-gate.md, outputs/zhongcheng-wenshang-wechat-platform-runbook-gate.md |
+| git-commit | Commit hash is available | PASS | 6d8972c96ec3ff4f8df4f02f097a3b9a43749fd9 |
+| clean-source-tree | Source tree is clean outside regenerated output reports | PASS | No non-output source changes. Regenerated output reports currently dirty: 0. |
+| generated-output-state | Regenerated output reports are tracked by source-control readiness | PASS | No regenerated output reports are dirty at provenance generation time. |
 | tracked-handoff-files | Tracked handoff files exist | PASS | All tracked handoff files exist. |
 
 ## Gate Snapshot
