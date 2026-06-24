@@ -148,7 +148,7 @@ const provenanceChecks = [
     true,
     generatedOutputDirtyPaths.length === 0
       ? "No regenerated output reports are dirty at provenance generation time."
-      : `Dirty generated reports must still be committed before handoff: ${generatedOutputDirtyPaths.join(", ")}`,
+      : `Regenerated reports were dirty at provenance generation time and should be committed before sharing a handoff packet: ${generatedOutputDirtyPaths.join(", ")}`,
   ],
   [
     "tracked-handoff-files",
@@ -200,7 +200,7 @@ const lines = [
   "",
   "- `RELEASE_PROVENANCE_RECORDED` means this report found git version evidence and the named handoff files.",
   "- `RELEASE_PROVENANCE_RECORDED` requires the source tree to be clean outside regenerated `outputs/` reports at the moment this report is generated.",
-  "- Dirty generated output reports are still handoff blockers through `outputs/zhongcheng-wenshang-source-control-readiness-gate.md` until they are committed.",
+  "- Dirty generated output reports are tracked as handoff follow-up through `outputs/zhongcheng-wenshang-source-control-readiness-gate.md` until they are committed.",
   "- `RELEASE_PROVENANCE_RECORDED` still does not mean pilot-ready or production-ready.",
   "- If git root, commit, clean source tree, or tracked handoff files are missing, this workspace cannot produce formal version provenance yet.",
   "- The final product label must remain `NOT_READY_FOR_REAL_PILOT` until the final readiness gate says `READY_FOR_CONTROLLED_WECHAT_TRIAL` with real external evidence.",
