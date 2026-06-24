@@ -155,6 +155,10 @@ Invoke-Step "Owner evidence workbench gate" $miniappRoot {
   node .\scripts\verify-owner-evidence-workbench.mjs
 }
 
+Invoke-Step "Evidence intake checklist gate" $miniappRoot {
+  node .\scripts\verify-evidence-intake-checklist.mjs
+}
+
 Invoke-Step "Source control readiness gate" $miniappRoot {
   node .\scripts\verify-source-control-readiness.mjs
 }

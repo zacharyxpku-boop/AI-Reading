@@ -30,6 +30,7 @@ const mustReferenceGates = [
   "zhongcheng-wenshang-remote-repository-evidence-gate.md",
   "zhongcheng-wenshang-ci-readiness-gate.md",
   "zhongcheng-wenshang-release-provenance-report.md",
+  "zhongcheng-wenshang-evidence-intake-checklist-gate.md",
   "zhongcheng-wenshang-handoff-artifact-manifest-gate.md",
   "zhongcheng-wenshang-technical-go-live-handoff-gate.md",
   "zhongcheng-wenshang-trial-env-file-gate.md",
@@ -60,6 +61,7 @@ const mustReferenceCommands = [
   "verify-business-decision-evidence.mjs",
   "verify-legal-privacy-signoff.mjs",
   "verify-operations-first-event.mjs",
+  "verify-evidence-intake-checklist.mjs",
   "release-provenance-report.mjs",
 ];
 
@@ -109,6 +111,7 @@ const checks = [
       "LEGAL_PRIVACY_SIGNOFF_READY",
       "REMOTE_REPOSITORY_EVIDENCE_READY",
       "RELEASE_PROVENANCE_RECORDED",
+      "EVIDENCE_INTAKE_CHECKLIST_READY",
     ]),
     "Packet must not omit the hard pass conditions for real controlled trial approval.",
   ),

@@ -65,6 +65,7 @@ const requiredArtifacts = [
   ["miniapp", "work/zhongcheng-wenshang-miniapp/scripts/verify-accepted-evidence-template-pack.mjs"],
   ["miniapp", "work/zhongcheng-wenshang-miniapp/scripts/verify-first-pilot-resource-request.mjs"],
   ["miniapp", "work/zhongcheng-wenshang-miniapp/scripts/verify-owner-evidence-workbench.mjs"],
+  ["miniapp", "work/zhongcheng-wenshang-miniapp/scripts/verify-evidence-intake-checklist.mjs"],
   ["miniapp", "work/zhongcheng-wenshang-miniapp/scripts/verify-release-review-packet.mjs"],
   ["miniapp", "work/zhongcheng-wenshang-miniapp/scripts/run-trial-gates.mjs"],
   ["miniapp", "work/zhongcheng-wenshang-miniapp/scripts/trial-readiness-audit.mjs"],
@@ -150,6 +151,7 @@ const requiredArtifacts = [
   ["outputs", "outputs/zhongcheng-wenshang-ci-readiness-gate.md"],
   ["outputs", "outputs/zhongcheng-wenshang-release-provenance-report.md"],
   ["outputs", "outputs/zhongcheng-wenshang-evidence-intake-checklist.md"],
+  ["outputs", "outputs/zhongcheng-wenshang-evidence-intake-checklist-gate.md"],
   ["outputs", "outputs/zhongcheng-wenshang-evidence-intake-status-report.md"],
   ["outputs", "outputs/zhongcheng-wenshang-accepted-evidence-template-pack.md"],
   ["outputs", "outputs/zhongcheng-wenshang-accepted-evidence-template-pack-gate.md"],
@@ -247,6 +249,7 @@ const reportLines = [
   "- The miniapp API contract alignment gate only proves native miniapp wrappers align with the implemented API contract; it does not prove WeChat login, deployment, or pilot readiness.",
   "- The mock fallback boundary gate only proves development mock fallback fails closed outside allowed environments; it does not prove real backend availability.",
   "- The dev login boundary gate only proves development login fails closed outside allowed environments; it does not prove real WeChat login readiness.",
+  "- The evidence intake checklist gate only proves the 49-item evidence source table is structurally complete; it does not prove any listed evidence has been submitted or accepted.",
   "",
 ];
 

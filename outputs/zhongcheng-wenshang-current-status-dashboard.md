@@ -1,6 +1,6 @@
 # Zhongcheng Wenshang Current Status Dashboard
 
-Generated at: 2026-06-24T05:45:19.106Z
+Generated at: 2026-06-24T05:54:46.822Z
 
 Current label: NOT_READY_FOR_REAL_PILOT
 
@@ -52,6 +52,7 @@ This dashboard is generated from existing gate reports and evidence-intake files
 | Accepted evidence template pack | ACCEPTED_EVIDENCE_TEMPLATE_PACK_READY | outputs/zhongcheng-wenshang-accepted-evidence-template-pack-gate.md |
 | First pilot resource request | FIRST_PILOT_RESOURCE_REQUEST_READY | outputs/zhongcheng-wenshang-first-pilot-resource-request-gate.md |
 | Owner evidence workbench | OWNER_EVIDENCE_WORKBENCH_READY | outputs/zhongcheng-wenshang-owner-evidence-workbench-gate.md |
+| Evidence intake checklist | EVIDENCE_INTAKE_CHECKLIST_READY | outputs/zhongcheng-wenshang-evidence-intake-checklist-gate.md |
 | Trial config template | TRIAL_CONFIG_TEMPLATE_READY | outputs/zhongcheng-wenshang-trial-config-template-gate.md |
 | WeChat evidence | WECHAT_EVIDENCE_NOT_READY | outputs/zhongcheng-wenshang-wechat-evidence-gate.md |
 | WeChat platform evidence | WECHAT_PLATFORM_EVIDENCE_NOT_READY | outputs/zhongcheng-wenshang-wechat-platform-evidence-gate.md |
@@ -66,7 +67,7 @@ This dashboard is generated from existing gate reports and evidence-intake files
 | Handoff artifact manifest | HANDOFF_MANIFEST_READY | outputs/zhongcheng-wenshang-handoff-artifact-manifest-gate.md |
 | Technical go-live handoff | GO_LIVE_HANDOFF_PACK_READY | outputs/zhongcheng-wenshang-technical-go-live-handoff-gate.md |
 | Release review packet | RELEASE_REVIEW_PACKET_READY | outputs/zhongcheng-wenshang-release-review-packet-gate.md |
-| Release provenance | RELEASE_PROVENANCE_RECORDED | outputs/zhongcheng-wenshang-release-provenance-report.md |
+| Release provenance | RELEASE_PROVENANCE_INCOMPLETE | outputs/zhongcheng-wenshang-release-provenance-report.md |
 
 ## Intake Status
 
@@ -142,6 +143,7 @@ This dashboard is generated from existing gate reports and evidence-intake files
 | Trial config template gate | YES | outputs/zhongcheng-wenshang-trial-config-template-gate.md |
 | Release provenance report | YES | outputs/zhongcheng-wenshang-release-provenance-report.md |
 | Evidence intake checklist | YES | outputs/zhongcheng-wenshang-evidence-intake-checklist.md |
+| Evidence intake checklist gate | YES | outputs/zhongcheng-wenshang-evidence-intake-checklist-gate.md |
 | Evidence intake status report | YES | outputs/zhongcheng-wenshang-evidence-intake-status-report.md |
 | Accepted evidence template pack | YES | outputs/zhongcheng-wenshang-accepted-evidence-template-pack.md |
 | Accepted evidence template pack gate | YES | outputs/zhongcheng-wenshang-accepted-evidence-template-pack-gate.md |

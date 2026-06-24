@@ -63,6 +63,7 @@ const technicalDeploymentRunbookGate = readOutput("zhongcheng-wenshang-technical
 const acceptedEvidenceTemplatePackGate = readOutput("zhongcheng-wenshang-accepted-evidence-template-pack-gate.md");
 const firstPilotResourceRequestGate = readOutput("zhongcheng-wenshang-first-pilot-resource-request-gate.md");
 const ownerEvidenceWorkbenchGate = readOutput("zhongcheng-wenshang-owner-evidence-workbench-gate.md");
+const evidenceIntakeChecklistGate = readOutput("zhongcheng-wenshang-evidence-intake-checklist-gate.md");
 const configTemplateGate = readOutput("zhongcheng-wenshang-trial-config-template-gate.md");
 const wechatEvidenceGate = readOutput("zhongcheng-wenshang-wechat-evidence-gate.md");
 const wechatPlatformEvidenceGate = readOutput("zhongcheng-wenshang-wechat-platform-evidence-gate.md");
@@ -252,6 +253,11 @@ const gates = [
     evidence: "outputs/zhongcheng-wenshang-owner-evidence-workbench-gate.md",
   },
   {
+    name: "Evidence intake checklist",
+    status: gateStatus(evidenceIntakeChecklistGate),
+    evidence: "outputs/zhongcheng-wenshang-evidence-intake-checklist-gate.md",
+  },
+  {
     name: "Trial config template",
     status: gateStatus(configTemplateGate),
     evidence: "outputs/zhongcheng-wenshang-trial-config-template-gate.md",
@@ -401,6 +407,7 @@ const supportFiles = [
   ["Trial config template gate", "zhongcheng-wenshang-trial-config-template-gate.md"],
   ["Release provenance report", "zhongcheng-wenshang-release-provenance-report.md"],
   ["Evidence intake checklist", "zhongcheng-wenshang-evidence-intake-checklist.md"],
+  ["Evidence intake checklist gate", "zhongcheng-wenshang-evidence-intake-checklist-gate.md"],
   ["Evidence intake status report", "zhongcheng-wenshang-evidence-intake-status-report.md"],
   ["Accepted evidence template pack", "zhongcheng-wenshang-accepted-evidence-template-pack.md"],
   ["Accepted evidence template pack gate", "zhongcheng-wenshang-accepted-evidence-template-pack-gate.md"],
