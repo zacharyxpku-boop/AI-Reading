@@ -50,5 +50,24 @@ jobs:
             outputs/zhongcheng-wenshang-unified-trial-gate-report.md
             outputs/zhongcheng-wenshang-trial-readiness-gate.md
             outputs/zhongcheng-wenshang-source-control-readiness-gate.md
+            outputs/zhongcheng-wenshang-remote-repository-evidence-gate.md
+            outputs/zhongcheng-wenshang-ci-readiness-gate.md
             outputs/zhongcheng-wenshang-release-provenance-report.md
+            outputs/zhongcheng-wenshang-release-review-packet-index.md
+            outputs/zhongcheng-wenshang-release-review-packet-gate.md
+            outputs/zhongcheng-wenshang-handoff-artifact-manifest-gate.md
+            outputs/zhongcheng-wenshang-handoff-artifact-manifest.json
+            outputs/zhongcheng-wenshang-technical-go-live-handoff-gate.md
+            outputs/zhongcheng-wenshang-evidence-intake-checklist.md
+            outputs/zhongcheng-wenshang-evidence-intake-checklist-gate.md
+            outputs/zhongcheng-wenshang-evidence-intake-status-report.md
+            outputs/zhongcheng-wenshang-business-decision-gate.md
+            outputs/zhongcheng-wenshang-technical-deployment-evidence-gate.md
+            outputs/zhongcheng-wenshang-operations-first-event-gate.md
+            outputs/zhongcheng-wenshang-legal-privacy-signoff-gate.md
+            outputs/zhongcheng-wenshang-wechat-evidence-gate.md
+            outputs/zhongcheng-wenshang-wechat-platform-evidence-gate.md
+            outputs/zhongcheng-wenshang-data-protection-evidence-gate.md
+            outputs/zhongcheng-wenshang-pilot-metrics-evidence-gate.md
+            outputs/zhongcheng-wenshang-repository-secret-redaction-gate.md
           if-no-files-found: error

@@ -27,10 +27,12 @@ const requiredMarkers = [
   "Miniapp Environment Matrix",
   "Required Command Order",
   "Required Evidence Files",
+  "CI Artifact Scope",
   "Hard Stop Conditions",
   "Rollback Standard",
   "Final Decision Rule",
   "SOURCE_CONTROL_READY",
+  "CI_WORKFLOW_READY",
   "HANDOFF_MANIFEST_READY",
   "DATABASE_HANDOFF_READY",
   "TRIAL_BACKEND_READY",
@@ -49,6 +51,7 @@ const requiredMarkers = [
 
 const requiredCommands = [
   "verify-source-control-readiness.mjs --enforce",
+  "verify-ci-readiness.mjs --enforce",
   "handoff-artifact-manifest.mjs --enforce",
   "npm.cmd run verify",
   "npm.cmd run verify:container-handoff",
@@ -90,7 +93,7 @@ const checks = [
   check(
     "secret-boundary",
     "Pack prohibits secret and PII exposure",
-    includesAll(pack, ["session key", "database URL", "secret", "phone", "openid", "unionid"]),
+    includesAll(pack, ["session key", "database URL", "secret", "phone", "openid", "unionid", "Broad `outputs/*.md` globs"]),
     "The pack must explicitly block PII and secret leakage in evidence.",
   ),
 ];

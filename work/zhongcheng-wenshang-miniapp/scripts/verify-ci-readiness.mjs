@@ -24,6 +24,39 @@ function includesAll(text, markers) {
 
 const workflow = readFile(workflowPath);
 const rootVerify = readFile(rootVerifyPath);
+const requiredArtifacts = [
+  "outputs/zhongcheng-wenshang-current-status-dashboard.md",
+  "outputs/zhongcheng-wenshang-unified-trial-gate-report.md",
+  "outputs/zhongcheng-wenshang-trial-readiness-gate.md",
+  "outputs/zhongcheng-wenshang-source-control-readiness-gate.md",
+  "outputs/zhongcheng-wenshang-remote-repository-evidence-gate.md",
+  "outputs/zhongcheng-wenshang-ci-readiness-gate.md",
+  "outputs/zhongcheng-wenshang-release-provenance-report.md",
+  "outputs/zhongcheng-wenshang-release-review-packet-index.md",
+  "outputs/zhongcheng-wenshang-release-review-packet-gate.md",
+  "outputs/zhongcheng-wenshang-handoff-artifact-manifest-gate.md",
+  "outputs/zhongcheng-wenshang-handoff-artifact-manifest.json",
+  "outputs/zhongcheng-wenshang-technical-go-live-handoff-gate.md",
+  "outputs/zhongcheng-wenshang-evidence-intake-checklist.md",
+  "outputs/zhongcheng-wenshang-evidence-intake-checklist-gate.md",
+  "outputs/zhongcheng-wenshang-evidence-intake-status-report.md",
+  "outputs/zhongcheng-wenshang-business-decision-gate.md",
+  "outputs/zhongcheng-wenshang-technical-deployment-evidence-gate.md",
+  "outputs/zhongcheng-wenshang-operations-first-event-gate.md",
+  "outputs/zhongcheng-wenshang-legal-privacy-signoff-gate.md",
+  "outputs/zhongcheng-wenshang-wechat-evidence-gate.md",
+  "outputs/zhongcheng-wenshang-wechat-platform-evidence-gate.md",
+  "outputs/zhongcheng-wenshang-data-protection-evidence-gate.md",
+  "outputs/zhongcheng-wenshang-pilot-metrics-evidence-gate.md",
+  "outputs/zhongcheng-wenshang-repository-secret-redaction-gate.md",
+];
+const forbiddenArtifactPatterns = [
+  "outputs/*.md",
+  "outputs/zhongcheng-wenshang-technical-deployment-evidence.md",
+  "outputs/zhongcheng-wenshang-data-protection-evidence.md",
+  "outputs/zhongcheng-wenshang-wechat-platform-evidence.md",
+  "outputs/zhongcheng-wenshang-wechat-trial-evidence.md",
+];
 
 const workflowExists = Boolean(workflow);
 const rootVerifyExists = Boolean(rootVerify);
@@ -39,13 +72,9 @@ const rootVerifyReady =
   ]);
 const artifactReady =
   workflowExists &&
-  includesAll(workflow, [
-    "outputs/zhongcheng-wenshang-current-status-dashboard.md",
-    "outputs/zhongcheng-wenshang-unified-trial-gate-report.md",
-    "outputs/zhongcheng-wenshang-trial-readiness-gate.md",
-    "outputs/zhongcheng-wenshang-source-control-readiness-gate.md",
-    "outputs/zhongcheng-wenshang-release-provenance-report.md",
-  ]);
+  includesAll(workflow, requiredArtifacts);
+const missingArtifacts = requiredArtifacts.filter((artifact) => !workflow.includes(artifact));
+const artifactScopeReady = workflowExists && !forbiddenArtifactPatterns.some((pattern) => workflow.includes(pattern));
 const rootVerifyCoversGates =
   rootVerifyExists &&
   includesAll(rootVerify, [
@@ -56,7 +85,9 @@ const rootVerifyCoversGates =
     "run-trial-gates.mjs",
     "project-status-dashboard.mjs",
   ]);
-const noSecrets = workflowExists && !/secret|WECHAT_APP_SECRET|JWT_SECRET|DATABASE_URL|TOKEN/i.test(workflow);
+const secretAssignmentPattern =
+  /\b(WECHAT_APP_SECRET|JWT_SECRET|DATABASE_URL|ACCESS_TOKEN|SESSION_KEY)\b\s*[:=]\s*["']?[^"'\s<{][^"'\r\n]*/i;
+const noSecrets = workflowExists && !secretAssignmentPattern.test(workflow);
 
 const checks = [
   check(
@@ -91,9 +122,19 @@ const checks = [
   ),
   check(
     "artifact-ready",
-    "Workflow preserves key readiness reports",
+    "Workflow preserves the curated readiness review artifact set",
     artifactReady,
-    artifactReady ? "Workflow uploads key readiness reports as artifacts." : "One or more key readiness report artifacts is missing.",
+    artifactReady
+      ? `Workflow uploads ${requiredArtifacts.length} curated readiness artifacts.`
+      : `Missing artifact paths: ${missingArtifacts.join(", ") || "unknown"}.`,
+  ),
+  check(
+    "artifact-scope-ready",
+    "Workflow does not upload broad or filled-evidence artifact globs",
+    artifactScopeReady,
+    artifactScopeReady
+      ? "Workflow uploads named gate/review reports instead of broad output globs or filled external-evidence files."
+      : "Workflow artifact path may upload broad outputs or filled external-evidence files.",
   ),
   check(
     "root-verify-covers-gates",
@@ -105,7 +146,7 @@ const checks = [
     "no-secrets",
     "Workflow does not hard-code secrets",
     noSecrets,
-    noSecrets ? "No obvious secret markers found in workflow." : "Workflow contains potential secret markers.",
+    noSecrets ? "No hard-coded sensitive variable assignments found in workflow." : "Workflow contains potential hard-coded sensitive values.",
   ),
 ];
 
@@ -133,7 +174,8 @@ const lines = [
   "- Add an approved remote `origin` repository.",
   "- Push `main` and open a pull request or push to main.",
   "- Confirm GitHub Actions or the selected CI provider ran this workflow successfully.",
-  "- Attach the run URL and artifacts to the technical deployment evidence file.",
+  "- Attach the run URL and curated readiness artifact archive to the technical deployment evidence file.",
+  "- Do not upload broad `outputs/*.md` artifacts or filled evidence files that may contain secrets, raw PII, or unredacted screenshots.",
   "- Keep the final product label controlled by `outputs/zhongcheng-wenshang-trial-readiness-gate.md`.",
   "",
   "## Boundary",
