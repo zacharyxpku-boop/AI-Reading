@@ -1,6 +1,6 @@
 # Zhongcheng Wenshang Unified Trial Gate Report
 
-Generated at: 2026-06-24T04:47:56.719Z
+Generated at: 2026-06-24T04:54:16.698Z
 
 Conclusion: NOT_READY_FOR_REAL_PILOT
 
@@ -38,6 +38,7 @@ This report runs the current API, miniapp, evidence, dashboard, and readiness ga
 | Owner decision runbook gate | 0 | `C:\Program Files\nodejs\node.exe scripts/verify-owner-decision-runbook.mjs` |
 | Technical deployment runbook gate | 0 | `C:\Program Files\nodejs\node.exe scripts/verify-technical-deployment-runbook.mjs` |
 | Accepted evidence template pack gate | 0 | `C:\Program Files\nodejs\node.exe scripts/verify-accepted-evidence-template-pack.mjs` |
+| First pilot resource request gate | 0 | `C:\Program Files\nodejs\node.exe scripts/verify-first-pilot-resource-request.mjs` |
 | Trial config template gate | 0 | `C:\Program Files\nodejs\node.exe scripts/verify-trial-config-template.mjs` |
 | Miniapp trial environment gate | 0 | `C:\Program Files\nodejs\node.exe scripts/verify-trial-environment.mjs` |
 | WeChat evidence gate | 0 | `C:\Program Files\nodejs\node.exe scripts/verify-wechat-evidence.mjs` |
@@ -86,6 +87,7 @@ This report runs the current API, miniapp, evidence, dashboard, and readiness ga
 | Owner decision runbook | OWNER_DECISION_RUNBOOK_READY | outputs/zhongcheng-wenshang-owner-decision-runbook-gate.md |
 | Technical deployment runbook | TECHNICAL_DEPLOYMENT_RUNBOOK_READY | outputs/zhongcheng-wenshang-technical-deployment-runbook-gate.md |
 | Accepted evidence template pack | ACCEPTED_EVIDENCE_TEMPLATE_PACK_READY | outputs/zhongcheng-wenshang-accepted-evidence-template-pack-gate.md |
+| First pilot resource request | FIRST_PILOT_RESOURCE_REQUEST_READY | outputs/zhongcheng-wenshang-first-pilot-resource-request-gate.md |
 | Trial config template | TRIAL_CONFIG_TEMPLATE_READY | outputs/zhongcheng-wenshang-trial-config-template-gate.md |
 | Miniapp trial environment | TRIAL_ENVIRONMENT_NOT_READY | outputs/zhongcheng-wenshang-trial-environment-gate.md |
 | WeChat evidence | WECHAT_EVIDENCE_NOT_READY | outputs/zhongcheng-wenshang-wechat-evidence-gate.md |
@@ -98,7 +100,7 @@ This report runs the current API, miniapp, evidence, dashboard, and readiness ga
 | Source control readiness | SOURCE_CONTROL_NOT_READY | outputs/zhongcheng-wenshang-source-control-readiness-gate.md |
 | Handoff artifact manifest | HANDOFF_MANIFEST_READY | outputs/zhongcheng-wenshang-handoff-artifact-manifest-gate.md |
 | Technical go-live handoff | GO_LIVE_HANDOFF_PACK_READY | outputs/zhongcheng-wenshang-technical-go-live-handoff-gate.md |
-| Release provenance | RELEASE_PROVENANCE_RECORDED | outputs/zhongcheng-wenshang-release-provenance-report.md |
+| Release provenance | RELEASE_PROVENANCE_INCOMPLETE | outputs/zhongcheng-wenshang-release-provenance-report.md |
 | Final trial readiness | NOT_READY_FOR_REAL_PILOT | outputs/zhongcheng-wenshang-trial-readiness-gate.md |
 
 ## Evidence Intake
@@ -132,6 +134,7 @@ This report runs the current API, miniapp, evidence, dashboard, and readiness ga
 - Remote repository handoff runbook must be followed before filling remote repository evidence.
 - Handoff artifact manifest with checksums regenerated after final changes.
 - Technical go-live handoff pack with environment matrix, command order, rollback, and evidence rules.
+- First pilot resource request packet used as the owner-facing checklist for external resources before evidence files are filled.
 
 ## Raw Output Summary
 
@@ -381,7 +384,7 @@ Exit code: 0
 
 ```text
 Repository secret redaction status: REPOSITORY_SECRET_REDACTION_GUARD_READY
-Scanned text files: 299
+Scanned text files: 302
 Report: C:\Users\86136\Documents\Codex\2026-06-23\ai-ai\outputs\zhongcheng-wenshang-repository-secret-redaction-gate.md
 
 
@@ -471,6 +474,17 @@ Exit code: 0
 ```text
 Accepted evidence template pack status: ACCEPTED_EVIDENCE_TEMPLATE_PACK_READY
 Report: C:\Users\86136\Documents\Codex\2026-06-23\ai-ai\outputs\zhongcheng-wenshang-accepted-evidence-template-pack-gate.md
+
+
+```
+
+### First pilot resource request gate
+
+Exit code: 0
+
+```text
+First pilot resource request status: FIRST_PILOT_RESOURCE_REQUEST_READY
+Report: C:\Users\86136\Documents\Codex\2026-06-23\ai-ai\outputs\zhongcheng-wenshang-first-pilot-resource-request-gate.md
 
 
 ```
@@ -613,7 +627,7 @@ Report: C:\Users\86136\Documents\Codex\2026-06-23\ai-ai\outputs\zhongcheng-wensh
 Exit code: 0
 
 ```text
-Release provenance status: RELEASE_PROVENANCE_RECORDED
+Release provenance status: RELEASE_PROVENANCE_INCOMPLETE
 Report: C:\Users\86136\Documents\Codex\2026-06-23\ai-ai\outputs\zhongcheng-wenshang-release-provenance-report.md
 
 

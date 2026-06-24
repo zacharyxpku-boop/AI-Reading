@@ -135,6 +135,10 @@ Invoke-Step "Accepted evidence template pack gate" $miniappRoot {
   node .\scripts\verify-accepted-evidence-template-pack.mjs
 }
 
+Invoke-Step "First pilot resource request gate" $miniappRoot {
+  node .\scripts\verify-first-pilot-resource-request.mjs
+}
+
 Invoke-Step "Source control readiness gate" $miniappRoot {
   node .\scripts\verify-source-control-readiness.mjs
 }

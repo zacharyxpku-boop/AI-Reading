@@ -59,6 +59,7 @@ const requiredArtifacts = [
   ["miniapp", "work/zhongcheng-wenshang-miniapp/scripts/verify-owner-decision-runbook.mjs"],
   ["miniapp", "work/zhongcheng-wenshang-miniapp/scripts/verify-technical-deployment-runbook.mjs"],
   ["miniapp", "work/zhongcheng-wenshang-miniapp/scripts/verify-accepted-evidence-template-pack.mjs"],
+  ["miniapp", "work/zhongcheng-wenshang-miniapp/scripts/verify-first-pilot-resource-request.mjs"],
   ["miniapp", "work/zhongcheng-wenshang-miniapp/scripts/run-trial-gates.mjs"],
   ["miniapp", "work/zhongcheng-wenshang-miniapp/scripts/trial-readiness-audit.mjs"],
   ["miniapp", "work/zhongcheng-wenshang-miniapp/scripts/verify-business-decision-evidence.mjs"],
@@ -141,6 +142,8 @@ const requiredArtifacts = [
   ["outputs", "outputs/zhongcheng-wenshang-evidence-intake-status-report.md"],
   ["outputs", "outputs/zhongcheng-wenshang-accepted-evidence-template-pack.md"],
   ["outputs", "outputs/zhongcheng-wenshang-accepted-evidence-template-pack-gate.md"],
+  ["outputs", "outputs/zhongcheng-wenshang-first-pilot-resource-request.md"],
+  ["outputs", "outputs/zhongcheng-wenshang-first-pilot-resource-request-gate.md"],
   ["outputs", "outputs/zhongcheng-wenshang-fake-evidence-sample-pack.md"],
 ];
 
@@ -216,6 +219,7 @@ const reportLines = [
   "- The WeChat platform runbook gate only proves a submission procedure exists; it does not prove real WeChat AppID, domain, privacy guide, upload, or platform evidence.",
   "- The legal/privacy wording pack gate only proves review-preparation wording exists; it does not prove legal/privacy sign-off.",
   "- The remote repository handoff runbook gate only proves a source-control handoff procedure exists; it does not prove a remote repository, branch protection, access, or CI run URL.",
+  "- The first pilot resource request gate only proves an owner-facing external resource checklist exists; it does not prove any external evidence has been supplied.",
   "- The API contract collection gate only proves implemented route documentation is machine-checkable; it does not prove deployment or pilot readiness.",
   "- The WeChat login chain gate only proves local backend structure and auth-response leak controls; it does not prove a real AppID, WeChat platform setup, deployed HTTPS backend, or phone login evidence.",
   "- The API observability handoff gate only proves local requestId and structured-log handoff controls; it does not prove cloud monitoring, alerts, log retention, or incident response evidence.",

@@ -163,6 +163,8 @@ const evidenceIntakeChecklistExists = outputExists("zhongcheng-wenshang-evidence
 const evidenceIntakeStatusReportExists = outputExists("zhongcheng-wenshang-evidence-intake-status-report.md");
 const acceptedEvidenceTemplatePackExists = outputExists("zhongcheng-wenshang-accepted-evidence-template-pack.md");
 const acceptedEvidenceTemplatePackGateStatus = outputConclusion("zhongcheng-wenshang-accepted-evidence-template-pack-gate.md");
+const firstPilotResourceRequestExists = outputExists("zhongcheng-wenshang-first-pilot-resource-request.md");
+const firstPilotResourceRequestGateStatus = outputConclusion("zhongcheng-wenshang-first-pilot-resource-request-gate.md");
 const fakeEvidenceSamplePackExists = outputExists("zhongcheng-wenshang-fake-evidence-sample-pack.md");
 const currentStatusDashboardExists = outputExists("zhongcheng-wenshang-current-status-dashboard.md");
 
@@ -690,6 +692,17 @@ const checks = [
     false,
   ),
   check(
+    "first-pilot-resource-request",
+    "First pilot external resource request packet",
+    firstPilotResourceRequestExists && firstPilotResourceRequestGateStatus === "FIRST_PILOT_RESOURCE_REQUEST_READY"
+      ? "PASS"
+      : "FAIL",
+    firstPilotResourceRequestExists
+      ? `outputs/zhongcheng-wenshang-first-pilot-resource-request-gate.md says ${firstPilotResourceRequestGateStatus}. The packet must stay structurally verified before owner evidence intake.`
+      : "Missing outputs/zhongcheng-wenshang-first-pilot-resource-request.md.",
+    false,
+  ),
+  check(
     "fake-evidence-sample-pack",
     "Fake filled evidence sample pack",
     fakeEvidenceSamplePackExists ? "PASS" : "FAIL",
@@ -822,6 +835,7 @@ const lines = [
   "## Required Before Real Single-City Pilot",
   "",
   "- Real enterprise WeChat Mini Program AppID.",
+  "- First pilot resource request packet reviewed by owners before filling evidence templates.",
   "- Business decision gate says `BUSINESS_DECISION_READY`.",
   "- Technical deployment evidence gate says `TECHNICAL_DEPLOYMENT_EVIDENCE_READY`.",
   "- HTTPS backend API domain.",
