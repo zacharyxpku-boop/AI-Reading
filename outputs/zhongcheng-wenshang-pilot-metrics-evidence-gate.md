@@ -1,6 +1,6 @@
 # Zhongcheng Wenshang Pilot Metrics Evidence Gate
 
-Generated at: 2026-06-24T03:52:52.587Z
+Generated at: 2026-06-24T03:55:37.926Z
 
 Conclusion: PILOT_METRICS_EVIDENCE_NOT_READY
 
@@ -13,7 +13,7 @@ This gate verifies whether a real first-city pilot measurement plan and metric e
 | template-ready | Pilot metrics evidence template exists and covers required metric controls | PASS | Template covers metadata, metric definitions, required gates, commands, forbidden evidence, and decision boundary. |
 | filled-evidence-exists | Filled pilot metrics evidence exists | FAIL | Missing outputs/zhongcheng-wenshang-pilot-metrics-evidence.md. |
 | metadata-ready | Submission metadata and reviewers are complete | FAIL | Submission metadata is missing. |
-| metrics-ready | All pilot metrics define source, denominator, target, baseline, exclusions, and status | FAIL | One or more metric rows is missing or not marked Ready. |
+| metrics-ready | All pilot metrics define source, denominator, target, baseline, exclusions, and exact Ready status | FAIL | One or more metric rows is missing required fields or exact Ready status. |
 | targets-ready | All pilot metric targets are numeric and positive | FAIL | One or more metric targets is missing, non-numeric, or zero. |
 | gate-results-ready | Required business, technical, operations, legal, and data-protection gates passed | FAIL | One or more required gate rows is missing or not ready. |
 | commands-present | Required verification command summaries are present | FAIL | One or more command output blocks is missing. |
@@ -24,7 +24,7 @@ This gate verifies whether a real first-city pilot measurement plan and metric e
 
 - Fill `outputs/zhongcheng-wenshang-pilot-metrics-evidence.md` from the template.
 - Define the first-city measurement window, reviewer owners, metric denominators, targets, baselines, and exclusion rules.
-- Mark every metric row as `Ready` only with accepted business, operations, technical, legal, and data-protection evidence.
+- Mark every metric row as exact `Ready` only with definition, source of truth, denominator, target, baseline, exclusion rule, and accepted business, operations, technical, legal, and data-protection evidence.
 - Record `BUSINESS_DECISION_READY`, `TECHNICAL_DEPLOYMENT_EVIDENCE_READY`, `OPERATIONS_FIRST_EVENT_READY`, `LEGAL_PRIVACY_SIGNOFF_READY`, and `DATA_PROTECTION_EVIDENCE_READY`.
 - Keep local mock data, staff-only rehearsal, raw PII, payment screenshots, and prohibited benefit wording out of the file.
 

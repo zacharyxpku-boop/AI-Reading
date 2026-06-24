@@ -71,23 +71,40 @@ function hasMetadataValue(text, label) {
   return new RegExp(`^- ${label}:\\s*\\S+`, "im").test(text);
 }
 
+function markdownCells(line) {
+  return line.split("|").slice(1, -1).map((cell) => cell.trim());
+}
+
 function metricRowReady(text, metric) {
   const line = text.split(/\r?\n/).find((entry) => entry.startsWith(`| ${metric} |`));
   if (!line) return false;
   if (/TODO|Missing/i.test(line)) return false;
-  const cells = line.split("|").slice(1, -1).map((cell) => cell.trim());
-  return cells.length === 8 && cells.every(Boolean) && /Ready/i.test(cells[7]);
+  const cells = markdownCells(line);
+  const [, definition, sourceOfTruth, denominator, target, currentBaseline, exclusionRule, status] = cells;
+  return Boolean(
+    cells.length === 8 &&
+      definition &&
+      sourceOfTruth &&
+      denominator &&
+      target &&
+      currentBaseline &&
+      exclusionRule &&
+      /^Ready$/i.test(status),
+  );
 }
 
 function gateActualResult(text, gate, expected) {
   const line = text.split(/\r?\n/).find((entry) => entry.startsWith(`| ${gate} |`));
-  return Boolean(line && line.includes(`\`${expected}\``) && !/TODO|Missing|UNKNOWN/i.test(line));
+  if (!line || /TODO|Missing|UNKNOWN/i.test(line)) return false;
+  const cells = markdownCells(line);
+  const actualResult = cells[2] ?? "";
+  return actualResult === `\`${expected}\`` || actualResult === expected;
 }
 
 function positiveNumberTarget(text, metric) {
   const line = text.split(/\r?\n/).find((entry) => entry.startsWith(`| ${metric} |`));
   if (!line || /TODO|Missing/i.test(line)) return false;
-  const cells = line.split("|").slice(1, -1).map((cell) => cell.trim());
+  const cells = markdownCells(line);
   const target = Number(String(cells[4] || "").replace(/%$/, ""));
   return Number.isFinite(target) && target > 0;
 }
@@ -144,9 +161,9 @@ const checks = [
   ),
   check(
     "metrics-ready",
-    "All pilot metrics define source, denominator, target, baseline, exclusions, and status",
+    "All pilot metrics define source, denominator, target, baseline, exclusions, and exact Ready status",
     metricsReady,
-    metricsReady ? "All required metric rows are marked Ready." : "One or more metric rows is missing or not marked Ready.",
+    metricsReady ? "All required metric rows include definition, source of truth, denominator, target, baseline, exclusion rule, and exact Ready status." : "One or more metric rows is missing required fields or exact Ready status.",
   ),
   check(
     "targets-ready",
@@ -203,7 +220,7 @@ const lines = [
   "",
   "- Fill `outputs/zhongcheng-wenshang-pilot-metrics-evidence.md` from the template.",
   "- Define the first-city measurement window, reviewer owners, metric denominators, targets, baselines, and exclusion rules.",
-  "- Mark every metric row as `Ready` only with accepted business, operations, technical, legal, and data-protection evidence.",
+  "- Mark every metric row as exact `Ready` only with definition, source of truth, denominator, target, baseline, exclusion rule, and accepted business, operations, technical, legal, and data-protection evidence.",
   "- Record `BUSINESS_DECISION_READY`, `TECHNICAL_DEPLOYMENT_EVIDENCE_READY`, `OPERATIONS_FIRST_EVENT_READY`, `LEGAL_PRIVACY_SIGNOFF_READY`, and `DATA_PROTECTION_EVIDENCE_READY`.",
   "- Keep local mock data, staff-only rehearsal, raw PII, payment screenshots, and prohibited benefit wording out of the file.",
   "",
