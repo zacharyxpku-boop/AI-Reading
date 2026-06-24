@@ -1,6 +1,6 @@
 # Zhongcheng Wenshang WeChat Evidence Gate
 
-Generated at: 2026-06-24T03:41:23.143Z
+Generated at: 2026-06-24T03:44:02.874Z
 
 Conclusion: WECHAT_EVIDENCE_NOT_READY
 
@@ -13,9 +13,9 @@ This gate checks the written WeChat DevTools/phone evidence package. It cannot o
 | evidence-file | Filled evidence file exists | FAIL | Filled evidence file is missing. |
 | template-v2 | Stable evidence template exists and covers privacy governance flows | PASS | outputs/zhongcheng-wenshang-wechat-trial-evidence-template-v2.md exists and includes PII access plus data rights request evidence rows. |
 | not-template | Evidence is not an unfilled template | FAIL | No evidence file to inspect. |
-| screenshot-count | At least 10 screenshot references | FAIL | Found 0 screenshot references. |
+| screenshot-count | At least 10 non-empty screenshot references | FAIL | Found 0 non-empty screenshot references. |
 | flow-pass-count | Required flow rows are marked PASS without gaps | FAIL | Found 0 required flow PASS rows; missing PASS for: F01, F02, F03, F04, F05, F06, F07, F08, F09, F10, F11, F12, F13, F14, F15, F16, F17, F18. |
-| hard-stop-confirmation | Hard stop confirmations are marked PASS | FAIL | Found 0 PASS rows in evidence tables; hard stops must be explicitly cleared. |
+| hard-stop-confirmation | Hard stop confirmations are marked PASS without gaps | FAIL | Missing hard stop PASS for: Real AppID is used when claiming WeChat login success; `/auth/wechat-login` does not return 501 for real login test; Backend `/health` shows non-memory repository for real user data; Data source does not show MOCK during API verification; Member token cannot perform operator actions; No phone/openid/unionid appears in public screenshots, logs, or docs; Environment gate was run; Backend gate was run. |
 | gate-results | Environment/backend gate results are recorded | FAIL | Missing trial environment/backend gate status. |
 | repository-mode | Repository mode is recorded | FAIL | Missing repository mode evidence. |
 | required-statement | Required non-production statement exists | FAIL | Missing required non-production statement. |
@@ -25,7 +25,8 @@ This gate checks the written WeChat DevTools/phone evidence package. It cannot o
 ## Required To Clear This Gate
 
 - Fill `outputs/zhongcheng-wenshang-wechat-trial-evidence.md` from a real DevTools or phone run.
-- Include at least 10 screenshot references.
+- Include at least 10 non-empty screenshot references.
+- Mark every hard stop confirmation PASS.
 - Mark every required flow F01-F18 PASS or explicitly keep the final conclusion as not ready.
 - Record trial environment/backend gate results and repository mode.
 - Redact phone numbers, openid, unionid, secrets, and access tokens.

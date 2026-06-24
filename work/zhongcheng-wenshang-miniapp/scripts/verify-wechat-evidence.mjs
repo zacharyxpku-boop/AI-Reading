@@ -23,25 +23,42 @@ function countMatches(text, pattern) {
   return [...text.matchAll(pattern)].length;
 }
 
+function escapeRegExp(value) {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
 const evidence = readIfExists(evidenceFile);
 const template = readIfExists(templateFile);
 const hasEvidence = Boolean(evidence);
 const isTemplateOnly = evidence.includes("TEMPLATE_NOT_FILLED") || evidence.includes("TODO");
 const requiredStatement = "This is not production-ready unless all hard stop conditions are cleared.";
 const requiredFlowIds = Array.from({ length: 18 }, (_, index) => `F${String(index + 1).padStart(2, "0")}`);
+const requiredHardStopLabels = [
+  "Real AppID is used when claiming WeChat login success",
+  "`/auth/wechat-login` does not return 501 for real login test",
+  "Backend `/health` shows non-memory repository for real user data",
+  "Data source does not show MOCK during API verification",
+  "Member token cannot perform operator actions",
+  "No phone/openid/unionid appears in public screenshots, logs, or docs",
+  "Environment gate was run",
+  "Backend gate was run",
+];
 const requiredTemplateMarkers = [
   "F17",
   "PII access request is recorded but does not grant full export",
   "F18",
   "Data deletion/correction/withdrawal request is recorded and manually reviewed",
 ];
-const screenshotRefs = countMatches(evidence, /screenshot\s*:/gi);
+const screenshotRefs = countMatches(evidence, /screenshot\s*:\s*\S+/gi);
 const passRows = countMatches(evidence, /\|\s*F\d+\s*\|[^|\n]+\|\s*PASS\s*\|/gi);
 const missingPassFlowIds = requiredFlowIds.filter((flowId) => {
   const pattern = new RegExp(`\\|\\s*${flowId}\\s*\\|[^|\\n]+\\|\\s*PASS\\s*\\|`, "i");
   return !pattern.test(evidence);
 });
-const hardStopPassRows = countMatches(evidence, /\|\s*[^|\n]+\|\s*PASS\s*\|[^|\n]*\|/gi);
+const missingHardStopLabels = requiredHardStopLabels.filter((label) => {
+  const pattern = new RegExp(`\\|\\s*${escapeRegExp(label)}\\s*\\|\\s*PASS\\s*\\|`, "i");
+  return !pattern.test(evidence);
+});
 const hasReadyConclusion = evidence.includes("READY_FOR_CONTROLLED_WECHAT_TRIAL");
 const hasNotReadyConclusion = evidence.includes("NOT_READY_FOR_REAL_PILOT") || evidence.includes("INTERNAL_TECHNICAL_PREVIEW_ONLY");
 const hasGateResults =
@@ -79,9 +96,9 @@ const checks = [
   ),
   check(
     "screenshot-count",
-    "At least 10 screenshot references",
+    "At least 10 non-empty screenshot references",
     screenshotRefs >= 10 ? "PASS" : "FAIL",
-    `Found ${screenshotRefs} screenshot references.`,
+    `Found ${screenshotRefs} non-empty screenshot references.`,
   ),
   check(
     "flow-pass-count",
@@ -93,9 +110,11 @@ const checks = [
   ),
   check(
     "hard-stop-confirmation",
-    "Hard stop confirmations are marked PASS",
-    hardStopPassRows >= 8 ? "PASS" : "FAIL",
-    `Found ${hardStopPassRows} PASS rows in evidence tables; hard stops must be explicitly cleared.`,
+    "Hard stop confirmations are marked PASS without gaps",
+    missingHardStopLabels.length === 0 ? "PASS" : "FAIL",
+    missingHardStopLabels.length === 0
+      ? `All ${requiredHardStopLabels.length} hard stop confirmations are marked PASS.`
+      : `Missing hard stop PASS for: ${missingHardStopLabels.join("; ")}.`,
   ),
   check(
     "gate-results",
@@ -152,7 +171,8 @@ const lines = [
   "## Required To Clear This Gate",
   "",
   "- Fill `outputs/zhongcheng-wenshang-wechat-trial-evidence.md` from a real DevTools or phone run.",
-  "- Include at least 10 screenshot references.",
+  "- Include at least 10 non-empty screenshot references.",
+  "- Mark every hard stop confirmation PASS.",
   `- Mark every required flow ${requiredFlowIds[0]}-${requiredFlowIds.at(-1)} PASS or explicitly keep the final conclusion as not ready.`,
   "- Record trial environment/backend gate results and repository mode.",
   "- Redact phone numbers, openid, unionid, secrets, and access tokens.",

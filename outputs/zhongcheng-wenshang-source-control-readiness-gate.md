@@ -1,6 +1,6 @@
 # Zhongcheng Wenshang Source Control Readiness Gate
 
-Generated at: 2026-06-24T03:41:24.444Z
+Generated at: 2026-06-24T03:44:04.143Z
 
 Conclusion: SOURCE_CONTROL_NOT_READY
 
@@ -11,7 +11,7 @@ This gate protects technical handoff provenance. A local generated folder is not
 | ID | Check | Status | Evidence |
 |---|---|---|---|
 | git-root | Git repository root exists | PASS | Git root: C:/Users/86136/Documents/Codex/2026-06-23/ai-ai |
-| commit | Release commit exists | PASS | HEAD: b0a146494d5ae3831b3ea7b9675d6db8053f8908 |
+| commit | Release commit exists | PASS | HEAD: 070d6ea58c2aa0b017f7f8e63df44086fe50b054 |
 | branch | Named branch exists | PASS | Branch: main |
 | clean-working-tree | Handoff source tree is clean except regenerated gate outputs | FAIL | Uncommitted or untracked non-output changes exist, or git status failed: work/zhongcheng-wenshang-miniapp/scripts/verify-miniapp.mjs, work/zhongcheng-wenshang-miniapp/scripts/verify-wechat-evidence.mjs |
 | origin-remote | Origin remote exists | FAIL | No remote origin URL is configured. |
