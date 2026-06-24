@@ -30,6 +30,7 @@ It still cannot be used for real external restaurant or hotel owner pilot data b
 | Remote repository handoff runbook | `REMOTE_REPOSITORY_HANDOFF_RUNBOOK_READY` | `outputs/zhongcheng-wenshang-remote-repository-handoff-runbook-gate.md` | Technical handoff procedure exists for remote setup, push, CI, provenance, redaction, and evidence collection; this is not remote evidence. |
 | Remote repository evidence | `REMOTE_REPOSITORY_EVIDENCE_NOT_READY` | `outputs/zhongcheng-wenshang-remote-repository-evidence-gate.md` | Remote origin, pushed main branch, access, branch rule, CI run URL, and artifacts have not yet been accepted. |
 | CI workflow readiness | `CI_WORKFLOW_READY` | `outputs/zhongcheng-wenshang-ci-readiness-gate.md` | CI template exists and runs the root verifier; real CI evidence still requires a remote run URL. |
+| Miniapp API flow | `MINIAPP_API_FLOW_READY` | `outputs/zhongcheng-wenshang-miniapp-api-flow-gate.md` | Local miniapp service/API contract flow exercises the MVP business loop; this is not WeChat, real-device, deployed backend, PostgreSQL, legal/privacy, or real owner evidence. |
 | Handoff artifact manifest | `HANDOFF_MANIFEST_READY` | `outputs/zhongcheng-wenshang-handoff-artifact-manifest-gate.md` | Named handoff artifacts exist and can be checksum-verified after regeneration. |
 | Technical go-live handoff | `GO_LIVE_HANDOFF_PACK_READY` | `outputs/zhongcheng-wenshang-technical-go-live-handoff-gate.md` | Technical owner has command order, environment matrix, rollback standard, and evidence rules. |
 | Technical deployment evidence | `TECHNICAL_DEPLOYMENT_EVIDENCE_NOT_READY` | `outputs/zhongcheng-wenshang-technical-deployment-evidence-gate.md` | Real HTTPS API, PostgreSQL, production miniapp config, AppID, gate results, and redacted secret/PII evidence are not yet accepted. |
@@ -43,7 +44,7 @@ It still cannot be used for real external restaurant or hotel owner pilot data b
 | Pilot metrics evidence | `PILOT_METRICS_EVIDENCE_NOT_READY` | `outputs/zhongcheng-wenshang-pilot-metrics-evidence-gate.md` | First-city measurement window, denominators, targets, baselines, exclusions, and reviewer evidence are not yet accepted. |
 | Legal/privacy wording pack | `LEGAL_PRIVACY_WORDING_PACK_READY` | `outputs/zhongcheng-wenshang-legal-privacy-wording-pack-gate.md` | Review-preparation wording exists for privacy policy, user agreement, member benefits, points, organizer, course, event, PII access, and WeChat privacy guide mapping; this is not legal sign-off. |
 | Legal/privacy sign-off | `LEGAL_PRIVACY_SIGNOFF_NOT_READY` | `outputs/zhongcheng-wenshang-legal-privacy-signoff-gate.md` | No accountable legal/privacy sign-off file has approved data collection, member wording, organizer wording, points wording, and PII process. |
-| Release provenance | `RELEASE_PROVENANCE_INCOMPLETE` | `outputs/zhongcheng-wenshang-release-provenance-report.md` | Handoff files are listed, but formal git/version provenance is missing in this workspace. |
+| Release provenance | `RELEASE_PROVENANCE_RECORDED` | `outputs/zhongcheng-wenshang-release-provenance-report.md` | Current provenance report records git/version evidence for the named handoff files; this still does not approve a pilot or production release. |
 | API container handoff | `API_CONTAINER_HANDOFF_READY` | `outputs/zhongcheng-wenshang-api-container-handoff-gate.md` | Container packaging handoff exists; this does not prove the image was deployed or smoke-tested. |
 | API database handoff | `DATABASE_HANDOFF_READY` | `outputs/zhongcheng-wenshang-database-handoff-gate.md` | Migration, seed, and local PostgreSQL verification handoff exists; this does not prove a real cloud database, backup, restore, or monitoring setup. |
 | Backup restore evidence pack | `BACKUP_RESTORE_EVIDENCE_PACK_READY` | `outputs/zhongcheng-wenshang-backup-restore-evidence-pack-gate.md` | Restore drill evidence template exists; this does not prove a real restore drill or data-protection approval. |
@@ -73,6 +74,7 @@ It still cannot be used for real external restaurant or hotel owner pilot data b
 - Backup restore evidence template exists for recording restore drill proof without raw secrets or PII.
 - Migration rollback runbook exists for database change control before any real migration.
 - Local operations rehearsal can run the MVP loop through API contracts.
+- Miniapp API flow gate now records the local miniapp service/API closed loop as structured gate evidence.
 - User-facing miniapp copy has an automated compliance guard for first-release red lines.
 - Repository handoff hygiene now has a static secret and redaction guard.
 - Pilot PMF/metrics evidence now has a structured template and hard gate.
@@ -93,6 +95,7 @@ It still cannot be used for real external restaurant or hotel owner pilot data b
 
 - Real WeChat AppID is not configured; current project AppID is still not a real enterprise AppID.
 - Production miniapp API URL is not configured.
+- Miniapp API flow gate is local service/API contract evidence only; it is not WeChat DevTools, real-device, deployed backend, PostgreSQL, legal/privacy, or real owner evidence.
 - API runtime is still local/development by default.
 - PostgreSQL integration is skipped when `DATABASE_URL` is not configured.
 - Database handoff readiness is local/repository evidence only; it is not deployed PostgreSQL evidence.
@@ -124,6 +127,7 @@ Read these first:
 - `outputs/zhongcheng-wenshang-remote-repository-handoff-runbook.md`
 - `outputs/zhongcheng-wenshang-remote-repository-handoff-runbook-gate.md`
 - `outputs/zhongcheng-wenshang-ci-readiness-gate.md`
+- `outputs/zhongcheng-wenshang-miniapp-api-flow-gate.md`
 - `outputs/zhongcheng-wenshang-handoff-artifact-manifest-gate.md`
 - `outputs/zhongcheng-wenshang-technical-go-live-handoff-pack.md`
 - `outputs/zhongcheng-wenshang-technical-go-live-handoff-gate.md`
@@ -186,6 +190,7 @@ Read these first:
 - `outputs/zhongcheng-wenshang-remote-repository-evidence-gate.md`
 - `outputs/zhongcheng-wenshang-remote-repository-evidence-template.md`
 - `outputs/zhongcheng-wenshang-ci-readiness-gate.md`
+- `outputs/zhongcheng-wenshang-miniapp-api-flow-gate.md`
 - `outputs/zhongcheng-wenshang-handoff-artifact-manifest-gate.md`
 - `outputs/zhongcheng-wenshang-technical-go-live-handoff-pack.md`
 - `outputs/zhongcheng-wenshang-technical-go-live-handoff-gate.md`
@@ -231,6 +236,7 @@ Read these first:
 - `outputs/zhongcheng-wenshang-remote-repository-evidence-gate.md`
 - `outputs/zhongcheng-wenshang-remote-repository-evidence-template.md`
 - `outputs/zhongcheng-wenshang-ci-readiness-gate.md`
+- `outputs/zhongcheng-wenshang-miniapp-api-flow-gate.md`
 - `outputs/zhongcheng-wenshang-handoff-artifact-manifest-gate.md`
 - `outputs/zhongcheng-wenshang-technical-go-live-handoff-pack.md`
 - `outputs/zhongcheng-wenshang-technical-go-live-handoff-gate.md`
@@ -282,6 +288,7 @@ Read these first:
 - `outputs/zhongcheng-wenshang-remote-repository-evidence-gate.md`
 - `outputs/zhongcheng-wenshang-remote-repository-evidence-template.md`
 - `outputs/zhongcheng-wenshang-ci-readiness-gate.md`
+- `outputs/zhongcheng-wenshang-miniapp-api-flow-gate.md`
 - `outputs/zhongcheng-wenshang-handoff-artifact-manifest-gate.md`
 - `outputs/zhongcheng-wenshang-technical-go-live-handoff-pack.md`
 - `outputs/zhongcheng-wenshang-technical-go-live-handoff-gate.md`
@@ -341,6 +348,7 @@ Must run before any owner-facing pilot:
 - Miniapp: `node .\scripts\verify-legal-privacy-sequence.mjs`
 - Miniapp: `node .\scripts\verify-business-decision-sequence.mjs`
 - Miniapp: `node .\scripts\verify-technical-evidence-sequence.mjs`
+- Miniapp: `node .\scripts\verify-miniapp-api-flow-gate.mjs --enforce`
 - Miniapp: `node .\scripts\verify-evidence-intake-checklist.mjs`
 - Miniapp: `node .\scripts\verify-trial-config-template.mjs`
 - API: `npm.cmd run verify`
@@ -380,6 +388,7 @@ Required pass conditions:
 - `LEGAL_PRIVACY_SEQUENCE_READY`
 - `BUSINESS_DECISION_SEQUENCE_READY`
 - `TECHNICAL_EVIDENCE_SEQUENCE_READY`
+- `MINIAPP_API_FLOW_READY`
 - `EVIDENCE_INTAKE_CHECKLIST_READY`
 - `API_CONTAINER_HANDOFF_READY`
 - `TRIAL_CONFIG_TEMPLATE_READY`
