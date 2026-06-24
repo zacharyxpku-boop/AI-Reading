@@ -22,9 +22,30 @@ function includesAll(text, markers) {
   return markers.every((marker) => text.includes(marker));
 }
 
-function rowStatus(text, item, expected) {
+function markdownCells(line) {
+  return line.split("|").slice(1, -1).map((cell) => cell.trim());
+}
+
+function decisionRowApproved(text, item) {
   const line = text.split(/\r?\n/).find((entry) => entry.startsWith(`| ${item} |`));
-  return Boolean(line && new RegExp(`\\|\\s*${expected}\\s*\\|`, "i").test(line) && !/TODO|Missing/i.test(line));
+  if (!line || /TODO|Missing/i.test(line)) return false;
+  const cells = markdownCells(line);
+  const [, approvedValue, evidenceReference, owner, status] = cells;
+  return Boolean(
+    cells.length >= 5 &&
+      approvedValue &&
+      evidenceReference &&
+      owner &&
+      /^Approved$/i.test(status),
+  );
+}
+
+function confirmationRowReady(text, item) {
+  const line = text.split(/\r?\n/).find((entry) => entry.startsWith(`| ${item} |`));
+  if (!line || /TODO|Missing/i.test(line)) return false;
+  const cells = markdownCells(line);
+  const [, status, evidenceReference] = cells;
+  return Boolean(cells.length >= 3 && /^Confirmed$/i.test(status) && evidenceReference);
 }
 
 function hasMetadataValue(text, label) {
@@ -69,8 +90,8 @@ const evidenceExists = Boolean(evidence);
 const metadataReady =
   evidenceExists &&
   ["Submitted by", "Role", "Date", "Review meeting", "Related review packet"].every((label) => hasMetadataValue(evidence, label));
-const decisionsApproved = evidenceExists && requiredDecisions.every((item) => rowStatus(evidence, item, "Approved"));
-const confirmationsReady = evidenceExists && requiredConfirmations.every((item) => rowStatus(evidence, item, "Confirmed"));
+const decisionsApproved = evidenceExists && requiredDecisions.every((item) => decisionRowApproved(evidence, item));
+const confirmationsReady = evidenceExists && requiredConfirmations.every((item) => confirmationRowReady(evidence, item));
 const successCriteriaReady =
   evidenceExists &&
   ["Trial city", "Trial period", "Required follow-up SLA", "PMF review date"].every((label) => hasMetadataValue(evidence, label)) &&
@@ -101,9 +122,9 @@ const checks = [
   ),
   check(
     "decisions-approved",
-    "Required business decisions are approved",
+    "Required business decisions are approved with owners and evidence",
     decisionsApproved,
-    decisionsApproved ? "All required business decision rows are marked Approved." : "One or more required business decision rows is not marked Approved.",
+    decisionsApproved ? "All required business decision rows include approved value, evidence reference, owner, and exact Approved status." : "One or more required business decision rows is missing approved value, evidence reference, owner, or exact Approved status.",
   ),
   check(
     "success-criteria-ready",
@@ -113,9 +134,9 @@ const checks = [
   ),
   check(
     "confirmations-ready",
-    "Required risk confirmations are confirmed",
+    "Required risk confirmations are confirmed with evidence references",
     confirmationsReady,
-    confirmationsReady ? "All required confirmations are marked Confirmed." : "One or more required confirmations is not marked Confirmed.",
+    confirmationsReady ? "All required confirmations have exact Confirmed status and evidence references." : "One or more required confirmations is missing exact Confirmed status or evidence reference.",
   ),
   check(
     "no-placeholders",
@@ -153,9 +174,9 @@ const lines = [
   "## Required Evidence",
   "",
   "- Fill `outputs/zhongcheng-wenshang-business-decision-evidence.md` from the template.",
-  "- Mark all required business decisions as `Approved`.",
+  "- Mark all required business decisions as exact `Approved` with approved value, evidence reference, and owner.",
   "- Provide measurable pilot success criteria.",
-  "- Mark all required risk confirmations as `Confirmed`.",
+  "- Mark all required risk confirmations as exact `Confirmed` with evidence references.",
   "- Keep AppSecret, payment credentials, raw phone lists, income promises, team commission, pull-head income, and production-ready claims out of the evidence.",
   "- Rerun this gate and then rerun `node .\\scripts\\trial-readiness-audit.mjs`.",
   "",
