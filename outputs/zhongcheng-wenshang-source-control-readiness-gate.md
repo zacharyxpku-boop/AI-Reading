@@ -1,6 +1,6 @@
 # Zhongcheng Wenshang Source Control Readiness Gate
 
-Generated at: 2026-06-24T03:38:50.648Z
+Generated at: 2026-06-24T03:41:24.444Z
 
 Conclusion: SOURCE_CONTROL_NOT_READY
 
@@ -11,9 +11,9 @@ This gate protects technical handoff provenance. A local generated folder is not
 | ID | Check | Status | Evidence |
 |---|---|---|---|
 | git-root | Git repository root exists | PASS | Git root: C:/Users/86136/Documents/Codex/2026-06-23/ai-ai |
-| commit | Release commit exists | PASS | HEAD: 0bd2ab4a92c0c09a97bf4ab051a21f18152beec3 |
+| commit | Release commit exists | PASS | HEAD: b0a146494d5ae3831b3ea7b9675d6db8053f8908 |
 | branch | Named branch exists | PASS | Branch: main |
-| clean-working-tree | Handoff source tree is clean except regenerated gate outputs | FAIL | Uncommitted or untracked non-output changes exist, or git status failed: work/zhongcheng-wenshang-miniapp/docs/wechat-devtools-trial-runbook.md, work/zhongcheng-wenshang-miniapp/scripts/verify-miniapp.mjs, work/zhongcheng-wenshang-miniapp/scripts/verify-wechat-evidence.mjs |
+| clean-working-tree | Handoff source tree is clean except regenerated gate outputs | FAIL | Uncommitted or untracked non-output changes exist, or git status failed: work/zhongcheng-wenshang-miniapp/scripts/verify-miniapp.mjs, work/zhongcheng-wenshang-miniapp/scripts/verify-wechat-evidence.mjs |
 | origin-remote | Origin remote exists | FAIL | No remote origin URL is configured. |
 | origin-remote-url | Origin remote is a shareable URL | FAIL | origin remote is missing or does not look like a shareable remote URL. |
 | miniapp-tracked | Miniapp handoff files are tracked | PASS | Miniapp app.json is tracked by git. |

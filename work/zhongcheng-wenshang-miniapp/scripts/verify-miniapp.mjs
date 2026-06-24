@@ -143,6 +143,8 @@ assertJavaScriptSyntax("scripts/verify-data-protection-evidence.mjs");
 assertJavaScriptSyntax("scripts/verify-trial-config-template.mjs");
 assertJavaScriptSyntax("scripts/verify-trial-environment.mjs");
 assertJavaScriptSyntax("scripts/verify-wechat-evidence.mjs");
+assertContains("scripts/verify-wechat-evidence.mjs", "requiredFlowIds");
+assertContains("scripts/verify-wechat-evidence.mjs", "missingPassFlowIds");
 assertContains("services/api/client.js", "API base URL is not configured");
 assertContains("services/api/contracts.js", "devLogin");
 assertContains("services/api/contracts.js", "createLearningItem");

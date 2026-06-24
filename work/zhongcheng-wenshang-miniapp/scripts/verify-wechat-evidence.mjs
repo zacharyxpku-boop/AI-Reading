@@ -28,7 +28,7 @@ const template = readIfExists(templateFile);
 const hasEvidence = Boolean(evidence);
 const isTemplateOnly = evidence.includes("TEMPLATE_NOT_FILLED") || evidence.includes("TODO");
 const requiredStatement = "This is not production-ready unless all hard stop conditions are cleared.";
-const requiredFlowCount = 18;
+const requiredFlowIds = Array.from({ length: 18 }, (_, index) => `F${String(index + 1).padStart(2, "0")}`);
 const requiredTemplateMarkers = [
   "F17",
   "PII access request is recorded but does not grant full export",
@@ -37,6 +37,10 @@ const requiredTemplateMarkers = [
 ];
 const screenshotRefs = countMatches(evidence, /screenshot\s*:/gi);
 const passRows = countMatches(evidence, /\|\s*F\d+\s*\|[^|\n]+\|\s*PASS\s*\|/gi);
+const missingPassFlowIds = requiredFlowIds.filter((flowId) => {
+  const pattern = new RegExp(`\\|\\s*${flowId}\\s*\\|[^|\\n]+\\|\\s*PASS\\s*\\|`, "i");
+  return !pattern.test(evidence);
+});
 const hardStopPassRows = countMatches(evidence, /\|\s*[^|\n]+\|\s*PASS\s*\|[^|\n]*\|/gi);
 const hasReadyConclusion = evidence.includes("READY_FOR_CONTROLLED_WECHAT_TRIAL");
 const hasNotReadyConclusion = evidence.includes("NOT_READY_FOR_REAL_PILOT") || evidence.includes("INTERNAL_TECHNICAL_PREVIEW_ONLY");
@@ -81,9 +85,11 @@ const checks = [
   ),
   check(
     "flow-pass-count",
-    "Required flow rows are marked PASS",
-    passRows >= requiredFlowCount ? "PASS" : "FAIL",
-    `Found ${passRows} required flow PASS rows; expected at least ${requiredFlowCount}.`,
+    "Required flow rows are marked PASS without gaps",
+    missingPassFlowIds.length === 0 ? "PASS" : "FAIL",
+    missingPassFlowIds.length === 0
+      ? `All ${requiredFlowIds.length} required flow IDs are marked PASS.`
+      : `Found ${passRows} required flow PASS rows; missing PASS for: ${missingPassFlowIds.join(", ")}.`,
   ),
   check(
     "hard-stop-confirmation",
@@ -147,7 +153,7 @@ const lines = [
   "",
   "- Fill `outputs/zhongcheng-wenshang-wechat-trial-evidence.md` from a real DevTools or phone run.",
   "- Include at least 10 screenshot references.",
-  `- Mark all ${requiredFlowCount} required flows PASS or explicitly keep the final conclusion as not ready.`,
+  `- Mark every required flow ${requiredFlowIds[0]}-${requiredFlowIds.at(-1)} PASS or explicitly keep the final conclusion as not ready.`,
   "- Record trial environment/backend gate results and repository mode.",
   "- Redact phone numbers, openid, unionid, secrets, and access tokens.",
   "",

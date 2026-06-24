@@ -1,6 +1,6 @@
 # Zhongcheng Wenshang WeChat Evidence Gate
 
-Generated at: 2026-06-24T03:38:49.376Z
+Generated at: 2026-06-24T03:41:23.143Z
 
 Conclusion: WECHAT_EVIDENCE_NOT_READY
 
@@ -14,7 +14,7 @@ This gate checks the written WeChat DevTools/phone evidence package. It cannot o
 | template-v2 | Stable evidence template exists and covers privacy governance flows | PASS | outputs/zhongcheng-wenshang-wechat-trial-evidence-template-v2.md exists and includes PII access plus data rights request evidence rows. |
 | not-template | Evidence is not an unfilled template | FAIL | No evidence file to inspect. |
 | screenshot-count | At least 10 screenshot references | FAIL | Found 0 screenshot references. |
-| flow-pass-count | Required flow rows are marked PASS | FAIL | Found 0 required flow PASS rows; expected at least 18. |
+| flow-pass-count | Required flow rows are marked PASS without gaps | FAIL | Found 0 required flow PASS rows; missing PASS for: F01, F02, F03, F04, F05, F06, F07, F08, F09, F10, F11, F12, F13, F14, F15, F16, F17, F18. |
 | hard-stop-confirmation | Hard stop confirmations are marked PASS | FAIL | Found 0 PASS rows in evidence tables; hard stops must be explicitly cleared. |
 | gate-results | Environment/backend gate results are recorded | FAIL | Missing trial environment/backend gate status. |
 | repository-mode | Repository mode is recorded | FAIL | Missing repository mode evidence. |
@@ -26,7 +26,7 @@ This gate checks the written WeChat DevTools/phone evidence package. It cannot o
 
 - Fill `outputs/zhongcheng-wenshang-wechat-trial-evidence.md` from a real DevTools or phone run.
 - Include at least 10 screenshot references.
-- Mark all 18 required flows PASS or explicitly keep the final conclusion as not ready.
+- Mark every required flow F01-F18 PASS or explicitly keep the final conclusion as not ready.
 - Record trial environment/backend gate results and repository mode.
 - Redact phone numbers, openid, unionid, secrets, and access tokens.
 
