@@ -35,6 +35,27 @@ Each row must point to a final reviewed document, meeting record, approval artif
 | Business owner acceptance | TODO | TODO | TODO | Missing |
 | Data protection owner acceptance | TODO | TODO | TODO | Missing |
 
+## Reviewer Authority Evidence
+
+Each row must identify who is authorized to approve the legal/privacy item and why. Informal approval, verbal approval, draft notes, samples, pending legal review, and TBC authority are not accepted.
+
+| Authority Item | Reviewer | Authority Basis | Evidence Reference | Status |
+|---|---|---|---|---|
+| Legal/privacy reviewer authority | TODO | TODO | TODO | Missing |
+| Business owner acceptance authority | TODO | TODO | TODO | Missing |
+| Data protection owner authority | TODO | TODO | TODO | Missing |
+
+## Review Record Evidence
+
+Each row must point to a final review artifact, not a working draft.
+
+| Review Item | Evidence Reference | Reviewer | Date | Status |
+|---|---|---|---|---|
+| Legal/privacy review meeting minutes | TODO | TODO | TODO | Missing |
+| Approved document version record | TODO | TODO | TODO | Missing |
+| Risk exception register review | TODO | TODO | TODO | Missing |
+| Sign-off change log | TODO | TODO | TODO | Missing |
+
 ## Personal Data Scope
 
 Confirm fields and purposes.

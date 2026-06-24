@@ -29,6 +29,8 @@ const requiredSections = [
   "Submission Metadata",
   "Required Sign-offs",
   "Approval Source Evidence",
+  "Reviewer Authority Evidence",
+  "Review Record Evidence",
   "Personal Data Scope",
   "Explicit Rejections",
   "Forbidden Content",
@@ -74,6 +76,19 @@ const requiredApprovalSourceItems = [
   "Legal reviewer identity",
   "Business owner acceptance",
   "Data protection owner acceptance",
+];
+
+const requiredReviewerAuthorityItems = [
+  "Legal/privacy reviewer authority",
+  "Business owner acceptance authority",
+  "Data protection owner authority",
+];
+
+const requiredReviewRecordItems = [
+  "Legal/privacy review meeting minutes",
+  "Approved document version record",
+  "Risk exception register review",
+  "Sign-off change log",
 ];
 
 const requiredMetadataFields = [
@@ -149,6 +164,34 @@ function approvalSourceReady(text, item) {
   );
 }
 
+function reviewerAuthorityReady(text, item) {
+  const line = text.split(/\r?\n/).find((entry) => entry.startsWith(`| ${item} |`));
+  if (!line || /TODO|Missing|sample|example|draft|placeholder|template only|informal|verbal|pending|TBC/i.test(line)) return false;
+  const cells = markdownCells(line);
+  const [, reviewer, authorityBasis, evidenceReference, status] = cells;
+  return Boolean(
+    cells.length >= 5 &&
+      reviewer &&
+      /legal owner|privacy owner|business owner|data protection owner|authorized reviewer|legal representative|general manager/i.test(authorityBasis || "") &&
+      /signed|approved|authority|appointment|review|decision|evidence|meeting/i.test(evidenceReference || "") &&
+      /^Ready$/i.test(status),
+  );
+}
+
+function reviewRecordReady(text, item) {
+  const line = text.split(/\r?\n/).find((entry) => entry.startsWith(`| ${item} |`));
+  if (!line || /TODO|Missing|sample|example|draft|placeholder|template only|informal|verbal|pending|TBC/i.test(line)) return false;
+  const cells = markdownCells(line);
+  const [, evidenceReference, reviewer, date, status] = cells;
+  return Boolean(
+    cells.length >= 5 &&
+      /minutes|meeting|version|register|change log|memo|signed|review|evidence/i.test(evidenceReference || "") &&
+      reviewer &&
+      date &&
+      /^Ready$/i.test(status),
+  );
+}
+
 const templateReady =
   Boolean(template) &&
   includesAll(template, requiredSections) &&
@@ -156,10 +199,14 @@ const templateReady =
   includesAll(template, requiredRejectedMechanisms) &&
   includesAll(template, requiredPersonalDataFields) &&
   includesAll(template, requiredApprovalSourceItems) &&
+  includesAll(template, requiredReviewerAuthorityItems) &&
+  includesAll(template, requiredReviewRecordItems) &&
   includesAll(template, [
     "Do not include",
     "informal approval",
     "pending legal",
+    "Authority Basis",
+    "Approved document version record",
     "sample",
     "WeChat Pay",
     "automatic rebate",
@@ -169,6 +216,8 @@ const signoffExists = Boolean(signoff);
 const signoffHasNoTodos = signoffExists && !/TODO|Missing/i.test(signoff);
 const metadataReady = signoffExists && requiredMetadataFields.every((label) => hasMetadataValue(signoff, label));
 const approvalSourcesReady = signoffExists && requiredApprovalSourceItems.every((item) => approvalSourceReady(signoff, item));
+const reviewerAuthorityEvidenceReady = signoffExists && requiredReviewerAuthorityItems.every((item) => reviewerAuthorityReady(signoff, item));
+const reviewRecordEvidenceReady = signoffExists && requiredReviewRecordItems.every((item) => reviewRecordReady(signoff, item));
 const allApproved = signoffExists && requiredApprovedItems.every((item) => itemApproved(signoff, item));
 const personalDataScopeReady = signoffExists && requiredPersonalDataFields.every((item) => personalDataFieldReady(signoff, item));
 const allRejected = signoffExists && requiredRejectedMechanisms.every((item) => mechanismRejected(signoff, item));
@@ -212,6 +261,18 @@ const checks = [
     "Final legal/privacy approval sources are traceable",
     approvalSourcesReady,
     approvalSourcesReady ? "Approval source rows include evidence reference, reviewer, date, and exact Ready status." : "One or more approval source rows is missing final evidence, reviewer, date, or Ready status.",
+  ),
+  check(
+    "reviewer-authority-evidence-ready",
+    "Legal/privacy reviewers and owners have traceable authority",
+    reviewerAuthorityEvidenceReady,
+    reviewerAuthorityEvidenceReady ? "Reviewer authority rows include reviewer, authority basis, evidence reference, and exact Ready status." : "One or more reviewer authority rows is missing reviewer, authority basis, evidence reference, or exact Ready status.",
+  ),
+  check(
+    "review-record-evidence-ready",
+    "Legal/privacy review records are traceable",
+    reviewRecordEvidenceReady,
+    reviewRecordEvidenceReady ? "Review record rows include evidence reference, reviewer, date, and exact Ready status." : "One or more review record rows is missing evidence reference, reviewer, date, or exact Ready status.",
   ),
   check(
     "required-approvals",
@@ -274,6 +335,8 @@ const lines = [
   "",
   "- Fill `outputs/zhongcheng-wenshang-legal-privacy-signoff.md` from the template.",
   "- Complete metadata and approval-source rows with final document references, reviewer, date, and exact `Ready` status.",
+  "- Complete reviewer authority rows with reviewer, authority basis, evidence reference, and exact `Ready` status.",
+  "- Complete review record rows with minutes/version/register/change-log evidence, reviewer, date, and exact `Ready` status.",
   "- Mark all required sign-off items as `Approved` with evidence references and exact `Ready` status.",
   "- Complete every personal-data scope row with purpose, retention, access role, and exact `Ready` status.",
   "- Mark all risky mechanisms as `Rejected` with notes.",
