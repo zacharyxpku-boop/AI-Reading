@@ -1,6 +1,6 @@
 # Zhongcheng Wenshang Miniapp API Flow Gate
 
-Generated at: 2026-06-24T08:45:04.193Z
+Generated at: 2026-06-24T08:49:33.496Z
 
 Conclusion: MINIAPP_API_FLOW_READY
 
