@@ -12,10 +12,13 @@ const enforce = process.argv.includes("--enforce");
 
 const requiredTemplateSections = [
   "Submission Metadata",
+  "Pre-Measurement Approval",
   "Metric Definitions",
+  "Source Export References",
   "Required Gate Results",
   "Required Command Outputs",
   "Forbidden Evidence",
+  "PMF Review Boundary",
   "Decision Boundary",
 ];
 
@@ -109,6 +112,42 @@ function positiveNumberTarget(text, metric) {
   return Number.isFinite(target) && target > 0;
 }
 
+function sourceExportRowReady(text, metric) {
+  const line = text
+    .split(/\r?\n/)
+    .filter((entry) => entry.startsWith(`| ${metric} |`))
+    .find((entry) => markdownCells(entry).length === 6);
+  if (!line || /TODO|Missing|screenshot only|manual edit/i.test(line)) return false;
+  const cells = markdownCells(line);
+  const [, exportReference, productionSource, reviewer, redactionStatus, status] = cells;
+  return Boolean(
+    cells.length === 6 &&
+      exportReference &&
+      /export|query|report|snapshot|evidence|artifact/i.test(exportReference) &&
+      /production|deployed API|PostgreSQL|approved export|approved operations system/i.test(productionSource || "") &&
+      reviewer &&
+      /^Redacted$/i.test(redactionStatus || "") &&
+      /^Ready$/i.test(status || ""),
+  );
+}
+
+function pmfBoundaryReady(text) {
+  return (
+    evidenceExists &&
+    [
+      ["PMF conclusion", "Not claimed by metrics evidence alone"],
+      ["Payment validation", "Not claimed"],
+      ["Organizer qualification", "Not claimed"],
+      ["Production readiness", "Not claimed"],
+    ].every(([label, expected]) => {
+      const line = text.split(/\r?\n/).find((entry) => entry.startsWith(`| ${label} |`));
+      if (!line || /TODO|Missing/i.test(line)) return false;
+      const cells = markdownCells(line);
+      return (cells[1] || "") === expected && /^Ready$/i.test(cells[2] || "");
+    })
+  );
+}
+
 const template = readFile(templatePath);
 const evidence = readFile(evidencePath);
 
@@ -118,7 +157,16 @@ const templateReady =
   includesAll(template, requiredMetrics) &&
   requiredGates.every(([, expected]) => template.includes(expected)) &&
   includesAll(template, requiredCommands) &&
-  includesAll(template, ["Local mock data", "Raw phone numbers", "team commission", "Decision Boundary"]);
+  includesAll(template, [
+    "Target freeze date",
+    "Production Source",
+    "Redaction Status",
+    "PMF conclusion",
+    "Local mock data",
+    "Raw phone numbers",
+    "team commission",
+    "Decision Boundary",
+  ]);
 const evidenceExists = Boolean(evidence);
 const metadataReady =
   evidenceExists &&
@@ -133,12 +181,23 @@ const metadataReady =
     "Technical reviewer",
     "Legal/privacy reviewer",
   ].every((label) => hasMetadataValue(evidence, label));
+const preMeasurementApprovalReady =
+  evidenceExists &&
+  [
+    "Approval date",
+    "Target freeze date",
+    "Metrics owner",
+    "Data export reviewer",
+    "PMF review owner",
+  ].every((label) => hasMetadataValue(evidence, label));
 const metricsReady = evidenceExists && requiredMetrics.every((metric) => metricRowReady(evidence, metric));
 const targetsReady = evidenceExists && requiredMetrics.every((metric) => positiveNumberTarget(evidence, metric));
+const sourceExportsReady = evidenceExists && requiredMetrics.every((metric) => sourceExportRowReady(evidence, metric));
 const gateResultsReady = evidenceExists && requiredGates.every(([gate, expected]) => gateActualResult(evidence, gate, expected));
 const commandsPresent = evidenceExists && requiredCommands.every((command) => evidence.includes(command));
 const noPlaceholders = evidenceExists && !/TODO|Missing/i.test(evidence);
 const noForbiddenContent = evidenceExists && !forbiddenPatterns.some((pattern) => pattern.test(evidence));
+const noPmfOverclaim = pmfBoundaryReady(evidence);
 
 const checks = [
   check(
@@ -160,6 +219,12 @@ const checks = [
     metadataReady ? "Submitter, city, window, and reviewer fields are present." : "Submission metadata is missing.",
   ),
   check(
+    "pre-measurement-approval-ready",
+    "Metric targets were approved and frozen before measurement started",
+    preMeasurementApprovalReady,
+    preMeasurementApprovalReady ? "Approval date, target freeze date, metrics owner, export reviewer, and PMF review owner are present." : "Pre-measurement approval fields are missing.",
+  ),
+  check(
     "metrics-ready",
     "All pilot metrics define source, denominator, target, baseline, exclusions, and exact Ready status",
     metricsReady,
@@ -170,6 +235,12 @@ const checks = [
     "All pilot metric targets are numeric and positive",
     targetsReady,
     targetsReady ? "All metric targets are numeric and positive." : "One or more metric targets is missing, non-numeric, or zero.",
+  ),
+  check(
+    "source-exports-ready",
+    "All metrics have redacted production export or approved source references",
+    sourceExportsReady,
+    sourceExportsReady ? "Every metric has an export reference, production source, reviewer, redaction status, and exact Ready status." : "One or more source export rows is missing, local-only, screenshot-only, manually edited, unredacted, or not Ready.",
   ),
   check(
     "gate-results-ready",
@@ -195,6 +266,12 @@ const checks = [
     noForbiddenContent,
     noForbiddenContent ? "No forbidden pilot metric evidence patterns found." : "Forbidden content appears, or evidence is absent.",
   ),
+  check(
+    "no-pmf-overclaim",
+    "Filled evidence explicitly refuses PMF, payment, organizer, and production-readiness overclaims",
+    noPmfOverclaim,
+    noPmfOverclaim ? "PMF, payment validation, organizer qualification, and production readiness are explicitly not claimed by the metrics packet alone." : "PMF boundary rows are missing, incomplete, or overclaim readiness.",
+  ),
 ];
 
 const failures = checks.filter((entry) => entry.status === "FAIL");
@@ -219,9 +296,11 @@ const lines = [
   "## Required Evidence",
   "",
   "- Fill `outputs/zhongcheng-wenshang-pilot-metrics-evidence.md` from the template.",
-  "- Define the first-city measurement window, reviewer owners, metric denominators, targets, baselines, and exclusion rules.",
+  "- Define the first-city measurement window, reviewer owners, pre-measurement approval, metric denominators, targets, baselines, and exclusion rules.",
+  "- Add one redacted production export or approved operations-source reference per metric; screenshot-only, local-only, or manually edited numbers cannot pass.",
   "- Mark every metric row as exact `Ready` only with definition, source of truth, denominator, target, baseline, exclusion rule, and accepted business, operations, technical, legal, and data-protection evidence.",
   "- Record `BUSINESS_DECISION_READY`, `TECHNICAL_DEPLOYMENT_EVIDENCE_READY`, `OPERATIONS_FIRST_EVENT_READY`, `LEGAL_PRIVACY_SIGNOFF_READY`, and `DATA_PROTECTION_EVIDENCE_READY`.",
+  "- Keep PMF conclusion, payment validation, organizer qualification, and production readiness as not claimed by the metrics packet alone.",
   "- Keep local mock data, staff-only rehearsal, raw PII, payment screenshots, and prohibited benefit wording out of the file.",
   "",
   "## Boundary",

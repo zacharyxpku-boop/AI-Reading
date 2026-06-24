@@ -691,8 +691,14 @@ assertContains("scripts/verify-repository-secret-redaction-guard.mjs", "REPOSITO
 assertContains("scripts/verify-repository-secret-redaction-guard.mjs", "It does not mean production, pilot, WeChat, backend, legal, or data-protection readiness");
 assertContains("scripts/verify-pilot-metrics-evidence.mjs", "PILOT_METRICS_EVIDENCE_READY");
 assertContains("scripts/verify-pilot-metrics-evidence.mjs", "Do not claim PMF, pilot success");
+assertContains("scripts/verify-pilot-metrics-evidence.mjs", "Pre-Measurement Approval");
+assertContains("scripts/verify-pilot-metrics-evidence.mjs", "sourceExportRowReady");
+assertContains("scripts/verify-pilot-metrics-evidence.mjs", "no-pmf-overclaim");
 assertContains("scripts/verify-pilot-metrics-runbook.mjs", "PILOT_METRICS_RUNBOOK_READY");
 assertContains("scripts/verify-pilot-metrics-runbook.mjs", "It does not mean `PILOT_METRICS_EVIDENCE_READY`");
+assertContains("../../outputs/zhongcheng-wenshang-pilot-metrics-evidence-template.md", "Pre-Measurement Approval");
+assertContains("../../outputs/zhongcheng-wenshang-pilot-metrics-evidence-template.md", "Source Export References");
+assertContains("../../outputs/zhongcheng-wenshang-pilot-metrics-evidence-template.md", "PMF Review Boundary");
 assertContains("../../outputs/zhongcheng-wenshang-pilot-metrics-evidence-runbook.md", "Metric Source Rules");
 assertContains("../../outputs/zhongcheng-wenshang-pilot-metrics-evidence-runbook.md", "Qualified owner registrations");
 assertContains("../../outputs/zhongcheng-wenshang-pilot-metrics-evidence-runbook.md", "It does not claim PMF");

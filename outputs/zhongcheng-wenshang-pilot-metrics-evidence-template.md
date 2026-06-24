@@ -16,6 +16,16 @@ Current label remains `NOT_READY_FOR_REAL_PILOT` until all hard readiness gates 
 - Technical reviewer: TODO
 - Legal/privacy reviewer: TODO
 
+## Pre-Measurement Approval
+
+Fill before the measurement window starts. Do not backfill targets after seeing results.
+
+- Approval date: TODO
+- Target freeze date: TODO
+- Metrics owner: TODO
+- Data export reviewer: TODO
+- PMF review owner: TODO
+
 ## Metric Definitions
 
 All rows must define the source, denominator, target, and exclusion rule. Use real API/database/WeChat evidence only after the technical and data-protection gates pass.
@@ -30,6 +40,21 @@ All rows must define the source, denominator, target, and exclusion rule. Use re
 | Attribution coverage | Registrations with valid first-line source attribution divided by qualified registrations | TODO | Qualified owner registrations | TODO | TODO | Exclude direct staff/admin entries without source | Missing |
 | Organizer candidate count | Members meeting approved organizer candidate criteria | TODO | Checked-in qualified owners | TODO | TODO | Exclude income-promise, commission, or regional-rights candidates | Missing |
 | PMF learning signal | Qualitative owner feedback marked useful/actionable after event | TODO | Checked-in qualified owners | TODO | TODO | Exclude anonymous feedback without event match | Missing |
+
+## Source Export References
+
+Each metric must point to a redacted production export, deployed API report, PostgreSQL query result, or approved operations system report. Screenshot-only evidence, localhost evidence, manually edited numbers, and staff-only rehearsal data are not accepted.
+
+| Metric | Export Reference | Production Source | Reviewer | Redaction Status | Status |
+|---|---|---|---|---|---|
+| Qualified owner registrations | TODO | TODO | TODO | TODO | Missing |
+| Attendance rate | TODO | TODO | TODO | TODO | Missing |
+| Course lead rate | TODO | TODO | TODO | TODO | Missing |
+| 24-hour follow-up completion | TODO | TODO | TODO | TODO | Missing |
+| Manual conversion count | TODO | TODO | TODO | TODO | Missing |
+| Attribution coverage | TODO | TODO | TODO | TODO | Missing |
+| Organizer candidate count | TODO | TODO | TODO | TODO | Missing |
+| PMF learning signal | TODO | TODO | TODO | TODO | Missing |
 
 ## Required Gate Results
 
@@ -83,6 +108,17 @@ Do not use:
 - WeChat Pay or membership purchase claims
 - team commission, rebate, regional income, guaranteed conversion, or investment return wording
 - Unconsented owner records
+
+## PMF Review Boundary
+
+The metrics packet can inform a review meeting, but it cannot claim PMF, payment validation, organizer qualification, or production readiness by itself.
+
+| Boundary | Required Statement | Status |
+|---|---|---|
+| PMF conclusion | TODO | Missing |
+| Payment validation | TODO | Missing |
+| Organizer qualification | TODO | Missing |
+| Production readiness | TODO | Missing |
 
 ## Decision Boundary
 
