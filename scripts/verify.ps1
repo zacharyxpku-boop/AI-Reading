@@ -35,6 +35,10 @@ Invoke-Step "API container handoff gate" $apiRoot {
   npm.cmd run verify:container-handoff
 }
 
+Invoke-Step "API trial compose gate" $apiRoot {
+  npm.cmd run verify:trial-compose
+}
+
 Invoke-Step "API database handoff gate" $apiRoot {
   npm.cmd run verify:database-handoff
 }

@@ -375,6 +375,8 @@ assertContains("scripts/run-trial-gates.mjs", "zhongcheng-wenshang-unified-trial
 assertContains("scripts/run-trial-gates.mjs", "Unified Trial Gate Report");
 assertContains("scripts/run-trial-gates.mjs", "verify:container-handoff");
 assertContains("scripts/run-trial-gates.mjs", "zhongcheng-wenshang-api-container-handoff-gate.md");
+assertContains("scripts/run-trial-gates.mjs", "verify:trial-compose");
+assertContains("scripts/run-trial-gates.mjs", "zhongcheng-wenshang-api-trial-compose-gate.md");
 assertContains("scripts/run-trial-gates.mjs", "verify:database-handoff");
 assertContains("scripts/run-trial-gates.mjs", "zhongcheng-wenshang-database-handoff-gate.md");
 assertContains("scripts/run-trial-gates.mjs", "verify:api-contract");
@@ -447,6 +449,9 @@ assertContains("scripts/handoff-artifact-manifest.mjs", "sha256");
 assertContains("scripts/handoff-artifact-manifest.mjs", "zhongcheng-wenshang-handoff-artifact-manifest.json");
 assertContains("scripts/handoff-artifact-manifest.mjs", "verify-database-handoff.mjs");
 assertContains("scripts/handoff-artifact-manifest.mjs", "zhongcheng-wenshang-database-handoff-gate.md");
+assertContains("scripts/handoff-artifact-manifest.mjs", "compose.trial.example.yml");
+assertContains("scripts/handoff-artifact-manifest.mjs", "verify-trial-compose.mjs");
+assertContains("scripts/handoff-artifact-manifest.mjs", "zhongcheng-wenshang-api-trial-compose-gate.md");
 assertContains("scripts/handoff-artifact-manifest.mjs", "verify-api-contract-collection.mjs");
 assertContains("scripts/handoff-artifact-manifest.mjs", "zhongcheng-wenshang-api-contract-collection.json");
 assertContains("scripts/handoff-artifact-manifest.mjs", "verify-wechat-login-chain.mjs");
@@ -618,6 +623,9 @@ assertContains("scripts/trial-readiness-audit.mjs", "ACCEPTED_EVIDENCE_TEMPLATE_
 assertContains("scripts/trial-readiness-audit.mjs", "zhongcheng-wenshang-accepted-evidence-template-pack-gate.md");
 assertContains("scripts/trial-readiness-audit.mjs", "api-container-handoff");
 assertContains("scripts/trial-readiness-audit.mjs", "zhongcheng-wenshang-api-container-handoff-gate.md");
+assertContains("scripts/trial-readiness-audit.mjs", "api-trial-compose");
+assertContains("scripts/trial-readiness-audit.mjs", "API_TRIAL_COMPOSE_READY");
+assertContains("scripts/trial-readiness-audit.mjs", "zhongcheng-wenshang-api-trial-compose-gate.md");
 assertContains("scripts/trial-readiness-audit.mjs", "trial-config-template");
 assertContains("scripts/trial-readiness-audit.mjs", "zhongcheng-wenshang-trial-config-template-gate.md");
 assertContains("scripts/trial-readiness-audit.mjs", "trial-config-handoff-gate");

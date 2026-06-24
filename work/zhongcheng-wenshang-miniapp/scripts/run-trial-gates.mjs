@@ -55,6 +55,7 @@ function intakeStatus() {
 
 const steps = [
   runStep("API container handoff gate", apiRoot, "npm.cmd", ["run", "verify:container-handoff"]),
+  runStep("API trial compose gate", apiRoot, "npm.cmd", ["run", "verify:trial-compose"]),
   runStep("API database handoff gate", apiRoot, "npm.cmd", ["run", "verify:database-handoff"]),
   runStep("API contract collection gate", apiRoot, "npm.cmd", ["run", "verify:api-contract"]),
   runStep("WeChat login chain gate", apiRoot, "npm.cmd", ["run", "verify:wechat-login-chain"]),
@@ -105,6 +106,7 @@ const steps = [
 
 const gateRows = [
   ["API container handoff", gateStatus("zhongcheng-wenshang-api-container-handoff-gate.md"), "outputs/zhongcheng-wenshang-api-container-handoff-gate.md"],
+  ["API trial compose", gateStatus("zhongcheng-wenshang-api-trial-compose-gate.md"), "outputs/zhongcheng-wenshang-api-trial-compose-gate.md"],
   ["API database handoff", gateStatus("zhongcheng-wenshang-database-handoff-gate.md"), "outputs/zhongcheng-wenshang-database-handoff-gate.md"],
   ["API contract collection", gateStatus("zhongcheng-wenshang-api-contract-collection-gate.md"), "outputs/zhongcheng-wenshang-api-contract-collection-gate.md"],
   ["WeChat login chain", gateStatus("zhongcheng-wenshang-wechat-login-chain-gate.md"), "outputs/zhongcheng-wenshang-wechat-login-chain-gate.md"],
@@ -208,6 +210,7 @@ const lines = [
   "- Remote repository handoff runbook must be followed before filling remote repository evidence.",
   "- Handoff artifact manifest with checksums regenerated after final changes.",
   "- Technical go-live handoff pack with environment matrix, command order, rollback, and evidence rules.",
+  "- API trial compose example reviewed by the technical owner before deployment, without treating it as deployed backend evidence.",
   "- First pilot resource request packet used as the owner-facing checklist for external resources before evidence files are filled.",
   "- Owner evidence workbench used as the review meeting board for assigning business, technical, WeChat, data-protection, operations, legal, and metrics packets.",
   "- Pilot metrics runbook used before filling the metrics evidence file so PMF, conversion, organizer, attribution, and follow-up signals are not confused with mock or staff-only evidence.",

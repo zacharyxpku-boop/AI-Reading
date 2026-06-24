@@ -32,6 +32,7 @@ function intakeNumber(text, label) {
 const readiness = readOutput("zhongcheng-wenshang-trial-readiness-gate.md");
 const environmentGate = readOutput("zhongcheng-wenshang-trial-environment-gate.md");
 const containerHandoffGate = readOutput("zhongcheng-wenshang-api-container-handoff-gate.md");
+const apiTrialComposeGate = readOutput("zhongcheng-wenshang-api-trial-compose-gate.md");
 const databaseHandoffGate = readOutput("zhongcheng-wenshang-database-handoff-gate.md");
 const apiContractCollectionGate = readOutput("zhongcheng-wenshang-api-contract-collection-gate.md");
 const wechatLoginChainGate = readOutput("zhongcheng-wenshang-wechat-login-chain-gate.md");
@@ -92,6 +93,11 @@ const gates = [
     name: "API container handoff",
     status: gateStatus(containerHandoffGate),
     evidence: "outputs/zhongcheng-wenshang-api-container-handoff-gate.md",
+  },
+  {
+    name: "API trial compose",
+    status: gateStatus(apiTrialComposeGate),
+    evidence: "outputs/zhongcheng-wenshang-api-trial-compose-gate.md",
   },
   {
     name: "API database handoff",
@@ -366,6 +372,7 @@ const supportFiles = [
   ["Technical go-live handoff pack", "zhongcheng-wenshang-technical-go-live-handoff-pack.md"],
   ["Technical go-live handoff gate", "zhongcheng-wenshang-technical-go-live-handoff-gate.md"],
   ["API container handoff gate", "zhongcheng-wenshang-api-container-handoff-gate.md"],
+  ["API trial compose gate", "zhongcheng-wenshang-api-trial-compose-gate.md"],
   ["API database handoff gate", "zhongcheng-wenshang-database-handoff-gate.md"],
   ["API contract collection", "zhongcheng-wenshang-api-contract-collection.json"],
   ["API contract collection gate", "zhongcheng-wenshang-api-contract-collection-gate.md"],
@@ -399,6 +406,7 @@ const hardBlockers = [
   ["Metrics Runbook", "Use the pilot metrics runbook before filling metrics evidence so mock data, staff rehearsals, and prohibited benefit claims stay out of PMF review."],
   ["Business Gate", "Fill and approve the business decision evidence file, then rerun the business decision gate."],
   ["Technical", "Provide HTTPS API, PostgreSQL deployment, WeChat credentials, JWT, production miniapp config, and gate reports."],
+  ["Technical Compose", "Review compose.trial.example.yml as a deployment-shape handoff before filling technical deployment evidence; it is not deployed backend proof."],
   ["Technical Gate", "Fill and approve the technical deployment evidence file, then rerun the technical deployment evidence gate."],
   ["WeChat Platform", "Provide AppID ownership, service category, legal domains, ICP/domain/HTTPS proof, privacy guide, legal text URLs, tester/developer roles, upload version, and payment boundary evidence."],
   ["WeChat Platform Runbook", "Use the WeChat platform submission runbook before filling platform evidence; the runbook is not platform readiness evidence by itself."],

@@ -1,6 +1,6 @@
 # Zhongcheng Wenshang Unified Trial Gate Report
 
-Generated at: 2026-06-24T05:08:31.255Z
+Generated at: 2026-06-24T05:15:20.923Z
 
 Conclusion: NOT_READY_FOR_REAL_PILOT
 
@@ -11,6 +11,7 @@ This report runs the current API, miniapp, evidence, dashboard, and readiness ga
 | Step | Exit Code | Command |
 |---|---:|---|
 | API container handoff gate | 0 | `npm.cmd run verify:container-handoff` |
+| API trial compose gate | 0 | `npm.cmd run verify:trial-compose` |
 | API database handoff gate | 0 | `npm.cmd run verify:database-handoff` |
 | API contract collection gate | 0 | `npm.cmd run verify:api-contract` |
 | WeChat login chain gate | 0 | `npm.cmd run verify:wechat-login-chain` |
@@ -63,6 +64,7 @@ This report runs the current API, miniapp, evidence, dashboard, and readiness ga
 | Gate | Status | Evidence |
 |---|---|---|
 | API container handoff | API_CONTAINER_HANDOFF_READY | outputs/zhongcheng-wenshang-api-container-handoff-gate.md |
+| API trial compose | API_TRIAL_COMPOSE_READY | outputs/zhongcheng-wenshang-api-trial-compose-gate.md |
 | API database handoff | DATABASE_HANDOFF_READY | outputs/zhongcheng-wenshang-database-handoff-gate.md |
 | API contract collection | API_CONTRACT_COLLECTION_READY | outputs/zhongcheng-wenshang-api-contract-collection-gate.md |
 | WeChat login chain | WECHAT_LOGIN_CHAIN_READY | outputs/zhongcheng-wenshang-wechat-login-chain-gate.md |
@@ -138,6 +140,7 @@ This report runs the current API, miniapp, evidence, dashboard, and readiness ga
 - Remote repository handoff runbook must be followed before filling remote repository evidence.
 - Handoff artifact manifest with checksums regenerated after final changes.
 - Technical go-live handoff pack with environment matrix, command order, rollback, and evidence rules.
+- API trial compose example reviewed by the technical owner before deployment, without treating it as deployed backend evidence.
 - First pilot resource request packet used as the owner-facing checklist for external resources before evidence files are filled.
 - Owner evidence workbench used as the review meeting board for assigning business, technical, WeChat, data-protection, operations, legal, and metrics packets.
 - Pilot metrics runbook used before filling the metrics evidence file so PMF, conversion, organizer, attribution, and follow-up signals are not confused with mock or staff-only evidence.
@@ -154,6 +157,20 @@ Exit code: 0
 
 API container handoff status: API_CONTAINER_HANDOFF_READY
 Report: C:\Users\86136\Documents\Codex\2026-06-23\ai-ai\outputs\zhongcheng-wenshang-api-container-handoff-gate.md
+
+
+```
+
+### API trial compose gate
+
+Exit code: 0
+
+```text
+> zhongcheng-wenshang-api@0.1.0 verify:trial-compose
+> node scripts/verify-trial-compose.mjs
+
+API trial compose status: API_TRIAL_COMPOSE_READY
+Report: C:\Users\86136\Documents\Codex\2026-06-23\ai-ai\outputs\zhongcheng-wenshang-api-trial-compose-gate.md
 
 
 ```
@@ -390,7 +407,7 @@ Exit code: 0
 
 ```text
 Repository secret redaction status: REPOSITORY_SECRET_REDACTION_GUARD_READY
-Scanned text files: 308
+Scanned text files: 311
 Report: C:\Users\86136\Documents\Codex\2026-06-23\ai-ai\outputs\zhongcheng-wenshang-repository-secret-redaction-gate.md
 
 

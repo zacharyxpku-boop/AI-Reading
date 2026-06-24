@@ -108,11 +108,15 @@ $env:TRIAL_EXPECTED_CORS_ORIGIN="https://<approved-trial-origin>"
 
    ```powershell
    npm.cmd run verify:trial-config-handoff
+   npm.cmd run verify:trial-compose
    ```
 
    Required pass condition:
 
    - `outputs/zhongcheng-wenshang-trial-config-handoff-gate.md` shows `TRIAL_CONFIG_HANDOFF_READY`.
+   - `outputs/zhongcheng-wenshang-api-trial-compose-gate.md` shows `API_TRIAL_COMPOSE_READY`.
+
+   `compose.trial.example.yml` gives the technical team a reviewable deployment shape. It still does not prove the backend is deployed, reachable, backed by the approved database, or ready for real owners.
 
 5. Run migrations.
 

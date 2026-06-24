@@ -48,6 +48,16 @@ docker run --rm -p 8787:8787 `
   zhongcheng-wenshang-api:trial
 ```
 
+For a reviewable compose-shaped handoff, use `compose.trial.example.yml`. It expects real values to come from the deployment platform or an untracked local rehearsal env file.
+
+```powershell
+npm.cmd run verify:trial-compose
+docker compose -f compose.trial.example.yml --profile migrate run --rm migrate
+docker compose -f compose.trial.example.yml up -d api
+```
+
+The compose example still is not proof that the backend has been deployed, connected to the approved database, exposed through HTTPS, or smoke-tested from outside the runtime.
+
 ## Migration Requirement
 
 Run migrations against the approved trial database before exposing the backend to the miniapp.

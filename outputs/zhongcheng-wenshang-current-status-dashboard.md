@@ -1,6 +1,6 @@
 # Zhongcheng Wenshang Current Status Dashboard
 
-Generated at: 2026-06-24T05:08:59.703Z
+Generated at: 2026-06-24T05:15:21.040Z
 
 Current label: NOT_READY_FOR_REAL_PILOT
 
@@ -21,6 +21,7 @@ This dashboard is generated from existing gate reports and evidence-intake files
 | Final readiness | NOT_READY_FOR_REAL_PILOT | outputs/zhongcheng-wenshang-trial-readiness-gate.md |
 | Miniapp environment | TRIAL_ENVIRONMENT_NOT_READY | outputs/zhongcheng-wenshang-trial-environment-gate.md |
 | API container handoff | API_CONTAINER_HANDOFF_READY | outputs/zhongcheng-wenshang-api-container-handoff-gate.md |
+| API trial compose | API_TRIAL_COMPOSE_READY | outputs/zhongcheng-wenshang-api-trial-compose-gate.md |
 | API database handoff | DATABASE_HANDOFF_READY | outputs/zhongcheng-wenshang-database-handoff-gate.md |
 | API contract collection | API_CONTRACT_COLLECTION_READY | outputs/zhongcheng-wenshang-api-contract-collection-gate.md |
 | WeChat login chain | WECHAT_LOGIN_CHAIN_READY | outputs/zhongcheng-wenshang-wechat-login-chain-gate.md |
@@ -63,7 +64,7 @@ This dashboard is generated from existing gate reports and evidence-intake files
 | CI workflow readiness | CI_WORKFLOW_READY | outputs/zhongcheng-wenshang-ci-readiness-gate.md |
 | Handoff artifact manifest | HANDOFF_MANIFEST_READY | outputs/zhongcheng-wenshang-handoff-artifact-manifest-gate.md |
 | Technical go-live handoff | GO_LIVE_HANDOFF_PACK_READY | outputs/zhongcheng-wenshang-technical-go-live-handoff-gate.md |
-| Release provenance | RELEASE_PROVENANCE_RECORDED | outputs/zhongcheng-wenshang-release-provenance-report.md |
+| Release provenance | RELEASE_PROVENANCE_INCOMPLETE | outputs/zhongcheng-wenshang-release-provenance-report.md |
 
 ## Intake Status
 
@@ -122,6 +123,7 @@ This dashboard is generated from existing gate reports and evidence-intake files
 | Technical go-live handoff pack | YES | outputs/zhongcheng-wenshang-technical-go-live-handoff-pack.md |
 | Technical go-live handoff gate | YES | outputs/zhongcheng-wenshang-technical-go-live-handoff-gate.md |
 | API container handoff gate | YES | outputs/zhongcheng-wenshang-api-container-handoff-gate.md |
+| API trial compose gate | YES | outputs/zhongcheng-wenshang-api-trial-compose-gate.md |
 | API database handoff gate | YES | outputs/zhongcheng-wenshang-database-handoff-gate.md |
 | API contract collection | YES | outputs/zhongcheng-wenshang-api-contract-collection.json |
 | API contract collection gate | YES | outputs/zhongcheng-wenshang-api-contract-collection-gate.md |
@@ -157,6 +159,7 @@ This dashboard is generated from existing gate reports and evidence-intake files
 | Metrics Runbook | Use the pilot metrics runbook before filling metrics evidence so mock data, staff rehearsals, and prohibited benefit claims stay out of PMF review. |
 | Business Gate | Fill and approve the business decision evidence file, then rerun the business decision gate. |
 | Technical | Provide HTTPS API, PostgreSQL deployment, WeChat credentials, JWT, production miniapp config, and gate reports. |
+| Technical Compose | Review compose.trial.example.yml as a deployment-shape handoff before filling technical deployment evidence; it is not deployed backend proof. |
 | Technical Gate | Fill and approve the technical deployment evidence file, then rerun the technical deployment evidence gate. |
 | WeChat Platform | Provide AppID ownership, service category, legal domains, ICP/domain/HTTPS proof, privacy guide, legal text URLs, tester/developer roles, upload version, and payment boundary evidence. |
 | WeChat Platform Runbook | Use the WeChat platform submission runbook before filling platform evidence; the runbook is not platform readiness evidence by itself. |

@@ -1,6 +1,6 @@
 # Zhongcheng Wenshang Miniapp Trial Readiness Gate
 
-Generated at: 2026-06-24T05:08:31.223Z
+Generated at: 2026-06-24T05:15:20.887Z
 
 Conclusion: NOT_READY_FOR_REAL_PILOT
 
@@ -17,6 +17,8 @@ This gate is deliberately conservative. Passing local integration, API tests, or
 | trial-backend-gate | Trial backend hard gate | PASS | API scripts/verify-trial-backend.mjs exists and can enforce production, PostgreSQL, CORS, WeChat credentials, and JWT checks. |
 | api-container-handoff | API container packaging handoff | PASS | API Dockerfile, container deployment doc, and static container handoff verifier must exist before technical deployment handoff. |
 | api-container-handoff-report | API container handoff gate report | PASS | outputs/zhongcheng-wenshang-api-container-handoff-gate.md exists. |
+| api-trial-compose | API trial compose deployment-shape handoff | PASS | compose.trial.example.yml exists and the verifier checks PostgreSQL, disabled dev login, secret placeholders, healthcheck, and migration profile. |
+| api-trial-compose-report | API trial compose gate report | PASS | outputs/zhongcheng-wenshang-api-trial-compose-gate.md says API_TRIAL_COMPOSE_READY. |
 | database-handoff | Database migration and seed handoff | PASS | API scripts/verify-database-handoff.mjs exists and checks migration order, runner, seed boundary, local PostgreSQL verification, and database handoff docs. |
 | database-handoff-report | Database handoff gate report | PASS | outputs/zhongcheng-wenshang-database-handoff-gate.md exists. |
 | api-contract-collection | Implemented API contract collection | PASS | outputs/zhongcheng-wenshang-api-contract-collection-gate.md says API_CONTRACT_COLLECTION_READY. |
@@ -111,6 +113,7 @@ This gate is deliberately conservative. Passing local integration, API tests, or
 - Pilot metrics runbook reviewed before filling PMF or pilot metric evidence.
 - Business decision gate says `BUSINESS_DECISION_READY`.
 - Technical deployment evidence gate says `TECHNICAL_DEPLOYMENT_EVIDENCE_READY`.
+- API trial compose example reviewed as deployment-shape handoff, without treating it as deployed backend evidence.
 - HTTPS backend API domain.
 - Passing remote API smoke report against the deployed HTTPS backend.
 - PostgreSQL or equivalent real database environment.
