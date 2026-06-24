@@ -26,14 +26,34 @@ function hasMetadataValue(text, label) {
   return new RegExp(`^- ${label}:\\s*\\S+`, "im").test(text);
 }
 
+function markdownCells(line) {
+  return line.split("|").slice(1, -1).map((cell) => cell.trim());
+}
+
 function rowStatus(text, item, expected) {
   const line = text.split(/\r?\n/).find((entry) => entry.startsWith(`| ${item} |`));
   return Boolean(line && new RegExp(`\\|\\s*${expected}\\s*\\|`, "i").test(line) && !/TODO|Missing/i.test(line));
 }
 
+function environmentRowReady(text, item) {
+  const line = text.split(/\r?\n/).find((entry) => entry.startsWith(`| ${item} |`));
+  if (!line || /TODO|Missing/i.test(line)) return false;
+  const cells = markdownCells(line);
+  const [, redactedValueOrReference, evidenceFile, status] = cells;
+  return Boolean(
+    cells.length >= 4 &&
+      redactedValueOrReference &&
+      evidenceFile &&
+      /^Ready$/i.test(status),
+  );
+}
+
 function gateActualResult(text, gate, expected) {
   const line = text.split(/\r?\n/).find((entry) => entry.startsWith(`| ${gate} |`));
-  return Boolean(line && line.includes(`\`${expected}\``) && !/TODO|Missing|UNKNOWN/i.test(line));
+  if (!line || /TODO|Missing|UNKNOWN/i.test(line)) return false;
+  const cells = markdownCells(line);
+  const actualResult = cells[2] ?? "";
+  return actualResult === `\`${expected}\`` || actualResult === expected;
 }
 
 const template = readFile(templatePath);
@@ -110,7 +130,7 @@ const metadataReady =
   ["Submitted by", "Role", "Date", "Deployment environment", "Related deployment handoff"].every((label) =>
     hasMetadataValue(evidence, label),
   );
-const environmentReady = evidenceExists && environmentItems.every((item) => rowStatus(evidence, item, "Ready"));
+const environmentReady = evidenceExists && environmentItems.every((item) => environmentRowReady(evidence, item));
 const commandsPresent = evidenceExists && requiredCommands.every((command) => evidence.includes(command));
 const gateResultsReady = evidenceExists && requiredGates.every(([gate, expected]) => gateActualResult(evidence, gate, expected));
 const redactionReady = evidenceExists && redactionItems.every((item) => rowStatus(evidence, item, "Redacted"));
@@ -138,9 +158,9 @@ const checks = [
   ),
   check(
     "environment-ready",
-    "Production environment evidence rows are ready",
+    "Production environment evidence rows are ready with references",
     environmentReady,
-    environmentReady ? "All environment rows are marked Ready." : "One or more environment evidence rows is not marked Ready.",
+    environmentReady ? "All environment rows are marked Ready and include redacted value/reference plus evidence file." : "One or more environment evidence rows is missing Ready status, redacted value/reference, or evidence file.",
   ),
   check(
     "commands-present",

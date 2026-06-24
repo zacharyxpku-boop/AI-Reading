@@ -1,6 +1,6 @@
 # Zhongcheng Wenshang Technical Deployment Evidence Gate
 
-Generated at: 2026-06-24T03:44:03.294Z
+Generated at: 2026-06-24T03:46:53.835Z
 
 Conclusion: TECHNICAL_DEPLOYMENT_EVIDENCE_NOT_READY
 
@@ -13,7 +13,7 @@ This gate verifies whether redacted deployment evidence exists for a real contro
 | template-ready | Technical deployment evidence template exists and covers required sections | PASS | Template contains metadata, environment, command, gate-result, redaction, and forbidden-content sections. |
 | filled-evidence-exists | Filled technical deployment evidence exists | FAIL | Missing outputs/zhongcheng-wenshang-technical-deployment-evidence.md. |
 | metadata-ready | Submission metadata is complete | FAIL | Submission metadata is missing. |
-| environment-ready | Production environment evidence rows are ready | FAIL | One or more environment evidence rows is not marked Ready. |
+| environment-ready | Production environment evidence rows are ready with references | FAIL | One or more environment evidence rows is missing Ready status, redacted value/reference, or evidence file. |
 | commands-present | Required command outputs are present | FAIL | One or more required command output blocks is missing. |
 | gate-results-ready | Required technical gates passed | FAIL | One or more required gate result rows is missing or not ready. |
 | redaction-ready | Secrets and PII are redacted | FAIL | One or more redaction rows is not marked Redacted. |
