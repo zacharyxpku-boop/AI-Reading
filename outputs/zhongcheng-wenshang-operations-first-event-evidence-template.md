@@ -46,6 +46,52 @@ Do not paste raw phone lists.
 | Organizer candidate criteria | TODO | Missing |
 | 24-hour follow-up owner assignment | TODO | Missing |
 
+## Venue and Schedule Evidence
+
+| Item | Evidence Reference | Reviewer | Date | Status |
+|---|---|---|---|---|
+| Venue confirmation record | TODO | TODO | TODO | Missing |
+| Event date time confirmation | TODO | TODO | TODO | Missing |
+| Host assignment confirmation | TODO | TODO | TODO | Missing |
+| Capacity and seating confirmation | TODO | TODO | TODO | Missing |
+
+## Invitation and Registration Evidence
+
+| Item | Evidence Reference | Reviewer | Date | Status |
+|---|---|---|---|---|
+| Invitation batch evidence | TODO | TODO | TODO | Missing |
+| Registration list redacted export | TODO | TODO | TODO | Missing |
+| Registration consent evidence | TODO | TODO | TODO | Missing |
+| Reminder message evidence | TODO | TODO | TODO | Missing |
+
+## Check-in and Attendance Evidence
+
+| Item | Evidence Reference | Reviewer | Date | Status |
+|---|---|---|---|---|
+| Check-in operator assignment | TODO | TODO | TODO | Missing |
+| Attendance count evidence | TODO | TODO | TODO | Missing |
+| No-show count evidence | TODO | TODO | TODO | Missing |
+| On-site issue log | TODO | TODO | TODO | Missing |
+
+## Lead Conversion and Attribution Evidence
+
+| Item | Evidence Reference | Reviewer | Date | Status |
+|---|---|---|---|---|
+| Course lead count evidence | TODO | TODO | TODO | Missing |
+| Manual follow-up owner assignment | TODO | TODO | TODO | Missing |
+| Manual conversion record evidence | TODO | TODO | TODO | Missing |
+| Source attribution update evidence | TODO | TODO | TODO | Missing |
+| Contribution points non-cash review | TODO | TODO | TODO | Missing |
+
+## Post-event Review Evidence
+
+| Item | Evidence Reference | Reviewer | Date | Status |
+|---|---|---|---|---|
+| 24-hour follow-up completion | TODO | TODO | TODO | Missing |
+| Organizer candidate shortlist review | TODO | TODO | TODO | Missing |
+| Retrospective notes | TODO | TODO | TODO | Missing |
+| Next event decision record | TODO | TODO | TODO | Missing |
+
 ## Compliance Boundary
 
 Confirm each as `Confirmed`.
@@ -67,6 +113,8 @@ Do not include:
 - Automatic rebate, team commission, multi-level distribution, downline, or headcount recruiting wording.
 - WeChat Pay screenshots, payment screenshots, or paid membership purchase proof.
 - Cash-equivalent points or points-withdrawal wording.
+- Sample-only, template-only, draft, pending event, not-held, not-completed, to-be-confirmed, or TBC evidence.
+- Screenshot-only, manual-note-only, rehearsal-only, mock attendance, fake registration, or fake conversion proof.
 
 ## Gate Relevance
 

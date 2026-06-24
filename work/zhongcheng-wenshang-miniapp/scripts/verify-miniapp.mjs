@@ -257,6 +257,7 @@ assertContains("scripts/verify-business-decision-evidence.mjs", "decisionRowAppr
 assertContains("scripts/verify-business-decision-evidence.mjs", "confirmationRowReady");
 assertContains("scripts/verify-operations-first-event.mjs", "eventPlanRowApproved");
 assertContains("scripts/verify-operations-first-event.mjs", "boundaryRowConfirmed");
+assertContains("scripts/verify-operations-first-event.mjs", "evidenceRowReady");
 assertContains("scripts/verify-evidence-intake-checklist.mjs", "EVIDENCE_INTAKE_CHECKLIST_READY");
 assertContains("scripts/verify-evidence-intake-checklist.mjs", "rows.length === 49");
 assertContains("scripts/verify-evidence-intake-checklist.mjs", "NOT_READY_FOR_REAL_PILOT");
@@ -678,7 +679,18 @@ assertContains("scripts/verify-operations-first-event.mjs", "OPERATIONS_FIRST_EV
 assertContains("scripts/verify-operations-first-event.mjs", "No income promise in invitation script");
 assertContains("scripts/verify-operations-first-event.mjs", "forbiddenPatterns");
 assertContains("scripts/verify-operations-first-event.mjs", "no-forbidden-content");
+assertContains("scripts/verify-operations-first-event.mjs", "Venue and Schedule Evidence");
+assertContains("scripts/verify-operations-first-event.mjs", "venue-schedule-evidence-ready");
+assertContains("scripts/verify-operations-first-event.mjs", "invitation-registration-evidence-ready");
+assertContains("scripts/verify-operations-first-event.mjs", "checkin-attendance-evidence-ready");
+assertContains("scripts/verify-operations-first-event.mjs", "lead-conversion-attribution-evidence-ready");
+assertContains("scripts/verify-operations-first-event.mjs", "post-event-review-evidence-ready");
 assertContains("../../outputs/zhongcheng-wenshang-operations-first-event-evidence-template.md", "Forbidden Content");
+assertContains("../../outputs/zhongcheng-wenshang-operations-first-event-evidence-template.md", "Venue and Schedule Evidence");
+assertContains("../../outputs/zhongcheng-wenshang-operations-first-event-evidence-template.md", "Invitation and Registration Evidence");
+assertContains("../../outputs/zhongcheng-wenshang-operations-first-event-evidence-template.md", "Check-in and Attendance Evidence");
+assertContains("../../outputs/zhongcheng-wenshang-operations-first-event-evidence-template.md", "Lead Conversion and Attribution Evidence");
+assertContains("../../outputs/zhongcheng-wenshang-operations-first-event-evidence-template.md", "Post-event Review Evidence");
 assertContains("scripts/verify-operations-rehearsal.mjs", "OPERATIONS_REHEARSAL_READY");
 assertContains("scripts/verify-operations-rehearsal.mjs", "api-flow-check.mjs");
 assertContains("scripts/verify-miniapp-api-flow-gate.mjs", "MINIAPP_API_FLOW_READY");
