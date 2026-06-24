@@ -1,6 +1,6 @@
 # Zhongcheng Wenshang WeChat Platform Runbook Gate
 
-Generated at: 2026-06-24T09:06:24.125Z
+Generated at: 2026-06-24T09:11:43.903Z
 
 Conclusion: WECHAT_PLATFORM_RUNBOOK_READY
 
