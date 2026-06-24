@@ -1,6 +1,6 @@
 # Zhongcheng Wenshang Unified Trial Gate Report
 
-Generated at: 2026-06-24T07:29:59.791Z
+Generated at: 2026-06-24T07:33:42.660Z
 
 Conclusion: NOT_READY_FOR_REAL_PILOT
 
@@ -25,6 +25,7 @@ This report runs the current API, miniapp, evidence, dashboard, and readiness ga
 | API backend environment gate | 0 | `npm.cmd run verify:trial-backend` |
 | Remote API smoke gate | 0 | `npm.cmd run verify:trial-smoke` |
 | Miniapp scaffold verification | 0 | `C:\Program Files\nodejs\node.exe scripts/verify-miniapp.mjs` |
+| Miniapp API flow check | 0 | `C:\Program Files\nodejs\node.exe scripts/api-flow-check.mjs` |
 | Miniapp API contract alignment gate | 0 | `C:\Program Files\nodejs\node.exe scripts/verify-miniapp-api-contract-alignment.mjs` |
 | Mock fallback boundary gate | 0 | `C:\Program Files\nodejs\node.exe scripts/verify-mock-fallback-boundary.mjs` |
 | Dev login boundary gate | 0 | `C:\Program Files\nodejs\node.exe scripts/verify-dev-login-boundary.mjs` |
@@ -384,6 +385,16 @@ Exit code: 0
 
 ```text
 Miniapp scaffold verification passed: 8 pages checked.
+
+
+```
+
+### Miniapp API flow check
+
+Exit code: 0
+
+```text
+Miniapp data source API flow check passed.
 
 
 ```
