@@ -38,6 +38,7 @@ const wechatLoginChainGate = readOutput("zhongcheng-wenshang-wechat-login-chain-
 const apiObservabilityHandoffGate = readOutput("zhongcheng-wenshang-api-observability-handoff-gate.md");
 const httpSecurityHeadersGate = readOutput("zhongcheng-wenshang-http-security-headers-gate.md");
 const trialConfigHandoffGate = readOutput("zhongcheng-wenshang-trial-config-handoff-gate.md");
+const backupRestoreDrillGate = readOutput("zhongcheng-wenshang-backup-restore-drill-gate.md");
 const backendGate = readOutput("zhongcheng-wenshang-trial-backend-gate.md");
 const smokeGate = readOutput("zhongcheng-wenshang-trial-api-smoke-gate.md");
 const miniappApiContractAlignmentGate = readOutput("zhongcheng-wenshang-miniapp-api-contract-alignment-gate.md");
@@ -114,6 +115,11 @@ const gates = [
     name: "Trial config handoff",
     status: gateStatus(trialConfigHandoffGate),
     evidence: "outputs/zhongcheng-wenshang-trial-config-handoff-gate.md",
+  },
+  {
+    name: "Backup restore drill",
+    status: gateStatus(backupRestoreDrillGate),
+    evidence: "outputs/zhongcheng-wenshang-backup-restore-drill-gate.md",
   },
   {
     name: "API backend environment",
@@ -317,6 +323,7 @@ const supportFiles = [
   ["API observability handoff gate", "zhongcheng-wenshang-api-observability-handoff-gate.md"],
   ["HTTP security headers gate", "zhongcheng-wenshang-http-security-headers-gate.md"],
   ["Trial config handoff gate", "zhongcheng-wenshang-trial-config-handoff-gate.md"],
+  ["Backup restore drill gate", "zhongcheng-wenshang-backup-restore-drill-gate.md"],
   ["Miniapp API contract alignment gate", "zhongcheng-wenshang-miniapp-api-contract-alignment-gate.md"],
   ["Mock fallback boundary gate", "zhongcheng-wenshang-mock-fallback-boundary-gate.md"],
   ["Dev login boundary gate", "zhongcheng-wenshang-dev-login-boundary-gate.md"],
@@ -340,6 +347,7 @@ const hardBlockers = [
   ["WeChat Platform Gate", "Fill and approve the WeChat platform evidence file, then rerun the WeChat platform evidence gate."],
   ["Data Protection", "Provide backup policy, restore drill, RTO/RPO, monitoring, audit retention, PII export tracking, PII expiry/revocation, deletion/correction, and incident escalation evidence."],
   ["Data Protection Runbook", "Use the data-protection trial runbook to rehearse backup, restore, monitoring, audit, PII export, deletion/correction, and incident response before filling evidence."],
+  ["Backup Restore Drill", "Use the backup restore drill pack to prepare PostgreSQL restore, validation query, RTO/RPO, cleanup, and redaction evidence before filling data-protection evidence."],
   ["Redaction Guard", "Keep real secrets, raw PII, local .env files, and local-only proof out of repository handoff artifacts."],
   ["Data Protection Gate", "Fill and approve the data protection evidence file, then rerun the data protection evidence gate before collecting real owner personal data."],
   ["Source Control", "Provide a clean git commit and shareable remote repository for technical handoff provenance."],

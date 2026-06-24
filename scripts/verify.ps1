@@ -59,6 +59,10 @@ Invoke-Step "Trial config handoff gate" $apiRoot {
   npm.cmd run verify:trial-config-handoff
 }
 
+Invoke-Step "Backup restore drill gate" $apiRoot {
+  npm.cmd run verify:backup-restore-drill
+}
+
 Invoke-Step "Miniapp scaffold verification" $miniappRoot {
   node .\scripts\verify-miniapp.mjs
 }

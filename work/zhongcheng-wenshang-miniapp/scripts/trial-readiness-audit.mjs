@@ -87,6 +87,9 @@ const trialBackendGate = exists("scripts/verify-trial-backend.mjs", apiRoot)
 const trialConfigHandoffGate = exists("scripts/verify-trial-config-handoff.mjs", apiRoot)
   ? readText("scripts/verify-trial-config-handoff.mjs", apiRoot)
   : "";
+const backupRestoreDrillGate = exists("scripts/verify-backup-restore-drill.mjs", apiRoot)
+  ? readText("scripts/verify-backup-restore-drill.mjs", apiRoot)
+  : "";
 const trialApiSmokeGate = exists("scripts/verify-trial-smoke.mjs", apiRoot)
   ? readText("scripts/verify-trial-smoke.mjs", apiRoot)
   : "";
@@ -121,6 +124,7 @@ const wechatLoginChainStatus = outputConclusion("zhongcheng-wenshang-wechat-logi
 const apiObservabilityHandoffStatus = outputConclusion("zhongcheng-wenshang-api-observability-handoff-gate.md");
 const httpSecurityHeadersStatus = outputConclusion("zhongcheng-wenshang-http-security-headers-gate.md");
 const trialConfigHandoffStatus = outputConclusion("zhongcheng-wenshang-trial-config-handoff-gate.md");
+const backupRestoreDrillStatus = outputConclusion("zhongcheng-wenshang-backup-restore-drill-gate.md");
 const miniappApiContractAlignmentStatus = outputConclusion("zhongcheng-wenshang-miniapp-api-contract-alignment-gate.md");
 const mockFallbackBoundaryStatus = outputConclusion("zhongcheng-wenshang-mock-fallback-boundary-gate.md");
 const devLoginBoundaryStatus = outputConclusion("zhongcheng-wenshang-dev-login-boundary-gate.md");
@@ -308,6 +312,13 @@ const checks = [
     "API trial config handoff gate",
     trialConfigHandoffStatus === "TRIAL_CONFIG_HANDOFF_READY" ? "PASS" : "FAIL",
     `outputs/zhongcheng-wenshang-trial-config-handoff-gate.md says ${trialConfigHandoffStatus}. This proves only config checklist handoff, not real deployed values.`,
+    false,
+  ),
+  check(
+    "backup-restore-drill-gate",
+    "Backup restore drill handoff gate",
+    backupRestoreDrillStatus === "BACKUP_RESTORE_DRILL_PACK_READY" ? "PASS" : "FAIL",
+    `outputs/zhongcheng-wenshang-backup-restore-drill-gate.md says ${backupRestoreDrillStatus}. This proves only a rehearsal pack, not real backup/restore evidence.`,
     false,
   ),
   check(
@@ -555,8 +566,8 @@ const checks = [
   check(
     "data-protection-runbook-gate",
     "Data protection rehearsal runbook",
-    dataProtectionRunbookStatus === "DATA_PROTECTION_RUNBOOK_READY" ? "PASS" : "FAIL",
-    `outputs/zhongcheng-wenshang-data-protection-runbook-gate.md says ${dataProtectionRunbookStatus}.`,
+    dataProtectionRunbookStatus === "DATA_PROTECTION_RUNBOOK_READY" && includesAll(backupRestoreDrillGate, ["BACKUP_RESTORE_DRILL_PACK_READY", "docs/backup-restore-drill.md"]) ? "PASS" : "FAIL",
+    `outputs/zhongcheng-wenshang-data-protection-runbook-gate.md says ${dataProtectionRunbookStatus}; backup restore drill pack says ${backupRestoreDrillStatus}.`,
     false,
   ),
   check(

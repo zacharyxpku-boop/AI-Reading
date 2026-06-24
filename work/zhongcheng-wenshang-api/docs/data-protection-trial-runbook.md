@@ -8,6 +8,8 @@ Use this runbook before any controlled owner-facing WeChat trial to prove the te
 
 This runbook supports the evidence file `outputs/zhongcheng-wenshang-data-protection-evidence.md`. It does not replace that evidence file.
 
+Use `docs/backup-restore-drill.md` for the technical PostgreSQL backup/restore rehearsal shape before filling backup and restore evidence. The drill pack gate `BACKUP_RESTORE_DRILL_PACK_READY` proves only that the rehearsal instructions exist; it does not prove that a real restore drill has passed.
+
 ## Hard Stop Conditions
 
 Stop the trial review if any item is true:
@@ -193,6 +195,9 @@ Fill `outputs/zhongcheng-wenshang-data-protection-evidence.md` with:
 Then run:
 
 ```powershell
+cd work\zhongcheng-wenshang-api
+npm.cmd run verify:backup-restore-drill
+cd ..\zhongcheng-wenshang-miniapp
 node .\scripts\verify-data-protection-evidence.mjs
 ```
 

@@ -14,6 +14,7 @@ const requiredFiles = [
   "docker-compose.yml",
   "docs/container-deployment.md",
   "docs/trial-config-handoff.md",
+  "docs/backup-restore-drill.md",
   "docs/trial-deployment-handoff.md",
   "db/README.md",
   "db/migrations/001_initial_schema.sql",
@@ -45,6 +46,7 @@ const requiredFiles = [
   "scripts/verify-observability-handoff.mjs",
   "scripts/verify-http-security-headers.mjs",
   "scripts/verify-trial-config-handoff.mjs",
+  "scripts/verify-backup-restore-drill.mjs",
   "scripts/verify-container-handoff.mjs",
   "scripts/verify-trial-backend.mjs",
   "scripts/verify-trial-smoke.mjs",
@@ -285,7 +287,7 @@ for (const marker of ["schema_migrations", "applyMigrations", "applySeeds", "BEG
 }
 
 const packageJson = JSON.parse(fs.readFileSync(path.join(root, "package.json"), "utf8"));
-for (const scriptName of ["db:migrate", "db:seed", "verify:postgres", "verify:postgres:local", "verify:database-handoff", "verify:database-handoff:enforce", "verify:api-contract", "verify:api-contract:enforce", "verify:wechat-login-chain", "verify:wechat-login-chain:enforce", "verify:observability-handoff", "verify:observability-handoff:enforce", "verify:http-security-headers", "verify:http-security-headers:enforce", "verify:trial-config-handoff", "verify:trial-config-handoff:enforce", "verify:trial-backend", "verify:trial-backend:enforce", "verify:trial-smoke", "verify:trial-smoke:enforce"]) {
+for (const scriptName of ["db:migrate", "db:seed", "verify:postgres", "verify:postgres:local", "verify:database-handoff", "verify:database-handoff:enforce", "verify:api-contract", "verify:api-contract:enforce", "verify:wechat-login-chain", "verify:wechat-login-chain:enforce", "verify:observability-handoff", "verify:observability-handoff:enforce", "verify:http-security-headers", "verify:http-security-headers:enforce", "verify:trial-config-handoff", "verify:trial-config-handoff:enforce", "verify:backup-restore-drill", "verify:backup-restore-drill:enforce", "verify:trial-backend", "verify:trial-backend:enforce", "verify:trial-smoke", "verify:trial-smoke:enforce"]) {
   if (!packageJson.scripts?.[scriptName]) {
     throw new Error(`package.json missing script: ${scriptName}`);
   }
@@ -426,6 +428,20 @@ const trialConfigHandoffVerifier = fs.readFileSync(path.join(root, "scripts/veri
 for (const marker of ["TRIAL_CONFIG_HANDOFF_READY", "docs/trial-config-handoff.md", "verify:trial-backend", "verify:trial-smoke", "zhongcheng-wenshang-trial-config-handoff-gate.md"]) {
   if (!trialConfigHandoffVerifier.includes(marker)) {
     throw new Error(`Trial config handoff verifier missing required marker: ${marker}`);
+  }
+}
+
+const backupRestoreDrill = fs.readFileSync(path.join(root, "docs/backup-restore-drill.md"), "utf8");
+for (const marker of ["pg_dump", "pg_restore", "RESTORE_DATABASE_URL", "Validation Queries", "RTO/RPO", "BACKUP_RESTORE_DRILL_PACK_READY", "DATA_PROTECTION_EVIDENCE_READY"]) {
+  if (!backupRestoreDrill.includes(marker)) {
+    throw new Error(`Backup restore drill pack missing required marker: ${marker}`);
+  }
+}
+
+const backupRestoreDrillVerifier = fs.readFileSync(path.join(root, "scripts/verify-backup-restore-drill.mjs"), "utf8");
+for (const marker of ["BACKUP_RESTORE_DRILL_PACK_READY", "docs/backup-restore-drill.md", "verify:backup-restore-drill", "zhongcheng-wenshang-backup-restore-drill-gate.md"]) {
+  if (!backupRestoreDrillVerifier.includes(marker)) {
+    throw new Error(`Backup restore drill verifier missing required marker: ${marker}`);
   }
 }
 

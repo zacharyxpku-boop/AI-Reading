@@ -1,6 +1,6 @@
 # Zhongcheng Wenshang Unified Trial Gate Report
 
-Generated at: 2026-06-24T03:08:52.551Z
+Generated at: 2026-06-24T03:14:27.641Z
 
 Conclusion: NOT_READY_FOR_REAL_PILOT
 
@@ -17,6 +17,7 @@ This report runs the current API, miniapp, evidence, dashboard, and readiness ga
 | API observability handoff gate | 0 | `npm.cmd run verify:observability-handoff` |
 | HTTP security headers gate | 0 | `npm.cmd run verify:http-security-headers` |
 | Trial config handoff gate | 0 | `npm.cmd run verify:trial-config-handoff` |
+| Backup restore drill gate | 0 | `npm.cmd run verify:backup-restore-drill` |
 | API backend environment gate | 0 | `npm.cmd run verify:trial-backend` |
 | Remote API smoke gate | 0 | `npm.cmd run verify:trial-smoke` |
 | Miniapp scaffold verification | 0 | `C:\Program Files\nodejs\node.exe scripts/verify-miniapp.mjs` |
@@ -61,6 +62,7 @@ This report runs the current API, miniapp, evidence, dashboard, and readiness ga
 | API observability handoff | API_OBSERVABILITY_HANDOFF_READY | outputs/zhongcheng-wenshang-api-observability-handoff-gate.md |
 | HTTP security headers | HTTP_SECURITY_HEADERS_READY | outputs/zhongcheng-wenshang-http-security-headers-gate.md |
 | Trial config handoff | TRIAL_CONFIG_HANDOFF_READY | outputs/zhongcheng-wenshang-trial-config-handoff-gate.md |
+| Backup restore drill | BACKUP_RESTORE_DRILL_PACK_READY | outputs/zhongcheng-wenshang-backup-restore-drill-gate.md |
 | API backend environment | TRIAL_BACKEND_NOT_READY | outputs/zhongcheng-wenshang-trial-backend-gate.md |
 | Remote API smoke | TRIAL_API_SMOKE_NOT_READY | outputs/zhongcheng-wenshang-trial-api-smoke-gate.md |
 | Miniapp API contract alignment | MINIAPP_API_CONTRACT_ALIGNMENT_READY | outputs/zhongcheng-wenshang-miniapp-api-contract-alignment-gate.md |
@@ -223,6 +225,20 @@ Report: C:\Users\86136\Documents\Codex\2026-06-23\ai-ai\outputs\zhongcheng-wensh
 
 ```
 
+### Backup restore drill gate
+
+Exit code: 0
+
+```text
+> zhongcheng-wenshang-api@0.1.0 verify:backup-restore-drill
+> node scripts/verify-backup-restore-drill.mjs
+
+Backup restore drill status: BACKUP_RESTORE_DRILL_PACK_READY
+Report: C:\Users\86136\Documents\Codex\2026-06-23\ai-ai\outputs\zhongcheng-wenshang-backup-restore-drill-gate.md
+
+
+```
+
 ### API backend environment gate
 
 Exit code: 0
@@ -346,7 +362,7 @@ Exit code: 0
 
 ```text
 Repository secret redaction status: REPOSITORY_SECRET_REDACTION_GUARD_READY
-Scanned text files: 284
+Scanned text files: 287
 Report: C:\Users\86136\Documents\Codex\2026-06-23\ai-ai\outputs\zhongcheng-wenshang-repository-secret-redaction-gate.md
 
 
