@@ -1,6 +1,6 @@
 # Zhongcheng Wenshang WeChat Platform Evidence Gate
 
-Generated at: 2026-06-24T03:46:53.496Z
+Generated at: 2026-06-24T03:49:21.848Z
 
 Conclusion: WECHAT_PLATFORM_EVIDENCE_NOT_READY
 
@@ -13,7 +13,7 @@ This gate verifies whether redacted WeChat platform setup evidence has been subm
 | template-ready | WeChat platform evidence template exists and covers required sections | PASS | Template covers metadata, platform setup, commands, gates, redaction, and forbidden content. |
 | filled-evidence-exists | Filled WeChat platform evidence exists | FAIL | Missing outputs/zhongcheng-wenshang-wechat-platform-evidence.md. |
 | metadata-ready | Submission metadata is complete | FAIL | Submission metadata is missing. |
-| platform-evidence-ready | WeChat platform setup rows are ready | FAIL | One or more platform evidence rows is not marked Ready. |
+| platform-evidence-ready | WeChat platform setup rows are ready with references | FAIL | One or more platform evidence rows is missing Ready status, redacted value/reference, or evidence file. |
 | commands-present | Required command outputs are present | FAIL | One or more required command output blocks is missing. |
 | gate-results-ready | Required business, environment, WeChat, and legal gates passed | FAIL | One or more required gate result rows is missing or not ready. |
 | redaction-ready | Secrets, private account data, and tester data are redacted | FAIL | One or more redaction rows is incomplete. |

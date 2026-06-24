@@ -26,9 +26,26 @@ function hasMetadataValue(text, label) {
   return new RegExp(`^- ${label}:\\s*\\S+`, "im").test(text);
 }
 
+function markdownCells(line) {
+  return line.split("|").slice(1, -1).map((cell) => cell.trim());
+}
+
 function rowStatus(text, item, expected) {
   const line = text.split(/\r?\n/).find((entry) => entry.startsWith(`| ${item} |`));
   return Boolean(line && new RegExp(`\\|\\s*${expected}\\s*\\|`, "i").test(line) && !/TODO|Missing/i.test(line));
+}
+
+function platformRowReady(text, item) {
+  const line = text.split(/\r?\n/).find((entry) => entry.startsWith(`| ${item} |`));
+  if (!line || /TODO|Missing/i.test(line)) return false;
+  const cells = markdownCells(line);
+  const [, redactedValueOrReference, evidenceFile, status] = cells;
+  return Boolean(
+    cells.length >= 4 &&
+      redactedValueOrReference &&
+      evidenceFile &&
+      /^Ready$/i.test(status),
+  );
 }
 
 function rowStatusAny(text, item, expectedValues) {
@@ -37,7 +54,10 @@ function rowStatusAny(text, item, expectedValues) {
 
 function gateActualResult(text, gate, expected) {
   const line = text.split(/\r?\n/).find((entry) => entry.startsWith(`| ${gate} |`));
-  return Boolean(line && line.includes(`\`${expected}\``) && !/TODO|Missing|UNKNOWN/i.test(line));
+  if (!line || /TODO|Missing|UNKNOWN/i.test(line)) return false;
+  const cells = markdownCells(line);
+  const actualResult = cells[2] ?? "";
+  return actualResult === `\`${expected}\`` || actualResult === expected;
 }
 
 const template = readFile(templatePath);
@@ -119,7 +139,7 @@ const metadataReady =
   ["Submitted by", "Role", "Date", "WeChat Mini Program account", "Related AppID", "Related upload version"].every((label) =>
     hasMetadataValue(evidence, label),
   );
-const platformEvidenceReady = evidenceExists && platformItems.every((item) => rowStatus(evidence, item, "Ready"));
+const platformEvidenceReady = evidenceExists && platformItems.every((item) => platformRowReady(evidence, item));
 const commandsPresent = evidenceExists && requiredCommands.every((command) => evidence.includes(command));
 const gateResultsReady = evidenceExists && requiredGates.every(([gate, expected]) => gateActualResult(evidence, gate, expected));
 const redactionReady = evidenceExists && redactionItems.every((item) => rowStatusAny(evidence, item, ["Redacted", "Not Applicable"]));
@@ -147,9 +167,9 @@ const checks = [
   ),
   check(
     "platform-evidence-ready",
-    "WeChat platform setup rows are ready",
+    "WeChat platform setup rows are ready with references",
     platformEvidenceReady,
-    platformEvidenceReady ? "All platform rows are marked Ready." : "One or more platform evidence rows is not marked Ready.",
+    platformEvidenceReady ? "All platform rows are marked Ready and include redacted value/reference plus evidence file." : "One or more platform evidence rows is missing Ready status, redacted value/reference, or evidence file.",
   ),
   check(
     "commands-present",

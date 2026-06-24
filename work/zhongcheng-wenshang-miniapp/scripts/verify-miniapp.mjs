@@ -149,6 +149,8 @@ assertContains("scripts/verify-wechat-evidence.mjs", "requiredHardStopLabels");
 assertContains("scripts/verify-wechat-evidence.mjs", "non-empty screenshot references");
 assertContains("scripts/verify-technical-deployment-evidence.mjs", "environmentRowReady");
 assertContains("scripts/verify-technical-deployment-evidence.mjs", "actualResult");
+assertContains("scripts/verify-wechat-platform-evidence.mjs", "platformRowReady");
+assertContains("scripts/verify-wechat-platform-evidence.mjs", "actualResult");
 assertContains("services/api/client.js", "API base URL is not configured");
 assertContains("services/api/contracts.js", "devLogin");
 assertContains("services/api/contracts.js", "createLearningItem");
