@@ -47,6 +47,10 @@ Invoke-Step "Miniapp scaffold verification" $miniappRoot {
   node .\scripts\verify-miniapp.mjs
 }
 
+Invoke-Step "Miniapp API contract alignment gate" $miniappRoot {
+  node .\scripts\verify-miniapp-api-contract-alignment.mjs
+}
+
 Invoke-Step "Operations rehearsal gate" $miniappRoot {
   node .\scripts\verify-operations-rehearsal.mjs
 }

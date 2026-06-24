@@ -1,6 +1,6 @@
 # Zhongcheng Wenshang Unified Trial Gate Report
 
-Generated at: 2026-06-24T02:24:21.912Z
+Generated at: 2026-06-24T02:29:11.708Z
 
 Conclusion: NOT_READY_FOR_REAL_PILOT
 
@@ -16,6 +16,7 @@ This report runs the current API, miniapp, evidence, dashboard, and readiness ga
 | API backend environment gate | 0 | `npm.cmd run verify:trial-backend` |
 | Remote API smoke gate | 0 | `npm.cmd run verify:trial-smoke` |
 | Miniapp scaffold verification | 0 | `C:\Program Files\nodejs\node.exe scripts/verify-miniapp.mjs` |
+| Miniapp API contract alignment gate | 0 | `C:\Program Files\nodejs\node.exe scripts/verify-miniapp-api-contract-alignment.mjs` |
 | Operations rehearsal gate | 0 | `C:\Program Files\nodejs\node.exe scripts/verify-operations-rehearsal.mjs` |
 | Compliance copy guard | 0 | `C:\Program Files\nodejs\node.exe scripts/verify-compliance-copy-guard.mjs` |
 | External blocker dependency map | 0 | `C:\Program Files\nodejs\node.exe scripts/verify-external-blocker-dependency-map.mjs` |
@@ -52,6 +53,7 @@ This report runs the current API, miniapp, evidence, dashboard, and readiness ga
 | API contract collection | API_CONTRACT_COLLECTION_READY | outputs/zhongcheng-wenshang-api-contract-collection-gate.md |
 | API backend environment | TRIAL_BACKEND_NOT_READY | outputs/zhongcheng-wenshang-trial-backend-gate.md |
 | Remote API smoke | TRIAL_API_SMOKE_NOT_READY | outputs/zhongcheng-wenshang-trial-api-smoke-gate.md |
+| Miniapp API contract alignment | MINIAPP_API_CONTRACT_ALIGNMENT_READY | outputs/zhongcheng-wenshang-miniapp-api-contract-alignment-gate.md |
 | Operations rehearsal | OPERATIONS_REHEARSAL_READY | outputs/zhongcheng-wenshang-operations-rehearsal-gate.md |
 | Compliance copy guard | COMPLIANCE_COPY_GUARD_READY | outputs/zhongcheng-wenshang-compliance-copy-gate.md |
 | External blocker dependency map | BLOCKER_DEPENDENCY_MAP_READY | outputs/zhongcheng-wenshang-external-blocker-dependency-map-gate.md |
@@ -191,6 +193,17 @@ Miniapp scaffold verification passed: 8 pages checked.
 
 ```
 
+### Miniapp API contract alignment gate
+
+Exit code: 0
+
+```text
+Miniapp API contract alignment status: MINIAPP_API_CONTRACT_ALIGNMENT_READY
+Report: C:\Users\86136\Documents\Codex\2026-06-23\ai-ai\outputs\zhongcheng-wenshang-miniapp-api-contract-alignment-gate.md
+
+
+```
+
 ### Operations rehearsal gate
 
 Exit code: 0
@@ -243,7 +256,7 @@ Exit code: 0
 
 ```text
 Repository secret redaction status: REPOSITORY_SECRET_REDACTION_GUARD_READY
-Scanned text files: 269
+Scanned text files: 271
 Report: C:\Users\86136\Documents\Codex\2026-06-23\ai-ai\outputs\zhongcheng-wenshang-repository-secret-redaction-gate.md
 
 

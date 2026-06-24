@@ -35,6 +35,7 @@ const requiredArtifacts = [
   ["miniapp", "work/zhongcheng-wenshang-miniapp/services/api/client.js"],
   ["miniapp", "work/zhongcheng-wenshang-miniapp/services/api/contracts.js"],
   ["miniapp", "work/zhongcheng-wenshang-miniapp/scripts/api-flow-check.mjs"],
+  ["miniapp", "work/zhongcheng-wenshang-miniapp/scripts/verify-miniapp-api-contract-alignment.mjs"],
   ["miniapp", "work/zhongcheng-wenshang-miniapp/scripts/verify-operations-rehearsal.mjs"],
   ["miniapp", "work/zhongcheng-wenshang-miniapp/scripts/verify-compliance-copy-guard.mjs"],
   ["miniapp", "work/zhongcheng-wenshang-miniapp/scripts/verify-external-blocker-dependency-map.mjs"],
@@ -81,6 +82,7 @@ const requiredArtifacts = [
   ["outputs", "outputs/zhongcheng-wenshang-database-handoff-gate.md"],
   ["outputs", "outputs/zhongcheng-wenshang-api-contract-collection.json"],
   ["outputs", "outputs/zhongcheng-wenshang-api-contract-collection-gate.md"],
+  ["outputs", "outputs/zhongcheng-wenshang-miniapp-api-contract-alignment-gate.md"],
   ["outputs", "outputs/zhongcheng-wenshang-legal-privacy-signoff-template.md"],
   ["outputs", "outputs/zhongcheng-wenshang-legal-privacy-signoff-gate.md"],
   ["outputs", "outputs/zhongcheng-wenshang-legal-privacy-wording-pack.md"],
@@ -186,6 +188,7 @@ const reportLines = [
   "- The legal/privacy wording pack gate only proves review-preparation wording exists; it does not prove legal/privacy sign-off.",
   "- The remote repository handoff runbook gate only proves a source-control handoff procedure exists; it does not prove a remote repository, branch protection, access, or CI run URL.",
   "- The API contract collection gate only proves implemented route documentation is machine-checkable; it does not prove deployment or pilot readiness.",
+  "- The miniapp API contract alignment gate only proves native miniapp wrappers align with the implemented API contract; it does not prove WeChat login, deployment, or pilot readiness.",
   "",
 ];
 

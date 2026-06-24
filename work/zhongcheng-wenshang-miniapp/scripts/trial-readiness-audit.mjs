@@ -114,6 +114,7 @@ const trialApiSmokeReportExists = outputExists("zhongcheng-wenshang-trial-api-sm
 const apiContainerHandoffReportExists = outputExists("zhongcheng-wenshang-api-container-handoff-gate.md");
 const databaseHandoffReportExists = outputExists("zhongcheng-wenshang-database-handoff-gate.md");
 const apiContractCollectionStatus = outputConclusion("zhongcheng-wenshang-api-contract-collection-gate.md");
+const miniappApiContractAlignmentStatus = outputConclusion("zhongcheng-wenshang-miniapp-api-contract-alignment-gate.md");
 const trialConfigTemplateReportExists = outputExists("zhongcheng-wenshang-trial-config-template-gate.md");
 const releaseReviewPacketExists = outputExists("zhongcheng-wenshang-release-review-packet-index.md");
 const unifiedTrialGateReportExists = outputExists("zhongcheng-wenshang-unified-trial-gate-report.md");
@@ -270,6 +271,13 @@ const checks = [
     "Implemented API contract collection",
     apiContractCollectionStatus === "API_CONTRACT_COLLECTION_READY" ? "PASS" : "FAIL",
     `outputs/zhongcheng-wenshang-api-contract-collection-gate.md says ${apiContractCollectionStatus}.`,
+    false,
+  ),
+  check(
+    "miniapp-api-contract-alignment",
+    "Miniapp API wrapper and backend contract alignment",
+    miniappApiContractAlignmentStatus === "MINIAPP_API_CONTRACT_ALIGNMENT_READY" ? "PASS" : "FAIL",
+    `outputs/zhongcheng-wenshang-miniapp-api-contract-alignment-gate.md says ${miniappApiContractAlignmentStatus}.`,
     false,
   ),
   check(
