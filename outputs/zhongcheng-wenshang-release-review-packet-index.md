@@ -39,6 +39,7 @@ It still cannot be used for real external restaurant or hotel owner pilot data b
 | API container handoff | `API_CONTAINER_HANDOFF_READY` | `outputs/zhongcheng-wenshang-api-container-handoff-gate.md` | Container packaging handoff exists; this does not prove the image was deployed or smoke-tested. |
 | API database handoff | `DATABASE_HANDOFF_READY` | `outputs/zhongcheng-wenshang-database-handoff-gate.md` | Migration, seed, and local PostgreSQL verification handoff exists; this does not prove a real cloud database, backup, restore, or monitoring setup. |
 | Trial config template | `TRIAL_CONFIG_TEMPLATE_READY` | `outputs/zhongcheng-wenshang-trial-config-template-gate.md` | Safe placeholder templates exist; this does not prove real secrets or deployed infrastructure. |
+| Trial env file preflight | `TRIAL_ENV_FILE_TEMPLATE_READY` | `outputs/zhongcheng-wenshang-trial-env-file-gate.md` | API trial env template is complete and candidate env files can be checked without printing raw secrets; this does not prove deployment or real secret approval. |
 | Miniapp trial environment | `TRIAL_ENVIRONMENT_NOT_READY` | `outputs/zhongcheng-wenshang-trial-environment-gate.md` | Real AppID and production HTTPS API are not configured. |
 | API backend environment | `TRIAL_BACKEND_NOT_READY` | `outputs/zhongcheng-wenshang-trial-backend-gate.md` | Backend is not configured as production/PostgreSQL/WeChat/JWT trial runtime. |
 | Remote API smoke | `TRIAL_API_SMOKE_NOT_READY` | `outputs/zhongcheng-wenshang-trial-api-smoke-gate.md` | No deployed HTTPS backend URL was provided for smoke verification. |
@@ -57,6 +58,7 @@ It still cannot be used for real external restaurant or hotel owner pilot data b
 - PII export is masked by default and full PII export is gated.
 - PII access request workflow exists for governance evidence.
 - Trial deployment handoff exists for technical team execution.
+- Trial env file preflight exists for checking `.env.trial.example` and secure candidate env files without echoing raw secrets.
 - Local operations rehearsal can run the MVP loop through API contracts.
 - User-facing miniapp copy has an automated compliance guard for first-release red lines.
 - Repository handoff hygiene now has a static secret and redaction guard.
@@ -124,6 +126,7 @@ Read these first:
 - `outputs/zhongcheng-wenshang-api-container-handoff-gate.md`
 - `outputs/zhongcheng-wenshang-database-handoff-gate.md`
 - `outputs/zhongcheng-wenshang-trial-config-template-gate.md`
+- `outputs/zhongcheng-wenshang-trial-env-file-gate.md`
 - `outputs/zhongcheng-wenshang-evidence-intake-checklist.md`
 - `outputs/zhongcheng-wenshang-evidence-intake-status-report.md`
 - `outputs/zhongcheng-wenshang-accepted-evidence-template-pack.md`
@@ -165,6 +168,7 @@ Read these first:
 - `outputs/zhongcheng-wenshang-release-provenance-report.md`
 - `outputs/zhongcheng-wenshang-api-container-handoff-gate.md`
 - `outputs/zhongcheng-wenshang-trial-config-template-gate.md`
+- `outputs/zhongcheng-wenshang-trial-env-file-gate.md`
 - `outputs/zhongcheng-wenshang-evidence-intake-checklist.md`
 - `outputs/zhongcheng-wenshang-evidence-intake-status-report.md`
 - `outputs/zhongcheng-wenshang-accepted-evidence-template-pack.md`
@@ -206,6 +210,7 @@ Read these first:
 - `outputs/zhongcheng-wenshang-release-provenance-report.md`
 - `outputs/zhongcheng-wenshang-api-container-handoff-gate.md`
 - `outputs/zhongcheng-wenshang-trial-config-template-gate.md`
+- `outputs/zhongcheng-wenshang-trial-env-file-gate.md`
 - `outputs/zhongcheng-wenshang-evidence-intake-checklist.md`
 - `outputs/zhongcheng-wenshang-evidence-intake-status-report.md`
 - `outputs/zhongcheng-wenshang-accepted-evidence-template-pack.md`
@@ -253,6 +258,7 @@ Read these first:
 - `outputs/zhongcheng-wenshang-release-provenance-report.md`
 - `outputs/zhongcheng-wenshang-api-container-handoff-gate.md`
 - `outputs/zhongcheng-wenshang-trial-config-template-gate.md`
+- `outputs/zhongcheng-wenshang-trial-env-file-gate.md`
 - `outputs/zhongcheng-wenshang-evidence-intake-checklist.md`
 - `outputs/zhongcheng-wenshang-evidence-intake-status-report.md`
 - `outputs/zhongcheng-wenshang-accepted-evidence-template-pack.md`
@@ -260,6 +266,7 @@ Read these first:
 - `work/zhongcheng-wenshang-api/docs/trial-deployment-handoff.md`
 - `work/zhongcheng-wenshang-api/docs/container-deployment.md`
 - `work/zhongcheng-wenshang-api/.env.trial.example`
+- `work/zhongcheng-wenshang-api/scripts/verify-trial-env-file.mjs`
 - `work/zhongcheng-wenshang-miniapp/docs/trial-environment-config.md`
 - `work/zhongcheng-wenshang-miniapp/docs/wechat-devtools-trial-runbook.md`
 - `outputs/zhongcheng-wenshang-technical-architecture.md`
@@ -291,6 +298,7 @@ Must run before any owner-facing pilot:
 - API: `npm.cmd run verify`
 - API: `npm.cmd run verify:container-handoff`
 - API: `npm.cmd run verify:database-handoff`
+- API: `npm.cmd run verify:trial-env-file`
 - API: `npm.cmd run verify:trial-backend`
 - API: `npm.cmd run verify:trial-smoke`
 - Miniapp: `node .\scripts\verify-miniapp.mjs`
@@ -332,6 +340,7 @@ Required pass conditions:
 - `DEV_LOGIN_ENABLED=false`.
 - Real `WECHAT_APP_ID`, `WECHAT_APP_SECRET`, and strong `JWT_SECRET`.
 - Passing backend environment gate.
+- Passing trial env file preflight for the template and any secure candidate env file.
 - Passing remote API smoke gate.
 - Passing miniapp environment gate.
 - Filled technical deployment evidence file.
@@ -385,6 +394,7 @@ Do not claim any of the following until the evidence exists:
 | Rehearse data protection controls | Technical/Legal/Ops | `DATA_PROTECTION_RUNBOOK_READY` and then `DATA_PROTECTION_EVIDENCE_READY` evidence. |
 | Provide production HTTPS API URL | Technical | Miniapp env config and remote API smoke report. |
 | Provision PostgreSQL trial database | Technical | Migration log and backend gate report. |
+| Preflight candidate API env file | Technical | `TRIAL_ENV_FILE_READY` candidate output with no raw secrets. |
 | Configure WeChat code2Session credentials | Technical | Backend gate and WeChat login evidence. |
 | Fill technical deployment evidence | Technical | `TECHNICAL_DEPLOYMENT_EVIDENCE_READY` gate report. |
 | Put handoff code in real repository | Technical | Source control readiness gate and release provenance report. |
