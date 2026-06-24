@@ -307,6 +307,11 @@ assertContains("scripts/evidence-intake-status.mjs", "Highest Impact Missing Evi
 assertContains("scripts/evidence-intake-status.mjs", "Owner Action Packs");
 assertContains("scripts/evidence-intake-status.mjs", "Blocking Gates");
 assertContains("scripts/evidence-intake-status.mjs", "Hard Gate Blockers");
+assertContains("../../outputs/zhongcheng-wenshang-accepted-evidence-template-pack.md", "Highest Impact Evidence Acceptance Matrix");
+assertContains("../../outputs/zhongcheng-wenshang-accepted-evidence-template-pack.md", "WeChat Mini Program AppID ownership");
+assertContains("../../outputs/zhongcheng-wenshang-accepted-evidence-template-pack.md", "Owner Submission Packet");
+assertContains("../../outputs/zhongcheng-wenshang-accepted-evidence-template-pack.md", "touristappid");
+assertContains("../../outputs/zhongcheng-wenshang-accepted-evidence-template-pack.md", "does not approve");
 assertContains("scripts/project-status-dashboard.mjs", "zhongcheng-wenshang-current-status-dashboard.md");
 assertContains("scripts/project-status-dashboard.mjs", "zhongcheng-wenshang-unified-trial-gate-report.md");
 assertContains("scripts/project-status-dashboard.mjs", "zhongcheng-wenshang-api-container-handoff-gate.md");
