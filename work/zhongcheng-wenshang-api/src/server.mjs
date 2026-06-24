@@ -14,6 +14,7 @@ const code2SessionClient =
 const server = createServer({
   repositories: runtime.repositories,
   repositoryMode: runtime.mode,
+  nodeEnv: config.nodeEnv,
   tokenService,
   code2SessionClient,
   corsOrigin: config.corsOrigin,

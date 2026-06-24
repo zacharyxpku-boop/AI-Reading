@@ -26,7 +26,7 @@ This pack is the technical team's controlled-trial handoff entrypoint. It does n
 | Variable | Trial Required Value | Evidence |
 |---|---|---|
 | `NODE_ENV` | `production` | Backend gate report. |
-| `DATA_STORE` | `postgres` | Backend gate and `/health.repositoryMode`. |
+| `DATA_STORE` | `postgres` | Backend gate, `/health.repositoryMode`, and `/ready.readiness.postgresRepository`. |
 | `DATABASE_URL` | Approved non-local PostgreSQL URL | Redacted deployment config and migration evidence. |
 | `POSTGRES_SSL` | `true` when provider supports SSL | Backend gate report. |
 | `CORS_ORIGIN` | Approved HTTPS origin, not `*` | Backend gate and smoke gate. |

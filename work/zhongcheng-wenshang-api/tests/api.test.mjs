@@ -51,6 +51,13 @@ describe("Zhongcheng Wenshang API scaffold", () => {
     assert.equal(health.response.status, 200);
     assert.equal(health.payload.ok, true);
 
+    const readiness = await json("/ready");
+    assert.equal(readiness.response.status, 503);
+    assert.equal(readiness.payload.ok, false);
+    assert.equal(readiness.payload.readiness.postgresRepository, false);
+    assert.equal(readiness.payload.readiness.wechatLoginConfigured, false);
+    assert.equal(readiness.payload.readiness.tokenSigningConfigured, false);
+
     const wechat = await json("/auth/wechat-login", { method: "POST", body: { code: "mock-code" } });
     assert.equal(wechat.response.status, 501);
     assert.match(wechat.payload.error, /WeChat login is not configured/);

@@ -1,6 +1,6 @@
 # Zhongcheng Wenshang Trial API Smoke Gate
 
-Generated at: 2026-06-24T05:15:12.911Z
+Generated at: 2026-06-24T05:23:37.760Z
 
 Conclusion: TRIAL_API_SMOKE_NOT_READY
 
@@ -23,6 +23,7 @@ This gate checks a deployed trial API URL from outside the process. It does not 
 - Set `TRIAL_API_BASE_URL` to the deployed HTTPS API origin, not localhost.
 - Set `TRIAL_EXPECTED_CORS_ORIGIN` to the approved HTTPS miniapp/web origin used by the trial.
 - `/health` must return JSON with `ok=true` and `repositoryMode=postgres`.
+- `/ready` must return JSON with `ok=true`, production runtime, PostgreSQL repository, disabled dev login, WeChat login configured, and token signing configured.
 - CORS must allow only the expected explicit HTTPS origin.
 - `/auth/dev-login` must not return a usable development token.
 - `/auth/wechat-login` must have an explicit configured boundary and must not expose `session_key`.

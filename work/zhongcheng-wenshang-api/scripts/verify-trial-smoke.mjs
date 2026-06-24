@@ -84,6 +84,7 @@ function writeReport({ status, checks }) {
     "- Set `TRIAL_API_BASE_URL` to the deployed HTTPS API origin, not localhost.",
     "- Set `TRIAL_EXPECTED_CORS_ORIGIN` to the approved HTTPS miniapp/web origin used by the trial.",
     "- `/health` must return JSON with `ok=true` and `repositoryMode=postgres`.",
+    "- `/ready` must return JSON with `ok=true`, production runtime, PostgreSQL repository, disabled dev login, WeChat login configured, and token signing configured.",
     "- CORS must allow only the expected explicit HTTPS origin.",
     "- `/auth/dev-login` must not return a usable development token.",
     "- `/auth/wechat-login` must have an explicit configured boundary and must not expose `session_key`.",
@@ -128,10 +129,15 @@ try {
 
   if (baseUrl && isHttps && !isLocal) {
     const healthUrl = new URL("/health", baseUrl);
+    const readyUrl = new URL("/ready", baseUrl);
     const health = await requestJson(healthUrl, expectedCorsOrigin ? { headers: { origin: expectedCorsOrigin } } : {});
+    const ready = await requestJson(readyUrl, expectedCorsOrigin ? { headers: { origin: expectedCorsOrigin } } : {});
     const healthText = health.text ?? "";
     const healthRepositoryMode = health.payload?.repositoryMode;
+    const readyText = ready.text ?? "";
+    const readyChecks = ready.payload?.readiness ?? {};
     const corsHeader = health.response.headers.get("access-control-allow-origin") ?? "";
+    const readyCorsHeader = ready.response.headers.get("access-control-allow-origin") ?? "";
 
     checks.push(
       check(
@@ -147,10 +153,40 @@ try {
         `repositoryMode=${healthRepositoryMode ?? "(missing)"}`,
       ),
       check(
+        "ready-reachable",
+        "/ready proves controlled-trial readiness shape",
+        ready.response.status === 200 && ready.payload?.ok === true ? "PASS" : "FAIL",
+        `/ready status=${ready.response.status}, ok=${ready.payload?.ok ?? "(missing)"}`,
+      ),
+      check(
+        "ready-production-runtime",
+        "/ready reports production runtime",
+        readyChecks.productionRuntime === true ? "PASS" : "FAIL",
+        `productionRuntime=${readyChecks.productionRuntime ?? "(missing)"}`,
+      ),
+      check(
+        "ready-postgres-repository",
+        "/ready reports PostgreSQL repository",
+        readyChecks.postgresRepository === true ? "PASS" : "FAIL",
+        `postgresRepository=${readyChecks.postgresRepository ?? "(missing)"}`,
+      ),
+      check(
+        "ready-wechat-and-token",
+        "/ready reports WeChat login and token signing configured",
+        readyChecks.wechatLoginConfigured === true && readyChecks.tokenSigningConfigured === true ? "PASS" : "FAIL",
+        `wechatLoginConfigured=${readyChecks.wechatLoginConfigured ?? "(missing)"}, tokenSigningConfigured=${readyChecks.tokenSigningConfigured ?? "(missing)"}`,
+      ),
+      check(
+        "ready-dev-login-disabled",
+        "/ready reports development login disabled",
+        readyChecks.devLoginDisabled === true ? "PASS" : "FAIL",
+        `devLoginDisabled=${readyChecks.devLoginDisabled ?? "(missing)"}`,
+      ),
+      check(
         "cors-origin",
         "CORS allows the expected origin only",
-        expectedCorsOrigin && corsHeader === expectedCorsOrigin ? "PASS" : "FAIL",
-        `access-control-allow-origin=${corsHeader || "(missing)"}`,
+        expectedCorsOrigin && corsHeader === expectedCorsOrigin && readyCorsHeader === expectedCorsOrigin ? "PASS" : "FAIL",
+        `/health access-control-allow-origin=${corsHeader || "(missing)"}, /ready access-control-allow-origin=${readyCorsHeader || "(missing)"}`,
       ),
     );
 
@@ -192,7 +228,7 @@ try {
       ),
     );
 
-    const combinedPublicText = [healthText, devLogin.text, wechatText].join("\n");
+    const combinedPublicText = [healthText, readyText, devLogin.text, wechatText].join("\n");
     checks.push(
       check(
         "no-public-pii-secret-leak",

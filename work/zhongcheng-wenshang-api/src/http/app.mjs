@@ -112,6 +112,7 @@ export function createApp({
   database = createDatabase(),
   repositories: injectedRepositories,
   repositoryMode = "memory",
+  nodeEnv = "development",
   tokenService,
   code2SessionClient,
   corsOrigin = "*",
@@ -126,9 +127,38 @@ export function createApp({
   const repositories = injectedRepositories ?? createRepositories(database);
   const service = createMvpService(repositories);
   const rateLimiter = injectedRateLimiter ?? createRateLimiter({ windowMs: rateLimitWindowMs, max: rateLimitMax });
+  const readinessChecks = () => {
+    const checks = {
+      productionRuntime: nodeEnv === "production",
+      postgresRepository: repositoryMode === "postgres",
+      explicitHttpsCors: typeof corsOrigin === "string" && corsOrigin.startsWith("https://") && corsOrigin !== "*",
+      devLoginDisabled: devLoginEnabled === false,
+      wechatLoginConfigured: Boolean(code2SessionClient),
+      tokenSigningConfigured: Boolean(tokenService),
+      rateLimitsConfigured: Number(rateLimitMax) > 0 && Number(authRateLimitMax) > 0 && Number(authRateLimitMax) <= Number(rateLimitMax),
+    };
+    return {
+      ok: Object.values(checks).every(Boolean),
+      checks,
+    };
+  };
 
   const routes = [
     ["GET", "/health", ({ corsHeaders }) => json(200, { ok: true, service: "zhongcheng-wenshang-api", repositoryMode }, corsHeaders)],
+    ["GET", "/ready", ({ corsHeaders }) => {
+      const readiness = readinessChecks();
+      return json(
+        readiness.ok ? 200 : 503,
+        {
+          ok: readiness.ok,
+          service: "zhongcheng-wenshang-api",
+          repositoryMode,
+          nodeEnv,
+          readiness: readiness.checks,
+        },
+        corsHeaders,
+      );
+    }],
     ["POST", "/auth/dev-login", async ({ body, corsHeaders }) => {
       if (!devLoginEnabled) {
         return json(404, { ok: false, error: "Route not found" }, corsHeaders);

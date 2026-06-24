@@ -31,6 +31,16 @@
       "response": "JSON { ok, service, repositoryMode }"
     },
     {
+      "id": "ready",
+      "method": "GET",
+      "path": "/ready",
+      "auth": false,
+      "roles": [],
+      "purpose": "trialReadinessEndpoint: controlled-trial deployment readiness shape for smoke gates.",
+      "response": "JSON { ok, service, repositoryMode, nodeEnv, readiness }",
+      "boundary": "Returns 503 unless production runtime, PostgreSQL repository, explicit HTTPS CORS, disabled dev login, WeChat login configuration, token signing, and rate limits are all present. It must not expose secrets."
+    },
+    {
       "id": "auth.devLogin",
       "method": "POST",
       "path": "/auth/dev-login",

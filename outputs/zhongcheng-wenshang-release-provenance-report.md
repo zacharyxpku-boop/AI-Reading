@@ -1,8 +1,8 @@
 # Zhongcheng Wenshang Release Provenance Report
 
-Generated at: 2026-06-24T05:16:20.892Z
+Generated at: 2026-06-24T05:23:45.716Z
 
-Conclusion: RELEASE_PROVENANCE_RECORDED
+Conclusion: RELEASE_PROVENANCE_INCOMPLETE
 
 This report records which local source and handoff artifacts were present when the readiness reports were generated. It does not prove deployment, WeChat approval, real backend availability, database state, or legal sign-off.
 
@@ -10,19 +10,19 @@ This report records which local source and handoff artifacts were present when t
 
 - Git root: C:/Users/86136/Documents/Codex/2026-06-23/ai-ai
 - Branch: main
-- Commit: 104c3c8c236d0240984a1d12eab0d59ba16b0930
-- Dirty status: CLEAN
-- Dirty non-output source paths: 0
-- Dirty generated output reports: 0
+- Commit: 810819392fa89f1e01b455aa3af348b4b24e906c
+- Dirty status: DIRTY
+- Dirty non-output source paths: 9
+- Dirty generated output reports: 55
 
 ## Provenance Checks
 
 | ID | Check | Status | Evidence |
 |---|---|---|---|
 | git-root | Git repository root is available | PASS | C:/Users/86136/Documents/Codex/2026-06-23/ai-ai |
-| git-commit | Commit hash is available | PASS | 104c3c8c236d0240984a1d12eab0d59ba16b0930 |
-| clean-source-tree | Source tree is clean outside regenerated output reports | PASS | No non-output source changes. Regenerated output reports currently dirty: 0. |
-| generated-output-state | Regenerated output reports are tracked by source-control readiness | PASS | No regenerated output reports are dirty at provenance generation time. |
+| git-commit | Commit hash is available | PASS | 810819392fa89f1e01b455aa3af348b4b24e906c |
+| clean-source-tree | Source tree is clean outside regenerated output reports | FAIL | Non-output source changes exist: work/zhongcheng-wenshang-api/docs/container-deployment.md, work/zhongcheng-wenshang-api/docs/trial-deployment-handoff.md, work/zhongcheng-wenshang-api/scripts/verify-api-contract-collection.mjs, work/zhongcheng-wenshang-api/scripts/verify-trial-smoke.mjs, work/zhongcheng-wenshang-api/src/http/app.mjs, work/zhongcheng-wenshang-api/src/server.mjs, work/zhongcheng-wenshang-api/tests/api.test.mjs, work/zhongcheng-wenshang-api/tests/runtimeConfig.test.mjs, work/zhongcheng-wenshang-miniapp/scripts/verify-miniapp.mjs |
+| generated-output-state | Regenerated output reports are tracked by source-control readiness | PASS | Dirty generated reports must still be committed before handoff: outputs/zhongcheng-wenshang-accepted-evidence-template-pack-gate.md, outputs/zhongcheng-wenshang-api-container-handoff-gate.md, outputs/zhongcheng-wenshang-api-contract-collection-gate.md, outputs/zhongcheng-wenshang-api-contract-collection.json, outputs/zhongcheng-wenshang-api-observability-handoff-gate.md, outputs/zhongcheng-wenshang-api-spec.md, outputs/zhongcheng-wenshang-api-trial-compose-gate.md, outputs/zhongcheng-wenshang-backup-restore-drill-gate.md, outputs/zhongcheng-wenshang-business-decision-gate.md, outputs/zhongcheng-wenshang-ci-readiness-gate.md, outputs/zhongcheng-wenshang-compliance-copy-gate.md, outputs/zhongcheng-wenshang-current-status-dashboard.md, outputs/zhongcheng-wenshang-data-protection-evidence-gate.md, outputs/zhongcheng-wenshang-data-protection-runbook-gate.md, outputs/zhongcheng-wenshang-database-handoff-gate.md, outputs/zhongcheng-wenshang-dev-login-boundary-gate.md, outputs/zhongcheng-wenshang-evidence-intake-status-report.md, outputs/zhongcheng-wenshang-external-blocker-dependency-map-gate.md, outputs/zhongcheng-wenshang-first-event-sop-pack-gate.md, outputs/zhongcheng-wenshang-first-pilot-resource-request-gate.md, outputs/zhongcheng-wenshang-handoff-artifact-manifest-gate.md, outputs/zhongcheng-wenshang-handoff-artifact-manifest.json, outputs/zhongcheng-wenshang-http-security-headers-gate.md, outputs/zhongcheng-wenshang-legal-privacy-signoff-gate.md, outputs/zhongcheng-wenshang-legal-privacy-wording-pack-gate.md, outputs/zhongcheng-wenshang-miniapp-api-contract-alignment-gate.md, outputs/zhongcheng-wenshang-mock-fallback-boundary-gate.md, outputs/zhongcheng-wenshang-operations-first-event-gate.md, outputs/zhongcheng-wenshang-operations-first-event-runbook-gate.md, outputs/zhongcheng-wenshang-operations-rehearsal-gate.md, outputs/zhongcheng-wenshang-owner-decision-runbook-gate.md, outputs/zhongcheng-wenshang-owner-evidence-workbench-gate.md, outputs/zhongcheng-wenshang-pilot-metrics-evidence-gate.md, outputs/zhongcheng-wenshang-pilot-metrics-runbook-gate.md, outputs/zhongcheng-wenshang-release-provenance-report.md, outputs/zhongcheng-wenshang-remote-repository-evidence-gate.md, outputs/zhongcheng-wenshang-remote-repository-handoff-runbook-gate.md, outputs/zhongcheng-wenshang-repository-secret-redaction-gate.md, outputs/zhongcheng-wenshang-source-control-readiness-gate.md, outputs/zhongcheng-wenshang-technical-deployment-evidence-gate.md, outputs/zhongcheng-wenshang-technical-deployment-evidence-runbook.md, outputs/zhongcheng-wenshang-technical-deployment-runbook-gate.md, outputs/zhongcheng-wenshang-technical-go-live-handoff-gate.md, outputs/zhongcheng-wenshang-technical-go-live-handoff-pack.md, outputs/zhongcheng-wenshang-trial-api-smoke-gate.md, outputs/zhongcheng-wenshang-trial-backend-gate.md, outputs/zhongcheng-wenshang-trial-config-handoff-gate.md, outputs/zhongcheng-wenshang-trial-config-template-gate.md, outputs/zhongcheng-wenshang-trial-environment-gate.md, outputs/zhongcheng-wenshang-trial-readiness-gate.md, outputs/zhongcheng-wenshang-unified-trial-gate-report.md, outputs/zhongcheng-wenshang-wechat-evidence-gate.md, outputs/zhongcheng-wenshang-wechat-login-chain-gate.md, outputs/zhongcheng-wenshang-wechat-platform-evidence-gate.md, outputs/zhongcheng-wenshang-wechat-platform-runbook-gate.md |
 | tracked-handoff-files | Tracked handoff files exist | PASS | All tracked handoff files exist. |
 
 ## Gate Snapshot
@@ -47,8 +47,8 @@ This report records which local source and handoff artifacts were present when t
 | API lockfile | YES | 5708 | 2026-06-23T18:15:02.134Z | work/zhongcheng-wenshang-api/package-lock.json |
 | API Dockerfile | YES | 670 | 2026-06-23T21:21:04.589Z | work/zhongcheng-wenshang-api/Dockerfile |
 | API trial env example | YES | 1211 | 2026-06-23T21:17:18.563Z | work/zhongcheng-wenshang-api/.env.trial.example |
-| API trial deployment handoff | YES | 9297 | 2026-06-24T05:12:02.911Z | work/zhongcheng-wenshang-api/docs/trial-deployment-handoff.md |
-| API container deployment handoff | YES | 3429 | 2026-06-24T05:12:02.909Z | work/zhongcheng-wenshang-api/docs/container-deployment.md |
+| API trial deployment handoff | YES | 9701 | 2026-06-24T05:20:00.870Z | work/zhongcheng-wenshang-api/docs/trial-deployment-handoff.md |
+| API container deployment handoff | YES | 3717 | 2026-06-24T05:20:00.871Z | work/zhongcheng-wenshang-api/docs/container-deployment.md |
 | Miniapp project config | YES | 549 | 2026-06-23T17:54:44.172Z | work/zhongcheng-wenshang-miniapp/project.config.json |
 | Miniapp env config | YES | 580 | 2026-06-24T02:36:52.991Z | work/zhongcheng-wenshang-miniapp/config/env.js |
 | Miniapp trial config doc | YES | 2902 | 2026-06-24T02:36:52.993Z | work/zhongcheng-wenshang-miniapp/docs/trial-environment-config.md |

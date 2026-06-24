@@ -70,7 +70,7 @@ For containerized platforms, run the same command as a release job or one-off ta
 
 ## Health And Smoke Evidence
 
-The image includes a `/health` healthcheck, but that only proves the process responds locally inside the container.
+The image includes a `/health` healthcheck, but that only proves the process responds locally inside the container. The deployed API must also expose `/ready`; that endpoint must return `ok=true` only when production runtime, PostgreSQL, disabled dev login, WeChat login configuration, token signing, rate limits, and explicit HTTPS CORS are all present.
 
 Required external evidence:
 
@@ -83,6 +83,7 @@ npm.cmd run verify:trial-smoke
 Required pass conditions:
 
 - `TRIAL_CONFIG_HANDOFF_READY`
+- `/ready` returns `ok=true` on the deployed API
 - `TRIAL_BACKEND_READY`
 - `TRIAL_API_SMOKE_READY`
 

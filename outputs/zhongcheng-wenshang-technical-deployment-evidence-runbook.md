@@ -43,8 +43,8 @@ Stop and do not fill technical evidence as ready if any item below is true:
 | 4 | PostgreSQL migration log and database mode health evidence. | `TRIAL_BACKEND_READY` | `npm.cmd run verify:trial-backend` |
 | 5 | WeChat credentials configured in secret store, values hidden. | `TRIAL_BACKEND_READY` | `npm.cmd run verify:trial-backend` |
 | 6 | Strong JWT secret configured in secret store, value hidden. | `TRIAL_BACKEND_READY` | `npm.cmd run verify:trial-backend` |
-| 7 | Deployed HTTPS API health result and smoke gate report. | `TRIAL_API_SMOKE_READY` | `npm.cmd run verify:trial-smoke` |
-| 8 | Remote API confirms no dev login, no memory repository mode, and approved CORS. | `TRIAL_API_SMOKE_READY` | `npm.cmd run verify:trial-smoke` |
+| 7 | Deployed HTTPS API health and readiness result plus smoke gate report. | `TRIAL_API_SMOKE_READY` | `npm.cmd run verify:trial-smoke` |
+| 8 | Remote API confirms `/ready.ok=true`, no dev login, no memory repository mode, WeChat/token readiness, and approved CORS. | `TRIAL_API_SMOKE_READY` | `npm.cmd run verify:trial-smoke` |
 | 9 | Filled redacted technical evidence file with the exact gate outputs linked. | `TECHNICAL_DEPLOYMENT_EVIDENCE_READY` | `node .\scripts\verify-technical-deployment-evidence.mjs` |
 | 10 | Unified gate and final audit rerun after technical evidence is accepted. | `READY_FOR_CONTROLLED_WECHAT_TRIAL` prerequisite only | `node .\scripts\run-trial-gates.mjs` |
 
@@ -104,7 +104,7 @@ The final technical packet must include:
 | API URL | Approved HTTPS URL with no secrets in query string. |
 | Config summary | Redacted summary of runtime mode, data store, CORS, dev-login state, WeChat credential presence, and JWT secret presence. |
 | Database proof | Migration result and health evidence proving PostgreSQL or approved database mode. |
-| Smoke proof | `TRIAL_API_SMOKE_READY` report path and timestamp. |
+| Smoke proof | `TRIAL_API_SMOKE_READY` report path and timestamp, including `/ready` result. |
 | Miniapp proof | `TRIAL_ENVIRONMENT_READY` report path and timestamp. |
 | Boundary statement | What this evidence does not approve: payment, public launch, legal/privacy sign-off, WeChat platform approval, or real owner data collection by itself. |
 
@@ -115,4 +115,3 @@ The final technical packet must include:
 - It does not mean `TRIAL_BACKEND_READY`, `TRIAL_API_SMOKE_READY`, or `TRIAL_ENVIRONMENT_READY`.
 - It does not approve WeChat Pay, paid membership, regional organizer income, public launch, or production readiness.
 - It does not permit collecting real restaurant or hotel owner personal data before data-protection and legal gates pass.
-

@@ -51,6 +51,50 @@ Authorization: Bearer <access_token>
 }
 ```
 
+### Implemented Trial Readiness Endpoints
+
+These implemented endpoints are technical controls for controlled-trial handoff. They do not prove legal approval, WeChat platform approval, payment readiness, or real external pilot readiness.
+
+#### GET `/health`
+
+Purpose: process health and repository mode disclosure.
+
+Expected response:
+
+```json
+{
+  "ok": true,
+  "service": "zhongcheng-wenshang-api",
+  "repositoryMode": "postgres"
+}
+```
+
+#### GET `/ready`
+
+Purpose: strict controlled-trial backend readiness shape for remote smoke evidence.
+
+Expected ready response:
+
+```json
+{
+  "ok": true,
+  "service": "zhongcheng-wenshang-api",
+  "repositoryMode": "postgres",
+  "nodeEnv": "production",
+  "readiness": {
+    "productionRuntime": true,
+    "postgresRepository": true,
+    "explicitHttpsCors": true,
+    "devLoginDisabled": true,
+    "wechatLoginConfigured": true,
+    "tokenSigningConfigured": true,
+    "rateLimitsConfigured": true
+  }
+}
+```
+
+Boundary: `/ready` returns `503` unless the deployment has production runtime, PostgreSQL repository, explicit HTTPS CORS, disabled development login, WeChat login configuration, token signing, and rate limits. It must not expose database URLs, WeChat secrets, JWT secrets, openid, unionid, session_key, or phone numbers.
+
 ## 2. Auth
 
 ### POST `/auth/wechat-login`

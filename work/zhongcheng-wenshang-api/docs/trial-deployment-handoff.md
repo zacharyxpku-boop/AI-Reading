@@ -23,6 +23,7 @@ Stop and do not invite restaurant or hotel owners if any item below is true:
 - `/auth/dev-login` returns a usable token.
 - `/auth/wechat-login` returns `501` during a claimed real WeChat trial.
 - `/health` reports `repositoryMode=memory`.
+- `/ready` does not return `ok=true` for production runtime, PostgreSQL, disabled dev login, WeChat login configuration, token signing, and explicit HTTPS CORS.
 - Any report, log, screenshot, or support message exposes raw phone, openid, unionid, session_key, JWT, database URL, or secret.
 - Legal/privacy owner has not approved real personal-data collection and organizer/member benefit wording.
 
@@ -153,6 +154,7 @@ $env:TRIAL_EXPECTED_CORS_ORIGIN="https://<approved-trial-origin>"
    - Process start log with secrets redacted.
    - Repository mode log.
    - Deployment URL.
+   - `/ready` response showing `ok=true`, `postgresRepository=true`, `wechatLoginConfigured=true`, `tokenSigningConfigured=true`, and `devLoginDisabled=true`.
 
 9. Run local process gate on the target environment.
 
@@ -256,6 +258,7 @@ Rollback must be prepared before any owner-facing test:
 The trial backend can be used only when all are true:
 
 - Backend gate: `TRIAL_BACKEND_READY`.
+- Deployed readiness endpoint: `/ready` returns `ok=true` without exposing secrets.
 - Remote API smoke gate: `TRIAL_API_SMOKE_READY`.
 - Miniapp environment gate: `TRIAL_ENVIRONMENT_READY`.
 - WeChat evidence gate: `WECHAT_EVIDENCE_READY`.

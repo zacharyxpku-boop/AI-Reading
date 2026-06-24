@@ -33,6 +33,7 @@ const packageJson = JSON.parse(readText("package.json"));
 
 const expectedRoutes = [
   "GET /health",
+  "GET /ready",
   "POST /auth/dev-login",
   "POST /auth/wechat-login",
   "GET /mvp/home-summary",
@@ -115,6 +116,7 @@ for (const endpoint of endpoints) {
 for (const marker of [
   "notProductionReady",
   "does not prove deployed HTTPS service",
+  "trialReadinessEndpoint",
   "exportsMaskedByDefault",
   "fullPhoneExportRequiresIncludePiiAndActiveGrant",
   "separate reviewer",
@@ -151,6 +153,10 @@ for (const marker of [
 
 if (!packageJson.scripts?.["verify:api-contract"]) {
   fail("package.json missing verify:api-contract script.");
+}
+
+if (!app.includes("readinessChecks") || !app.includes('"GET", "/ready"')) {
+  fail("API app missing /ready readiness endpoint implementation.");
 }
 
 const generatedAt = new Date().toISOString();

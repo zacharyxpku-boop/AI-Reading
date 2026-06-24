@@ -519,6 +519,7 @@ assertContains("scripts/verify-technical-deployment-runbook.mjs", "verify:trial-
 assertContains("../../outputs/zhongcheng-wenshang-technical-deployment-evidence-runbook.md", "Evidence Sequence");
 assertContains("../../outputs/zhongcheng-wenshang-technical-deployment-evidence-runbook.md", "Hard Stop Conditions");
 assertContains("../../outputs/zhongcheng-wenshang-technical-deployment-evidence-runbook.md", "TRIAL_API_SMOKE_READY");
+assertContains("../../outputs/zhongcheng-wenshang-technical-deployment-evidence-runbook.md", "/ready.ok=true");
 assertContains("scripts/verify-operations-first-event.mjs", "OPERATIONS_FIRST_EVENT_READY");
 assertContains("scripts/verify-operations-first-event.mjs", "OPERATIONS_FIRST_EVENT_NOT_READY");
 assertContains("scripts/verify-operations-first-event.mjs", "No income promise in invitation script");
@@ -593,6 +594,8 @@ assertContains("scripts/verify-data-protection-evidence.mjs", "DATA_PROTECTION_E
 assertContains("scripts/verify-data-protection-evidence.mjs", "Restore drill completed on non-production database");
 assertContains("scripts/verify-data-protection-evidence.mjs", "PII access expiry and role revocation process approved");
 assertContains("../../outputs/zhongcheng-wenshang-api-spec.md", "POST `/data-rights-requests`");
+assertContains("../../outputs/zhongcheng-wenshang-api-spec.md", "GET `/ready`");
+assertContains("../../outputs/zhongcheng-wenshang-api-spec.md", "rateLimitsConfigured");
 assertContains("../../outputs/zhongcheng-wenshang-api-spec.md", "dataRights:request");
 assertContains("../../outputs/zhongcheng-wenshang-api-spec.md", "dataRights.review");
 assertContains("../../outputs/zhongcheng-wenshang-api-spec.md", "manual handling only");
