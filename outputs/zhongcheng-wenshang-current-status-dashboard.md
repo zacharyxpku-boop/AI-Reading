@@ -1,6 +1,6 @@
 # Zhongcheng Wenshang Current Status Dashboard
 
-Generated at: 2026-06-24T07:33:42.784Z
+Generated at: 2026-06-24T07:39:09.960Z
 
 Current label: NOT_READY_FOR_REAL_PILOT
 
@@ -35,6 +35,7 @@ This dashboard is generated from existing gate reports and evidence-intake files
 | API backend environment | TRIAL_BACKEND_NOT_READY | outputs/zhongcheng-wenshang-trial-backend-gate.md |
 | Remote API smoke | TRIAL_API_SMOKE_NOT_READY | outputs/zhongcheng-wenshang-trial-api-smoke-gate.md |
 | Miniapp API contract alignment | MINIAPP_API_CONTRACT_ALIGNMENT_READY | outputs/zhongcheng-wenshang-miniapp-api-contract-alignment-gate.md |
+| Miniapp API flow | MINIAPP_API_FLOW_READY | outputs/zhongcheng-wenshang-miniapp-api-flow-gate.md |
 | Mock fallback boundary | MOCK_FALLBACK_BOUNDARY_READY | outputs/zhongcheng-wenshang-mock-fallback-boundary-gate.md |
 | Dev login boundary | DEV_LOGIN_BOUNDARY_READY | outputs/zhongcheng-wenshang-dev-login-boundary-gate.md |
 | Operations rehearsal | OPERATIONS_REHEARSAL_READY | outputs/zhongcheng-wenshang-operations-rehearsal-gate.md |
@@ -162,6 +163,7 @@ This dashboard is generated from existing gate reports and evidence-intake files
 | Backup restore evidence pack gate | YES | outputs/zhongcheng-wenshang-backup-restore-evidence-pack-gate.md |
 | Migration rollback runbook gate | YES | outputs/zhongcheng-wenshang-migration-rollback-runbook-gate.md |
 | Miniapp API contract alignment gate | YES | outputs/zhongcheng-wenshang-miniapp-api-contract-alignment-gate.md |
+| Miniapp API flow gate | YES | outputs/zhongcheng-wenshang-miniapp-api-flow-gate.md |
 | Mock fallback boundary gate | YES | outputs/zhongcheng-wenshang-mock-fallback-boundary-gate.md |
 | Dev login boundary gate | YES | outputs/zhongcheng-wenshang-dev-login-boundary-gate.md |
 | Trial config template gate | YES | outputs/zhongcheng-wenshang-trial-config-template-gate.md |

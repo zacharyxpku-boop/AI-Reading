@@ -1,6 +1,6 @@
 # Zhongcheng Wenshang Unified Trial Gate Report
 
-Generated at: 2026-06-24T07:33:42.660Z
+Generated at: 2026-06-24T07:39:09.834Z
 
 Conclusion: NOT_READY_FOR_REAL_PILOT
 
@@ -25,7 +25,7 @@ This report runs the current API, miniapp, evidence, dashboard, and readiness ga
 | API backend environment gate | 0 | `npm.cmd run verify:trial-backend` |
 | Remote API smoke gate | 0 | `npm.cmd run verify:trial-smoke` |
 | Miniapp scaffold verification | 0 | `C:\Program Files\nodejs\node.exe scripts/verify-miniapp.mjs` |
-| Miniapp API flow check | 0 | `C:\Program Files\nodejs\node.exe scripts/api-flow-check.mjs` |
+| Miniapp API flow gate | 0 | `C:\Program Files\nodejs\node.exe scripts/verify-miniapp-api-flow-gate.mjs` |
 | Miniapp API contract alignment gate | 0 | `C:\Program Files\nodejs\node.exe scripts/verify-miniapp-api-contract-alignment.mjs` |
 | Mock fallback boundary gate | 0 | `C:\Program Files\nodejs\node.exe scripts/verify-mock-fallback-boundary.mjs` |
 | Dev login boundary gate | 0 | `C:\Program Files\nodejs\node.exe scripts/verify-dev-login-boundary.mjs` |
@@ -90,6 +90,7 @@ This report runs the current API, miniapp, evidence, dashboard, and readiness ga
 | Migration rollback runbook | MIGRATION_ROLLBACK_RUNBOOK_READY | outputs/zhongcheng-wenshang-migration-rollback-runbook-gate.md |
 | API backend environment | TRIAL_BACKEND_NOT_READY | outputs/zhongcheng-wenshang-trial-backend-gate.md |
 | Remote API smoke | TRIAL_API_SMOKE_NOT_READY | outputs/zhongcheng-wenshang-trial-api-smoke-gate.md |
+| Miniapp API flow | MINIAPP_API_FLOW_READY | outputs/zhongcheng-wenshang-miniapp-api-flow-gate.md |
 | Miniapp API contract alignment | MINIAPP_API_CONTRACT_ALIGNMENT_READY | outputs/zhongcheng-wenshang-miniapp-api-contract-alignment-gate.md |
 | Mock fallback boundary | MOCK_FALLBACK_BOUNDARY_READY | outputs/zhongcheng-wenshang-mock-fallback-boundary-gate.md |
 | Dev login boundary | DEV_LOGIN_BOUNDARY_READY | outputs/zhongcheng-wenshang-dev-login-boundary-gate.md |
@@ -389,12 +390,13 @@ Miniapp scaffold verification passed: 8 pages checked.
 
 ```
 
-### Miniapp API flow check
+### Miniapp API flow gate
 
 Exit code: 0
 
 ```text
-Miniapp data source API flow check passed.
+Miniapp API flow status: MINIAPP_API_FLOW_READY
+Report: C:\Users\86136\Documents\Codex\2026-06-23\ai-ai\outputs\zhongcheng-wenshang-miniapp-api-flow-gate.md
 
 
 ```
@@ -507,7 +509,7 @@ Exit code: 0
 
 ```text
 Repository secret redaction status: REPOSITORY_SECRET_REDACTION_GUARD_READY
-Scanned text files: 346
+Scanned text files: 348
 Report: C:\Users\86136\Documents\Codex\2026-06-23\ai-ai\outputs\zhongcheng-wenshang-repository-secret-redaction-gate.md
 
 
