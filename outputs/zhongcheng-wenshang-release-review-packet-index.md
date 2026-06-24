@@ -47,6 +47,7 @@ It still cannot be used for real external restaurant or hotel owner pilot data b
 | Miniapp trial environment | `TRIAL_ENVIRONMENT_NOT_READY` | `outputs/zhongcheng-wenshang-trial-environment-gate.md` | Real AppID and production HTTPS API are not configured. |
 | API backend environment | `TRIAL_BACKEND_NOT_READY` | `outputs/zhongcheng-wenshang-trial-backend-gate.md` | Backend is not configured as production/PostgreSQL/WeChat/JWT trial runtime. |
 | Remote API smoke | `TRIAL_API_SMOKE_NOT_READY` | `outputs/zhongcheng-wenshang-trial-api-smoke-gate.md` | No deployed HTTPS backend URL was provided for smoke verification. |
+| WeChat screenshot manifest | `WECHAT_SCREENSHOT_MANIFEST_READY` | `outputs/zhongcheng-wenshang-wechat-screenshot-manifest-gate.md` | Screenshot evidence template exists; this does not prove screenshots were captured, redacted, reviewed, or accepted. |
 | WeChat evidence | `WECHAT_EVIDENCE_NOT_READY` | `outputs/zhongcheng-wenshang-wechat-evidence-gate.md` | No filled DevTools or phone evidence package exists. |
 | WeChat platform runbook | `WECHAT_PLATFORM_RUNBOOK_READY` | `outputs/zhongcheng-wenshang-wechat-platform-runbook-gate.md` | Submission-preparation procedure exists; this does not prove real AppID, domain, privacy guide, upload version, or platform evidence. |
 | WeChat platform evidence | `WECHAT_PLATFORM_EVIDENCE_NOT_READY` | `outputs/zhongcheng-wenshang-wechat-platform-evidence-gate.md` | AppID ownership, service category, legal domain, privacy guide, legal text URLs, tester/developer roles, upload version, and payment boundary have not been accepted. |
@@ -328,6 +329,7 @@ Must run before any owner-facing pilot:
 - API: `npm.cmd run verify:trial-smoke`
 - Miniapp: `node .\scripts\verify-miniapp.mjs`
 - Miniapp: `node .\scripts\verify-trial-environment.mjs`
+- Miniapp: `node .\scripts\verify-wechat-screenshot-manifest.mjs`
 - Miniapp: `node .\scripts\verify-wechat-evidence.mjs`
 - Miniapp: `node .\scripts\verify-wechat-platform-runbook.mjs`
 - Miniapp: `node .\scripts\trial-readiness-audit.mjs`
@@ -356,6 +358,7 @@ Required pass conditions:
 - `WECHAT_PLATFORM_RUNBOOK_READY`
 - `LEGAL_PRIVACY_WORDING_PACK_READY`
 - `TRIAL_ENVIRONMENT_READY`
+- `WECHAT_SCREENSHOT_MANIFEST_READY`
 - `WECHAT_EVIDENCE_READY`
 - `READY_FOR_CONTROLLED_WECHAT_TRIAL`
 
@@ -381,6 +384,7 @@ Required pass conditions:
 - Passing WeChat platform runbook gate before attempting WeChat platform evidence collection.
 - Passing legal/privacy wording pack gate before filling final legal/privacy sign-off evidence.
 - Filled WeChat DevTools or phone evidence file.
+- Filled screenshot manifest mapping F01-F18 to redacted screenshot references.
 - Passing WeChat evidence gate.
 - Passing business decision gate.
 - Passing operations first-event gate.
@@ -433,6 +437,7 @@ Do not claim any of the following until the evidence exists:
 | Follow remote repository handoff runbook | Technical | `REMOTE_REPOSITORY_HANDOFF_RUNBOOK_READY` and then filled remote repository evidence. |
 | Fill remote repository evidence | Technical | `REMOTE_REPOSITORY_EVIDENCE_READY` gate report. |
 | Enable CI on remote repository | Technical | `CI_WORKFLOW_READY` gate report and successful remote CI run URL. |
+| Prepare WeChat screenshot manifest | Technical/Ops | `WECHAT_SCREENSHOT_MANIFEST_READY` and filled screenshot manifest before final WeChat evidence review. |
 | Fill WeChat DevTools/phone evidence package | Technical/Ops | `outputs/zhongcheng-wenshang-wechat-trial-evidence.md`. |
 | Approve privacy and user agreements | Legal | Written sign-off note. |
 | Approve organizer benefit wording | Legal/Business | Written sign-off note. |

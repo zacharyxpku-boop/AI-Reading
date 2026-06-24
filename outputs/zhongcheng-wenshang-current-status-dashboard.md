@@ -1,6 +1,6 @@
 # Zhongcheng Wenshang Current Status Dashboard
 
-Generated at: 2026-06-24T06:21:01.481Z
+Generated at: 2026-06-24T06:29:56.836Z
 
 Current label: NOT_READY_FOR_REAL_PILOT
 
@@ -47,6 +47,7 @@ This dashboard is generated from existing gate reports and evidence-intake files
 | Pilot metrics runbook | PILOT_METRICS_RUNBOOK_READY | outputs/zhongcheng-wenshang-pilot-metrics-runbook-gate.md |
 | Data protection runbook | DATA_PROTECTION_RUNBOOK_READY | outputs/zhongcheng-wenshang-data-protection-runbook-gate.md |
 | WeChat platform runbook | WECHAT_PLATFORM_RUNBOOK_READY | outputs/zhongcheng-wenshang-wechat-platform-runbook-gate.md |
+| WeChat screenshot manifest | WECHAT_SCREENSHOT_MANIFEST_READY | outputs/zhongcheng-wenshang-wechat-screenshot-manifest-gate.md |
 | Legal/privacy wording pack | LEGAL_PRIVACY_WORDING_PACK_READY | outputs/zhongcheng-wenshang-legal-privacy-wording-pack-gate.md |
 | Remote repository handoff runbook | REMOTE_REPOSITORY_HANDOFF_RUNBOOK_READY | outputs/zhongcheng-wenshang-remote-repository-handoff-runbook-gate.md |
 | Owner decision runbook | OWNER_DECISION_RUNBOOK_READY | outputs/zhongcheng-wenshang-owner-decision-runbook-gate.md |
@@ -69,7 +70,7 @@ This dashboard is generated from existing gate reports and evidence-intake files
 | Handoff artifact manifest | HANDOFF_MANIFEST_READY | outputs/zhongcheng-wenshang-handoff-artifact-manifest-gate.md |
 | Technical go-live handoff | GO_LIVE_HANDOFF_PACK_READY | outputs/zhongcheng-wenshang-technical-go-live-handoff-gate.md |
 | Release review packet | RELEASE_REVIEW_PACKET_READY | outputs/zhongcheng-wenshang-release-review-packet-gate.md |
-| Release provenance | RELEASE_PROVENANCE_RECORDED | outputs/zhongcheng-wenshang-release-provenance-report.md |
+| Release provenance | RELEASE_PROVENANCE_INCOMPLETE | outputs/zhongcheng-wenshang-release-provenance-report.md |
 
 ## Intake Status
 
@@ -92,6 +93,8 @@ This dashboard is generated from existing gate reports and evidence-intake files
 | Remote repository handoff runbook gate | YES | outputs/zhongcheng-wenshang-remote-repository-handoff-runbook-gate.md |
 | WeChat platform evidence gate | YES | outputs/zhongcheng-wenshang-wechat-platform-evidence-gate.md |
 | WeChat platform evidence template | YES | outputs/zhongcheng-wenshang-wechat-platform-evidence-template.md |
+| WeChat screenshot manifest template | YES | outputs/zhongcheng-wenshang-wechat-screenshot-manifest-template.md |
+| WeChat screenshot manifest gate | YES | outputs/zhongcheng-wenshang-wechat-screenshot-manifest-gate.md |
 | Data protection evidence gate | YES | outputs/zhongcheng-wenshang-data-protection-evidence-gate.md |
 | Data protection evidence template | YES | outputs/zhongcheng-wenshang-data-protection-evidence-template.md |
 | Backup restore evidence template | YES | outputs/zhongcheng-wenshang-backup-restore-evidence-template.md |
@@ -122,6 +125,7 @@ This dashboard is generated from existing gate reports and evidence-intake files
 | Pilot metrics runbook gate | YES | outputs/zhongcheng-wenshang-pilot-metrics-runbook-gate.md |
 | Data protection runbook gate | YES | outputs/zhongcheng-wenshang-data-protection-runbook-gate.md |
 | WeChat platform submission runbook | YES | outputs/zhongcheng-wenshang-wechat-platform-runbook-gate.md |
+| WeChat screenshot manifest gate | YES | outputs/zhongcheng-wenshang-wechat-screenshot-manifest-gate.md |
 | Legal/privacy wording pack | YES | outputs/zhongcheng-wenshang-legal-privacy-wording-pack.md |
 | Legal/privacy wording pack gate | YES | outputs/zhongcheng-wenshang-legal-privacy-wording-pack-gate.md |
 | Operations first event template | YES | outputs/zhongcheng-wenshang-operations-first-event-evidence-template.md |
@@ -176,6 +180,7 @@ This dashboard is generated from existing gate reports and evidence-intake files
 | WeChat Platform | Provide AppID ownership, service category, legal domains, ICP/domain/HTTPS proof, privacy guide, legal text URLs, tester/developer roles, upload version, and payment boundary evidence. |
 | WeChat Platform Runbook | Use the WeChat platform submission runbook before filling platform evidence; the runbook is not platform readiness evidence by itself. |
 | WeChat Platform Gate | Fill and approve the WeChat platform evidence file, then rerun the WeChat platform evidence gate. |
+| WeChat Screenshots | Use the screenshot manifest before filling WeChat DevTools or phone evidence; the manifest gate is structure only, not screenshot proof. |
 | Data Protection | Provide backup policy, restore drill, RTO/RPO, monitoring, audit retention, PII export tracking, PII expiry/revocation, deletion/correction, and incident escalation evidence. |
 | Data Protection Runbook | Use the data-protection trial runbook to rehearse backup, restore, monitoring, audit, PII export, deletion/correction, and incident response before filling evidence. |
 | Backup Restore Drill | Use the backup restore drill pack to prepare PostgreSQL restore, validation query, RTO/RPO, cleanup, and redaction evidence before filling data-protection evidence. |

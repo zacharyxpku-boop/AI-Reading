@@ -1,6 +1,6 @@
 # Zhongcheng Wenshang Miniapp Trial Readiness Gate
 
-Generated at: 2026-06-24T06:21:01.601Z
+Generated at: 2026-06-24T06:29:56.685Z
 
 Conclusion: NOT_READY_FOR_REAL_PILOT
 
@@ -70,7 +70,7 @@ This gate is deliberately conservative. Passing local integration, API tests, or
 | technical-deployment-runbook-gate | Technical deployment evidence runbook | PASS | outputs/zhongcheng-wenshang-technical-deployment-runbook-gate.md says TECHNICAL_DEPLOYMENT_RUNBOOK_READY. |
 | legal-privacy-signoff-gate | Legal/privacy sign-off hard gate | FAIL | outputs/zhongcheng-wenshang-legal-privacy-signoff-gate.md says LEGAL_PRIVACY_SIGNOFF_NOT_READY. |
 | source-control-readiness | Source control readiness gate | FAIL | outputs/zhongcheng-wenshang-source-control-readiness-gate.md says SOURCE_CONTROL_NOT_READY. It must say SOURCE_CONTROL_READY before pilot handoff. |
-| release-provenance-report | Release provenance and handoff artifact snapshot | PASS | outputs/zhongcheng-wenshang-release-provenance-report.md says RELEASE_PROVENANCE_RECORDED. It must say RELEASE_PROVENANCE_RECORDED with a clean source tree before pilot handoff. Dirty regenerated outputs remain covered by the source-control readiness gate. |
+| release-provenance-report | Release provenance and handoff artifact snapshot | FAIL | outputs/zhongcheng-wenshang-release-provenance-report.md says RELEASE_PROVENANCE_INCOMPLETE. It must say RELEASE_PROVENANCE_RECORDED with a clean source tree before pilot handoff. Dirty regenerated outputs remain covered by the source-control readiness gate. |
 | evidence-intake-checklist | External evidence intake checklist | PASS | outputs/zhongcheng-wenshang-evidence-intake-checklist.md exists and can collect missing business, technical, operations, and legal evidence. |
 | evidence-intake-status-report | Evidence intake status report | PASS | outputs/zhongcheng-wenshang-evidence-intake-status-report.md exists and summarizes missing owner evidence and hard-gate blockers. |
 | accepted-evidence-template-pack | Accepted evidence template pack | PASS | outputs/zhongcheng-wenshang-accepted-evidence-template-pack-gate.md says ACCEPTED_EVIDENCE_TEMPLATE_PACK_READY. The pack must be structurally verified before it is used for evidence intake. |
@@ -81,6 +81,7 @@ This gate is deliberately conservative. Passing local integration, API tests, or
 | readiness-checklist | Miniapp pre-launch checklist | PASS | docs/miniapp-readiness-checklist.md exists. |
 | course-follow-up-evidence | Course lead follow-up coverage | PASS | runbook covers follow-up. api-flow-check covers follow-up. checklist mentions follow-up. |
 | evidence-template | Trial evidence template | PASS | outputs/zhongcheng-wenshang-wechat-trial-evidence-template.md exists. |
+| wechat-screenshot-manifest | WeChat screenshot manifest template and structural gate | PASS | outputs/zhongcheng-wenshang-wechat-screenshot-manifest-gate.md says WECHAT_SCREENSHOT_MANIFEST_READY. This only proves screenshot intake structure, not real screenshots or phone evidence. |
 | filled-evidence | Filled WeChat DevTools or real-device evidence package | FAIL | No filled WeChat DevTools or real-device evidence package was found. |
 | wechat-platform-evidence-template | WeChat platform setup evidence template | PASS | outputs/zhongcheng-wenshang-wechat-platform-evidence-template.md exists. |
 | data-protection-evidence-template | Data protection evidence template | PASS | outputs/zhongcheng-wenshang-data-protection-evidence-template.md exists. |
@@ -96,6 +97,7 @@ This gate is deliberately conservative. Passing local integration, API tests, or
 - Run `node .\scripts\verify-trial-environment.mjs` before any WeChat owner-facing pilot package.
 - Run API `npm.cmd run verify:trial-backend` before any owner-facing backend deployment.
 - Run API `npm.cmd run verify:trial-smoke` against the deployed HTTPS backend before any owner-facing backend deployment.
+- Run `node .\scripts\verify-wechat-screenshot-manifest.mjs` before assigning screenshot collection.
 - Run `node .\scripts\verify-wechat-evidence.mjs` after any DevTools or phone trial evidence is collected.
 - Validate privacy-consent and PII-masking mechanics in local API flows.
 - Record local PII access requests and exercise time-limited scoped grants before any full-phone export test.
@@ -122,6 +124,7 @@ This gate is deliberately conservative. Passing local integration, API tests, or
 - PostgreSQL or equivalent real database environment.
 - Data protection evidence gate says `DATA_PROTECTION_EVIDENCE_READY` for backup, restore drill, RTO/RPO, monitoring, audit retention, PII access expiry/revocation, data deletion/correction, and incident response.
 - WeChat code2Session login chain.
+- WeChat screenshot manifest gate says `WECHAT_SCREENSHOT_MANIFEST_READY`, then the filled evidence package links to the actual redacted screenshots.
 - Filled WeChat DevTools and real-device evidence package.
 - WeChat platform evidence gate says `WECHAT_PLATFORM_EVIDENCE_READY` for AppID ownership, service category, legal domains, privacy guide, legal text URLs, tester/developer roles, upload version, and payment boundary.
 - Operations first-event gate says `OPERATIONS_FIRST_EVENT_READY`.

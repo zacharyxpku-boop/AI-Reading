@@ -1,6 +1,6 @@
 # Zhongcheng Wenshang Unified Trial Gate Report
 
-Generated at: 2026-06-24T06:21:01.633Z
+Generated at: 2026-06-24T06:29:56.720Z
 
 Conclusion: NOT_READY_FOR_REAL_PILOT
 
@@ -38,6 +38,7 @@ This report runs the current API, miniapp, evidence, dashboard, and readiness ga
 | Pilot metrics runbook gate | 0 | `C:\Program Files\nodejs\node.exe scripts/verify-pilot-metrics-runbook.mjs` |
 | Data protection runbook gate | 0 | `C:\Program Files\nodejs\node.exe scripts/verify-data-protection-runbook.mjs` |
 | WeChat platform runbook gate | 0 | `C:\Program Files\nodejs\node.exe scripts/verify-wechat-platform-runbook.mjs` |
+| WeChat screenshot manifest gate | 0 | `C:\Program Files\nodejs\node.exe scripts/verify-wechat-screenshot-manifest.mjs` |
 | Legal/privacy wording pack gate | 0 | `C:\Program Files\nodejs\node.exe scripts/verify-legal-privacy-wording-pack.mjs` |
 | Remote repository handoff runbook gate | 0 | `C:\Program Files\nodejs\node.exe scripts/verify-remote-repository-handoff-runbook.mjs` |
 | Owner decision runbook gate | 0 | `C:\Program Files\nodejs\node.exe scripts/verify-owner-decision-runbook.mjs` |
@@ -95,6 +96,7 @@ This report runs the current API, miniapp, evidence, dashboard, and readiness ga
 | Pilot metrics runbook | PILOT_METRICS_RUNBOOK_READY | outputs/zhongcheng-wenshang-pilot-metrics-runbook-gate.md |
 | Data protection runbook | DATA_PROTECTION_RUNBOOK_READY | outputs/zhongcheng-wenshang-data-protection-runbook-gate.md |
 | WeChat platform runbook | WECHAT_PLATFORM_RUNBOOK_READY | outputs/zhongcheng-wenshang-wechat-platform-runbook-gate.md |
+| WeChat screenshot manifest | WECHAT_SCREENSHOT_MANIFEST_READY | outputs/zhongcheng-wenshang-wechat-screenshot-manifest-gate.md |
 | Legal/privacy wording pack | LEGAL_PRIVACY_WORDING_PACK_READY | outputs/zhongcheng-wenshang-legal-privacy-wording-pack-gate.md |
 | Remote repository handoff runbook | REMOTE_REPOSITORY_HANDOFF_RUNBOOK_READY | outputs/zhongcheng-wenshang-remote-repository-handoff-runbook-gate.md |
 | Owner decision runbook | OWNER_DECISION_RUNBOOK_READY | outputs/zhongcheng-wenshang-owner-decision-runbook-gate.md |
@@ -116,7 +118,7 @@ This report runs the current API, miniapp, evidence, dashboard, and readiness ga
 | Handoff artifact manifest | HANDOFF_MANIFEST_READY | outputs/zhongcheng-wenshang-handoff-artifact-manifest-gate.md |
 | Technical go-live handoff | GO_LIVE_HANDOFF_PACK_READY | outputs/zhongcheng-wenshang-technical-go-live-handoff-gate.md |
 | Release review packet | RELEASE_REVIEW_PACKET_READY | outputs/zhongcheng-wenshang-release-review-packet-gate.md |
-| Release provenance | RELEASE_PROVENANCE_RECORDED | outputs/zhongcheng-wenshang-release-provenance-report.md |
+| Release provenance | RELEASE_PROVENANCE_INCOMPLETE | outputs/zhongcheng-wenshang-release-provenance-report.md |
 | Final trial readiness | NOT_READY_FOR_REAL_PILOT | outputs/zhongcheng-wenshang-trial-readiness-gate.md |
 
 ## Evidence Intake
@@ -140,6 +142,7 @@ This report runs the current API, miniapp, evidence, dashboard, and readiness ga
 - Deployed API with production settings and PostgreSQL.
 - WeChat login credentials and server-side code2Session evidence.
 - Filled WeChat DevTools or phone evidence package.
+- WeChat screenshot manifest template must be used before filling the DevTools or phone evidence file.
 - Filled WeChat platform setup evidence for AppID ownership, legal domains, privacy guide, user agreement, privacy policy, tester/developer roles, upload version, and payment boundary.
 - WeChat platform submission runbook must be rehearsed before the WeChat platform evidence file is filled.
 - Filled data-protection evidence for backup, restore drill, RTO/RPO, monitoring, audit retention, PII access expiry/revocation, data deletion/correction, and incident response.
@@ -463,7 +466,7 @@ Exit code: 0
 
 ```text
 Repository secret redaction status: REPOSITORY_SECRET_REDACTION_GUARD_READY
-Scanned text files: 323
+Scanned text files: 326
 Report: C:\Users\86136\Documents\Codex\2026-06-23\ai-ai\outputs\zhongcheng-wenshang-repository-secret-redaction-gate.md
 
 
@@ -509,6 +512,17 @@ Exit code: 0
 ```text
 WeChat platform runbook status: WECHAT_PLATFORM_RUNBOOK_READY
 Report: C:\Users\86136\Documents\Codex\2026-06-23\ai-ai\outputs\zhongcheng-wenshang-wechat-platform-runbook-gate.md
+
+
+```
+
+### WeChat screenshot manifest gate
+
+Exit code: 0
+
+```text
+WeChat screenshot manifest status: WECHAT_SCREENSHOT_MANIFEST_READY
+Report: C:\Users\86136\Documents\Codex\2026-06-23\ai-ai\outputs\zhongcheng-wenshang-wechat-screenshot-manifest-gate.md
 
 
 ```
@@ -750,7 +764,7 @@ Report: C:\Users\86136\Documents\Codex\2026-06-23\ai-ai\outputs\zhongcheng-wensh
 Exit code: 0
 
 ```text
-Release provenance status: RELEASE_PROVENANCE_RECORDED
+Release provenance status: RELEASE_PROVENANCE_INCOMPLETE
 Report: C:\Users\86136\Documents\Codex\2026-06-23\ai-ai\outputs\zhongcheng-wenshang-release-provenance-report.md
 
 

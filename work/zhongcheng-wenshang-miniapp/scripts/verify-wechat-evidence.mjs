@@ -9,6 +9,7 @@ const enforce = process.argv.includes("--enforce");
 
 const evidenceFile = path.join(outputsDir, "zhongcheng-wenshang-wechat-trial-evidence.md");
 const templateFile = path.join(outputsDir, "zhongcheng-wenshang-wechat-trial-evidence-template-v2.md");
+const screenshotManifestGateFile = path.join(outputsDir, "zhongcheng-wenshang-wechat-screenshot-manifest-gate.md");
 const reportFile = path.join(outputsDir, "zhongcheng-wenshang-wechat-evidence-gate.md");
 
 function readIfExists(filePath) {
@@ -29,6 +30,7 @@ function escapeRegExp(value) {
 
 const evidence = readIfExists(evidenceFile);
 const template = readIfExists(templateFile);
+const screenshotManifestGate = readIfExists(screenshotManifestGateFile);
 const hasEvidence = Boolean(evidence);
 const isTemplateOnly = evidence.includes("TEMPLATE_NOT_FILLED") || evidence.includes("TODO");
 const requiredStatement = "This is not production-ready unless all hard stop conditions are cleared.";
@@ -67,6 +69,7 @@ const hasGateResults =
   evidence.includes("TRIAL_ENVIRONMENT_READY") ||
   evidence.includes("TRIAL_ENVIRONMENT_NOT_READY");
 const hasRepositoryMode = /Repository mode:\s*(postgres|memory)/i.test(evidence) || /Backend repository mode:\s*(postgres|memory)/i.test(evidence);
+const screenshotManifestReady = screenshotManifestGate.includes("WECHAT_SCREENSHOT_MANIFEST_READY");
 const hasBannedPiiLeak =
   /1[3-9]\d{9}/.test(evidence) ||
   /openid\s*[:=]\s*[A-Za-z0-9_-]{8,}/i.test(evidence) ||
@@ -99,6 +102,15 @@ const checks = [
     "At least 10 non-empty screenshot references",
     screenshotRefs >= 10 ? "PASS" : "FAIL",
     `Found ${screenshotRefs} non-empty screenshot references.`,
+  ),
+  check(
+    "screenshot-manifest",
+    "Screenshot manifest structural gate is ready",
+    screenshotManifestReady ? "PASS" : "FAIL",
+    screenshotManifestReady
+      ? "outputs/zhongcheng-wenshang-wechat-screenshot-manifest-gate.md says WECHAT_SCREENSHOT_MANIFEST_READY."
+      : "Missing or not-ready screenshot manifest structural gate.",
+    false,
   ),
   check(
     "flow-pass-count",

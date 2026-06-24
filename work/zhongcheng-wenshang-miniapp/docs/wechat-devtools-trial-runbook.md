@@ -295,6 +295,18 @@ Start from the stable template:
 
 `outputs/zhongcheng-wenshang-wechat-trial-evidence-template-v2.md`
 
+Fill the screenshot manifest before final evidence review:
+
+`outputs/zhongcheng-wenshang-wechat-screenshot-manifest-template.md`
+
+Then run:
+
+```powershell
+node .\scripts\verify-wechat-screenshot-manifest.mjs
+```
+
+The required structural pass condition is `WECHAT_SCREENSHOT_MANIFEST_READY`. This does not prove that screenshots were captured or accepted; it only proves the screenshot collection template and mapping exist.
+
 Required evidence:
 
 - Date/time.

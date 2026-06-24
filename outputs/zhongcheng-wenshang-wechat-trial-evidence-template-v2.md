@@ -62,6 +62,8 @@ Use PASS, FAIL, or NOT_RUN. Real pilot requires PASS for every required flow.
 
 Real pilot evidence requires at least 10 screenshot references. Use redacted filenames or local secure storage paths, not images that expose phone/openid/unionid.
 
+Fill `outputs/zhongcheng-wenshang-wechat-screenshot-manifest-template.md` before this section is reviewed. The screenshot manifest structural gate must show `WECHAT_SCREENSHOT_MANIFEST_READY`; this proves only that the screenshot evidence format exists, not that screenshots are accepted.
+
 - screenshot:
 - screenshot:
 - screenshot:
@@ -82,6 +84,7 @@ npm.cmd run verify
 node .\scripts\verify-miniapp.mjs
 node .\scripts\api-flow-check.mjs
 node .\scripts\verify-trial-environment.mjs
+node .\scripts\verify-wechat-screenshot-manifest.mjs
 npm.cmd run verify:trial-backend
 node .\scripts\trial-readiness-audit.mjs
 ```

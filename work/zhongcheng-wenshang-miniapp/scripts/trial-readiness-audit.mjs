@@ -166,6 +166,7 @@ const pilotMetricsEvidenceStatus = outputConclusion("zhongcheng-wenshang-pilot-m
 const pilotMetricsRunbookStatus = outputConclusion("zhongcheng-wenshang-pilot-metrics-runbook-gate.md");
 const dataProtectionRunbookStatus = outputConclusion("zhongcheng-wenshang-data-protection-runbook-gate.md");
 const wechatPlatformRunbookStatus = outputConclusion("zhongcheng-wenshang-wechat-platform-runbook-gate.md");
+const wechatScreenshotManifestStatus = outputConclusion("zhongcheng-wenshang-wechat-screenshot-manifest-gate.md");
 const legalPrivacyWordingPackStatus = outputConclusion("zhongcheng-wenshang-legal-privacy-wording-pack-gate.md");
 const remoteRepositoryHandoffRunbookStatus = outputConclusion("zhongcheng-wenshang-remote-repository-handoff-runbook-gate.md");
 const ownerDecisionRunbookStatus = outputConclusion("zhongcheng-wenshang-owner-decision-runbook-gate.md");
@@ -824,6 +825,18 @@ const checks = [
     false,
   ),
   check(
+    "wechat-screenshot-manifest",
+    "WeChat screenshot manifest template and structural gate",
+    outputExists("zhongcheng-wenshang-wechat-screenshot-manifest-template.md") &&
+      wechatScreenshotManifestStatus === "WECHAT_SCREENSHOT_MANIFEST_READY"
+      ? "PASS"
+      : "FAIL",
+    outputExists("zhongcheng-wenshang-wechat-screenshot-manifest-template.md")
+      ? `outputs/zhongcheng-wenshang-wechat-screenshot-manifest-gate.md says ${wechatScreenshotManifestStatus}. This only proves screenshot intake structure, not real screenshots or phone evidence.`
+      : "Missing outputs/zhongcheng-wenshang-wechat-screenshot-manifest-template.md.",
+    false,
+  ),
+  check(
     "filled-evidence",
     "Filled WeChat DevTools or real-device evidence package",
     filledEvidenceExists ? "PASS" : "FAIL",
@@ -898,6 +911,7 @@ const lines = [
   "- Run `node .\\scripts\\verify-trial-environment.mjs` before any WeChat owner-facing pilot package.",
   "- Run API `npm.cmd run verify:trial-backend` before any owner-facing backend deployment.",
   "- Run API `npm.cmd run verify:trial-smoke` against the deployed HTTPS backend before any owner-facing backend deployment.",
+  "- Run `node .\\scripts\\verify-wechat-screenshot-manifest.mjs` before assigning screenshot collection.",
   "- Run `node .\\scripts\\verify-wechat-evidence.mjs` after any DevTools or phone trial evidence is collected.",
   "- Validate privacy-consent and PII-masking mechanics in local API flows.",
   "- Record local PII access requests and exercise time-limited scoped grants before any full-phone export test.",
@@ -924,6 +938,7 @@ const lines = [
   "- PostgreSQL or equivalent real database environment.",
   "- Data protection evidence gate says `DATA_PROTECTION_EVIDENCE_READY` for backup, restore drill, RTO/RPO, monitoring, audit retention, PII access expiry/revocation, data deletion/correction, and incident response.",
   "- WeChat code2Session login chain.",
+  "- WeChat screenshot manifest gate says `WECHAT_SCREENSHOT_MANIFEST_READY`, then the filled evidence package links to the actual redacted screenshots.",
   "- Filled WeChat DevTools and real-device evidence package.",
   "- WeChat platform evidence gate says `WECHAT_PLATFORM_EVIDENCE_READY` for AppID ownership, service category, legal domains, privacy guide, legal text URLs, tester/developer roles, upload version, and payment boundary.",
   "- Operations first-event gate says `OPERATIONS_FIRST_EVENT_READY`.",

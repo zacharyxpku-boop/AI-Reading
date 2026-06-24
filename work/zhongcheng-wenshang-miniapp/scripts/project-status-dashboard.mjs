@@ -58,6 +58,7 @@ const pilotMetricsEvidenceGate = readOutput("zhongcheng-wenshang-pilot-metrics-e
 const pilotMetricsRunbookGate = readOutput("zhongcheng-wenshang-pilot-metrics-runbook-gate.md");
 const dataProtectionRunbookGate = readOutput("zhongcheng-wenshang-data-protection-runbook-gate.md");
 const wechatPlatformRunbookGate = readOutput("zhongcheng-wenshang-wechat-platform-runbook-gate.md");
+const wechatScreenshotManifestGate = readOutput("zhongcheng-wenshang-wechat-screenshot-manifest-gate.md");
 const legalPrivacyWordingPackGate = readOutput("zhongcheng-wenshang-legal-privacy-wording-pack-gate.md");
 const remoteRepositoryHandoffRunbookGate = readOutput("zhongcheng-wenshang-remote-repository-handoff-runbook-gate.md");
 const ownerDecisionRunbookGate = readOutput("zhongcheng-wenshang-owner-decision-runbook-gate.md");
@@ -230,6 +231,11 @@ const gates = [
     evidence: "outputs/zhongcheng-wenshang-wechat-platform-runbook-gate.md",
   },
   {
+    name: "WeChat screenshot manifest",
+    status: gateStatus(wechatScreenshotManifestGate),
+    evidence: "outputs/zhongcheng-wenshang-wechat-screenshot-manifest-gate.md",
+  },
+  {
     name: "Legal/privacy wording pack",
     status: gateStatus(legalPrivacyWordingPackGate),
     evidence: "outputs/zhongcheng-wenshang-legal-privacy-wording-pack-gate.md",
@@ -366,6 +372,8 @@ const supportFiles = [
   ["Remote repository handoff runbook gate", "zhongcheng-wenshang-remote-repository-handoff-runbook-gate.md"],
   ["WeChat platform evidence gate", "zhongcheng-wenshang-wechat-platform-evidence-gate.md"],
   ["WeChat platform evidence template", "zhongcheng-wenshang-wechat-platform-evidence-template.md"],
+  ["WeChat screenshot manifest template", "zhongcheng-wenshang-wechat-screenshot-manifest-template.md"],
+  ["WeChat screenshot manifest gate", "zhongcheng-wenshang-wechat-screenshot-manifest-gate.md"],
   ["Data protection evidence gate", "zhongcheng-wenshang-data-protection-evidence-gate.md"],
   ["Data protection evidence template", "zhongcheng-wenshang-data-protection-evidence-template.md"],
   ["Backup restore evidence template", "zhongcheng-wenshang-backup-restore-evidence-template.md"],
@@ -396,6 +404,7 @@ const supportFiles = [
   ["Pilot metrics runbook gate", "zhongcheng-wenshang-pilot-metrics-runbook-gate.md"],
   ["Data protection runbook gate", "zhongcheng-wenshang-data-protection-runbook-gate.md"],
   ["WeChat platform submission runbook", "zhongcheng-wenshang-wechat-platform-runbook-gate.md"],
+  ["WeChat screenshot manifest gate", "zhongcheng-wenshang-wechat-screenshot-manifest-gate.md"],
   ["Legal/privacy wording pack", "zhongcheng-wenshang-legal-privacy-wording-pack.md"],
   ["Legal/privacy wording pack gate", "zhongcheng-wenshang-legal-privacy-wording-pack-gate.md"],
   ["Operations first event template", "zhongcheng-wenshang-operations-first-event-evidence-template.md"],
@@ -448,6 +457,7 @@ const hardBlockers = [
   ["WeChat Platform", "Provide AppID ownership, service category, legal domains, ICP/domain/HTTPS proof, privacy guide, legal text URLs, tester/developer roles, upload version, and payment boundary evidence."],
   ["WeChat Platform Runbook", "Use the WeChat platform submission runbook before filling platform evidence; the runbook is not platform readiness evidence by itself."],
   ["WeChat Platform Gate", "Fill and approve the WeChat platform evidence file, then rerun the WeChat platform evidence gate."],
+  ["WeChat Screenshots", "Use the screenshot manifest before filling WeChat DevTools or phone evidence; the manifest gate is structure only, not screenshot proof."],
   ["Data Protection", "Provide backup policy, restore drill, RTO/RPO, monitoring, audit retention, PII export tracking, PII expiry/revocation, deletion/correction, and incident escalation evidence."],
   ["Data Protection Runbook", "Use the data-protection trial runbook to rehearse backup, restore, monitoring, audit, PII export, deletion/correction, and incident response before filling evidence."],
   ["Backup Restore Drill", "Use the backup restore drill pack to prepare PostgreSQL restore, validation query, RTO/RPO, cleanup, and redaction evidence before filling data-protection evidence."],

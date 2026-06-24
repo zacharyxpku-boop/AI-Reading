@@ -47,6 +47,7 @@ const requiredArtifacts = [
   "outputs/zhongcheng-wenshang-operations-first-event-gate.md",
   "outputs/zhongcheng-wenshang-legal-privacy-signoff-gate.md",
   "outputs/zhongcheng-wenshang-wechat-evidence-gate.md",
+  "outputs/zhongcheng-wenshang-wechat-screenshot-manifest-gate.md",
   "outputs/zhongcheng-wenshang-wechat-platform-evidence-gate.md",
   "outputs/zhongcheng-wenshang-data-protection-evidence-gate.md",
   "outputs/zhongcheng-wenshang-pilot-metrics-evidence-gate.md",

@@ -71,11 +71,14 @@ This writes `outputs/zhongcheng-wenshang-trial-environment-gate.md`. It should c
 WeChat evidence gate:
 
 ```powershell
+node .\scripts\verify-wechat-screenshot-manifest.mjs
 node .\scripts\verify-wechat-evidence.mjs
 node .\scripts\verify-wechat-evidence.mjs --enforce
 ```
 
-This writes `outputs/zhongcheng-wenshang-wechat-evidence-gate.md`. It should currently report `WECHAT_EVIDENCE_NOT_READY` until `outputs/zhongcheng-wenshang-wechat-trial-evidence.md` is filled from a real WeChat DevTools or phone run with screenshots, gate results, repository mode, and redacted evidence.
+The screenshot manifest gate writes `outputs/zhongcheng-wenshang-wechat-screenshot-manifest-gate.md` and verifies the screenshot intake template only. This does not prove real screenshots exist.
+
+The evidence gate writes `outputs/zhongcheng-wenshang-wechat-evidence-gate.md`. It should currently report `WECHAT_EVIDENCE_NOT_READY` until `outputs/zhongcheng-wenshang-wechat-trial-evidence.md` is filled from a real WeChat DevTools or phone run with screenshots, gate results, repository mode, and redacted evidence.
 
 Unified trial gate:
 
@@ -176,7 +179,7 @@ Manual WeChat verification:
 
 Use `docs/wechat-devtools-trial-runbook.md` before any real owner pilot. It defines the WeChat DevTools, phone preview, backend mode, login, operator permission, and evidence gates that cannot be proven by the Node flow check above.
 
-Save the filled evidence package as `outputs/zhongcheng-wenshang-wechat-trial-evidence.md`.
+Use `outputs/zhongcheng-wenshang-wechat-screenshot-manifest-template.md` to assign and review the required screenshots. Save the filled evidence package as `outputs/zhongcheng-wenshang-wechat-trial-evidence.md`.
 
 WeChat platform submission runbook:
 

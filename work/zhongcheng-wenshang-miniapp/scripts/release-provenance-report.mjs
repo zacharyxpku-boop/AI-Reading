@@ -76,6 +76,7 @@ const gateRows = [
   ["Remote API smoke", gateStatus("zhongcheng-wenshang-trial-api-smoke-gate.md"), "outputs/zhongcheng-wenshang-trial-api-smoke-gate.md"],
   ["Miniapp trial environment", gateStatus("zhongcheng-wenshang-trial-environment-gate.md"), "outputs/zhongcheng-wenshang-trial-environment-gate.md"],
   ["WeChat evidence", gateStatus("zhongcheng-wenshang-wechat-evidence-gate.md"), "outputs/zhongcheng-wenshang-wechat-evidence-gate.md"],
+  ["WeChat screenshot manifest", gateStatus("zhongcheng-wenshang-wechat-screenshot-manifest-gate.md"), "outputs/zhongcheng-wenshang-wechat-screenshot-manifest-gate.md"],
   ["Evidence intake checklist", gateStatus("zhongcheng-wenshang-evidence-intake-checklist-gate.md"), "outputs/zhongcheng-wenshang-evidence-intake-checklist-gate.md"],
   ["Evidence intake", gateStatus("zhongcheng-wenshang-evidence-intake-status-report.md", "INTAKE_STATUS_UNKNOWN"), "outputs/zhongcheng-wenshang-evidence-intake-status-report.md"],
 ];
@@ -95,6 +96,7 @@ const trackedFiles = [
   fileStat("Miniapp env config", path.join(root, "config", "env.js")),
   fileStat("Miniapp trial config doc", path.join(root, "docs", "trial-environment-config.md")),
   fileStat("Miniapp WeChat runbook", path.join(root, "docs", "wechat-devtools-trial-runbook.md")),
+  fileStat("Miniapp WeChat screenshot manifest verifier", path.join(root, "scripts", "verify-wechat-screenshot-manifest.mjs")),
   fileStat("Evidence intake checklist verifier", path.join(root, "scripts", "verify-evidence-intake-checklist.mjs")),
   fileStat("Release review packet verifier", path.join(root, "scripts", "verify-release-review-packet.mjs")),
   fileStat("Release review packet", path.join(outputsDir, "zhongcheng-wenshang-release-review-packet-index.md")),

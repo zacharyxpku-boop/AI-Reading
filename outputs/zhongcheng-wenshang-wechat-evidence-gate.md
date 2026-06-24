@@ -1,6 +1,6 @@
 # Zhongcheng Wenshang WeChat Evidence Gate
 
-Generated at: 2026-06-24T06:20:59.241Z
+Generated at: 2026-06-24T06:29:54.354Z
 
 Conclusion: WECHAT_EVIDENCE_NOT_READY
 
@@ -14,6 +14,7 @@ This gate checks the written WeChat DevTools/phone evidence package. It cannot o
 | template-v2 | Stable evidence template exists and covers privacy governance flows | PASS | outputs/zhongcheng-wenshang-wechat-trial-evidence-template-v2.md exists and includes PII access plus data rights request evidence rows. |
 | not-template | Evidence is not an unfilled template | FAIL | No evidence file to inspect. |
 | screenshot-count | At least 10 non-empty screenshot references | FAIL | Found 0 non-empty screenshot references. |
+| screenshot-manifest | Screenshot manifest structural gate is ready | PASS | outputs/zhongcheng-wenshang-wechat-screenshot-manifest-gate.md says WECHAT_SCREENSHOT_MANIFEST_READY. |
 | flow-pass-count | Required flow rows are marked PASS without gaps | FAIL | Found 0 required flow PASS rows; missing PASS for: F01, F02, F03, F04, F05, F06, F07, F08, F09, F10, F11, F12, F13, F14, F15, F16, F17, F18. |
 | hard-stop-confirmation | Hard stop confirmations are marked PASS without gaps | FAIL | Missing hard stop PASS for: Real AppID is used when claiming WeChat login success; `/auth/wechat-login` does not return 501 for real login test; Backend `/health` shows non-memory repository for real user data; Data source does not show MOCK during API verification; Member token cannot perform operator actions; No phone/openid/unionid appears in public screenshots, logs, or docs; Environment gate was run; Backend gate was run. |
 | gate-results | Environment/backend gate results are recorded | FAIL | Missing trial environment/backend gate status. |
