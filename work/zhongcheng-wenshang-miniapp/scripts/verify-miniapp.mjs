@@ -348,6 +348,7 @@ assertContains("scripts/project-status-dashboard.mjs", "zhongcheng-wenshang-api-
 assertContains("scripts/project-status-dashboard.mjs", "zhongcheng-wenshang-http-security-headers-gate.md");
 assertContains("scripts/project-status-dashboard.mjs", "zhongcheng-wenshang-trial-config-handoff-gate.md");
 assertContains("scripts/project-status-dashboard.mjs", "zhongcheng-wenshang-backup-restore-drill-gate.md");
+assertContains("scripts/project-status-dashboard.mjs", "zhongcheng-wenshang-backup-restore-evidence-pack-gate.md");
 assertContains("scripts/project-status-dashboard.mjs", "zhongcheng-wenshang-migration-rollback-runbook-gate.md");
 assertContains("scripts/project-status-dashboard.mjs", "zhongcheng-wenshang-miniapp-api-contract-alignment-gate.md");
 assertContains("scripts/project-status-dashboard.mjs", "zhongcheng-wenshang-mock-fallback-boundary-gate.md");
@@ -399,6 +400,8 @@ assertContains("scripts/run-trial-gates.mjs", "verify:trial-config-handoff");
 assertContains("scripts/run-trial-gates.mjs", "zhongcheng-wenshang-trial-config-handoff-gate.md");
 assertContains("scripts/run-trial-gates.mjs", "verify:backup-restore-drill");
 assertContains("scripts/run-trial-gates.mjs", "zhongcheng-wenshang-backup-restore-drill-gate.md");
+assertContains("scripts/run-trial-gates.mjs", "verify:backup-restore-evidence-pack");
+assertContains("scripts/run-trial-gates.mjs", "zhongcheng-wenshang-backup-restore-evidence-pack-gate.md");
 assertContains("scripts/run-trial-gates.mjs", "verify:migration-rollback-runbook");
 assertContains("scripts/run-trial-gates.mjs", "zhongcheng-wenshang-migration-rollback-runbook-gate.md");
 assertContains("scripts/run-trial-gates.mjs", "verify-miniapp-api-contract-alignment.mjs");
@@ -474,6 +477,8 @@ assertContains("scripts/handoff-artifact-manifest.mjs", "verify-trial-config-han
 assertContains("scripts/handoff-artifact-manifest.mjs", "zhongcheng-wenshang-trial-config-handoff-gate.md");
 assertContains("scripts/handoff-artifact-manifest.mjs", "verify-backup-restore-drill.mjs");
 assertContains("scripts/handoff-artifact-manifest.mjs", "zhongcheng-wenshang-backup-restore-drill-gate.md");
+assertContains("scripts/handoff-artifact-manifest.mjs", "verify-backup-restore-evidence-pack.mjs");
+assertContains("scripts/handoff-artifact-manifest.mjs", "zhongcheng-wenshang-backup-restore-evidence-pack-gate.md");
 assertContains("scripts/handoff-artifact-manifest.mjs", "verify-migration-rollback-runbook.mjs");
 assertContains("scripts/handoff-artifact-manifest.mjs", "zhongcheng-wenshang-migration-rollback-runbook-gate.md");
 assertContains("scripts/handoff-artifact-manifest.mjs", "verify-miniapp-api-contract-alignment.mjs");
@@ -580,6 +585,9 @@ assertContains("../zhongcheng-wenshang-api/docs/data-protection-trial-runbook.md
 assertContains("../zhongcheng-wenshang-api/docs/data-protection-trial-runbook.md", "docs/backup-restore-drill.md");
 assertContains("../zhongcheng-wenshang-api/scripts/verify-backup-restore-drill.mjs", "BACKUP_RESTORE_DRILL_PACK_READY");
 assertContains("../zhongcheng-wenshang-api/scripts/verify-backup-restore-drill.mjs", "data_rights_requests");
+assertContains("../zhongcheng-wenshang-api/scripts/verify-backup-restore-evidence-pack.mjs", "BACKUP_RESTORE_EVIDENCE_PACK_READY");
+assertContains("../../outputs/zhongcheng-wenshang-backup-restore-evidence-template.md", "Validation Query Evidence");
+assertContains("../../outputs/zhongcheng-wenshang-data-protection-evidence-template.md", "BACKUP_RESTORE_EVIDENCE_PACK_READY");
 assertContains("../zhongcheng-wenshang-api/scripts/verify-migration-rollback-runbook.mjs", "MIGRATION_ROLLBACK_RUNBOOK_READY");
 assertContains("../zhongcheng-wenshang-api/docs/migration-rollback-runbook.md", "schema_migrations");
 assertContains("../zhongcheng-wenshang-api/docs/migration-rollback-runbook.md", "Do not edit an already-applied migration file");

@@ -18,6 +18,7 @@ Status: template. Fill with redacted data-protection evidence only. Do not paste
 | Approved backup policy for trial database | TODO | TODO | Missing |
 | Backup schedule and retention period confirmed | TODO | TODO | Missing |
 | Restore drill completed on non-production database | TODO | TODO | Missing |
+| Backup restore evidence packet completed | TODO | `outputs/zhongcheng-wenshang-backup-restore-evidence-template.md` | Missing |
 | RTO and RPO accepted by business and technical owners | TODO | TODO | Missing |
 | Monitoring and alerting owner configured | TODO | TODO | Missing |
 | API error and health monitoring configured | TODO | TODO | Missing |
@@ -35,6 +36,7 @@ Paste command outputs with secrets redacted.
 ```powershell
 npm.cmd run verify:trial-backend
 npm.cmd run verify:trial-smoke
+npm.cmd run verify:backup-restore-evidence-pack
 node .\scripts\verify-technical-deployment-evidence.mjs
 node .\scripts\verify-legal-privacy-signoff.mjs
 node .\scripts\verify-data-protection-evidence.mjs
@@ -46,6 +48,7 @@ node .\scripts\verify-data-protection-evidence.mjs
 |---|---|---|---|
 | Backend environment gate | `TRIAL_BACKEND_READY` | TODO | `outputs/zhongcheng-wenshang-trial-backend-gate.md` |
 | Remote API smoke gate | `TRIAL_API_SMOKE_READY` | TODO | `outputs/zhongcheng-wenshang-trial-api-smoke-gate.md` |
+| Backup restore evidence pack gate | `BACKUP_RESTORE_EVIDENCE_PACK_READY` | TODO | `outputs/zhongcheng-wenshang-backup-restore-evidence-pack-gate.md` |
 | Technical deployment evidence gate | `TECHNICAL_DEPLOYMENT_EVIDENCE_READY` | TODO | `outputs/zhongcheng-wenshang-technical-deployment-evidence-gate.md` |
 | Legal/privacy sign-off gate | `LEGAL_PRIVACY_SIGNOFF_READY` | TODO | `outputs/zhongcheng-wenshang-legal-privacy-signoff-gate.md` |
 
@@ -70,6 +73,7 @@ Do not include:
 
 - Raw `DATABASE_URL`.
 - Backup credentials, signed URLs, storage keys, or private bucket paths.
+- Unreviewed backup restore evidence outside `outputs/zhongcheng-wenshang-backup-restore-evidence-template.md`.
 - Raw access token, JWT, API key, or cloud secret.
 - Raw phone/openid/unionid/session_key.
 - Full unredacted audit logs.
@@ -86,6 +90,7 @@ Then rerun:
 
 - `npm.cmd run verify:trial-backend`
 - `npm.cmd run verify:trial-smoke`
+- `npm.cmd run verify:backup-restore-evidence-pack`
 - `node .\scripts\verify-technical-deployment-evidence.mjs`
 - `node .\scripts\verify-legal-privacy-signoff.mjs`
 - `node .\scripts\verify-data-protection-evidence.mjs`

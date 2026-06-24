@@ -1,6 +1,6 @@
 # Zhongcheng Wenshang Current Status Dashboard
 
-Generated at: 2026-06-24T06:11:21.769Z
+Generated at: 2026-06-24T06:20:22.231Z
 
 Current label: NOT_READY_FOR_REAL_PILOT
 
@@ -30,6 +30,7 @@ This dashboard is generated from existing gate reports and evidence-intake files
 | Trial config handoff | TRIAL_CONFIG_HANDOFF_READY | outputs/zhongcheng-wenshang-trial-config-handoff-gate.md |
 | Trial env file preflight | TRIAL_ENV_FILE_TEMPLATE_READY | outputs/zhongcheng-wenshang-trial-env-file-gate.md |
 | Backup restore drill | BACKUP_RESTORE_DRILL_PACK_READY | outputs/zhongcheng-wenshang-backup-restore-drill-gate.md |
+| Backup restore evidence pack | BACKUP_RESTORE_EVIDENCE_PACK_READY | outputs/zhongcheng-wenshang-backup-restore-evidence-pack-gate.md |
 | Migration rollback runbook | MIGRATION_ROLLBACK_RUNBOOK_READY | outputs/zhongcheng-wenshang-migration-rollback-runbook-gate.md |
 | API backend environment | TRIAL_BACKEND_NOT_READY | outputs/zhongcheng-wenshang-trial-backend-gate.md |
 | Remote API smoke | TRIAL_API_SMOKE_NOT_READY | outputs/zhongcheng-wenshang-trial-api-smoke-gate.md |
@@ -68,7 +69,7 @@ This dashboard is generated from existing gate reports and evidence-intake files
 | Handoff artifact manifest | HANDOFF_MANIFEST_READY | outputs/zhongcheng-wenshang-handoff-artifact-manifest-gate.md |
 | Technical go-live handoff | GO_LIVE_HANDOFF_PACK_READY | outputs/zhongcheng-wenshang-technical-go-live-handoff-gate.md |
 | Release review packet | RELEASE_REVIEW_PACKET_READY | outputs/zhongcheng-wenshang-release-review-packet-gate.md |
-| Release provenance | RELEASE_PROVENANCE_RECORDED | outputs/zhongcheng-wenshang-release-provenance-report.md |
+| Release provenance | RELEASE_PROVENANCE_INCOMPLETE | outputs/zhongcheng-wenshang-release-provenance-report.md |
 
 ## Intake Status
 
@@ -93,6 +94,8 @@ This dashboard is generated from existing gate reports and evidence-intake files
 | WeChat platform evidence template | YES | outputs/zhongcheng-wenshang-wechat-platform-evidence-template.md |
 | Data protection evidence gate | YES | outputs/zhongcheng-wenshang-data-protection-evidence-gate.md |
 | Data protection evidence template | YES | outputs/zhongcheng-wenshang-data-protection-evidence-template.md |
+| Backup restore evidence template | YES | outputs/zhongcheng-wenshang-backup-restore-evidence-template.md |
+| Backup restore evidence pack gate | YES | outputs/zhongcheng-wenshang-backup-restore-evidence-pack-gate.md |
 | CI workflow readiness gate | YES | outputs/zhongcheng-wenshang-ci-readiness-gate.md |
 | Business decision gate | YES | outputs/zhongcheng-wenshang-business-decision-gate.md |
 | Business decision evidence template | YES | outputs/zhongcheng-wenshang-business-decision-evidence-template.md |
@@ -138,6 +141,7 @@ This dashboard is generated from existing gate reports and evidence-intake files
 | Trial config handoff gate | YES | outputs/zhongcheng-wenshang-trial-config-handoff-gate.md |
 | Trial env file preflight gate | YES | outputs/zhongcheng-wenshang-trial-env-file-gate.md |
 | Backup restore drill gate | YES | outputs/zhongcheng-wenshang-backup-restore-drill-gate.md |
+| Backup restore evidence pack gate | YES | outputs/zhongcheng-wenshang-backup-restore-evidence-pack-gate.md |
 | Migration rollback runbook gate | YES | outputs/zhongcheng-wenshang-migration-rollback-runbook-gate.md |
 | Miniapp API contract alignment gate | YES | outputs/zhongcheng-wenshang-miniapp-api-contract-alignment-gate.md |
 | Mock fallback boundary gate | YES | outputs/zhongcheng-wenshang-mock-fallback-boundary-gate.md |
@@ -175,6 +179,7 @@ This dashboard is generated from existing gate reports and evidence-intake files
 | Data Protection | Provide backup policy, restore drill, RTO/RPO, monitoring, audit retention, PII export tracking, PII expiry/revocation, deletion/correction, and incident escalation evidence. |
 | Data Protection Runbook | Use the data-protection trial runbook to rehearse backup, restore, monitoring, audit, PII export, deletion/correction, and incident response before filling evidence. |
 | Backup Restore Drill | Use the backup restore drill pack to prepare PostgreSQL restore, validation query, RTO/RPO, cleanup, and redaction evidence before filling data-protection evidence. |
+| Backup Restore Evidence | Fill the backup restore evidence template after a real non-production restore drill; the pack gate is structure only, not restore proof. |
 | Migration Rollback | Review the migration rollback runbook before applying database migrations; it is a procedure gate, not proof that a real restore succeeded. |
 | Redaction Guard | Keep real secrets, raw PII, local .env files, and local-only proof out of repository handoff artifacts. |
 | Data Protection Gate | Fill and approve the data protection evidence file, then rerun the data protection evidence gate before collecting real owner personal data. |

@@ -1,6 +1,6 @@
 # Zhongcheng Wenshang Miniapp Trial Readiness Gate
 
-Generated at: 2026-06-24T06:11:21.903Z
+Generated at: 2026-06-24T06:20:22.078Z
 
 Conclusion: NOT_READY_FOR_REAL_PILOT
 
@@ -27,6 +27,7 @@ This gate is deliberately conservative. Passing local integration, API tests, or
 | http-security-headers | HTTP no-store and nosniff security header gate | PASS | outputs/zhongcheng-wenshang-http-security-headers-gate.md says HTTP_SECURITY_HEADERS_READY. This does not prove HTTPS, WeChat legal-domain setup, legal/privacy approval, or production security review. |
 | trial-config-handoff-gate | API trial config handoff gate | PASS | outputs/zhongcheng-wenshang-trial-config-handoff-gate.md says TRIAL_CONFIG_HANDOFF_READY. This proves only config checklist handoff, not real deployed values. |
 | backup-restore-drill-gate | Backup restore drill handoff gate | PASS | outputs/zhongcheng-wenshang-backup-restore-drill-gate.md says BACKUP_RESTORE_DRILL_PACK_READY. This proves only a rehearsal pack, not real backup/restore evidence. |
+| backup-restore-evidence-pack-gate | Backup restore evidence pack gate | PASS | outputs/zhongcheng-wenshang-backup-restore-evidence-pack-gate.md says BACKUP_RESTORE_EVIDENCE_PACK_READY. This proves only an evidence template, not real restore evidence. |
 | migration-rollback-runbook-gate | Migration rollback runbook gate | PASS | outputs/zhongcheng-wenshang-migration-rollback-runbook-gate.md says MIGRATION_ROLLBACK_RUNBOOK_READY. This proves only a rollback procedure, not real migration or restore evidence. |
 | miniapp-api-contract-alignment | Miniapp API wrapper and backend contract alignment | PASS | outputs/zhongcheng-wenshang-miniapp-api-contract-alignment-gate.md says MINIAPP_API_CONTRACT_ALIGNMENT_READY. |
 | mock-fallback-boundary | Mock fallback disabled outside development | PASS | outputs/zhongcheng-wenshang-mock-fallback-boundary-gate.md says MOCK_FALLBACK_BOUNDARY_READY. |
@@ -61,7 +62,7 @@ This gate is deliberately conservative. Passing local integration, API tests, or
 | repository-secret-redaction-guard | Repository secret redaction guard | PASS | outputs/zhongcheng-wenshang-repository-secret-redaction-gate.md says REPOSITORY_SECRET_REDACTION_GUARD_READY. |
 | pilot-metrics-evidence-gate | Pilot metrics evidence gate | FAIL | outputs/zhongcheng-wenshang-pilot-metrics-evidence-gate.md says PILOT_METRICS_EVIDENCE_NOT_READY. |
 | pilot-metrics-runbook-gate | Pilot metrics evidence runbook | PASS | outputs/zhongcheng-wenshang-pilot-metrics-runbook-gate.md says PILOT_METRICS_RUNBOOK_READY. |
-| data-protection-runbook-gate | Data protection rehearsal runbook | PASS | outputs/zhongcheng-wenshang-data-protection-runbook-gate.md says DATA_PROTECTION_RUNBOOK_READY; backup restore drill pack says BACKUP_RESTORE_DRILL_PACK_READY. |
+| data-protection-runbook-gate | Data protection rehearsal runbook | PASS | outputs/zhongcheng-wenshang-data-protection-runbook-gate.md says DATA_PROTECTION_RUNBOOK_READY; backup restore drill pack says BACKUP_RESTORE_DRILL_PACK_READY; backup restore evidence pack says BACKUP_RESTORE_EVIDENCE_PACK_READY. |
 | wechat-platform-runbook-gate | WeChat platform submission runbook | PASS | outputs/zhongcheng-wenshang-wechat-platform-runbook-gate.md says WECHAT_PLATFORM_RUNBOOK_READY. |
 | legal-privacy-wording-pack-gate | Legal/privacy wording pack | PASS | outputs/zhongcheng-wenshang-legal-privacy-wording-pack-gate.md says LEGAL_PRIVACY_WORDING_PACK_READY. |
 | remote-repository-handoff-runbook-gate | Remote repository handoff runbook | PASS | outputs/zhongcheng-wenshang-remote-repository-handoff-runbook-gate.md says REMOTE_REPOSITORY_HANDOFF_RUNBOOK_READY. |
@@ -69,7 +70,7 @@ This gate is deliberately conservative. Passing local integration, API tests, or
 | technical-deployment-runbook-gate | Technical deployment evidence runbook | PASS | outputs/zhongcheng-wenshang-technical-deployment-runbook-gate.md says TECHNICAL_DEPLOYMENT_RUNBOOK_READY. |
 | legal-privacy-signoff-gate | Legal/privacy sign-off hard gate | FAIL | outputs/zhongcheng-wenshang-legal-privacy-signoff-gate.md says LEGAL_PRIVACY_SIGNOFF_NOT_READY. |
 | source-control-readiness | Source control readiness gate | FAIL | outputs/zhongcheng-wenshang-source-control-readiness-gate.md says SOURCE_CONTROL_NOT_READY. It must say SOURCE_CONTROL_READY before pilot handoff. |
-| release-provenance-report | Release provenance and handoff artifact snapshot | PASS | outputs/zhongcheng-wenshang-release-provenance-report.md says RELEASE_PROVENANCE_RECORDED. It must say RELEASE_PROVENANCE_RECORDED with a clean source tree before pilot handoff. Dirty regenerated outputs remain covered by the source-control readiness gate. |
+| release-provenance-report | Release provenance and handoff artifact snapshot | FAIL | outputs/zhongcheng-wenshang-release-provenance-report.md says RELEASE_PROVENANCE_INCOMPLETE. It must say RELEASE_PROVENANCE_RECORDED with a clean source tree before pilot handoff. Dirty regenerated outputs remain covered by the source-control readiness gate. |
 | evidence-intake-checklist | External evidence intake checklist | PASS | outputs/zhongcheng-wenshang-evidence-intake-checklist.md exists and can collect missing business, technical, operations, and legal evidence. |
 | evidence-intake-status-report | Evidence intake status report | PASS | outputs/zhongcheng-wenshang-evidence-intake-status-report.md exists and summarizes missing owner evidence and hard-gate blockers. |
 | accepted-evidence-template-pack | Accepted evidence template pack | PASS | outputs/zhongcheng-wenshang-accepted-evidence-template-pack-gate.md says ACCEPTED_EVIDENCE_TEMPLATE_PACK_READY. The pack must be structurally verified before it is used for evidence intake. |

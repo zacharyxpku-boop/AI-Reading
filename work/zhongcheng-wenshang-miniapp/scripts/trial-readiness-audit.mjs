@@ -96,6 +96,9 @@ const trialConfigHandoffGate = exists("scripts/verify-trial-config-handoff.mjs",
 const backupRestoreDrillGate = exists("scripts/verify-backup-restore-drill.mjs", apiRoot)
   ? readText("scripts/verify-backup-restore-drill.mjs", apiRoot)
   : "";
+const backupRestoreEvidencePackGate = exists("scripts/verify-backup-restore-evidence-pack.mjs", apiRoot)
+  ? readText("scripts/verify-backup-restore-evidence-pack.mjs", apiRoot)
+  : "";
 const migrationRollbackRunbookGate = exists("scripts/verify-migration-rollback-runbook.mjs", apiRoot)
   ? readText("scripts/verify-migration-rollback-runbook.mjs", apiRoot)
   : "";
@@ -138,6 +141,7 @@ const apiObservabilityHandoffStatus = outputConclusion("zhongcheng-wenshang-api-
 const httpSecurityHeadersStatus = outputConclusion("zhongcheng-wenshang-http-security-headers-gate.md");
 const trialConfigHandoffStatus = outputConclusion("zhongcheng-wenshang-trial-config-handoff-gate.md");
 const backupRestoreDrillStatus = outputConclusion("zhongcheng-wenshang-backup-restore-drill-gate.md");
+const backupRestoreEvidencePackStatus = outputConclusion("zhongcheng-wenshang-backup-restore-evidence-pack-gate.md");
 const migrationRollbackRunbookStatus = outputConclusion("zhongcheng-wenshang-migration-rollback-runbook-gate.md");
 const miniappApiContractAlignmentStatus = outputConclusion("zhongcheng-wenshang-miniapp-api-contract-alignment-gate.md");
 const mockFallbackBoundaryStatus = outputConclusion("zhongcheng-wenshang-mock-fallback-boundary-gate.md");
@@ -370,6 +374,16 @@ const checks = [
     "Backup restore drill handoff gate",
     backupRestoreDrillStatus === "BACKUP_RESTORE_DRILL_PACK_READY" ? "PASS" : "FAIL",
     `outputs/zhongcheng-wenshang-backup-restore-drill-gate.md says ${backupRestoreDrillStatus}. This proves only a rehearsal pack, not real backup/restore evidence.`,
+    false,
+  ),
+  check(
+    "backup-restore-evidence-pack-gate",
+    "Backup restore evidence pack gate",
+    backupRestoreEvidencePackStatus === "BACKUP_RESTORE_EVIDENCE_PACK_READY" &&
+      includesAll(backupRestoreEvidencePackGate, ["BACKUP_RESTORE_EVIDENCE_PACK_READY", "zhongcheng-wenshang-backup-restore-evidence-template.md", "DATA_PROTECTION_EVIDENCE_READY"])
+      ? "PASS"
+      : "FAIL",
+    `outputs/zhongcheng-wenshang-backup-restore-evidence-pack-gate.md says ${backupRestoreEvidencePackStatus}. This proves only an evidence template, not real restore evidence.`,
     false,
   ),
   check(
@@ -650,8 +664,12 @@ const checks = [
   check(
     "data-protection-runbook-gate",
     "Data protection rehearsal runbook",
-    dataProtectionRunbookStatus === "DATA_PROTECTION_RUNBOOK_READY" && includesAll(backupRestoreDrillGate, ["BACKUP_RESTORE_DRILL_PACK_READY", "docs/backup-restore-drill.md", "data_rights_requests"]) ? "PASS" : "FAIL",
-    `outputs/zhongcheng-wenshang-data-protection-runbook-gate.md says ${dataProtectionRunbookStatus}; backup restore drill pack says ${backupRestoreDrillStatus}.`,
+    dataProtectionRunbookStatus === "DATA_PROTECTION_RUNBOOK_READY" &&
+      includesAll(backupRestoreDrillGate, ["BACKUP_RESTORE_DRILL_PACK_READY", "docs/backup-restore-drill.md", "data_rights_requests"]) &&
+      backupRestoreEvidencePackStatus === "BACKUP_RESTORE_EVIDENCE_PACK_READY"
+      ? "PASS"
+      : "FAIL",
+    `outputs/zhongcheng-wenshang-data-protection-runbook-gate.md says ${dataProtectionRunbookStatus}; backup restore drill pack says ${backupRestoreDrillStatus}; backup restore evidence pack says ${backupRestoreEvidencePackStatus}.`,
     false,
   ),
   check(

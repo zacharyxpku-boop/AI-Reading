@@ -1,6 +1,6 @@
 # Zhongcheng Wenshang Unified Trial Gate Report
 
-Generated at: 2026-06-24T06:11:21.936Z
+Generated at: 2026-06-24T06:20:22.114Z
 
 Conclusion: NOT_READY_FOR_REAL_PILOT
 
@@ -20,6 +20,7 @@ This report runs the current API, miniapp, evidence, dashboard, and readiness ga
 | Trial config handoff gate | 0 | `npm.cmd run verify:trial-config-handoff` |
 | Trial env file gate | 0 | `npm.cmd run verify:trial-env-file` |
 | Backup restore drill gate | 0 | `npm.cmd run verify:backup-restore-drill` |
+| Backup restore evidence pack gate | 0 | `npm.cmd run verify:backup-restore-evidence-pack` |
 | Migration rollback runbook gate | 0 | `npm.cmd run verify:migration-rollback-runbook` |
 | API backend environment gate | 0 | `npm.cmd run verify:trial-backend` |
 | Remote API smoke gate | 0 | `npm.cmd run verify:trial-smoke` |
@@ -77,6 +78,7 @@ This report runs the current API, miniapp, evidence, dashboard, and readiness ga
 | Trial config handoff | TRIAL_CONFIG_HANDOFF_READY | outputs/zhongcheng-wenshang-trial-config-handoff-gate.md |
 | Trial env file | TRIAL_ENV_FILE_TEMPLATE_READY | outputs/zhongcheng-wenshang-trial-env-file-gate.md |
 | Backup restore drill | BACKUP_RESTORE_DRILL_PACK_READY | outputs/zhongcheng-wenshang-backup-restore-drill-gate.md |
+| Backup restore evidence pack | BACKUP_RESTORE_EVIDENCE_PACK_READY | outputs/zhongcheng-wenshang-backup-restore-evidence-pack-gate.md |
 | Migration rollback runbook | MIGRATION_ROLLBACK_RUNBOOK_READY | outputs/zhongcheng-wenshang-migration-rollback-runbook-gate.md |
 | API backend environment | TRIAL_BACKEND_NOT_READY | outputs/zhongcheng-wenshang-trial-backend-gate.md |
 | Remote API smoke | TRIAL_API_SMOKE_NOT_READY | outputs/zhongcheng-wenshang-trial-api-smoke-gate.md |
@@ -114,7 +116,7 @@ This report runs the current API, miniapp, evidence, dashboard, and readiness ga
 | Handoff artifact manifest | HANDOFF_MANIFEST_READY | outputs/zhongcheng-wenshang-handoff-artifact-manifest-gate.md |
 | Technical go-live handoff | GO_LIVE_HANDOFF_PACK_READY | outputs/zhongcheng-wenshang-technical-go-live-handoff-gate.md |
 | Release review packet | RELEASE_REVIEW_PACKET_READY | outputs/zhongcheng-wenshang-release-review-packet-gate.md |
-| Release provenance | RELEASE_PROVENANCE_RECORDED | outputs/zhongcheng-wenshang-release-provenance-report.md |
+| Release provenance | RELEASE_PROVENANCE_INCOMPLETE | outputs/zhongcheng-wenshang-release-provenance-report.md |
 | Final trial readiness | NOT_READY_FOR_REAL_PILOT | outputs/zhongcheng-wenshang-trial-readiness-gate.md |
 
 ## Evidence Intake
@@ -150,6 +152,7 @@ This report runs the current API, miniapp, evidence, dashboard, and readiness ga
 - Handoff artifact manifest with checksums regenerated after final changes.
 - Technical go-live handoff pack with environment matrix, command order, rollback, and evidence rules.
 - API trial compose example reviewed by the technical owner before deployment, without treating it as deployed backend evidence.
+- Backup restore evidence pack template used for restore drill evidence before data protection evidence review, without treating it as real restore proof.
 - Migration rollback runbook reviewed before database migration, without treating it as real restore proof.
 - First pilot resource request packet used as the owner-facing checklist for external resources before evidence files are filled.
 - Owner evidence workbench used as the review meeting board for assigning business, technical, WeChat, data-protection, operations, legal, and metrics packets.
@@ -294,6 +297,20 @@ Exit code: 0
 
 Backup restore drill status: BACKUP_RESTORE_DRILL_PACK_READY
 Report: C:\Users\86136\Documents\Codex\2026-06-23\ai-ai\outputs\zhongcheng-wenshang-backup-restore-drill-gate.md
+
+
+```
+
+### Backup restore evidence pack gate
+
+Exit code: 0
+
+```text
+> zhongcheng-wenshang-api@0.1.0 verify:backup-restore-evidence-pack
+> node scripts/verify-backup-restore-evidence-pack.mjs
+
+Backup restore evidence pack status: BACKUP_RESTORE_EVIDENCE_PACK_READY
+Report: C:\Users\86136\Documents\Codex\2026-06-23\ai-ai\outputs\zhongcheng-wenshang-backup-restore-evidence-pack-gate.md
 
 
 ```
@@ -446,7 +463,7 @@ Exit code: 0
 
 ```text
 Repository secret redaction status: REPOSITORY_SECRET_REDACTION_GUARD_READY
-Scanned text files: 320
+Scanned text files: 323
 Report: C:\Users\86136\Documents\Codex\2026-06-23\ai-ai\outputs\zhongcheng-wenshang-repository-secret-redaction-gate.md
 
 
@@ -733,7 +750,7 @@ Report: C:\Users\86136\Documents\Codex\2026-06-23\ai-ai\outputs\zhongcheng-wensh
 Exit code: 0
 
 ```text
-Release provenance status: RELEASE_PROVENANCE_RECORDED
+Release provenance status: RELEASE_PROVENANCE_INCOMPLETE
 Report: C:\Users\86136\Documents\Codex\2026-06-23\ai-ai\outputs\zhongcheng-wenshang-release-provenance-report.md
 
 

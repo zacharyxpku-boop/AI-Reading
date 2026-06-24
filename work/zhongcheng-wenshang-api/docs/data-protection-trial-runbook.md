@@ -8,7 +8,7 @@ Use this runbook before any controlled owner-facing WeChat trial to prove the te
 
 This runbook supports the evidence file `outputs/zhongcheng-wenshang-data-protection-evidence.md`. It does not replace that evidence file.
 
-Use `docs/backup-restore-drill.md` for the technical PostgreSQL backup/restore rehearsal shape before filling backup and restore evidence. The drill pack gate `BACKUP_RESTORE_DRILL_PACK_READY` proves only that the rehearsal instructions exist; it does not prove that a real restore drill has passed.
+Use `docs/backup-restore-drill.md` for the technical PostgreSQL backup/restore rehearsal shape before filling backup and restore evidence. Use `outputs/zhongcheng-wenshang-backup-restore-evidence-template.md` as the structured evidence packet for the actual drill record. The drill pack gate `BACKUP_RESTORE_DRILL_PACK_READY` and evidence pack gate `BACKUP_RESTORE_EVIDENCE_PACK_READY` prove only that the rehearsal and evidence instructions exist; they do not prove that a real restore drill has passed.
 
 ## Hard Stop Conditions
 
@@ -57,6 +57,8 @@ Do not paste raw `DATABASE_URL`, backup credentials, storage keys, signed URLs, 
 ## Restore Drill Procedure
 
 Run the drill against a non-production database only.
+
+Before reviewing the filled data-protection evidence, the restore drill evidence packet must be present structurally and `BACKUP_RESTORE_EVIDENCE_PACK_READY` must be recorded.
 
 1. Record source version and migration version.
 2. Create a fresh non-production database.
@@ -183,6 +185,7 @@ Fill `outputs/zhongcheng-wenshang-data-protection-evidence.md` with:
 - Approved backup policy.
 - Backup schedule and retention.
 - Restore drill result.
+- Completed `outputs/zhongcheng-wenshang-backup-restore-evidence-template.md` reference.
 - RTO/RPO acceptance.
 - Monitoring owner and alert setup.
 - API health/error monitoring.
@@ -198,6 +201,7 @@ Then run:
 ```powershell
 cd work\zhongcheng-wenshang-api
 npm.cmd run verify:backup-restore-drill
+npm.cmd run verify:backup-restore-evidence-pack
 cd ..\zhongcheng-wenshang-miniapp
 node .\scripts\verify-data-protection-evidence.mjs
 ```

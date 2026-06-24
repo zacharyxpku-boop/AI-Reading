@@ -41,6 +41,7 @@ const httpSecurityHeadersGate = readOutput("zhongcheng-wenshang-http-security-he
 const trialConfigHandoffGate = readOutput("zhongcheng-wenshang-trial-config-handoff-gate.md");
 const trialEnvFileGate = readOutput("zhongcheng-wenshang-trial-env-file-gate.md");
 const backupRestoreDrillGate = readOutput("zhongcheng-wenshang-backup-restore-drill-gate.md");
+const backupRestoreEvidencePackGate = readOutput("zhongcheng-wenshang-backup-restore-evidence-pack-gate.md");
 const migrationRollbackRunbookGate = readOutput("zhongcheng-wenshang-migration-rollback-runbook-gate.md");
 const backendGate = readOutput("zhongcheng-wenshang-trial-backend-gate.md");
 const smokeGate = readOutput("zhongcheng-wenshang-trial-api-smoke-gate.md");
@@ -142,6 +143,11 @@ const gates = [
     name: "Backup restore drill",
     status: gateStatus(backupRestoreDrillGate),
     evidence: "outputs/zhongcheng-wenshang-backup-restore-drill-gate.md",
+  },
+  {
+    name: "Backup restore evidence pack",
+    status: gateStatus(backupRestoreEvidencePackGate),
+    evidence: "outputs/zhongcheng-wenshang-backup-restore-evidence-pack-gate.md",
   },
   {
     name: "Migration rollback runbook",
@@ -362,6 +368,8 @@ const supportFiles = [
   ["WeChat platform evidence template", "zhongcheng-wenshang-wechat-platform-evidence-template.md"],
   ["Data protection evidence gate", "zhongcheng-wenshang-data-protection-evidence-gate.md"],
   ["Data protection evidence template", "zhongcheng-wenshang-data-protection-evidence-template.md"],
+  ["Backup restore evidence template", "zhongcheng-wenshang-backup-restore-evidence-template.md"],
+  ["Backup restore evidence pack gate", "zhongcheng-wenshang-backup-restore-evidence-pack-gate.md"],
   ["CI workflow readiness gate", "zhongcheng-wenshang-ci-readiness-gate.md"],
   ["Business decision gate", "zhongcheng-wenshang-business-decision-gate.md"],
   ["Business decision evidence template", "zhongcheng-wenshang-business-decision-evidence-template.md"],
@@ -407,6 +415,7 @@ const supportFiles = [
   ["Trial config handoff gate", "zhongcheng-wenshang-trial-config-handoff-gate.md"],
   ["Trial env file preflight gate", "zhongcheng-wenshang-trial-env-file-gate.md"],
   ["Backup restore drill gate", "zhongcheng-wenshang-backup-restore-drill-gate.md"],
+  ["Backup restore evidence pack gate", "zhongcheng-wenshang-backup-restore-evidence-pack-gate.md"],
   ["Migration rollback runbook gate", "zhongcheng-wenshang-migration-rollback-runbook-gate.md"],
   ["Miniapp API contract alignment gate", "zhongcheng-wenshang-miniapp-api-contract-alignment-gate.md"],
   ["Mock fallback boundary gate", "zhongcheng-wenshang-mock-fallback-boundary-gate.md"],
@@ -442,6 +451,7 @@ const hardBlockers = [
   ["Data Protection", "Provide backup policy, restore drill, RTO/RPO, monitoring, audit retention, PII export tracking, PII expiry/revocation, deletion/correction, and incident escalation evidence."],
   ["Data Protection Runbook", "Use the data-protection trial runbook to rehearse backup, restore, monitoring, audit, PII export, deletion/correction, and incident response before filling evidence."],
   ["Backup Restore Drill", "Use the backup restore drill pack to prepare PostgreSQL restore, validation query, RTO/RPO, cleanup, and redaction evidence before filling data-protection evidence."],
+  ["Backup Restore Evidence", "Fill the backup restore evidence template after a real non-production restore drill; the pack gate is structure only, not restore proof."],
   ["Migration Rollback", "Review the migration rollback runbook before applying database migrations; it is a procedure gate, not proof that a real restore succeeded."],
   ["Redaction Guard", "Keep real secrets, raw PII, local .env files, and local-only proof out of repository handoff artifacts."],
   ["Data Protection Gate", "Fill and approve the data protection evidence file, then rerun the data protection evidence gate before collecting real owner personal data."],

@@ -4,6 +4,8 @@ Status: technical rehearsal pack. This is not proof that a real trial backup exi
 
 Use this pack before filling `outputs/zhongcheng-wenshang-data-protection-evidence.md`. Run it only against an approved non-production PostgreSQL database or an approved restored copy of the trial database.
 
+Use `outputs/zhongcheng-wenshang-backup-restore-evidence-template.md` as the required evidence packet after the drill. Run `npm.cmd run verify:backup-restore-evidence-pack` before asking data protection or legal/privacy owners to review the filled evidence. The required structural pass condition is `BACKUP_RESTORE_EVIDENCE_PACK_READY`.
+
 ## Hard Stop Conditions
 
 - Do not run destructive restore commands against production or the active owner-facing trial database.
@@ -66,6 +68,21 @@ select count(*) from data_rights_requests;
 | RPO observed and compared to target | Ready |
 | Restored database destroyed or locked | Ready |
 | Redaction review completed | Ready |
+
+## Evidence Packet
+
+After the drill, fill `outputs/zhongcheng-wenshang-backup-restore-evidence-template.md` with redacted evidence only.
+
+Required evidence packet sections:
+
+- Submission metadata and owner roles.
+- Drill preconditions.
+- Drill command evidence.
+- Validation query evidence.
+- RTO/RPO evidence.
+- Cleanup and redaction evidence.
+- Required gate results.
+- Forbidden evidence review.
 
 ## RTO/RPO Record
 

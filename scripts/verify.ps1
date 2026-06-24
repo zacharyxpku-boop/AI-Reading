@@ -71,6 +71,10 @@ Invoke-Step "Backup restore drill gate" $apiRoot {
   npm.cmd run verify:backup-restore-drill
 }
 
+Invoke-Step "Backup restore evidence pack gate" $apiRoot {
+  npm.cmd run verify:backup-restore-evidence-pack
+}
+
 Invoke-Step "Migration rollback runbook gate" $apiRoot {
   npm.cmd run verify:migration-rollback-runbook
 }

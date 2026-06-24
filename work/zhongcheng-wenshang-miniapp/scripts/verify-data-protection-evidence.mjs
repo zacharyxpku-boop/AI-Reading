@@ -76,6 +76,7 @@ const protectionItems = [
   "Approved backup policy for trial database",
   "Backup schedule and retention period confirmed",
   "Restore drill completed on non-production database",
+  "Backup restore evidence packet completed",
   "RTO and RPO accepted by business and technical owners",
   "Monitoring and alerting owner configured",
   "API error and health monitoring configured",
@@ -90,6 +91,7 @@ const protectionItems = [
 const requiredCommands = [
   "npm.cmd run verify:trial-backend",
   "npm.cmd run verify:trial-smoke",
+  "npm.cmd run verify:backup-restore-evidence-pack",
   "node .\\scripts\\verify-technical-deployment-evidence.mjs",
   "node .\\scripts\\verify-legal-privacy-signoff.mjs",
   "node .\\scripts\\verify-data-protection-evidence.mjs",
@@ -98,6 +100,7 @@ const requiredCommands = [
 const requiredGates = [
   ["Backend environment gate", "TRIAL_BACKEND_READY"],
   ["Remote API smoke gate", "TRIAL_API_SMOKE_READY"],
+  ["Backup restore evidence pack gate", "BACKUP_RESTORE_EVIDENCE_PACK_READY"],
   ["Technical deployment evidence gate", "TECHNICAL_DEPLOYMENT_EVIDENCE_READY"],
   ["Legal/privacy sign-off gate", "LEGAL_PRIVACY_SIGNOFF_READY"],
 ];
