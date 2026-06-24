@@ -1,6 +1,6 @@
 # Zhongcheng Wenshang Pilot Metrics Runbook Gate
 
-Generated at: 2026-06-24T09:16:21.525Z
+Generated at: 2026-06-24T09:21:40.212Z
 
 Conclusion: PILOT_METRICS_RUNBOOK_READY
 
