@@ -457,7 +457,9 @@ assertContains("scripts/verify-data-protection-runbook.mjs", "It does not mean `
 assertContains("../zhongcheng-wenshang-api/docs/data-protection-trial-runbook.md", "Restore Drill Procedure");
 assertContains("../zhongcheng-wenshang-api/docs/data-protection-trial-runbook.md", "docs/backup-restore-drill.md");
 assertContains("../zhongcheng-wenshang-api/scripts/verify-backup-restore-drill.mjs", "BACKUP_RESTORE_DRILL_PACK_READY");
+assertContains("../zhongcheng-wenshang-api/scripts/verify-backup-restore-drill.mjs", "data_rights_requests");
 assertContains("../zhongcheng-wenshang-api/docs/backup-restore-drill.md", "RESTORE_DATABASE_URL");
+assertContains("../zhongcheng-wenshang-api/docs/backup-restore-drill.md", "data_rights_requests");
 assertContains("../zhongcheng-wenshang-api/docs/data-protection-trial-runbook.md", "does not permit collecting real restaurant or hotel owner personal data");
 assertContains("scripts/verify-wechat-platform-runbook.mjs", "WECHAT_PLATFORM_RUNBOOK_READY");
 assertContains("scripts/verify-wechat-platform-runbook.mjs", "It does not mean `WECHAT_PLATFORM_EVIDENCE_READY`");

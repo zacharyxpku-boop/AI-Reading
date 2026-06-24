@@ -586,7 +586,7 @@ const checks = [
   check(
     "data-protection-runbook-gate",
     "Data protection rehearsal runbook",
-    dataProtectionRunbookStatus === "DATA_PROTECTION_RUNBOOK_READY" && includesAll(backupRestoreDrillGate, ["BACKUP_RESTORE_DRILL_PACK_READY", "docs/backup-restore-drill.md"]) ? "PASS" : "FAIL",
+    dataProtectionRunbookStatus === "DATA_PROTECTION_RUNBOOK_READY" && includesAll(backupRestoreDrillGate, ["BACKUP_RESTORE_DRILL_PACK_READY", "docs/backup-restore-drill.md", "data_rights_requests"]) ? "PASS" : "FAIL",
     `outputs/zhongcheng-wenshang-data-protection-runbook-gate.md says ${dataProtectionRunbookStatus}; backup restore drill pack says ${backupRestoreDrillStatus}.`,
     false,
   ),

@@ -72,6 +72,7 @@ select count(*) from course_leads;
 select count(*) from audit_logs;
 select count(*) from pii_access_requests;
 select count(*) from pii_access_grants;
+select count(*) from data_rights_requests;
 ```
 
 6. Confirm PII is not exported during the drill.

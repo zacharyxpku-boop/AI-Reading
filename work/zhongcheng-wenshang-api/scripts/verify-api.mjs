@@ -457,14 +457,14 @@ for (const marker of ["TRIAL_CONFIG_HANDOFF_READY", "docs/trial-config-handoff.m
 }
 
 const backupRestoreDrill = fs.readFileSync(path.join(root, "docs/backup-restore-drill.md"), "utf8");
-for (const marker of ["pg_dump", "pg_restore", "RESTORE_DATABASE_URL", "Validation Queries", "RTO/RPO", "BACKUP_RESTORE_DRILL_PACK_READY", "DATA_PROTECTION_EVIDENCE_READY"]) {
+for (const marker of ["pg_dump", "pg_restore", "RESTORE_DATABASE_URL", "Validation Queries", "data_rights_requests", "RTO/RPO", "BACKUP_RESTORE_DRILL_PACK_READY", "DATA_PROTECTION_EVIDENCE_READY"]) {
   if (!backupRestoreDrill.includes(marker)) {
     throw new Error(`Backup restore drill pack missing required marker: ${marker}`);
   }
 }
 
 const backupRestoreDrillVerifier = fs.readFileSync(path.join(root, "scripts/verify-backup-restore-drill.mjs"), "utf8");
-for (const marker of ["BACKUP_RESTORE_DRILL_PACK_READY", "docs/backup-restore-drill.md", "verify:backup-restore-drill", "zhongcheng-wenshang-backup-restore-drill-gate.md"]) {
+for (const marker of ["BACKUP_RESTORE_DRILL_PACK_READY", "docs/backup-restore-drill.md", "verify:backup-restore-drill", "data_rights_requests", "zhongcheng-wenshang-backup-restore-drill-gate.md"]) {
   if (!backupRestoreDrillVerifier.includes(marker)) {
     throw new Error(`Backup restore drill verifier missing required marker: ${marker}`);
   }

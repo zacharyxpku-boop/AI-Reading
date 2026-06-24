@@ -46,6 +46,7 @@ const requiredMarkers = [
   "schema_migrations",
   "pii_access_requests",
   "pii_access_grants",
+  "data_rights_requests",
   "RTO",
   "RPO",
   "DATA_PROTECTION_EVIDENCE_READY",
