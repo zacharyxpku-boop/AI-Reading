@@ -1,6 +1,6 @@
 # Zhongcheng Wenshang Owner Decision Runbook Gate
 
-Generated at: 2026-06-24T06:10:25.726Z
+Generated at: 2026-06-24T06:11:18.863Z
 
 Conclusion: OWNER_DECISION_RUNBOOK_READY
 
