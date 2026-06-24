@@ -1,6 +1,6 @@
 # Zhongcheng Wenshang Source Control Readiness Gate
 
-Generated at: 2026-06-24T05:35:30.090Z
+Generated at: 2026-06-24T05:36:33.613Z
 
 Conclusion: SOURCE_CONTROL_NOT_READY
 
@@ -11,7 +11,7 @@ This gate protects technical handoff provenance. A local generated folder is not
 | ID | Check | Status | Evidence |
 |---|---|---|---|
 | git-root | Git repository root exists | PASS | Git root: C:/Users/86136/Documents/Codex/2026-06-23/ai-ai |
-| commit | Release commit exists | PASS | HEAD: 01b66f558ae2e55845e1cb915d02a2412c90ff60 |
+| commit | Release commit exists | PASS | HEAD: 971fbfa27ab02b304ce017f8266b9879198a26eb |
 | branch | Named branch exists | PASS | Branch: main |
 | clean-working-tree | Handoff source tree is clean outside regenerated gate outputs | PASS | No uncommitted source changes outside outputs/. Regenerated output reports: 0. |
 | generated-outputs-committed | Regenerated gate outputs are committed for handoff | PASS | No regenerated output reports are dirty. |
