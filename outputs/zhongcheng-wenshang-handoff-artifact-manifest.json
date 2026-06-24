@@ -1,6 +1,6 @@
 {
   "name": "zhongcheng-wenshang-handoff-artifact-manifest",
-  "generatedAt": "2026-06-24T07:50:46.708Z",
+  "generatedAt": "2026-06-24T07:53:43.783Z",
   "status": "HANDOFF_MANIFEST_READY",
   "workspaceRoot": "C:\\Users\\86136\\Documents\\Codex\\2026-06-23\\ai-ai",
   "artifactCount": 180,
@@ -682,7 +682,7 @@
       "path": "outputs/zhongcheng-wenshang-business-decision-gate.md",
       "exists": true,
       "bytes": 2424,
-      "sha256": "ce1fb329ae6bde9addf5d3eb0fc121a3cb38a457ee42afb4d6fa273a38b6d623"
+      "sha256": "68c8f205e6c629ff9ff9b7b82cda3b168f266600917e17a9e3f480e2b9edc447"
     },
     {
       "group": "outputs",
@@ -696,7 +696,7 @@
       "path": "outputs/zhongcheng-wenshang-owner-decision-runbook-gate.md",
       "exists": true,
       "bytes": 1434,
-      "sha256": "4fc94127758638e850f1bb39b707609c66148f59d5a4e893c2f15e6c25a16c7a"
+      "sha256": "baf63a6ffa43150ea387eeb847daffc6cd6f206f35929d81f258a73b29e9c6fc"
     },
     {
       "group": "outputs",
@@ -710,7 +710,7 @@
       "path": "outputs/zhongcheng-wenshang-business-decision-sequence-gate.md",
       "exists": true,
       "bytes": 1384,
-      "sha256": "9334636a52219f4addc56da2d361dfa850c1b4ed218a56e1b585139dda1987f3"
+      "sha256": "ecb98f04c879ed49d0bcc75360b1c538338fd98b4440e505628f6c12a1b550f2"
     },
     {
       "group": "outputs",
@@ -724,7 +724,7 @@
       "path": "outputs/zhongcheng-wenshang-technical-deployment-evidence-gate.md",
       "exists": true,
       "bytes": 2537,
-      "sha256": "02758659acba889fb05f570ae449b3678388a3aca315d8d0497595f3e6773018"
+      "sha256": "363d54057dea11fa9cd90e3eeee9ec39e11d310587abc1c78da598d268ace47a"
     },
     {
       "group": "outputs",
@@ -738,7 +738,7 @@
       "path": "outputs/zhongcheng-wenshang-technical-deployment-runbook-gate.md",
       "exists": true,
       "bytes": 1527,
-      "sha256": "29af413aafc5521550c673d1dfd5fdad7943c509a9abbad6f670b68b9c5cd03e"
+      "sha256": "decb7ac84f4ebf3da464e7ba18eea4b056428fb6e6c38c50b3579209acce62ec"
     },
     {
       "group": "outputs",
@@ -752,7 +752,7 @@
       "path": "outputs/zhongcheng-wenshang-technical-evidence-sequence-gate.md",
       "exists": true,
       "bytes": 1472,
-      "sha256": "b2838d6a00567f3dec8c5f7699fa3061576c31fbcdb2b6b85d8a19d8e89c45fb"
+      "sha256": "011bb96afc9d2fd153e7297ecf1e4536b1a3b9817a3d64350050b7f405a7e395"
     },
     {
       "group": "outputs",
@@ -766,21 +766,21 @@
       "path": "outputs/zhongcheng-wenshang-technical-go-live-handoff-gate.md",
       "exists": true,
       "bytes": 1625,
-      "sha256": "b2c2116363aaec4f5d73934d8abb6c8fbc3793ea8750d3debb4f0bf77cb903c8"
+      "sha256": "8fdd623bc051a9b94ba74541a22d96c8e16d6f7fda74c428fe371ccb75e9729f"
     },
     {
       "group": "outputs",
       "path": "outputs/zhongcheng-wenshang-api-trial-compose-gate.md",
       "exists": true,
       "bytes": 2171,
-      "sha256": "43e8f48ac6abeb2add25af3a3cee3fb3e12c7c749cf6646ae263fc2668c16e60"
+      "sha256": "5bb833a9bc1f1c9073fb5765f3a3cc2bb9a1da358d8d6ba52e2ac54e24635ccd"
     },
     {
       "group": "outputs",
       "path": "outputs/zhongcheng-wenshang-database-handoff-gate.md",
       "exists": true,
       "bytes": 2566,
-      "sha256": "1a4480625ef178ffcecafd75b928a4f598143afdb9603b17f88f951b71138ca0"
+      "sha256": "af442a594f4fe3578f924188d0a179965630e3e2ede78357717dfba25ce4289b"
     },
     {
       "group": "outputs",
@@ -794,91 +794,91 @@
       "path": "outputs/zhongcheng-wenshang-api-contract-collection-gate.md",
       "exists": true,
       "bytes": 983,
-      "sha256": "0ffb90503471dc088eab0aa075143bfc245c8a9a94820023f2048565768f45dc"
+      "sha256": "94b78dc1aa91ace706e0494ad6dd111f84251963d816a937af36332bdce6c81d"
     },
     {
       "group": "outputs",
       "path": "outputs/zhongcheng-wenshang-wechat-login-chain-gate.md",
       "exists": true,
       "bytes": 2039,
-      "sha256": "926c11a5d8fcf183e22651e7b2be00f82cf0fc962d64936328e633c67a28f94b"
+      "sha256": "13fcd61ed32af96b07c9a59e14a5493616a37486856dabc33635753d679da9a1"
     },
     {
       "group": "outputs",
       "path": "outputs/zhongcheng-wenshang-api-observability-handoff-gate.md",
       "exists": true,
       "bytes": 1926,
-      "sha256": "815bb07aa8781a18a3a16a6ad0bef92a672093739c372265885b65c5b55f56e7"
+      "sha256": "5f41876d1ba73def6c312e20e921d5a305bed21e6b5ced14dade5ea8752b780d"
     },
     {
       "group": "outputs",
       "path": "outputs/zhongcheng-wenshang-http-security-headers-gate.md",
       "exists": true,
       "bytes": 1769,
-      "sha256": "ba7f87aa53df5b46d6e9837ce5cd630824c35ed7634705adf1afe6e128fc3e7e"
+      "sha256": "fad188053d71476da996fae2b1abee55e23cd456588f32cd4700f010dc8cc0f2"
     },
     {
       "group": "outputs",
       "path": "outputs/zhongcheng-wenshang-trial-config-handoff-gate.md",
       "exists": true,
       "bytes": 2820,
-      "sha256": "fffd6c3c7f5fd939df7d3800d4968a35e405d10c8f4d424cf5740b60b7f6e332"
+      "sha256": "83a402c10926a1de171d64af7af1591d52c75ed777a8d187a6f88087e27f222e"
     },
     {
       "group": "outputs",
       "path": "outputs/zhongcheng-wenshang-trial-env-file-gate.md",
       "exists": true,
       "bytes": 2681,
-      "sha256": "bcf49f3785ad98860327287ad4363ffaf01568a020723c6916ccfb6566b60a5f"
+      "sha256": "af653f82ca8e5f1ac1eb8258d253ac7cff7a3d84189ea70211c9a40d61ba4c7b"
     },
     {
       "group": "outputs",
       "path": "outputs/zhongcheng-wenshang-backup-restore-drill-gate.md",
       "exists": true,
       "bytes": 1935,
-      "sha256": "823a2feb877f7e2a6b75c1c39933080e39952240a4612075b52ae8150cf1da62"
+      "sha256": "4456c4ce151f23843d90e2518a53deee788cc15eaae160527de77fffc30ca67e"
     },
     {
       "group": "outputs",
       "path": "outputs/zhongcheng-wenshang-backup-restore-evidence-pack-gate.md",
       "exists": true,
       "bytes": 2337,
-      "sha256": "9e9b72e1c411c2d03f8ae5e7a257fb0179b12a0ea926caefd92af9c804cc19d7"
+      "sha256": "fafc3c0c89b6cba23402b09f9bb270b12f2e34636b07809d462afbf62d7f4983"
     },
     {
       "group": "outputs",
       "path": "outputs/zhongcheng-wenshang-migration-rollback-runbook-gate.md",
       "exists": true,
       "bytes": 1900,
-      "sha256": "53b32a9c94fde4d049fd675017f2a0c1e1846a8804940376e7ce95a09d83218d"
+      "sha256": "5c418dcea407e83e2c4f7270b0eef00d6fc59207c03762a7525ee3f58977ef45"
     },
     {
       "group": "outputs",
       "path": "outputs/zhongcheng-wenshang-miniapp-api-contract-alignment-gate.md",
       "exists": true,
       "bytes": 1053,
-      "sha256": "f44a7db8229bdccd71ccf820ef2cb0e1b0e59be390544f2976da7591fd4ad317"
+      "sha256": "022a52d5f9da3d4152d9d8dc228b171d4346b79c26af96d532a917df1958fb92"
     },
     {
       "group": "outputs",
       "path": "outputs/zhongcheng-wenshang-miniapp-api-flow-gate.md",
       "exists": true,
       "bytes": 2368,
-      "sha256": "b8e7b10723de106c098a64228be300096aec50fd98cb1df16e5b302fb8cf2c9c"
+      "sha256": "2e192297393c9578c8461dd3e0d76a4c072f651c97f05b9a21de933b5afa50cd"
     },
     {
       "group": "outputs",
       "path": "outputs/zhongcheng-wenshang-mock-fallback-boundary-gate.md",
       "exists": true,
       "bytes": 1144,
-      "sha256": "fd744d749a0fb47d022afb6377649bac0ffd497addfe4d469c9143ddc53a5459"
+      "sha256": "632f777c2fb4e2709b19e9a1fcd876acaae43d3dd1a52149ff87054faf2142ae"
     },
     {
       "group": "outputs",
       "path": "outputs/zhongcheng-wenshang-dev-login-boundary-gate.md",
       "exists": true,
       "bytes": 1062,
-      "sha256": "b2cef065d95bd6abb466c6e2c0d984e11048f700a890e4bfd137ab245da5dee2"
+      "sha256": "a9b619d4480a51dfe97d4e2a158b49c5af74b0edb6b2b32e91a642d04ce5ceca"
     },
     {
       "group": "outputs",
@@ -892,7 +892,7 @@
       "path": "outputs/zhongcheng-wenshang-legal-privacy-signoff-gate.md",
       "exists": true,
       "bytes": 2433,
-      "sha256": "0aff37d2952da498c6221b6bf7f7615ddb081d19b86d0b3c619b3b5ed67b65fb"
+      "sha256": "db2efce1a6bcf5e7d424b9268b77c5420067bf6dd2dd25e79f06056293cf1825"
     },
     {
       "group": "outputs",
@@ -906,7 +906,7 @@
       "path": "outputs/zhongcheng-wenshang-legal-privacy-wording-pack-gate.md",
       "exists": true,
       "bytes": 1473,
-      "sha256": "e804dfc77ad8d695a083512c706c414c48a81fe1f6a037141d9fbe6b02fe0362"
+      "sha256": "f95ae2bf62467ce5b4454c29c3652e5e4362c02fc0d4869bd48a102f4c49306a"
     },
     {
       "group": "outputs",
@@ -920,7 +920,7 @@
       "path": "outputs/zhongcheng-wenshang-legal-privacy-sequence-gate.md",
       "exists": true,
       "bytes": 1436,
-      "sha256": "40c3cead5a5a5fe7b5164b6b068d498891b5223a478b74b570ff4f20249d4679"
+      "sha256": "d5859a40b219370ae8b520da09a29deb9b4b4300505ce758b217b5185d713c04"
     },
     {
       "group": "outputs",
@@ -934,7 +934,7 @@
       "path": "outputs/zhongcheng-wenshang-operations-first-event-gate.md",
       "exists": true,
       "bytes": 2337,
-      "sha256": "56ebe5f5dd1192743d6a0da05d9e337c937b05ff6435604e94d05b5d0e48c0a1"
+      "sha256": "bb3382cce121b056c5ee384382bc5d221ff18eb1e2580b76f79cc09b9c7d460e"
     },
     {
       "group": "outputs",
@@ -948,7 +948,7 @@
       "path": "outputs/zhongcheng-wenshang-operations-first-event-runbook-gate.md",
       "exists": true,
       "bytes": 1487,
-      "sha256": "b8b75ab5ba53b56decd23d881aca05471a5edfffc98688444ccd05d1cb1a99aa"
+      "sha256": "67da51d9670da34fba715b179baad873caacd35c115d6befe5943486388f2446"
     },
     {
       "group": "outputs",
@@ -962,28 +962,28 @@
       "path": "outputs/zhongcheng-wenshang-operations-evidence-sequence-gate.md",
       "exists": true,
       "bytes": 1451,
-      "sha256": "b710d9a1db1fc506db9c70a40e4e50be751d5b4d7ec30ca9dc919fdf6b1d794f"
+      "sha256": "1c3fe93f92a44f32f0223721d383f70c0b670dd56cbe4a0c142aa4806fbedf21"
     },
     {
       "group": "outputs",
       "path": "outputs/zhongcheng-wenshang-operations-rehearsal-gate.md",
       "exists": true,
       "bytes": 2007,
-      "sha256": "cae2c811acce028f99d3a388df673b238034331ac88e26e57e3a35b5bd3b28c5"
+      "sha256": "8637f1573e48d2ef2df23b924f3b441465397b07719bb153d8695da27047ed0c"
     },
     {
       "group": "outputs",
       "path": "outputs/zhongcheng-wenshang-compliance-copy-gate.md",
       "exists": true,
       "bytes": 1897,
-      "sha256": "8f3880193e89e98b1913c8b8aba6bc2a48ca0d39501cc818b98003c0411aee55"
+      "sha256": "8f7837d27a01953382057014983657a6b27e23d56f8739eb4abf75eef8826928"
     },
     {
       "group": "outputs",
       "path": "outputs/zhongcheng-wenshang-external-blocker-dependency-map-gate.md",
       "exists": true,
       "bytes": 7962,
-      "sha256": "12aaceb4b5f1aaeeba5a6e030af76518954368dfcea71461acb5389667c635d7"
+      "sha256": "145f3e2014e9ce457e298c317cd3d207b52e42fdc964fe2ee6e7a3d2fee8f640"
     },
     {
       "group": "outputs",
@@ -997,14 +997,14 @@
       "path": "outputs/zhongcheng-wenshang-first-event-sop-pack-gate.md",
       "exists": true,
       "bytes": 1535,
-      "sha256": "1a72e06a1d0288f6d3d0777e7652350cc60f6080f5a9d3be56259fc3eb0dcda5"
+      "sha256": "d7dcdb8cdf20a304d822acc68c4ac0a60cefd53e4fbb224a85ae2473d28b8da1"
     },
     {
       "group": "outputs",
       "path": "outputs/zhongcheng-wenshang-repository-secret-redaction-gate.md",
       "exists": true,
       "bytes": 2457,
-      "sha256": "352950d184882d18a6275a4bb0379e7f49235e133b5795ce3f9f286da3a70f86"
+      "sha256": "4c6ac9784c3743fdd4b0618c92c0b0375c7a645781f0993c4aabff8499e4648a"
     },
     {
       "group": "outputs",
@@ -1018,7 +1018,7 @@
       "path": "outputs/zhongcheng-wenshang-pilot-metrics-evidence-gate.md",
       "exists": true,
       "bytes": 2746,
-      "sha256": "1f95491c0e8c114e13f1f609ee331d028cae698e7cc79e81c985d72997cb273b"
+      "sha256": "d83eee6373f5d76ae24612af20b4725e3beb4c7fd42fc77cef7b0e23b90e665a"
     },
     {
       "group": "outputs",
@@ -1032,28 +1032,28 @@
       "path": "outputs/zhongcheng-wenshang-pilot-metrics-runbook-gate.md",
       "exists": true,
       "bytes": 1616,
-      "sha256": "1883d54856b86718807bedc31dec650810be212958958c1cb4891a4ca7f2fba6"
+      "sha256": "535bba06680a1909073c59d31f503af7d186dcc4a0eafb4d69547db6dce4dc19"
     },
     {
       "group": "outputs",
       "path": "outputs/zhongcheng-wenshang-data-protection-runbook-gate.md",
       "exists": true,
       "bytes": 1443,
-      "sha256": "309804020dd7faee82c0b18fc74be0404f392ddab772965694638ae95ee9739d"
+      "sha256": "53677b1766feb5d259b21676f1d07d145c60d18ab8a32f0891f0dc7200264d36"
     },
     {
       "group": "outputs",
       "path": "outputs/zhongcheng-wenshang-wechat-platform-runbook-gate.md",
       "exists": true,
       "bytes": 1373,
-      "sha256": "cba79fe477af2ed98ddd4ddcf61ef5960e989f5a029ad6efac72e22f597fb002"
+      "sha256": "a31793532747285ef9ca22f2b972ef6be5f5bb8cc434ae277ddf240f7234d29e"
     },
     {
       "group": "outputs",
       "path": "outputs/zhongcheng-wenshang-wechat-screenshot-manifest-gate.md",
       "exists": true,
       "bytes": 2108,
-      "sha256": "e2cfe616c25c5ba85ca4a3072f70916842a75ff83f1b834b548f6755072f3a13"
+      "sha256": "891b3354c6f886373552fe73e633fd46ff31037ca38654ddf5bf903433c535ad"
     },
     {
       "group": "outputs",
@@ -1067,14 +1067,14 @@
       "path": "outputs/zhongcheng-wenshang-release-review-packet-gate.md",
       "exists": true,
       "bytes": 1985,
-      "sha256": "4b454b00da45ff3bc8fdf88d359f29538edd164e6759e783a4189706510487a5"
+      "sha256": "cb33780c62278fab05237aceaccead9192fed24957208376fb7f16e8a040f111"
     },
     {
       "group": "outputs",
       "path": "outputs/zhongcheng-wenshang-source-control-readiness-gate.md",
       "exists": true,
       "bytes": 6209,
-      "sha256": "bf61c21b361e369a0157e00caaf2af1682c5ba42497e5e36c71a1fab2975a697"
+      "sha256": "441819a9ae7cc8e60516c4e33bb7840bf1eb1b2262066b94956e091dc7283b45"
     },
     {
       "group": "outputs",
@@ -1088,7 +1088,7 @@
       "path": "outputs/zhongcheng-wenshang-remote-repository-evidence-gate.md",
       "exists": true,
       "bytes": 2536,
-      "sha256": "f9de31408dd1b6855a0f7b2ccad7143960b9a1457f029aae82e8a6922e391bed"
+      "sha256": "b8d4afa91b151851ecd19aa27c3349bbd8a2790eba3da83068364c3fc2722ff6"
     },
     {
       "group": "outputs",
@@ -1102,7 +1102,7 @@
       "path": "outputs/zhongcheng-wenshang-remote-repository-handoff-runbook-gate.md",
       "exists": true,
       "bytes": 1438,
-      "sha256": "8d4eab0555b077a5d8bce9738250a40c808d9b5dcd3f52e6092751c7d84ad261"
+      "sha256": "d9d41381cc4405057336ba8b275c528ca332159ecdcc024cb27241f7784430a3"
     },
     {
       "group": "outputs",
@@ -1116,7 +1116,7 @@
       "path": "outputs/zhongcheng-wenshang-wechat-platform-evidence-gate.md",
       "exists": true,
       "bytes": 2637,
-      "sha256": "38fd436459039e573e55ee54352f8ef6669530ae54ebf0410094c7dd3e4de5d4"
+      "sha256": "e2fb2c08a4f3ab3efcacdea6ade215813b79f72e087e03a7e448cff7941a78c5"
     },
     {
       "group": "outputs",
@@ -1137,7 +1137,7 @@
       "path": "outputs/zhongcheng-wenshang-data-protection-evidence-gate.md",
       "exists": true,
       "bytes": 2808,
-      "sha256": "d4599ecfae3ab6a6038fc06f0630cd2f01e65dc675cbb6d4bd37bff0c0dd254c"
+      "sha256": "b5373100181b2bb431886dbe039c863553d41f6b2e5550eae650f55eead603a3"
     },
     {
       "group": "outputs",
@@ -1151,14 +1151,14 @@
       "path": "outputs/zhongcheng-wenshang-ci-readiness-gate.md",
       "exists": true,
       "bytes": 2422,
-      "sha256": "0b44477397704acad8a73f065f34ec22ccc7aed86b23a2e64a93924a91293a45"
+      "sha256": "320713890a1a0b53ba60303bf58f63dbc214881090ac4ccdda4ce6f837bfc0c7"
     },
     {
       "group": "outputs",
       "path": "outputs/zhongcheng-wenshang-release-provenance-report.md",
       "exists": true,
-      "bytes": 13865,
-      "sha256": "10e35305ac5228dbc4001ba751e8ba888032ec32b71d57374f4a00d394b48e41"
+      "bytes": 13925,
+      "sha256": "1e7394278903c1defe1f59e24a15ac1965f55f03ab882f83b4f3fe21b2052d00"
     },
     {
       "group": "outputs",
@@ -1172,14 +1172,14 @@
       "path": "outputs/zhongcheng-wenshang-evidence-intake-checklist-gate.md",
       "exists": true,
       "bytes": 2107,
-      "sha256": "5f5bfb307e85d8222718a629b1136d04af29392e05fe82d221bb1a5cbe1992e3"
+      "sha256": "33e450c4edd59c2d4062f2103bee45a8467b30700eaaf776bb1f7b4d2ea6fdee"
     },
     {
       "group": "outputs",
       "path": "outputs/zhongcheng-wenshang-evidence-intake-status-report.md",
       "exists": true,
       "bytes": 22269,
-      "sha256": "c192f0dff71ab3cc087cc5ae47e3c62f40ebe9e31e6a5d960a671fb23a421859"
+      "sha256": "3b58690643b79a4e43d7d6d5c5a08df4a4945b0c3ca1ed074305a098157d115e"
     },
     {
       "group": "outputs",
@@ -1193,7 +1193,7 @@
       "path": "outputs/zhongcheng-wenshang-accepted-evidence-template-pack-gate.md",
       "exists": true,
       "bytes": 2636,
-      "sha256": "bd37c2368f64f4bb04edf469cb0899041e0b4c22ccd7f4e121a61cafbb9769ed"
+      "sha256": "e19ba2cab980fee770c07172134e5deaf7f21edb9b61f2af4cbe9ff8dbcd3d1f"
     },
     {
       "group": "outputs",
@@ -1207,7 +1207,7 @@
       "path": "outputs/zhongcheng-wenshang-first-pilot-resource-request-gate.md",
       "exists": true,
       "bytes": 1520,
-      "sha256": "e933b347235a5b01a6855aa90cdac172dcb9e6c46ac677c067d4452b7eba5e12"
+      "sha256": "0e19670412cd5f956bfa9b6fb54a59386f9db71c58c885b277b60bb44047515c"
     },
     {
       "group": "outputs",
@@ -1221,7 +1221,7 @@
       "path": "outputs/zhongcheng-wenshang-owner-evidence-workbench-gate.md",
       "exists": true,
       "bytes": 1676,
-      "sha256": "7127dd0ee69fa2099ce0a8a2b3cf3670cbee92852a334838ab09cee6b22fd844"
+      "sha256": "9de024251c129f675dcfafcd025985f474ef441ec6d9f3b5da3bfa868349cb1e"
     },
     {
       "group": "outputs",
@@ -1242,7 +1242,7 @@
       "path": "outputs/zhongcheng-wenshang-owner-evidence-task-board-gate.md",
       "exists": true,
       "bytes": 1454,
-      "sha256": "8f28d2d6fae7969e053b5d485145515fa18329b4592d8f680b158445f9d6b03c"
+      "sha256": "c6ce9a8df3cead4986d3558bb08141f6a83260155af7db9aaa163bcc2173aad0"
     },
     {
       "group": "outputs",
@@ -1263,7 +1263,7 @@
       "path": "outputs/zhongcheng-wenshang-owner-evidence-packet-map-gate.md",
       "exists": true,
       "bytes": 1744,
-      "sha256": "8b0f03576e5d4d04a0c0ee64d05ab55fb4fc2fcf05cdc6e2f4169b40d5c94f7e"
+      "sha256": "5934194aad7638296b15f36d6ee2f7c9a65e3d09a8cab46ed9d9ca0a6bcf2bb8"
     },
     {
       "group": "outputs",
