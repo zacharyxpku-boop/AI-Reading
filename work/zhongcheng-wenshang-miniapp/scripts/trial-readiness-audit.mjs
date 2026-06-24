@@ -151,6 +151,7 @@ const dataProtectionRunbookStatus = outputConclusion("zhongcheng-wenshang-data-p
 const wechatPlatformRunbookStatus = outputConclusion("zhongcheng-wenshang-wechat-platform-runbook-gate.md");
 const legalPrivacyWordingPackStatus = outputConclusion("zhongcheng-wenshang-legal-privacy-wording-pack-gate.md");
 const remoteRepositoryHandoffRunbookStatus = outputConclusion("zhongcheng-wenshang-remote-repository-handoff-runbook-gate.md");
+const ownerDecisionRunbookStatus = outputConclusion("zhongcheng-wenshang-owner-decision-runbook-gate.md");
 const technicalDeploymentRunbookStatus = outputConclusion("zhongcheng-wenshang-technical-deployment-runbook-gate.md");
 const legalPrivacyStatus = outputConclusion("zhongcheng-wenshang-legal-privacy-signoff-gate.md");
 const releaseProvenanceReportExists = outputExists("zhongcheng-wenshang-release-provenance-report.md");
@@ -612,6 +613,13 @@ const checks = [
     "Remote repository handoff runbook",
     remoteRepositoryHandoffRunbookStatus === "REMOTE_REPOSITORY_HANDOFF_RUNBOOK_READY" ? "PASS" : "FAIL",
     `outputs/zhongcheng-wenshang-remote-repository-handoff-runbook-gate.md says ${remoteRepositoryHandoffRunbookStatus}.`,
+    false,
+  ),
+  check(
+    "owner-decision-runbook-gate",
+    "Owner decision evidence runbook",
+    ownerDecisionRunbookStatus === "OWNER_DECISION_RUNBOOK_READY" ? "PASS" : "FAIL",
+    `outputs/zhongcheng-wenshang-owner-decision-runbook-gate.md says ${ownerDecisionRunbookStatus}.`,
     false,
   ),
   check(

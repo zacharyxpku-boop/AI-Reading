@@ -119,6 +119,10 @@ Invoke-Step "Remote repository handoff runbook gate" $miniappRoot {
   node .\scripts\verify-remote-repository-handoff-runbook.mjs
 }
 
+Invoke-Step "Owner decision runbook gate" $miniappRoot {
+  node .\scripts\verify-owner-decision-runbook.mjs
+}
+
 Invoke-Step "Technical deployment runbook gate" $miniappRoot {
   node .\scripts\verify-technical-deployment-runbook.mjs
 }

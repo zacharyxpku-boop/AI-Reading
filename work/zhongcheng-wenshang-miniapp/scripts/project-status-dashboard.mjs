@@ -54,6 +54,7 @@ const dataProtectionRunbookGate = readOutput("zhongcheng-wenshang-data-protectio
 const wechatPlatformRunbookGate = readOutput("zhongcheng-wenshang-wechat-platform-runbook-gate.md");
 const legalPrivacyWordingPackGate = readOutput("zhongcheng-wenshang-legal-privacy-wording-pack-gate.md");
 const remoteRepositoryHandoffRunbookGate = readOutput("zhongcheng-wenshang-remote-repository-handoff-runbook-gate.md");
+const ownerDecisionRunbookGate = readOutput("zhongcheng-wenshang-owner-decision-runbook-gate.md");
 const technicalDeploymentRunbookGate = readOutput("zhongcheng-wenshang-technical-deployment-runbook-gate.md");
 const acceptedEvidenceTemplatePackGate = readOutput("zhongcheng-wenshang-accepted-evidence-template-pack-gate.md");
 const configTemplateGate = readOutput("zhongcheng-wenshang-trial-config-template-gate.md");
@@ -199,6 +200,11 @@ const gates = [
     evidence: "outputs/zhongcheng-wenshang-remote-repository-handoff-runbook-gate.md",
   },
   {
+    name: "Owner decision runbook",
+    status: gateStatus(ownerDecisionRunbookGate),
+    evidence: "outputs/zhongcheng-wenshang-owner-decision-runbook-gate.md",
+  },
+  {
     name: "Technical deployment runbook",
     status: gateStatus(technicalDeploymentRunbookGate),
     evidence: "outputs/zhongcheng-wenshang-technical-deployment-runbook-gate.md",
@@ -305,6 +311,8 @@ const supportFiles = [
   ["CI workflow readiness gate", "zhongcheng-wenshang-ci-readiness-gate.md"],
   ["Business decision gate", "zhongcheng-wenshang-business-decision-gate.md"],
   ["Business decision evidence template", "zhongcheng-wenshang-business-decision-evidence-template.md"],
+  ["Owner decision evidence runbook", "zhongcheng-wenshang-owner-decision-evidence-runbook.md"],
+  ["Owner decision runbook gate", "zhongcheng-wenshang-owner-decision-runbook-gate.md"],
   ["Technical deployment evidence gate", "zhongcheng-wenshang-technical-deployment-evidence-gate.md"],
   ["Technical deployment evidence template", "zhongcheng-wenshang-technical-deployment-evidence-template.md"],
   ["Technical deployment evidence runbook", "zhongcheng-wenshang-technical-deployment-evidence-runbook.md"],
