@@ -116,6 +116,7 @@ const databaseHandoffReportExists = outputExists("zhongcheng-wenshang-database-h
 const apiContractCollectionStatus = outputConclusion("zhongcheng-wenshang-api-contract-collection-gate.md");
 const miniappApiContractAlignmentStatus = outputConclusion("zhongcheng-wenshang-miniapp-api-contract-alignment-gate.md");
 const mockFallbackBoundaryStatus = outputConclusion("zhongcheng-wenshang-mock-fallback-boundary-gate.md");
+const devLoginBoundaryStatus = outputConclusion("zhongcheng-wenshang-dev-login-boundary-gate.md");
 const trialConfigTemplateReportExists = outputExists("zhongcheng-wenshang-trial-config-template-gate.md");
 const releaseReviewPacketExists = outputExists("zhongcheng-wenshang-release-review-packet-index.md");
 const unifiedTrialGateReportExists = outputExists("zhongcheng-wenshang-unified-trial-gate-report.md");
@@ -286,6 +287,13 @@ const checks = [
     "Mock fallback disabled outside development",
     mockFallbackBoundaryStatus === "MOCK_FALLBACK_BOUNDARY_READY" ? "PASS" : "FAIL",
     `outputs/zhongcheng-wenshang-mock-fallback-boundary-gate.md says ${mockFallbackBoundaryStatus}.`,
+    false,
+  ),
+  check(
+    "dev-login-boundary",
+    "Development login disabled outside development",
+    devLoginBoundaryStatus === "DEV_LOGIN_BOUNDARY_READY" ? "PASS" : "FAIL",
+    `outputs/zhongcheng-wenshang-dev-login-boundary-gate.md says ${devLoginBoundaryStatus}.`,
     false,
   ),
   check(

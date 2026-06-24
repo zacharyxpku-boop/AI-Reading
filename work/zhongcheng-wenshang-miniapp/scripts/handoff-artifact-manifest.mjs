@@ -37,6 +37,7 @@ const requiredArtifacts = [
   ["miniapp", "work/zhongcheng-wenshang-miniapp/scripts/api-flow-check.mjs"],
   ["miniapp", "work/zhongcheng-wenshang-miniapp/scripts/verify-miniapp-api-contract-alignment.mjs"],
   ["miniapp", "work/zhongcheng-wenshang-miniapp/scripts/verify-mock-fallback-boundary.mjs"],
+  ["miniapp", "work/zhongcheng-wenshang-miniapp/scripts/verify-dev-login-boundary.mjs"],
   ["miniapp", "work/zhongcheng-wenshang-miniapp/scripts/verify-operations-rehearsal.mjs"],
   ["miniapp", "work/zhongcheng-wenshang-miniapp/scripts/verify-compliance-copy-guard.mjs"],
   ["miniapp", "work/zhongcheng-wenshang-miniapp/scripts/verify-external-blocker-dependency-map.mjs"],
@@ -85,6 +86,7 @@ const requiredArtifacts = [
   ["outputs", "outputs/zhongcheng-wenshang-api-contract-collection-gate.md"],
   ["outputs", "outputs/zhongcheng-wenshang-miniapp-api-contract-alignment-gate.md"],
   ["outputs", "outputs/zhongcheng-wenshang-mock-fallback-boundary-gate.md"],
+  ["outputs", "outputs/zhongcheng-wenshang-dev-login-boundary-gate.md"],
   ["outputs", "outputs/zhongcheng-wenshang-legal-privacy-signoff-template.md"],
   ["outputs", "outputs/zhongcheng-wenshang-legal-privacy-signoff-gate.md"],
   ["outputs", "outputs/zhongcheng-wenshang-legal-privacy-wording-pack.md"],
@@ -192,6 +194,7 @@ const reportLines = [
   "- The API contract collection gate only proves implemented route documentation is machine-checkable; it does not prove deployment or pilot readiness.",
   "- The miniapp API contract alignment gate only proves native miniapp wrappers align with the implemented API contract; it does not prove WeChat login, deployment, or pilot readiness.",
   "- The mock fallback boundary gate only proves development mock fallback fails closed outside allowed environments; it does not prove real backend availability.",
+  "- The dev login boundary gate only proves development login fails closed outside allowed environments; it does not prove real WeChat login readiness.",
   "",
 ];
 

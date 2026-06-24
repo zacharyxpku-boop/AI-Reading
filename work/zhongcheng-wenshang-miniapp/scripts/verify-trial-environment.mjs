@@ -39,6 +39,8 @@ const productionApiIsPlaceholder =
 const selectedModeIsProduction = selectedEnvironment?.mode === "production";
 const productionMockFallbackMatch = envConfigText.match(/production:\s*\{[\s\S]*?allowMockFallback:\s*(true|false)/);
 const productionMockFallbackDisabled = productionMockFallbackMatch?.[1] === "false";
+const productionDevLoginMatch = envConfigText.match(/production:\s*\{[\s\S]*?allowDevLogin:\s*(true|false)/);
+const productionDevLoginDisabled = productionDevLoginMatch?.[1] === "false";
 const selectedApiIsProductionHttps = String(selectedEnvironment?.apiBaseUrl || "").startsWith("https://");
 const selectedApiIsLocalhost =
   String(selectedEnvironment?.apiBaseUrl || "").includes("localhost") ||
@@ -76,6 +78,15 @@ const checks = [
     productionMockFallbackDisabled
       ? "production.allowMockFallback=false."
       : "production.allowMockFallback is not explicitly false.",
+    false,
+  ),
+  check(
+    "production-dev-login-disabled",
+    "Production development login is disabled",
+    productionDevLoginDisabled ? "PASS" : "FAIL",
+    productionDevLoginDisabled
+      ? "production.allowDevLogin=false."
+      : "production.allowDevLogin is not explicitly false.",
     false,
   ),
   check(
@@ -127,6 +138,7 @@ const lines = [
   "- Configure `production.apiBaseUrl` with the approved HTTPS backend domain.",
   "- Make `getEnvironment()` select the production environment only for the controlled trial build.",
   "- Keep `production.allowMockFallback=false`; mock fallback is development-only and cannot be used for trial evidence.",
+  "- Keep `production.allowDevLogin=false`; development login is not real WeChat authentication evidence.",
   "- Keep localhost and development warnings out of any real owner-facing pilot build.",
   "",
 ];

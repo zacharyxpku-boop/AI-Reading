@@ -38,6 +38,7 @@ const backendGate = readOutput("zhongcheng-wenshang-trial-backend-gate.md");
 const smokeGate = readOutput("zhongcheng-wenshang-trial-api-smoke-gate.md");
 const miniappApiContractAlignmentGate = readOutput("zhongcheng-wenshang-miniapp-api-contract-alignment-gate.md");
 const mockFallbackBoundaryGate = readOutput("zhongcheng-wenshang-mock-fallback-boundary-gate.md");
+const devLoginBoundaryGate = readOutput("zhongcheng-wenshang-dev-login-boundary-gate.md");
 const operationsRehearsalGate = readOutput("zhongcheng-wenshang-operations-rehearsal-gate.md");
 const complianceCopyGate = readOutput("zhongcheng-wenshang-compliance-copy-gate.md");
 const externalBlockerDependencyMapGate = readOutput("zhongcheng-wenshang-external-blocker-dependency-map-gate.md");
@@ -109,6 +110,11 @@ const gates = [
     name: "Mock fallback boundary",
     status: gateStatus(mockFallbackBoundaryGate),
     evidence: "outputs/zhongcheng-wenshang-mock-fallback-boundary-gate.md",
+  },
+  {
+    name: "Dev login boundary",
+    status: gateStatus(devLoginBoundaryGate),
+    evidence: "outputs/zhongcheng-wenshang-dev-login-boundary-gate.md",
   },
   {
     name: "Operations rehearsal",
@@ -285,6 +291,7 @@ const supportFiles = [
   ["API contract collection gate", "zhongcheng-wenshang-api-contract-collection-gate.md"],
   ["Miniapp API contract alignment gate", "zhongcheng-wenshang-miniapp-api-contract-alignment-gate.md"],
   ["Mock fallback boundary gate", "zhongcheng-wenshang-mock-fallback-boundary-gate.md"],
+  ["Dev login boundary gate", "zhongcheng-wenshang-dev-login-boundary-gate.md"],
   ["Trial config template gate", "zhongcheng-wenshang-trial-config-template-gate.md"],
   ["Release provenance report", "zhongcheng-wenshang-release-provenance-report.md"],
   ["Evidence intake checklist", "zhongcheng-wenshang-evidence-intake-checklist.md"],

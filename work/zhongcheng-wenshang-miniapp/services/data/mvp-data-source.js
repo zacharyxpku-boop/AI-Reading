@@ -15,6 +15,11 @@ function mockFallbackAllowed() {
   return app.globalData.mode === "development" && app.globalData.allowMockFallback === true;
 }
 
+function devLoginAllowed() {
+  const app = getApp();
+  return app.globalData.mode === "development" && app.globalData.allowDevLogin === true;
+}
+
 async function withFallback(loadApi, loadMock) {
   try {
     const data = unwrap(await loadApi());
@@ -37,6 +42,9 @@ async function withFallback(loadApi, loadMock) {
 
 async function ensureDevLogin(role = "member") {
   const app = getApp();
+  if (!devLoginAllowed()) {
+    throw new Error("Development login is disabled for this environment. Use WeChat login before real pilot.");
+  }
   if (app.globalData.authToken && app.globalData.authRole === role) return app.globalData.authToken;
 
   const response = unwrap(await api.devLogin(role));

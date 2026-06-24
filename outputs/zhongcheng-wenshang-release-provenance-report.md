@@ -1,6 +1,6 @@
 # Zhongcheng Wenshang Release Provenance Report
 
-Generated at: 2026-06-24T02:35:34.256Z
+Generated at: 2026-06-24T02:40:23.693Z
 
 Conclusion: RELEASE_PROVENANCE_RECORDED
 
@@ -10,7 +10,7 @@ This report records which local source and handoff artifacts were present when t
 
 - Git root: C:/Users/86136/Documents/Codex/2026-06-23/ai-ai
 - Branch: main
-- Commit: 35da7d2e6f9a7401d6077e4e549bcac32d32fe41
+- Commit: d6de2862baee2d0c139f925897a49037a7e9cb12
 - Dirty status: DIRTY
 
 ## Gate Snapshot
@@ -38,8 +38,8 @@ This report records which local source and handoff artifacts were present when t
 | API trial deployment handoff | YES | 7935 | 2026-06-23T22:36:47.249Z | work/zhongcheng-wenshang-api/docs/trial-deployment-handoff.md |
 | API container deployment handoff | YES | 2695 | 2026-06-23T21:21:04.590Z | work/zhongcheng-wenshang-api/docs/container-deployment.md |
 | Miniapp project config | YES | 549 | 2026-06-23T17:54:44.172Z | work/zhongcheng-wenshang-miniapp/project.config.json |
-| Miniapp env config | YES | 529 | 2026-06-24T02:31:00.351Z | work/zhongcheng-wenshang-miniapp/config/env.js |
-| Miniapp trial config doc | YES | 2794 | 2026-06-24T02:31:00.352Z | work/zhongcheng-wenshang-miniapp/docs/trial-environment-config.md |
+| Miniapp env config | YES | 580 | 2026-06-24T02:36:52.991Z | work/zhongcheng-wenshang-miniapp/config/env.js |
+| Miniapp trial config doc | YES | 2902 | 2026-06-24T02:36:52.993Z | work/zhongcheng-wenshang-miniapp/docs/trial-environment-config.md |
 | Miniapp WeChat runbook | YES | 9703 | 2026-06-23T20:53:21.613Z | work/zhongcheng-wenshang-miniapp/docs/wechat-devtools-trial-runbook.md |
 | Release review packet | YES | 26968 | 2026-06-24T02:13:11.505Z | outputs/zhongcheng-wenshang-release-review-packet-index.md |
 

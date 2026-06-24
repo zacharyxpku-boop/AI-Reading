@@ -55,6 +55,10 @@ Invoke-Step "Mock fallback boundary gate" $miniappRoot {
   node .\scripts\verify-mock-fallback-boundary.mjs
 }
 
+Invoke-Step "Dev login boundary gate" $miniappRoot {
+  node .\scripts\verify-dev-login-boundary.mjs
+}
+
 Invoke-Step "Operations rehearsal gate" $miniappRoot {
   node .\scripts\verify-operations-rehearsal.mjs
 }

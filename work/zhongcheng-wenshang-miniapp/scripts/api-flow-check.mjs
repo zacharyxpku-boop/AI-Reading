@@ -9,6 +9,9 @@ function installMiniappRuntime(apiBaseUrl) {
   const app = {
     globalData: {
       apiBaseUrl,
+      mode: "development",
+      allowMockFallback: true,
+      allowDevLogin: true,
       authToken: "",
       authRole: "",
       currentUser: null,
