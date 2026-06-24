@@ -757,6 +757,9 @@ assertContains("scripts/verify-ci-readiness.mjs", "zhongcheng-wenshang-legal-pri
 assertContains("scripts/verify-ci-readiness.mjs", "zhongcheng-wenshang-business-decision-sequence-gate.md");
 assertContains("scripts/verify-ci-readiness.mjs", "zhongcheng-wenshang-technical-evidence-sequence-gate.md");
 assertContains("scripts/verify-ci-readiness.mjs", "zhongcheng-wenshang-wechat-screenshot-manifest-gate.md");
+assertContains("scripts/verify-ci-readiness.mjs", "zhongcheng-wenshang-miniapp-api-flow-gate.md");
+assertContains("scripts/verify-ci-readiness.mjs", "verify-miniapp-api-flow-gate.mjs");
+assertContains("../../.github/workflows/trial-readiness.yml", "zhongcheng-wenshang-miniapp-api-flow-gate.md");
 assertContains("scripts/release-provenance-report.mjs", "RELEASE_PROVENANCE_RECORDED");
 assertContains("scripts/release-provenance-report.mjs", "RELEASE_PROVENANCE_INCOMPLETE");
 assertContains("scripts/release-provenance-report.mjs", "Git root");
@@ -780,10 +783,12 @@ assertContains("scripts/verify-release-review-packet.mjs", "OPERATIONS_EVIDENCE_
 assertContains("scripts/verify-release-review-packet.mjs", "LEGAL_PRIVACY_SEQUENCE_READY");
 assertContains("scripts/verify-release-review-packet.mjs", "BUSINESS_DECISION_SEQUENCE_READY");
 assertContains("scripts/verify-release-review-packet.mjs", "TECHNICAL_EVIDENCE_SEQUENCE_READY");
+assertContains("scripts/verify-release-review-packet.mjs", "MINIAPP_API_FLOW_READY");
 assertContains("../../outputs/zhongcheng-wenshang-release-review-packet-index.md", "Trial env file preflight");
 assertContains("../../outputs/zhongcheng-wenshang-release-review-packet-index.md", "Preflight candidate API env file");
 assertContains("../../outputs/zhongcheng-wenshang-release-review-packet-index.md", "Owner evidence task board");
 assertContains("../../outputs/zhongcheng-wenshang-release-review-packet-index.md", "Operations evidence sequence");
+assertContains("../../outputs/zhongcheng-wenshang-release-review-packet-index.md", "Miniapp API flow");
 assertContains("scripts/run-trial-gates.mjs", "verify-operations-evidence-sequence.mjs");
 assertContains("scripts/run-trial-gates.mjs", "verify-owner-evidence-packet-map.mjs");
 assertContains("scripts/project-status-dashboard.mjs", "zhongcheng-wenshang-owner-evidence-packet-map-gate.md");

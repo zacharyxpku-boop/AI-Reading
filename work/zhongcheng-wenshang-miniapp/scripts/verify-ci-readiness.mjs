@@ -31,6 +31,7 @@ const requiredArtifacts = [
   "outputs/zhongcheng-wenshang-source-control-readiness-gate.md",
   "outputs/zhongcheng-wenshang-remote-repository-evidence-gate.md",
   "outputs/zhongcheng-wenshang-ci-readiness-gate.md",
+  "outputs/zhongcheng-wenshang-miniapp-api-flow-gate.md",
   "outputs/zhongcheng-wenshang-release-provenance-report.md",
   "outputs/zhongcheng-wenshang-release-review-packet-index.md",
   "outputs/zhongcheng-wenshang-release-review-packet-gate.md",
@@ -100,6 +101,7 @@ const rootVerifyCoversGates =
     "verify-source-control-readiness.mjs",
     "release-provenance-report.mjs",
     "run-trial-gates.mjs",
+    "verify-miniapp-api-flow-gate.mjs",
     "project-status-dashboard.mjs",
   ]);
 const secretAssignmentPattern =
