@@ -89,6 +89,16 @@ npm.cmd run verify:trial-config-handoff:enforce
 
 This writes `outputs/zhongcheng-wenshang-trial-config-handoff-gate.md`. It checks that the repository has a reviewable production/trial configuration handoff, forbidden-value list, setup order, redaction rules, and links to runtime backend and smoke gates. Passing this gate does not prove that real values have been provisioned or approved.
 
+Trial env file preflight gate:
+
+```powershell
+npm.cmd run verify:trial-env-file
+node scripts/verify-trial-env-file.mjs --env-file <path-to-secure-candidate-env-file>
+node scripts/verify-trial-env-file.mjs --env-file <path-to-secure-candidate-env-file> --enforce
+```
+
+This writes `outputs/zhongcheng-wenshang-trial-env-file-gate.md`. The default command checks `.env.trial.example` as a non-secret template and should report `TRIAL_ENV_FILE_TEMPLATE_READY`. A supplied candidate env file can report `TRIAL_ENV_FILE_READY` only when placeholders are removed and production-shaped values are present. This still does not prove deployment, remote smoke, WeChat platform approval, or legal/privacy sign-off.
+
 Container handoff gate:
 
 ```powershell

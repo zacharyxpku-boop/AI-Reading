@@ -28,6 +28,7 @@ const containerDeployment = read("docs/container-deployment.md");
 const readme = read("README.md");
 const trialBackendVerifier = read("scripts/verify-trial-backend.mjs");
 const trialSmokeVerifier = read("scripts/verify-trial-smoke.mjs");
+const trialEnvFileVerifier = read("scripts/verify-trial-env-file.mjs");
 
 const requiredRuntimeMarkers = [
   "NODE_ENV",
@@ -82,6 +83,7 @@ const checks = [
     "Handoff defines setup and verification order",
     hasAll(configHandoff, [
       ".env.trial.example",
+      "verify-trial-env-file.mjs --env-file",
       "npm.cmd run verify:postgres",
       "npm.cmd run verify:trial-backend",
       "npm.cmd run verify:trial-smoke",
@@ -95,6 +97,18 @@ const checks = [
     "Handoff defines redaction and secret storage rules",
     hasAll(configHandoff, ["secret manager", "Do not include raw phone numbers", "rotate it", "outside this repository"]),
     "Document must prevent secrets, raw PII, and identity tokens from being committed or attached as evidence.",
+  ),
+  check(
+    "env-file-preflight",
+    "Handoff defines env file template and candidate preflight",
+    hasAll(configHandoff, [
+      "npm.cmd run verify:trial-env-file",
+      "verify-trial-env-file.mjs --env-file",
+      "zhongcheng-wenshang-trial-env-file-gate.md",
+    ]) &&
+      hasAll(readme, ["verify:trial-env-file", "TRIAL_ENV_FILE_TEMPLATE_READY", "TRIAL_ENV_FILE_READY"]) &&
+      hasAll(trialEnvFileVerifier, ["TRIAL_ENV_FILE_TEMPLATE_READY", "TRIAL_ENV_FILE_READY", "Do not commit real `.env` files"]),
+    "Env file preflight must cover both non-secret template checks and supplied candidate env files without replacing backend or smoke gates.",
   ),
   check(
     "env-template-aligned",

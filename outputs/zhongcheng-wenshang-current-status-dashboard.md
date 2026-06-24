@@ -1,6 +1,6 @@
 # Zhongcheng Wenshang Current Status Dashboard
 
-Generated at: 2026-06-24T05:24:20.891Z
+Generated at: 2026-06-24T05:30:37.597Z
 
 Current label: NOT_READY_FOR_REAL_PILOT
 
@@ -28,6 +28,7 @@ This dashboard is generated from existing gate reports and evidence-intake files
 | API observability handoff | API_OBSERVABILITY_HANDOFF_READY | outputs/zhongcheng-wenshang-api-observability-handoff-gate.md |
 | HTTP security headers | HTTP_SECURITY_HEADERS_READY | outputs/zhongcheng-wenshang-http-security-headers-gate.md |
 | Trial config handoff | TRIAL_CONFIG_HANDOFF_READY | outputs/zhongcheng-wenshang-trial-config-handoff-gate.md |
+| Trial env file preflight | TRIAL_ENV_FILE_TEMPLATE_READY | outputs/zhongcheng-wenshang-trial-env-file-gate.md |
 | Backup restore drill | BACKUP_RESTORE_DRILL_PACK_READY | outputs/zhongcheng-wenshang-backup-restore-drill-gate.md |
 | API backend environment | TRIAL_BACKEND_NOT_READY | outputs/zhongcheng-wenshang-trial-backend-gate.md |
 | Remote API smoke | TRIAL_API_SMOKE_NOT_READY | outputs/zhongcheng-wenshang-trial-api-smoke-gate.md |
@@ -131,6 +132,7 @@ This dashboard is generated from existing gate reports and evidence-intake files
 | API observability handoff gate | YES | outputs/zhongcheng-wenshang-api-observability-handoff-gate.md |
 | HTTP security headers gate | YES | outputs/zhongcheng-wenshang-http-security-headers-gate.md |
 | Trial config handoff gate | YES | outputs/zhongcheng-wenshang-trial-config-handoff-gate.md |
+| Trial env file preflight gate | YES | outputs/zhongcheng-wenshang-trial-env-file-gate.md |
 | Backup restore drill gate | YES | outputs/zhongcheng-wenshang-backup-restore-drill-gate.md |
 | Miniapp API contract alignment gate | YES | outputs/zhongcheng-wenshang-miniapp-api-contract-alignment-gate.md |
 | Mock fallback boundary gate | YES | outputs/zhongcheng-wenshang-mock-fallback-boundary-gate.md |
@@ -158,7 +160,7 @@ This dashboard is generated from existing gate reports and evidence-intake files
 | Metrics | Fill the pilot metrics evidence file with first-city measurement window, targets, denominators, baselines, and exclusion rules after hard gates pass. |
 | Metrics Runbook | Use the pilot metrics runbook before filling metrics evidence so mock data, staff rehearsals, and prohibited benefit claims stay out of PMF review. |
 | Business Gate | Fill and approve the business decision evidence file, then rerun the business decision gate. |
-| Technical | Provide HTTPS API, PostgreSQL deployment, WeChat credentials, JWT, production miniapp config, and gate reports. |
+| Technical | Provide HTTPS API, PostgreSQL deployment, WeChat credentials, JWT, production miniapp config, candidate env preflight, and gate reports. |
 | Technical Compose | Review compose.trial.example.yml as a deployment-shape handoff before filling technical deployment evidence; it is not deployed backend proof. |
 | Technical Gate | Fill and approve the technical deployment evidence file, then rerun the technical deployment evidence gate. |
 | WeChat Platform | Provide AppID ownership, service category, legal domains, ICP/domain/HTTPS proof, privacy guide, legal text URLs, tester/developer roles, upload version, and payment boundary evidence. |

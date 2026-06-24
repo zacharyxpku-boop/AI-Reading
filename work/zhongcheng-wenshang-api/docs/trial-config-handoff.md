@@ -38,15 +38,17 @@ Use this document when the technical owner prepares the API environment for a si
 
 ## Setup Order
 
-1. Copy `.env.trial.example` into the deployment platform secret/config store, not into Git.
-2. Replace every placeholder with approved real values owned by the correct business or technical owner.
-3. Run database migrations against the approved trial PostgreSQL database.
-4. Run `npm.cmd run verify:postgres` with the approved `DATABASE_URL`.
-5. Run `npm.cmd run verify:trial-backend` in the configured deployment environment or with the exact deployment environment exported locally for review.
-6. Deploy the API behind HTTPS.
-7. Run `npm.cmd run verify:trial-smoke` with `TRIAL_API_BASE_URL` and `TRIAL_EXPECTED_CORS_ORIGIN`.
-8. Record redacted command output in `outputs/zhongcheng-wenshang-technical-deployment-evidence.md`.
-9. Keep the final project label as `NOT_READY_FOR_REAL_PILOT` until business, legal, WeChat platform, data protection, operations, source-control, and evidence gates also pass.
+1. Run `npm.cmd run verify:trial-env-file` to confirm `.env.trial.example` is still a complete non-secret template.
+2. Copy `.env.trial.example` into the deployment platform secret/config store, not into Git.
+3. Replace every placeholder with approved real values owned by the correct business or technical owner.
+4. Before deployment, run `node scripts/verify-trial-env-file.mjs --env-file <secure-candidate-env-file>` against the candidate env file and keep only redacted output.
+5. Run database migrations against the approved trial PostgreSQL database.
+6. Run `npm.cmd run verify:postgres` with the approved `DATABASE_URL`.
+7. Run `npm.cmd run verify:trial-backend` in the configured deployment environment or with the exact deployment environment exported locally for review.
+8. Deploy the API behind HTTPS.
+9. Run `npm.cmd run verify:trial-smoke` with `TRIAL_API_BASE_URL` and `TRIAL_EXPECTED_CORS_ORIGIN`.
+10. Record redacted command output in `outputs/zhongcheng-wenshang-technical-deployment-evidence.md`.
+11. Keep the final project label as `NOT_READY_FOR_REAL_PILOT` until business, legal, WeChat platform, data protection, operations, source-control, and evidence gates also pass.
 
 ## Redaction Rules
 
@@ -61,6 +63,7 @@ Use this document when the technical owner prepares the API environment for a si
 | Item | Required Evidence |
 |---|---|
 | Runtime config matches the required table | Redacted deployment environment summary |
+| Candidate env file shape was preflighted | `zhongcheng-wenshang-trial-env-file-gate.md` or redacted candidate command output |
 | Database is persistent and non-local | Redacted managed database proof plus migration output |
 | CORS is explicit HTTPS | Smoke output showing expected origin only |
 | Dev login is disabled | `verify:trial-backend` and `verify:trial-smoke` output |

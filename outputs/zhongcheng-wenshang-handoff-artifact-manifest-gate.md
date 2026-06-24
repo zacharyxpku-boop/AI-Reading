@@ -1,6 +1,6 @@
 # Zhongcheng Wenshang Handoff Artifact Manifest Gate
 
-Generated at: 2026-06-24T05:23:45.808Z
+Generated at: 2026-06-24T05:30:37.095Z
 
 Conclusion: HANDOFF_MANIFEST_READY
 
@@ -8,7 +8,7 @@ This gate proves that the named handoff artifacts exist and records SHA-256 chec
 
 ## Summary
 
-- Artifact count: 143
+- Artifact count: 145
 - Missing count: 0
 - Manifest JSON: outputs/zhongcheng-wenshang-handoff-artifact-manifest.json
 
@@ -17,9 +17,9 @@ This gate proves that the named handoff artifacts exist and records SHA-256 chec
 | Group | Path | Exists | Bytes | SHA-256 |
 |---|---|---|---:|---|
 | root | AGENTS.md | YES | 3833 | 71c07e4fdca5f8865580a329079e7b572c2e66c564bdbe0d863bee995a10b875 |
-| root | scripts/verify.ps1 | YES | 5136 | 8f98570df8aa621716b210b319f96f297135d9afd989b8b0a91448c11bf6c90e |
+| root | scripts/verify.ps1 | YES | 5220 | afe84f242959412abea8ff2d0a955cacfa8f0139f4229a2a8696b09db433a959 |
 | root | .github/workflows/trial-readiness.yml | YES | 1597 | 22c003a3f66cdbe127467220e6163928ae9515aaf076b92c52af849fda70d00c |
-| api | work/zhongcheng-wenshang-api/package.json | YES | 2783 | 6af53ae8d91d7f475ca2fe7ad3abc0e6c14020c6b211e481524d1186cf21e32e |
+| api | work/zhongcheng-wenshang-api/package.json | YES | 2985 | f544d766c7845fdf5139bdfda200b12e3f158c6d4a8cff678ac305cbd34530d2 |
 | api | work/zhongcheng-wenshang-api/src/server.mjs | YES | 1515 | 1db5afba354ca93edfee2d2992d900567e2a77384a1a6ba9a55e7c3503953107 |
 | api | work/zhongcheng-wenshang-api/src/services/mvpService.mjs | YES | 17388 | f23fa1937952357152ca75ee1ca0949669c2689095a6145c6da4627c0aec4973 |
 | api | work/zhongcheng-wenshang-api/src/data/postgresRepositories.mjs | YES | 33059 | a0c4b531e7a51294ff0b90b66c8a409cb1bb6a3bfa8ae48088a21d457c000687 |
@@ -27,8 +27,8 @@ This gate proves that the named handoff artifacts exist and records SHA-256 chec
 | api | work/zhongcheng-wenshang-api/Dockerfile | YES | 670 | f3a2eab028298a6def49e2183a3c58d27076d13802e611ae41f757ddfac33612 |
 | api | work/zhongcheng-wenshang-api/compose.trial.example.yml | YES | 1966 | 55789217215b12f23ab81216d1540a05337a9a7ad8a4ea9c6199c2a5655f65e2 |
 | api | work/zhongcheng-wenshang-api/.env.trial.example | YES | 1211 | 44008861aabe759a9b3f72568df147ae57569beef53de30ee61af11e23a1b993 |
-| api | work/zhongcheng-wenshang-api/docs/trial-deployment-handoff.md | YES | 9701 | 4dd1afa11c4eaa6a2a30bc089b0e6bccea077d6eab87c119b11b39dc4524ffbc |
-| api | work/zhongcheng-wenshang-api/docs/trial-config-handoff.md | YES | 5066 | c00d6cb3584da02c968e6bfb700b9a1a23b1648f7fc6085e771cf70f3134d17c |
+| api | work/zhongcheng-wenshang-api/docs/trial-deployment-handoff.md | YES | 10228 | ae10d07c48210b48fe9352b09b164c8080d58f92e5ff2176c7a8c35532ddce20 |
+| api | work/zhongcheng-wenshang-api/docs/trial-config-handoff.md | YES | 5481 | f4dc788afaff4c43667dd82db5789fadfdb93e2eee07332479013130831286f9 |
 | api | work/zhongcheng-wenshang-api/docs/backup-restore-drill.md | YES | 3774 | 8a5f903a3b220ea951e690ada40a43236e5f2d92b62f5884b05355e0603f673e |
 | api | work/zhongcheng-wenshang-api/docs/container-deployment.md | YES | 3717 | c015b890239a7df3505bbd8da205b4e74c5caeb153f2e000b32d7b446ae2542f |
 | api | work/zhongcheng-wenshang-api/docs/data-protection-trial-runbook.md | YES | 7891 | 93e8b48f3435e0ced05a23b8a9f9e8320535bdb6b217107352b479ab7687b62f |
@@ -39,7 +39,8 @@ This gate proves that the named handoff artifacts exist and records SHA-256 chec
 | api | work/zhongcheng-wenshang-api/scripts/verify-wechat-login-chain.mjs | YES | 4634 | bb276b331e3d98a284d407a08c32aa0779290f229b980679d02795cbe70309f2 |
 | api | work/zhongcheng-wenshang-api/scripts/verify-observability-handoff.mjs | YES | 4347 | 1c9b5a340083f3bc7971304aedb1814d2b9e72cb27d2edcd8b2ee1e0340c439c |
 | api | work/zhongcheng-wenshang-api/scripts/verify-http-security-headers.mjs | YES | 4209 | 0c2a15166917e90746d29880a354f988724a480ba5796262bc4b685fdae0c824 |
-| api | work/zhongcheng-wenshang-api/scripts/verify-trial-config-handoff.mjs | YES | 6644 | 71a4c020d23ba871671b1d5e0c53d13540771dac465758b9f5b379d7514443fc |
+| api | work/zhongcheng-wenshang-api/scripts/verify-trial-config-handoff.mjs | YES | 7428 | 8d0be4ad9e37e39aa0082be321d7f9759855dfe7479fc93688bdc5158fa3b3a4 |
+| api | work/zhongcheng-wenshang-api/scripts/verify-trial-env-file.mjs | YES | 8735 | 6aef65b648bb262d7f8d3b3dbad5d83e11bf1589004c6da7944c2f706818e8b2 |
 | api | work/zhongcheng-wenshang-api/scripts/verify-backup-restore-drill.mjs | YES | 5434 | a434f61e031dc6ed6704a38faeb735bc09a4b9d8fa60b6e10c67786f86375dad |
 | api | work/zhongcheng-wenshang-api/scripts/verify-trial-compose.mjs | YES | 5509 | f9a7d045e9f433c971b4789815e7d248269e7134cf361e5049666c71bcc178bf |
 | miniapp | work/zhongcheng-wenshang-miniapp/app.json | YES | 996 | ce06a460104df9b85a8bda3beb52c5d364515809c02f337ab9ce2df42cdd7743 |
@@ -69,7 +70,7 @@ This gate proves that the named handoff artifacts exist and records SHA-256 chec
 | miniapp | work/zhongcheng-wenshang-miniapp/scripts/verify-accepted-evidence-template-pack.mjs | YES | 6295 | 7229860628f2ab5c175505d4640f60b4366717ba4bf81f953fb60fe30e92126d |
 | miniapp | work/zhongcheng-wenshang-miniapp/scripts/verify-first-pilot-resource-request.mjs | YES | 6506 | c5c03ecbc38c01f8e5957ca6bd5d30dc538f97c6ce3de8bca71408de9371208d |
 | miniapp | work/zhongcheng-wenshang-miniapp/scripts/verify-owner-evidence-workbench.mjs | YES | 7455 | 0dbacf3b871c5de22a9298b9440abf75ae75a3a689602c2f0cea6be18adc4681 |
-| miniapp | work/zhongcheng-wenshang-miniapp/scripts/run-trial-gates.mjs | YES | 19519 | 521ddd2e417b99ad1b66d64e0e2de146b9d5615ebc3466313a027d2cf7aa6290 |
+| miniapp | work/zhongcheng-wenshang-miniapp/scripts/run-trial-gates.mjs | YES | 19817 | bb2d9cd761111d3708eb36ba0310e2b8e8ad8b53f8912d8124737fb90d196fcc |
 | miniapp | work/zhongcheng-wenshang-miniapp/scripts/trial-readiness-audit.mjs | YES | 47092 | 9d3d7fe90e81e02d2068a1474ecf46876c1d8636a39bd6b05a5fd66a9d28ae1b |
 | miniapp | work/zhongcheng-wenshang-miniapp/scripts/verify-business-decision-evidence.mjs | YES | 8430 | c90035fe83d768ec17e8236cb1da79077306b3fc47dc80a02e2189c8844159ba |
 | miniapp | work/zhongcheng-wenshang-miniapp/scripts/verify-technical-deployment-evidence.mjs | YES | 9463 | b66c62906da0cf3e90c415557784c3f4c3c085e9ba71fa2c0f79f51f14d92956 |
@@ -80,7 +81,7 @@ This gate proves that the named handoff artifacts exist and records SHA-256 chec
 | miniapp | work/zhongcheng-wenshang-miniapp/scripts/verify-data-protection-evidence.mjs | YES | 10533 | c35c37c22da5a0c1b9fea1946d6ff888a4086294cce9af405767566018d11352 |
 | miniapp | work/zhongcheng-wenshang-miniapp/scripts/verify-legal-privacy-signoff.mjs | YES | 8302 | e3d9a3fa95b25a191ac099db3e1d87d1a8fb73ea2d67032f0729d2c51171e694 |
 | miniapp | work/zhongcheng-wenshang-miniapp/scripts/verify-operations-first-event.mjs | YES | 8609 | db98b197fde41f9da19ec550e6558c0f9464421f5ea89fb35263daae44cc8679 |
-| miniapp | work/zhongcheng-wenshang-miniapp/scripts/handoff-artifact-manifest.mjs | YES | 18331 | 425dad3d624eabb13d39e028f941b116320bea101584631b3664f58fd7e0b3ff |
+| miniapp | work/zhongcheng-wenshang-miniapp/scripts/handoff-artifact-manifest.mjs | YES | 18669 | 50832a99f9feb42697413710674ad029c6168e036d6478a9baf62fec1fb53b61 |
 | miniapp | work/zhongcheng-wenshang-miniapp/docs/trial-environment-config.md | YES | 2902 | 246bfda249dca7256db42622c04e0d1a1267685c191b7e53970d3b2951b4a9b7 |
 | miniapp | work/zhongcheng-wenshang-miniapp/docs/wechat-devtools-trial-runbook.md | YES | 10645 | dc28847a417640c07e64f2ebf46224fab4a4c721fe767fe1493f2ba22185e6a4 |
 | miniapp | work/zhongcheng-wenshang-miniapp/docs/wechat-platform-submission-runbook.md | YES | 7000 | cd271f1802778b4cb875673837630be29b5a29fbfc372c64556cfe1316bae428 |
@@ -97,67 +98,68 @@ This gate proves that the named handoff artifacts exist and records SHA-256 chec
 | outputs | outputs/zhongcheng-wenshang-development-backlog.md | YES | 7170 | a6f83508708ef58b95f173480259050a38c91cab5fabfd8611b482f307844766 |
 | outputs | outputs/zhongcheng-wenshang-next-30-days-plan.md | YES | 1859 | ca7e5a3ae2cd19a18b200921227b2078ee0665d77ea7a6dee7544f6f700cd1c3 |
 | outputs | outputs/zhongcheng-wenshang-business-decision-evidence-template.md | YES | 2082 | fa15027dd619858f664a37496b82122fc54f87e8d81232613582ef49c5b01125 |
-| outputs | outputs/zhongcheng-wenshang-business-decision-gate.md | YES | 2424 | 50502c3eff00385562248f0a5982e4795a0a373001e7c965a8b61c6efdd20d93 |
+| outputs | outputs/zhongcheng-wenshang-business-decision-gate.md | YES | 2424 | c0cd7ea4a0c88a84355e6892352eead26840f3fdd4fb881b49f6b17c13fd2947 |
 | outputs | outputs/zhongcheng-wenshang-owner-decision-evidence-runbook.md | YES | 7484 | b8556b1dd664f8ac95ee53b37bbc4360cc28e13f588912edea6e964b31662650 |
-| outputs | outputs/zhongcheng-wenshang-owner-decision-runbook-gate.md | YES | 1434 | 88c3e967e4d0dfdd2fe2cc4e3b2f73d38ece380408340ccdc3461795aeadb010 |
+| outputs | outputs/zhongcheng-wenshang-owner-decision-runbook-gate.md | YES | 1434 | aef800646c97895f6936c7d7608e2e3453b3a170a62892b99c84a570b1acdc54 |
 | outputs | outputs/zhongcheng-wenshang-technical-deployment-evidence-template.md | YES | 2547 | 3d21c2632ffcb31e6ce5460aa1a050f4d3e73ccf8a0abe0a93aaba4502a9eede |
-| outputs | outputs/zhongcheng-wenshang-technical-deployment-evidence-gate.md | YES | 2537 | 7c25cc7308894c73926a8c330303421c3cf558e8185a204b02b3eae70b4491de |
+| outputs | outputs/zhongcheng-wenshang-technical-deployment-evidence-gate.md | YES | 2537 | 2fcf673d9d836ffcb247538392b1900e9d03d5b3ae08fb1b742a20264963c83b |
 | outputs | outputs/zhongcheng-wenshang-technical-deployment-evidence-runbook.md | YES | 6555 | cbf967443817635e84a6d863c554a70eed41d4663af6017a1cf950275c8427eb |
-| outputs | outputs/zhongcheng-wenshang-technical-deployment-runbook-gate.md | YES | 1527 | f6f6d83da0bfc07bc0c8e5e3c3cb478cc9e478e0c6225a52ccb85782a568837c |
+| outputs | outputs/zhongcheng-wenshang-technical-deployment-runbook-gate.md | YES | 1527 | f3032c828644611e08a0aaffe42e83a59c8749962256a8ffd2b031d51a9c078a |
 | outputs | outputs/zhongcheng-wenshang-technical-go-live-handoff-pack.md | YES | 6605 | ca1901c2019b50a8e087e54af3edfa6a1b587de29de6b3e070bdd77e46b3862b |
-| outputs | outputs/zhongcheng-wenshang-technical-go-live-handoff-gate.md | YES | 1435 | a5a1abc20165abc0c1b0e0b11ff834e0cc25b5250e87a800d04052557d97b67d |
-| outputs | outputs/zhongcheng-wenshang-api-trial-compose-gate.md | YES | 2171 | 6d8904f1134f751822d09506ed17d3c2243cf593f72e7663fdfe46993f94aaaf |
-| outputs | outputs/zhongcheng-wenshang-database-handoff-gate.md | YES | 2566 | 8ce23829b561c7f1ad42deba3dde908e0503dba2e942cbb74bbd5427a853e31a |
+| outputs | outputs/zhongcheng-wenshang-technical-go-live-handoff-gate.md | YES | 1435 | 2fb11bae06b5a44db4018d5a8d06677c01c0bb23e87965a8d89aba0b45446c1a |
+| outputs | outputs/zhongcheng-wenshang-api-trial-compose-gate.md | YES | 2171 | 5aa584e8d29d650672715a0d365ecbf1577f4d7911448600253991bc1bb22813 |
+| outputs | outputs/zhongcheng-wenshang-database-handoff-gate.md | YES | 2566 | ca0a6bdbe29f4e86c8e9daa16fbfdb3bef3e42509bd15ddd365ecc61afd581e1 |
 | outputs | outputs/zhongcheng-wenshang-api-contract-collection.json | YES | 12920 | 5af64ff63c71e2bd672ee892bd06ca5085fd194cfac6a0dc1796c066e627e7c4 |
-| outputs | outputs/zhongcheng-wenshang-api-contract-collection-gate.md | YES | 983 | 1f1bf61458112cd7408c15c3d0ec11ef7d9ad7d2821f0c158e522b8b9b426172 |
-| outputs | outputs/zhongcheng-wenshang-wechat-login-chain-gate.md | YES | 2039 | 5e23cb965d4b4d0debff177164de47d783508e0289d3d1476faf6eb41b8d861a |
-| outputs | outputs/zhongcheng-wenshang-api-observability-handoff-gate.md | YES | 1926 | 8dcce399f07fa6895cedab3fc66d0a1f2e6dd0f7fd415ae3122152960775ea98 |
-| outputs | outputs/zhongcheng-wenshang-http-security-headers-gate.md | YES | 1769 | 3263888753b9a4262d62a8746c55b917e15987955ecad6df02daa8425bb0d6c9 |
-| outputs | outputs/zhongcheng-wenshang-trial-config-handoff-gate.md | YES | 2591 | 1a4feef71d6c338d3f75942e444246b09627163503326b208480af8a1ee0d828 |
-| outputs | outputs/zhongcheng-wenshang-backup-restore-drill-gate.md | YES | 1935 | 77df4067ca71ba8acdc42972d329c1782ea9f41383137915ab7b59a91ec50b9b |
-| outputs | outputs/zhongcheng-wenshang-miniapp-api-contract-alignment-gate.md | YES | 1053 | a35f8959493f86c6a139738d4a184d6aa08ed1938110f315c197c964b330b816 |
-| outputs | outputs/zhongcheng-wenshang-mock-fallback-boundary-gate.md | YES | 1144 | ae30b5113c4a617c4946ee9211870f00e9b42d131698c0420c209d5823c9e8b2 |
-| outputs | outputs/zhongcheng-wenshang-dev-login-boundary-gate.md | YES | 1062 | 6875b32479ddfaa37d7e1f4f4378417af049dc2dfb4719007abe47ca153b4bfb |
+| outputs | outputs/zhongcheng-wenshang-api-contract-collection-gate.md | YES | 983 | 244965341a2499c29266cede0e364942b7f260412b5c306f9817020d7210ae2a |
+| outputs | outputs/zhongcheng-wenshang-wechat-login-chain-gate.md | YES | 2039 | 54d291f99ee5bddebc8111a1354a2c35543599f37dcf0e51bd9f82c0506cd172 |
+| outputs | outputs/zhongcheng-wenshang-api-observability-handoff-gate.md | YES | 1926 | 11ad1feddf2670d68376729e7b77dd620605204f1c757c85f7fcb6c951e59907 |
+| outputs | outputs/zhongcheng-wenshang-http-security-headers-gate.md | YES | 1769 | 835db789242750437ba75ca94a9c92d508b13b2090c96e8c9f7e7c8a8711ecde |
+| outputs | outputs/zhongcheng-wenshang-trial-config-handoff-gate.md | YES | 2820 | 47069dd6723c954c2dae66dd9069084e4f9662a6137ee3010f952a9a15f1ed26 |
+| outputs | outputs/zhongcheng-wenshang-trial-env-file-gate.md | YES | 2681 | e3244b8927df8a8c25e3e913ec89d3db3429e6cb83cbe588210ff621a1103de1 |
+| outputs | outputs/zhongcheng-wenshang-backup-restore-drill-gate.md | YES | 1935 | 84e5a711a75f96558b357783196093a2aec00aaa22b7d237fbc5b1ada4cf41e6 |
+| outputs | outputs/zhongcheng-wenshang-miniapp-api-contract-alignment-gate.md | YES | 1053 | 3a0df3486b8631d63660e53f1583a7b50412ceb7e595fabfd0f9454f249351e9 |
+| outputs | outputs/zhongcheng-wenshang-mock-fallback-boundary-gate.md | YES | 1144 | e4db2cc20f54fe78cc1d6f12e302146fa75cac2309468ce000db683a8193513b |
+| outputs | outputs/zhongcheng-wenshang-dev-login-boundary-gate.md | YES | 1062 | 9280d0ea4b8a6278c33d3977652da6f005fac5f31fc20c8d43f493ba89df095d |
 | outputs | outputs/zhongcheng-wenshang-legal-privacy-signoff-template.md | YES | 2193 | 1f8755e5c43eef21d032aa28874a9b8ca48d41bc1d5b6de2f8e6eb6012b2cf53 |
-| outputs | outputs/zhongcheng-wenshang-legal-privacy-signoff-gate.md | YES | 2433 | 4049173cecc5bcb04dcf58ab2c67924c839c94b6647737d8d6647d12ebb12803 |
+| outputs | outputs/zhongcheng-wenshang-legal-privacy-signoff-gate.md | YES | 2433 | e574af532b5229b65f86796d63a31edf627143d815352caad42b3a1606b611ad |
 | outputs | outputs/zhongcheng-wenshang-legal-privacy-wording-pack.md | YES | 9854 | 9737cdfbcf70f20330b1313f61d6fca8312754a17c8d17e16671b60f236d88c7 |
-| outputs | outputs/zhongcheng-wenshang-legal-privacy-wording-pack-gate.md | YES | 1473 | 87bb7d7280f482892a79604f457e0f7e2c5d0ad84c93f5c297ab1c73e4060374 |
+| outputs | outputs/zhongcheng-wenshang-legal-privacy-wording-pack-gate.md | YES | 1473 | 24af4395f48194a3a1f6114a815d30d06edaf9866843e6bdf5b957447b3beaab |
 | outputs | outputs/zhongcheng-wenshang-operations-first-event-evidence-template.md | YES | 1895 | bb54506626175e1fcf38549e29c21ac020ed57a8ff6e0986c2b74deff4173e76 |
-| outputs | outputs/zhongcheng-wenshang-operations-first-event-gate.md | YES | 2337 | 0e3365e5137e2ca1fb1fc7f7d3e74a2b36aa7ac1f8ef3cbfb016695694e85252 |
+| outputs | outputs/zhongcheng-wenshang-operations-first-event-gate.md | YES | 2337 | 01c7233e94d77d7a4c73ca3ba2dbf24fa8dadf468aff58647deac497dad54262 |
 | outputs | outputs/zhongcheng-wenshang-operations-first-event-evidence-runbook.md | YES | 7920 | c5601b28ec8ad74b8ec34fd762eec768935e783ab98102d5b259324c033adb0a |
-| outputs | outputs/zhongcheng-wenshang-operations-first-event-runbook-gate.md | YES | 1487 | dffbcd9b848d70fa2ceb3a369013289ccba06707b9a1409dbaae940a41f9cb57 |
-| outputs | outputs/zhongcheng-wenshang-operations-rehearsal-gate.md | YES | 2007 | 14124269b27a67e2c738e118dbd6623e474b0721b7fefa1cbfedd8def3c95793 |
-| outputs | outputs/zhongcheng-wenshang-compliance-copy-gate.md | YES | 1897 | d4ccea42a12f7a907368ba5c9be4f158211fd09383fe6d7ea7cd686ab859a38d |
-| outputs | outputs/zhongcheng-wenshang-external-blocker-dependency-map-gate.md | YES | 7962 | 714f80c90c4e7830c10bd2674c5d6ca5a1c060526f12724f68cc6278d3883577 |
+| outputs | outputs/zhongcheng-wenshang-operations-first-event-runbook-gate.md | YES | 1487 | 0aab5c78807df7a65f485d5ffd346a075286d3970f477553d62d77f1ed9569c4 |
+| outputs | outputs/zhongcheng-wenshang-operations-rehearsal-gate.md | YES | 2007 | c8aef4e5f7fa3d6852cc24372ebd8b965b5aecfb0d142b1ada5dd83cce7d5d0c |
+| outputs | outputs/zhongcheng-wenshang-compliance-copy-gate.md | YES | 1897 | 313651396b87b765a70a2945f1ffe0fb0b71529691635057129e7aa10667b650 |
+| outputs | outputs/zhongcheng-wenshang-external-blocker-dependency-map-gate.md | YES | 7962 | 3f92414961f1d007a92a9b91b55d4e42fff93c94f5994b322f085e9c8158ce40 |
 | outputs | outputs/zhongcheng-wenshang-first-event-sop-pack.md | YES | 7383 | f19774a8a4498824b317a11918798a1980a47d5186586fa951840a40f3860790 |
-| outputs | outputs/zhongcheng-wenshang-first-event-sop-pack-gate.md | YES | 1535 | 32a5b1bf3e8a487191255288c62200128c20f758cddb967cd3296d5496fbf847 |
-| outputs | outputs/zhongcheng-wenshang-repository-secret-redaction-gate.md | YES | 2457 | 57f41687f6f0c619b0eb3f024dd2c0cb16f133eb4c80b7caa6aeac2712c65ef6 |
+| outputs | outputs/zhongcheng-wenshang-first-event-sop-pack-gate.md | YES | 1535 | b66e219aa0a49dc2235c164eeea43c0ee7863249d27075337f1efb7441adcd7e |
+| outputs | outputs/zhongcheng-wenshang-repository-secret-redaction-gate.md | YES | 2457 | 6d0ed8f7df5baaf1a3db9b467e040516d7da7671c366b7da55ce7ebf3a9c57dd |
 | outputs | outputs/zhongcheng-wenshang-pilot-metrics-evidence-template.md | YES | 4423 | 8085295ea8bef6d50df85f1093f476cb4692536fde13642d041c32da2c224f81 |
-| outputs | outputs/zhongcheng-wenshang-pilot-metrics-evidence-gate.md | YES | 2746 | c767d95d69461284579f928d138755567d27e71dae96cfe796a06cae614bcb78 |
+| outputs | outputs/zhongcheng-wenshang-pilot-metrics-evidence-gate.md | YES | 2746 | 5338ac093594517b66bd93878890110c932a36b5c8bace62d66d3890e420740d |
 | outputs | outputs/zhongcheng-wenshang-pilot-metrics-evidence-runbook.md | YES | 8878 | f523a81b75bb39f04668b0beee11826f2acc56e9a70fbc99b0393926ce7c8438 |
-| outputs | outputs/zhongcheng-wenshang-pilot-metrics-runbook-gate.md | YES | 1616 | 6041f969b49410a9d0f876ced8b6cca09fdf9d25417e91470df39132e7a70247 |
-| outputs | outputs/zhongcheng-wenshang-data-protection-runbook-gate.md | YES | 1443 | a128f4670fd46f5bfcb52fdc3de91d398444d6b09921e3db79d45cf77ac303b2 |
-| outputs | outputs/zhongcheng-wenshang-wechat-platform-runbook-gate.md | YES | 1373 | 38ecc8bdd54522c37ee3c59a9ef3558e73ce8c53f6d2ab3c9e10f125fea60c58 |
+| outputs | outputs/zhongcheng-wenshang-pilot-metrics-runbook-gate.md | YES | 1616 | a06cb90e163a9db9e7e8bcdcb9b2c637776dfcd7f5fd70581dfa1e140a500306 |
+| outputs | outputs/zhongcheng-wenshang-data-protection-runbook-gate.md | YES | 1443 | 454322bfd3b9935038938093b9d3fe85c84a15edb7f49a99e3cb23502f4f8a7b |
+| outputs | outputs/zhongcheng-wenshang-wechat-platform-runbook-gate.md | YES | 1373 | 2db55667b6e36bbeaec095bab02e3f342af89ff502ec60332c2206d1239856c6 |
 | outputs | outputs/zhongcheng-wenshang-release-review-packet-index.md | YES | 26968 | 051a7d992103ddf1283d2288fd5d928c0f5e70f4c2e26f649d3aa7d2da0c2845 |
-| outputs | outputs/zhongcheng-wenshang-source-control-readiness-gate.md | YES | 6049 | 470da1d627028000d0b12426624441f015daa65db32d9a57b7ec97abcfe122e0 |
+| outputs | outputs/zhongcheng-wenshang-source-control-readiness-gate.md | YES | 5916 | b36c2ca6d6a69bb05337471858c311ff7abd71b930fe6e5e71bc01327b7d0f2d |
 | outputs | outputs/zhongcheng-wenshang-remote-repository-evidence-template.md | YES | 2546 | 007ab153d051c43fbe0266ca9a5660b3328ff059c65098934bf6268c6bea6cf5 |
-| outputs | outputs/zhongcheng-wenshang-remote-repository-evidence-gate.md | YES | 2536 | 2a9012449be90856eb52d5c4c8011877b5137f075493a4b3aeb62be83879b9ba |
+| outputs | outputs/zhongcheng-wenshang-remote-repository-evidence-gate.md | YES | 2536 | 976293e816beae41b2aeeed77eaff683ea367edb77ade24ed096e6cf698d89ff |
 | outputs | outputs/zhongcheng-wenshang-remote-repository-handoff-runbook.md | YES | 6174 | 85c569768f6c3788c3c8ea182c14c871c36cd67a4a74f499e6d93dd223d1f67d |
-| outputs | outputs/zhongcheng-wenshang-remote-repository-handoff-runbook-gate.md | YES | 1438 | f7be52e79540365571570607b20428ac5faee0a0eb58e99444cfd3523a8993b9 |
+| outputs | outputs/zhongcheng-wenshang-remote-repository-handoff-runbook-gate.md | YES | 1438 | 3a8d3cc080f02c4b9085e3c6ebea04677b827bda1b26464279ca4c1f811ffff7 |
 | outputs | outputs/zhongcheng-wenshang-wechat-platform-evidence-template.md | YES | 3378 | 9b8bee377a9f625d715d27abcbf5c924862b371bcce4f8d2c218154eb445b11c |
-| outputs | outputs/zhongcheng-wenshang-wechat-platform-evidence-gate.md | YES | 2637 | 2a31cccd1a29b926afa63ed120a81bd42c5a1ee197fb65303e82cbf14e71bcfc |
+| outputs | outputs/zhongcheng-wenshang-wechat-platform-evidence-gate.md | YES | 2637 | 82f792f5936e949ac4dd2c50024daa680c185b89df339da1a522c945ebad9c39 |
 | outputs | outputs/zhongcheng-wenshang-data-protection-evidence-template.md | YES | 3488 | e28d9d36237e471d761a2aa82e4947c25fc944540fd4b1249daf2d8f49f0ea26 |
-| outputs | outputs/zhongcheng-wenshang-data-protection-evidence-gate.md | YES | 2808 | 43727a5e1b4c692f40f310b5b513b9f3d917e7c44d8fb648dbbb34a0c10aa1da |
-| outputs | outputs/zhongcheng-wenshang-ci-readiness-gate.md | YES | 2019 | 7c17490784c7618e35e7f72d23aa595569a5a735608b9cf283c1503f38727308 |
-| outputs | outputs/zhongcheng-wenshang-release-provenance-report.md | YES | 8752 | eacc71f16089dab18f86b48774279ea56884b995591d8ff4d62f96d5edf83e83 |
+| outputs | outputs/zhongcheng-wenshang-data-protection-evidence-gate.md | YES | 2808 | 2134e44a48b08eb377da66ff0c64f74b0c5d3712c80be22f48daa6fec1f9720c |
+| outputs | outputs/zhongcheng-wenshang-ci-readiness-gate.md | YES | 2019 | c59d97b4313cb08c00ab65e9ef1e14b8ed532ed29c55883f8d0d7167a334f6ec |
+| outputs | outputs/zhongcheng-wenshang-release-provenance-report.md | YES | 8621 | 07be3e64690a63e786c06b67e53ee0f98ebfb7070b5f1a9a611f927bc7597d17 |
 | outputs | outputs/zhongcheng-wenshang-evidence-intake-checklist.md | YES | 12491 | 97fb1d614d5a8efa7248b774fb6277f720e8d6af0d2fa8b7858a077e2645768d |
-| outputs | outputs/zhongcheng-wenshang-evidence-intake-status-report.md | YES | 22269 | a58aa23c17e7cc64eb0f9c00ab1fee5e8e132b099e6cdca29c73283ff3354158 |
+| outputs | outputs/zhongcheng-wenshang-evidence-intake-status-report.md | YES | 22269 | 3d392bcf0643f64d0865b6bcf8ab81c19c73af19e0cdda2b59b04f64fe1cde37 |
 | outputs | outputs/zhongcheng-wenshang-accepted-evidence-template-pack.md | YES | 6393 | 3b14e7fd4579a89b47e01b9845c291ebb84abd3dc3ac5702e0a7cddfcc548298 |
-| outputs | outputs/zhongcheng-wenshang-accepted-evidence-template-pack-gate.md | YES | 2636 | 870041d4faf6a653bc43c8da7399d7c4e3f4ffb14f8883bae477738e9ea8634b |
+| outputs | outputs/zhongcheng-wenshang-accepted-evidence-template-pack-gate.md | YES | 2636 | 250119b2976588151cb8f5a1419d5d8515a7b91ee453270a8e11bb8ef4be7210 |
 | outputs | outputs/zhongcheng-wenshang-first-pilot-resource-request.md | YES | 8305 | a34649eccc8f4833e332153e46d53b1c4e8fde14ea21aa5a3247fd36cc32c1f9 |
-| outputs | outputs/zhongcheng-wenshang-first-pilot-resource-request-gate.md | YES | 1520 | 57997a61dd1b60ee90c317a91626d3e64d8cae82d7a424a75979d0f4b0b96126 |
+| outputs | outputs/zhongcheng-wenshang-first-pilot-resource-request-gate.md | YES | 1520 | 393c4b301c3a44ce728d95faa46a734d236125ad9ac76e29284cc645cc3c9391 |
 | outputs | outputs/zhongcheng-wenshang-owner-evidence-workbench.md | YES | 10470 | 96d24f4486f6b622105ff19993b641ee61198470b2128c66081d2d0144a36b92 |
-| outputs | outputs/zhongcheng-wenshang-owner-evidence-workbench-gate.md | YES | 1676 | 783f7b0ce1f5c25f6975597bdc4ba45351566c96a1783727a6e2462b2b6214bc |
+| outputs | outputs/zhongcheng-wenshang-owner-evidence-workbench-gate.md | YES | 1676 | 4cbe9873e093b3246fcf8dd88c6ac1cf2558ad3ed15e0579c2433c39b5667132 |
 | outputs | outputs/zhongcheng-wenshang-fake-evidence-sample-pack.md | YES | 1515 | ded0bb3ff4ac0c74d52e4c616e817dc5183db89833a4e976441da983d11bf397 |
 
 ## Boundary
@@ -181,6 +183,7 @@ This gate proves that the named handoff artifacts exist and records SHA-256 chec
 - The API observability handoff gate only proves local requestId and structured-log handoff controls; it does not prove cloud monitoring, alerts, log retention, or incident response evidence.
 - The HTTP security headers gate only proves local no-store, nosniff, and no-referrer header controls; it does not prove HTTPS, platform approval, legal/privacy approval, or production security review.
 - The trial config handoff gate only proves the repository contains a reviewable configuration checklist and verifier; it does not prove real secrets, deployment, smoke evidence, or platform approval.
+- The trial env file gate only proves a template or supplied candidate env file has the expected shape; it does not prove deployment, secret approval, remote smoke, or platform approval.
 - The backup restore drill gate only proves a technical rehearsal pack exists; it does not prove real backup, restore, RTO/RPO, or data-protection evidence.
 - The API trial compose gate only proves a reviewable deployment-shape example exists; it does not prove deployment, PostgreSQL, HTTPS, smoke, or real owner-data readiness.
 - The miniapp API contract alignment gate only proves native miniapp wrappers align with the implemented API contract; it does not prove WeChat login, deployment, or pilot readiness.

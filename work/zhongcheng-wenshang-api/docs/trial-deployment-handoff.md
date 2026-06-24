@@ -109,15 +109,19 @@ $env:TRIAL_EXPECTED_CORS_ORIGIN="https://<approved-trial-origin>"
 
    ```powershell
    npm.cmd run verify:trial-config-handoff
+   npm.cmd run verify:trial-env-file
    npm.cmd run verify:trial-compose
    ```
 
    Required pass condition:
 
    - `outputs/zhongcheng-wenshang-trial-config-handoff-gate.md` shows `TRIAL_CONFIG_HANDOFF_READY`.
+   - `outputs/zhongcheng-wenshang-trial-env-file-gate.md` shows `TRIAL_ENV_FILE_TEMPLATE_READY`.
    - `outputs/zhongcheng-wenshang-api-trial-compose-gate.md` shows `API_TRIAL_COMPOSE_READY`.
 
    `compose.trial.example.yml` gives the technical team a reviewable deployment shape. It still does not prove the backend is deployed, reachable, backed by the approved database, or ready for real owners.
+
+   Before deployment, run `node scripts/verify-trial-env-file.mjs --env-file <secure-candidate-env-file>` against the actual candidate env file. A candidate pass is a preflight control only; it is not a substitute for `TRIAL_BACKEND_READY` or `TRIAL_API_SMOKE_READY`.
 
 5. Run migrations.
 
@@ -222,6 +226,7 @@ $env:TRIAL_EXPECTED_CORS_ORIGIN="https://<approved-trial-origin>"
 Attach these files to the trial review packet:
 
 - `outputs/zhongcheng-wenshang-trial-config-handoff-gate.md`
+- `outputs/zhongcheng-wenshang-trial-env-file-gate.md`
 - `outputs/zhongcheng-wenshang-trial-backend-gate.md`
 - `outputs/zhongcheng-wenshang-trial-api-smoke-gate.md`
 - `outputs/zhongcheng-wenshang-trial-environment-gate.md`
@@ -258,6 +263,7 @@ Rollback must be prepared before any owner-facing test:
 The trial backend can be used only when all are true:
 
 - Backend gate: `TRIAL_BACKEND_READY`.
+- Candidate env file was preflighted without raw secrets in reports.
 - Deployed readiness endpoint: `/ready` returns `ok=true` without exposing secrets.
 - Remote API smoke gate: `TRIAL_API_SMOKE_READY`.
 - Miniapp environment gate: `TRIAL_ENVIRONMENT_READY`.

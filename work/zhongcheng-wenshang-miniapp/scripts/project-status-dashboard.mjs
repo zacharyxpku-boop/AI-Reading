@@ -39,6 +39,7 @@ const wechatLoginChainGate = readOutput("zhongcheng-wenshang-wechat-login-chain-
 const apiObservabilityHandoffGate = readOutput("zhongcheng-wenshang-api-observability-handoff-gate.md");
 const httpSecurityHeadersGate = readOutput("zhongcheng-wenshang-http-security-headers-gate.md");
 const trialConfigHandoffGate = readOutput("zhongcheng-wenshang-trial-config-handoff-gate.md");
+const trialEnvFileGate = readOutput("zhongcheng-wenshang-trial-env-file-gate.md");
 const backupRestoreDrillGate = readOutput("zhongcheng-wenshang-backup-restore-drill-gate.md");
 const backendGate = readOutput("zhongcheng-wenshang-trial-backend-gate.md");
 const smokeGate = readOutput("zhongcheng-wenshang-trial-api-smoke-gate.md");
@@ -128,6 +129,11 @@ const gates = [
     name: "Trial config handoff",
     status: gateStatus(trialConfigHandoffGate),
     evidence: "outputs/zhongcheng-wenshang-trial-config-handoff-gate.md",
+  },
+  {
+    name: "Trial env file preflight",
+    status: gateStatus(trialEnvFileGate),
+    evidence: "outputs/zhongcheng-wenshang-trial-env-file-gate.md",
   },
   {
     name: "Backup restore drill",
@@ -380,6 +386,7 @@ const supportFiles = [
   ["API observability handoff gate", "zhongcheng-wenshang-api-observability-handoff-gate.md"],
   ["HTTP security headers gate", "zhongcheng-wenshang-http-security-headers-gate.md"],
   ["Trial config handoff gate", "zhongcheng-wenshang-trial-config-handoff-gate.md"],
+  ["Trial env file preflight gate", "zhongcheng-wenshang-trial-env-file-gate.md"],
   ["Backup restore drill gate", "zhongcheng-wenshang-backup-restore-drill-gate.md"],
   ["Miniapp API contract alignment gate", "zhongcheng-wenshang-miniapp-api-contract-alignment-gate.md"],
   ["Mock fallback boundary gate", "zhongcheng-wenshang-mock-fallback-boundary-gate.md"],
@@ -405,7 +412,7 @@ const hardBlockers = [
   ["Metrics", "Fill the pilot metrics evidence file with first-city measurement window, targets, denominators, baselines, and exclusion rules after hard gates pass."],
   ["Metrics Runbook", "Use the pilot metrics runbook before filling metrics evidence so mock data, staff rehearsals, and prohibited benefit claims stay out of PMF review."],
   ["Business Gate", "Fill and approve the business decision evidence file, then rerun the business decision gate."],
-  ["Technical", "Provide HTTPS API, PostgreSQL deployment, WeChat credentials, JWT, production miniapp config, and gate reports."],
+  ["Technical", "Provide HTTPS API, PostgreSQL deployment, WeChat credentials, JWT, production miniapp config, candidate env preflight, and gate reports."],
   ["Technical Compose", "Review compose.trial.example.yml as a deployment-shape handoff before filling technical deployment evidence; it is not deployed backend proof."],
   ["Technical Gate", "Fill and approve the technical deployment evidence file, then rerun the technical deployment evidence gate."],
   ["WeChat Platform", "Provide AppID ownership, service category, legal domains, ICP/domain/HTTPS proof, privacy guide, legal text URLs, tester/developer roles, upload version, and payment boundary evidence."],
