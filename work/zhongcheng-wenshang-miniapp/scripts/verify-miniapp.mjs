@@ -642,6 +642,10 @@ assertContains("scripts/verify-operations-first-event.mjs", "OPERATIONS_FIRST_EV
 assertContains("scripts/verify-operations-first-event.mjs", "No income promise in invitation script");
 assertContains("scripts/verify-operations-rehearsal.mjs", "OPERATIONS_REHEARSAL_READY");
 assertContains("scripts/verify-operations-rehearsal.mjs", "api-flow-check.mjs");
+assertContains("scripts/run-trial-gates.mjs", "Miniapp API flow check");
+assertContains("scripts/run-trial-gates.mjs", "scripts/api-flow-check.mjs");
+assertContains("../../scripts/verify.ps1", "Miniapp API flow check");
+assertContains("../../scripts/verify.ps1", "api-flow-check.mjs");
 assertContains("scripts/verify-operations-rehearsal.mjs", "local miniapp data-source API rehearsal");
 assertContains("scripts/verify-compliance-copy-guard.mjs", "COMPLIANCE_COPY_GUARD_READY");
 assertContains("scripts/verify-compliance-copy-guard.mjs", "team commission");

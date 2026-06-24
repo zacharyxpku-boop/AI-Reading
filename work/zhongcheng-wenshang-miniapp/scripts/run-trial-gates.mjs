@@ -69,6 +69,7 @@ const steps = [
   runStep("API backend environment gate", apiRoot, "npm.cmd", ["run", "verify:trial-backend"]),
   runStep("Remote API smoke gate", apiRoot, "npm.cmd", ["run", "verify:trial-smoke"]),
   runStep("Miniapp scaffold verification", miniappRoot, process.execPath, ["scripts/verify-miniapp.mjs"]),
+  runStep("Miniapp API flow check", miniappRoot, process.execPath, ["scripts/api-flow-check.mjs"]),
   runStep("Miniapp API contract alignment gate", miniappRoot, process.execPath, ["scripts/verify-miniapp-api-contract-alignment.mjs"]),
   runStep("Mock fallback boundary gate", miniappRoot, process.execPath, ["scripts/verify-mock-fallback-boundary.mjs"]),
   runStep("Dev login boundary gate", miniappRoot, process.execPath, ["scripts/verify-dev-login-boundary.mjs"]),
