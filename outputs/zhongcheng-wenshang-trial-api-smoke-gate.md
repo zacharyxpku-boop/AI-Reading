@@ -1,6 +1,6 @@
 # Zhongcheng Wenshang Trial API Smoke Gate
 
-Generated at: 2026-06-23T23:23:58.384Z
+Generated at: 2026-06-24T02:13:29.284Z
 
 Conclusion: TRIAL_API_SMOKE_NOT_READY
 

@@ -79,6 +79,10 @@ Invoke-Step "Legal/privacy wording pack gate" $miniappRoot {
   node .\scripts\verify-legal-privacy-wording-pack.mjs
 }
 
+Invoke-Step "Remote repository handoff runbook gate" $miniappRoot {
+  node .\scripts\verify-remote-repository-handoff-runbook.mjs
+}
+
 Invoke-Step "Source control readiness gate" $miniappRoot {
   node .\scripts\verify-source-control-readiness.mjs
 }

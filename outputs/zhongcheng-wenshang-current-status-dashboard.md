@@ -1,6 +1,6 @@
 # Zhongcheng Wenshang Current Status Dashboard
 
-Generated at: 2026-06-23T23:24:04.591Z
+Generated at: 2026-06-24T02:13:35.315Z
 
 Current label: NOT_READY_FOR_REAL_PILOT
 
@@ -33,6 +33,7 @@ This dashboard is generated from existing gate reports and evidence-intake files
 | Data protection runbook | DATA_PROTECTION_RUNBOOK_READY | outputs/zhongcheng-wenshang-data-protection-runbook-gate.md |
 | WeChat platform runbook | WECHAT_PLATFORM_RUNBOOK_READY | outputs/zhongcheng-wenshang-wechat-platform-runbook-gate.md |
 | Legal/privacy wording pack | LEGAL_PRIVACY_WORDING_PACK_READY | outputs/zhongcheng-wenshang-legal-privacy-wording-pack-gate.md |
+| Remote repository handoff runbook | REMOTE_REPOSITORY_HANDOFF_RUNBOOK_READY | outputs/zhongcheng-wenshang-remote-repository-handoff-runbook-gate.md |
 | Trial config template | TRIAL_CONFIG_TEMPLATE_READY | outputs/zhongcheng-wenshang-trial-config-template-gate.md |
 | WeChat evidence | WECHAT_EVIDENCE_NOT_READY | outputs/zhongcheng-wenshang-wechat-evidence-gate.md |
 | WeChat platform evidence | WECHAT_PLATFORM_EVIDENCE_NOT_READY | outputs/zhongcheng-wenshang-wechat-platform-evidence-gate.md |
@@ -65,6 +66,8 @@ This dashboard is generated from existing gate reports and evidence-intake files
 | Source control readiness gate | YES | outputs/zhongcheng-wenshang-source-control-readiness-gate.md |
 | Remote repository evidence gate | YES | outputs/zhongcheng-wenshang-remote-repository-evidence-gate.md |
 | Remote repository evidence template | YES | outputs/zhongcheng-wenshang-remote-repository-evidence-template.md |
+| Remote repository handoff runbook | YES | outputs/zhongcheng-wenshang-remote-repository-handoff-runbook.md |
+| Remote repository handoff runbook gate | YES | outputs/zhongcheng-wenshang-remote-repository-handoff-runbook-gate.md |
 | WeChat platform evidence gate | YES | outputs/zhongcheng-wenshang-wechat-platform-evidence-gate.md |
 | WeChat platform evidence template | YES | outputs/zhongcheng-wenshang-wechat-platform-evidence-template.md |
 | Data protection evidence gate | YES | outputs/zhongcheng-wenshang-data-protection-evidence-gate.md |
@@ -121,6 +124,7 @@ This dashboard is generated from existing gate reports and evidence-intake files
 | Redaction Guard | Keep real secrets, raw PII, local .env files, and local-only proof out of repository handoff artifacts. |
 | Data Protection Gate | Fill and approve the data protection evidence file, then rerun the data protection evidence gate before collecting real owner personal data. |
 | Source Control | Provide a clean git commit and shareable remote repository for technical handoff provenance. |
+| Remote Repository Runbook | Follow the remote repository handoff runbook before filling remote evidence; the runbook is not remote proof by itself. |
 | Remote Repository Evidence | Fill the remote repository evidence file with origin URL, remote commit, access, branch rule, CI run URL, and readiness artifacts. |
 | CI | Push to the approved remote repository and attach a successful CI run URL to technical evidence. |
 | Handoff Control | Regenerate the artifact manifest after final changes and verify checksums before handoff. |

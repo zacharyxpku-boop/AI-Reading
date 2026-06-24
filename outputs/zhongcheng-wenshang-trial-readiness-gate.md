@@ -1,6 +1,6 @@
 # Zhongcheng Wenshang Miniapp Trial Readiness Gate
 
-Generated at: 2026-06-23T23:24:04.436Z
+Generated at: 2026-06-24T02:13:35.168Z
 
 Conclusion: NOT_READY_FOR_REAL_PILOT
 
@@ -49,6 +49,7 @@ This gate is deliberately conservative. Passing local integration, API tests, or
 | data-protection-runbook-gate | Data protection rehearsal runbook | PASS | outputs/zhongcheng-wenshang-data-protection-runbook-gate.md says DATA_PROTECTION_RUNBOOK_READY. |
 | wechat-platform-runbook-gate | WeChat platform submission runbook | PASS | outputs/zhongcheng-wenshang-wechat-platform-runbook-gate.md says WECHAT_PLATFORM_RUNBOOK_READY. |
 | legal-privacy-wording-pack-gate | Legal/privacy wording pack | PASS | outputs/zhongcheng-wenshang-legal-privacy-wording-pack-gate.md says LEGAL_PRIVACY_WORDING_PACK_READY. |
+| remote-repository-handoff-runbook-gate | Remote repository handoff runbook | PASS | outputs/zhongcheng-wenshang-remote-repository-handoff-runbook-gate.md says REMOTE_REPOSITORY_HANDOFF_RUNBOOK_READY. |
 | legal-privacy-signoff-gate | Legal/privacy sign-off hard gate | FAIL | outputs/zhongcheng-wenshang-legal-privacy-signoff-gate.md says LEGAL_PRIVACY_SIGNOFF_NOT_READY. |
 | source-control-readiness | Source control readiness gate | FAIL | outputs/zhongcheng-wenshang-source-control-readiness-gate.md says SOURCE_CONTROL_NOT_READY. It must say SOURCE_CONTROL_READY before pilot handoff. |
 | release-provenance-report | Release provenance and handoff artifact snapshot | PASS | outputs/zhongcheng-wenshang-release-provenance-report.md exists and records git/version availability, gate snapshot, and handoff artifact presence. |

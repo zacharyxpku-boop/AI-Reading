@@ -196,6 +196,15 @@ node .\scripts\verify-legal-privacy-wording-pack.mjs --enforce
 
 This writes `outputs/zhongcheng-wenshang-legal-privacy-wording-pack-gate.md` and verifies that `outputs/zhongcheng-wenshang-legal-privacy-wording-pack.md` covers privacy policy, user agreement, member benefits, points, organizer wording, course consultation, event registration, PII access, WeChat privacy guide mapping, and forbidden wording boundaries. Passing this gate does not mean legal/privacy sign-off exists.
 
+Remote repository handoff runbook:
+
+```powershell
+node .\scripts\verify-remote-repository-handoff-runbook.mjs
+node .\scripts\verify-remote-repository-handoff-runbook.mjs --enforce
+```
+
+This writes `outputs/zhongcheng-wenshang-remote-repository-handoff-runbook-gate.md` and verifies that `outputs/zhongcheng-wenshang-remote-repository-handoff-runbook.md` covers remote setup, push commands, CI, release provenance, redaction, required evidence, and hard stops. Passing this gate does not mean a remote repository, branch rule, technical-team access, or CI run URL exists.
+
 Launch rule:
 
 Do not mark this as pilot-ready or production-ready until `docs/miniapp-readiness-checklist.md` is fully passed with real evidence.

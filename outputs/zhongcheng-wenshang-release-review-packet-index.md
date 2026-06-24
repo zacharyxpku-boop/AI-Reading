@@ -19,6 +19,7 @@ It still cannot be used for real external restaurant or hotel owner pilot data b
 | Final trial readiness | `NOT_READY_FOR_REAL_PILOT` | `outputs/zhongcheng-wenshang-trial-readiness-gate.md` | Do not invite real owner users yet. |
 | Unified trial gate | `NOT_READY_FOR_REAL_PILOT` | `outputs/zhongcheng-wenshang-unified-trial-gate-report.md` | One-command cross-check for API, miniapp, evidence, dashboard, and final readiness gates. |
 | Source control readiness | `SOURCE_CONTROL_NOT_READY` | `outputs/zhongcheng-wenshang-source-control-readiness-gate.md` | Formal technical handoff provenance is blocked until a clean git commit and shareable remote exist. |
+| Remote repository handoff runbook | `REMOTE_REPOSITORY_HANDOFF_RUNBOOK_READY` | `outputs/zhongcheng-wenshang-remote-repository-handoff-runbook-gate.md` | Technical handoff procedure exists for remote setup, push, CI, provenance, redaction, and evidence collection; this is not remote evidence. |
 | Remote repository evidence | `REMOTE_REPOSITORY_EVIDENCE_NOT_READY` | `outputs/zhongcheng-wenshang-remote-repository-evidence-gate.md` | Remote origin, pushed main branch, access, branch rule, CI run URL, and artifacts have not yet been accepted. |
 | CI workflow readiness | `CI_WORKFLOW_READY` | `outputs/zhongcheng-wenshang-ci-readiness-gate.md` | CI template exists and runs the root verifier; real CI evidence still requires a remote run URL. |
 | Handoff artifact manifest | `HANDOFF_MANIFEST_READY` | `outputs/zhongcheng-wenshang-handoff-artifact-manifest-gate.md` | Named handoff artifacts exist and can be checksum-verified after regeneration. |
@@ -63,6 +64,7 @@ It still cannot be used for real external restaurant or hotel owner pilot data b
 - Data-protection rehearsal now has a runbook and gate.
 - WeChat platform submission preparation now has a runbook and gate.
 - Legal/privacy review-preparation wording now has a pack and gate.
+- Remote repository technical handoff now has a runbook and gate.
 - Automated readiness gates exist and currently block real pilot claims.
 
 ## What Is Still Simulated Or Local
@@ -79,6 +81,7 @@ It still cannot be used for real external restaurant or hotel owner pilot data b
 - WeChat platform submission runbook is only a procedure, not real platform evidence.
 - WeChat platform legal domain, privacy guide, legal text URLs, developer/tester roles, upload version, and payment boundary evidence has not been filled.
 - Legal/privacy wording pack is only review preparation, not accountable sign-off.
+- Remote repository handoff runbook is only procedure, not real remote origin/access/CI evidence.
 - Legal/privacy sign-off is not present.
 - Compliance copy guard is not legal approval.
 - Payment, membership fee collection, automatic rebate, and automatic settlement are intentionally not enabled.
@@ -94,6 +97,8 @@ Read these first:
 - `outputs/zhongcheng-wenshang-source-control-readiness-gate.md`
 - `outputs/zhongcheng-wenshang-remote-repository-evidence-gate.md`
 - `outputs/zhongcheng-wenshang-remote-repository-evidence-template.md`
+- `outputs/zhongcheng-wenshang-remote-repository-handoff-runbook.md`
+- `outputs/zhongcheng-wenshang-remote-repository-handoff-runbook-gate.md`
 - `outputs/zhongcheng-wenshang-ci-readiness-gate.md`
 - `outputs/zhongcheng-wenshang-handoff-artifact-manifest-gate.md`
 - `outputs/zhongcheng-wenshang-technical-go-live-handoff-pack.md`
@@ -280,6 +285,7 @@ Must run before any owner-facing pilot:
 - Miniapp: `node .\scripts\verify-compliance-copy-guard.mjs`
 - Miniapp: `node .\scripts\handoff-artifact-manifest.mjs`
 - Miniapp: `node .\scripts\verify-source-control-readiness.mjs`
+- Miniapp: `node .\scripts\verify-remote-repository-handoff-runbook.mjs`
 - Miniapp: `node .\scripts\release-provenance-report.mjs`
 - Miniapp: `node .\scripts\verify-trial-config-template.mjs`
 - API: `npm.cmd run verify`
@@ -304,6 +310,7 @@ Required pass conditions:
 - `OPERATIONS_FIRST_EVENT_READY`
 - `LEGAL_PRIVACY_SIGNOFF_READY`
 - `SOURCE_CONTROL_READY`
+- `REMOTE_REPOSITORY_HANDOFF_RUNBOOK_READY`
 - `REMOTE_REPOSITORY_EVIDENCE_READY`
 - `CI_WORKFLOW_READY`
 - `RELEASE_PROVENANCE_RECORDED`
@@ -339,6 +346,7 @@ Required pass conditions:
 - Passing business decision gate.
 - Passing operations first-event gate.
 - Passing source control readiness gate.
+- Passing remote repository handoff runbook gate before collecting remote repository evidence.
 - Passing remote repository evidence gate before treating source control as shareable external handoff evidence.
 - Passing CI workflow readiness gate and real remote CI run URL before treating CI as external evidence.
 - Passing legal/privacy sign-off gate.
@@ -380,6 +388,7 @@ Do not claim any of the following until the evidence exists:
 | Configure WeChat code2Session credentials | Technical | Backend gate and WeChat login evidence. |
 | Fill technical deployment evidence | Technical | `TECHNICAL_DEPLOYMENT_EVIDENCE_READY` gate report. |
 | Put handoff code in real repository | Technical | Source control readiness gate and release provenance report. |
+| Follow remote repository handoff runbook | Technical | `REMOTE_REPOSITORY_HANDOFF_RUNBOOK_READY` and then filled remote repository evidence. |
 | Fill remote repository evidence | Technical | `REMOTE_REPOSITORY_EVIDENCE_READY` gate report. |
 | Enable CI on remote repository | Technical | `CI_WORKFLOW_READY` gate report and successful remote CI run URL. |
 | Fill WeChat DevTools/phone evidence package | Technical/Ops | `outputs/zhongcheng-wenshang-wechat-trial-evidence.md`. |

@@ -44,6 +44,7 @@ const pilotMetricsEvidenceGate = readOutput("zhongcheng-wenshang-pilot-metrics-e
 const dataProtectionRunbookGate = readOutput("zhongcheng-wenshang-data-protection-runbook-gate.md");
 const wechatPlatformRunbookGate = readOutput("zhongcheng-wenshang-wechat-platform-runbook-gate.md");
 const legalPrivacyWordingPackGate = readOutput("zhongcheng-wenshang-legal-privacy-wording-pack-gate.md");
+const remoteRepositoryHandoffRunbookGate = readOutput("zhongcheng-wenshang-remote-repository-handoff-runbook-gate.md");
 const configTemplateGate = readOutput("zhongcheng-wenshang-trial-config-template-gate.md");
 const wechatEvidenceGate = readOutput("zhongcheng-wenshang-wechat-evidence-gate.md");
 const wechatPlatformEvidenceGate = readOutput("zhongcheng-wenshang-wechat-platform-evidence-gate.md");
@@ -137,6 +138,11 @@ const gates = [
     evidence: "outputs/zhongcheng-wenshang-legal-privacy-wording-pack-gate.md",
   },
   {
+    name: "Remote repository handoff runbook",
+    status: gateStatus(remoteRepositoryHandoffRunbookGate),
+    evidence: "outputs/zhongcheng-wenshang-remote-repository-handoff-runbook-gate.md",
+  },
+  {
     name: "Trial config template",
     status: gateStatus(configTemplateGate),
     evidence: "outputs/zhongcheng-wenshang-trial-config-template-gate.md",
@@ -224,6 +230,8 @@ const supportFiles = [
   ["Source control readiness gate", "zhongcheng-wenshang-source-control-readiness-gate.md"],
   ["Remote repository evidence gate", "zhongcheng-wenshang-remote-repository-evidence-gate.md"],
   ["Remote repository evidence template", "zhongcheng-wenshang-remote-repository-evidence-template.md"],
+  ["Remote repository handoff runbook", "zhongcheng-wenshang-remote-repository-handoff-runbook.md"],
+  ["Remote repository handoff runbook gate", "zhongcheng-wenshang-remote-repository-handoff-runbook-gate.md"],
   ["WeChat platform evidence gate", "zhongcheng-wenshang-wechat-platform-evidence-gate.md"],
   ["WeChat platform evidence template", "zhongcheng-wenshang-wechat-platform-evidence-template.md"],
   ["Data protection evidence gate", "zhongcheng-wenshang-data-protection-evidence-gate.md"],
@@ -278,6 +286,7 @@ const hardBlockers = [
   ["Redaction Guard", "Keep real secrets, raw PII, local .env files, and local-only proof out of repository handoff artifacts."],
   ["Data Protection Gate", "Fill and approve the data protection evidence file, then rerun the data protection evidence gate before collecting real owner personal data."],
   ["Source Control", "Provide a clean git commit and shareable remote repository for technical handoff provenance."],
+  ["Remote Repository Runbook", "Follow the remote repository handoff runbook before filling remote evidence; the runbook is not remote proof by itself."],
   ["Remote Repository Evidence", "Fill the remote repository evidence file with origin URL, remote commit, access, branch rule, CI run URL, and readiness artifacts."],
   ["CI", "Push to the approved remote repository and attach a successful CI run URL to technical evidence."],
   ["Handoff Control", "Regenerate the artifact manifest after final changes and verify checksums before handoff."],
