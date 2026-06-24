@@ -1,6 +1,6 @@
 # Zhongcheng Wenshang Unified Trial Gate Report
 
-Generated at: 2026-06-24T06:30:38.779Z
+Generated at: 2026-06-24T06:39:20.939Z
 
 Conclusion: NOT_READY_FOR_REAL_PILOT
 
@@ -46,6 +46,7 @@ This report runs the current API, miniapp, evidence, dashboard, and readiness ga
 | Accepted evidence template pack gate | 0 | `C:\Program Files\nodejs\node.exe scripts/verify-accepted-evidence-template-pack.mjs` |
 | First pilot resource request gate | 0 | `C:\Program Files\nodejs\node.exe scripts/verify-first-pilot-resource-request.mjs` |
 | Owner evidence workbench gate | 0 | `C:\Program Files\nodejs\node.exe scripts/verify-owner-evidence-workbench.mjs` |
+| Owner evidence task board gate | 0 | `C:\Program Files\nodejs\node.exe scripts/verify-owner-evidence-task-board.mjs` |
 | Evidence intake checklist gate | 0 | `C:\Program Files\nodejs\node.exe scripts/verify-evidence-intake-checklist.mjs` |
 | Trial config template gate | 0 | `C:\Program Files\nodejs\node.exe scripts/verify-trial-config-template.mjs` |
 | Miniapp trial environment gate | 0 | `C:\Program Files\nodejs\node.exe scripts/verify-trial-environment.mjs` |
@@ -104,6 +105,7 @@ This report runs the current API, miniapp, evidence, dashboard, and readiness ga
 | Accepted evidence template pack | ACCEPTED_EVIDENCE_TEMPLATE_PACK_READY | outputs/zhongcheng-wenshang-accepted-evidence-template-pack-gate.md |
 | First pilot resource request | FIRST_PILOT_RESOURCE_REQUEST_READY | outputs/zhongcheng-wenshang-first-pilot-resource-request-gate.md |
 | Owner evidence workbench | OWNER_EVIDENCE_WORKBENCH_READY | outputs/zhongcheng-wenshang-owner-evidence-workbench-gate.md |
+| Owner evidence task board | OWNER_EVIDENCE_TASK_BOARD_READY | outputs/zhongcheng-wenshang-owner-evidence-task-board-gate.md |
 | Evidence intake checklist | EVIDENCE_INTAKE_CHECKLIST_READY | outputs/zhongcheng-wenshang-evidence-intake-checklist-gate.md |
 | Trial config template | TRIAL_CONFIG_TEMPLATE_READY | outputs/zhongcheng-wenshang-trial-config-template-gate.md |
 | Miniapp trial environment | TRIAL_ENVIRONMENT_NOT_READY | outputs/zhongcheng-wenshang-trial-environment-gate.md |
@@ -118,7 +120,7 @@ This report runs the current API, miniapp, evidence, dashboard, and readiness ga
 | Handoff artifact manifest | HANDOFF_MANIFEST_READY | outputs/zhongcheng-wenshang-handoff-artifact-manifest-gate.md |
 | Technical go-live handoff | GO_LIVE_HANDOFF_PACK_READY | outputs/zhongcheng-wenshang-technical-go-live-handoff-gate.md |
 | Release review packet | RELEASE_REVIEW_PACKET_READY | outputs/zhongcheng-wenshang-release-review-packet-gate.md |
-| Release provenance | RELEASE_PROVENANCE_RECORDED | outputs/zhongcheng-wenshang-release-provenance-report.md |
+| Release provenance | RELEASE_PROVENANCE_INCOMPLETE | outputs/zhongcheng-wenshang-release-provenance-report.md |
 | Final trial readiness | NOT_READY_FOR_REAL_PILOT | outputs/zhongcheng-wenshang-trial-readiness-gate.md |
 
 ## Evidence Intake
@@ -159,6 +161,7 @@ This report runs the current API, miniapp, evidence, dashboard, and readiness ga
 - Migration rollback runbook reviewed before database migration, without treating it as real restore proof.
 - First pilot resource request packet used as the owner-facing checklist for external resources before evidence files are filled.
 - Owner evidence workbench used as the review meeting board for assigning business, technical, WeChat, data-protection, operations, legal, and metrics packets.
+- Owner evidence task board used to track all 49 external evidence items by task ID, owner, blocking gates, and rerun command.
 - Evidence intake checklist gate used to keep the 49-item external evidence source table structurally complete before owner evidence is reviewed.
 - Pilot metrics runbook used before filling the metrics evidence file so PMF, conversion, organizer, attribution, and follow-up signals are not confused with mock or staff-only evidence.
 
@@ -466,7 +469,7 @@ Exit code: 0
 
 ```text
 Repository secret redaction status: REPOSITORY_SECRET_REDACTION_GUARD_READY
-Scanned text files: 326
+Scanned text files: 330
 Report: C:\Users\86136\Documents\Codex\2026-06-23\ai-ai\outputs\zhongcheng-wenshang-repository-secret-redaction-gate.md
 
 
@@ -600,6 +603,19 @@ Exit code: 0
 ```text
 Owner evidence workbench status: OWNER_EVIDENCE_WORKBENCH_READY
 Report: C:\Users\86136\Documents\Codex\2026-06-23\ai-ai\outputs\zhongcheng-wenshang-owner-evidence-workbench-gate.md
+
+
+```
+
+### Owner evidence task board gate
+
+Exit code: 0
+
+```text
+Owner evidence task board status: OWNER_EVIDENCE_TASK_BOARD_READY
+Board: C:\Users\86136\Documents\Codex\2026-06-23\ai-ai\outputs\zhongcheng-wenshang-owner-evidence-task-board.md
+JSON: C:\Users\86136\Documents\Codex\2026-06-23\ai-ai\outputs\zhongcheng-wenshang-owner-evidence-task-board.json
+Report: C:\Users\86136\Documents\Codex\2026-06-23\ai-ai\outputs\zhongcheng-wenshang-owner-evidence-task-board-gate.md
 
 
 ```
@@ -764,7 +780,7 @@ Report: C:\Users\86136\Documents\Codex\2026-06-23\ai-ai\outputs\zhongcheng-wensh
 Exit code: 0
 
 ```text
-Release provenance status: RELEASE_PROVENANCE_RECORDED
+Release provenance status: RELEASE_PROVENANCE_INCOMPLETE
 Report: C:\Users\86136\Documents\Codex\2026-06-23\ai-ai\outputs\zhongcheng-wenshang-release-provenance-report.md
 
 

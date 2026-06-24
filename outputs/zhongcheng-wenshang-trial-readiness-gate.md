@@ -1,6 +1,6 @@
 # Zhongcheng Wenshang Miniapp Trial Readiness Gate
 
-Generated at: 2026-06-24T06:30:38.898Z
+Generated at: 2026-06-24T06:39:20.902Z
 
 Conclusion: NOT_READY_FOR_REAL_PILOT
 
@@ -70,12 +70,13 @@ This gate is deliberately conservative. Passing local integration, API tests, or
 | technical-deployment-runbook-gate | Technical deployment evidence runbook | PASS | outputs/zhongcheng-wenshang-technical-deployment-runbook-gate.md says TECHNICAL_DEPLOYMENT_RUNBOOK_READY. |
 | legal-privacy-signoff-gate | Legal/privacy sign-off hard gate | FAIL | outputs/zhongcheng-wenshang-legal-privacy-signoff-gate.md says LEGAL_PRIVACY_SIGNOFF_NOT_READY. |
 | source-control-readiness | Source control readiness gate | FAIL | outputs/zhongcheng-wenshang-source-control-readiness-gate.md says SOURCE_CONTROL_NOT_READY. It must say SOURCE_CONTROL_READY before pilot handoff. |
-| release-provenance-report | Release provenance and handoff artifact snapshot | PASS | outputs/zhongcheng-wenshang-release-provenance-report.md says RELEASE_PROVENANCE_RECORDED. It must say RELEASE_PROVENANCE_RECORDED with a clean source tree before pilot handoff. Dirty regenerated outputs remain covered by the source-control readiness gate. |
+| release-provenance-report | Release provenance and handoff artifact snapshot | FAIL | outputs/zhongcheng-wenshang-release-provenance-report.md says RELEASE_PROVENANCE_INCOMPLETE. It must say RELEASE_PROVENANCE_RECORDED with a clean source tree before pilot handoff. Dirty regenerated outputs remain covered by the source-control readiness gate. |
 | evidence-intake-checklist | External evidence intake checklist | PASS | outputs/zhongcheng-wenshang-evidence-intake-checklist.md exists and can collect missing business, technical, operations, and legal evidence. |
 | evidence-intake-status-report | Evidence intake status report | PASS | outputs/zhongcheng-wenshang-evidence-intake-status-report.md exists and summarizes missing owner evidence and hard-gate blockers. |
 | accepted-evidence-template-pack | Accepted evidence template pack | PASS | outputs/zhongcheng-wenshang-accepted-evidence-template-pack-gate.md says ACCEPTED_EVIDENCE_TEMPLATE_PACK_READY. The pack must be structurally verified before it is used for evidence intake. |
 | first-pilot-resource-request | First pilot external resource request packet | PASS | outputs/zhongcheng-wenshang-first-pilot-resource-request-gate.md says FIRST_PILOT_RESOURCE_REQUEST_READY. The packet must stay structurally verified before owner evidence intake. |
 | owner-evidence-workbench | Owner-facing evidence collection workbench | PASS | outputs/zhongcheng-wenshang-owner-evidence-workbench-gate.md says OWNER_EVIDENCE_WORKBENCH_READY. The workbench must stay structurally verified before owner evidence review meetings. |
+| owner-evidence-task-board | Owner-facing 49-item evidence task board | PASS | outputs/zhongcheng-wenshang-owner-evidence-task-board-gate.md says OWNER_EVIDENCE_TASK_BOARD_READY. The task board must stay structurally verified before assigning owner evidence tasks. |
 | fake-evidence-sample-pack | Fake filled evidence sample pack | PASS | outputs/zhongcheng-wenshang-fake-evidence-sample-pack.md exists and is marked as NON_EVIDENCE_SAMPLE. |
 | current-status-dashboard | Current project status dashboard | PASS | outputs/zhongcheng-wenshang-current-status-dashboard.md exists and summarizes gates, intake, support packs, and next owner actions. |
 | readiness-checklist | Miniapp pre-launch checklist | PASS | docs/miniapp-readiness-checklist.md exists. |
@@ -114,6 +115,7 @@ This gate is deliberately conservative. Passing local integration, API tests, or
 - Real enterprise WeChat Mini Program AppID.
 - First pilot resource request packet reviewed by owners before filling evidence templates.
 - Owner evidence workbench reviewed in the evidence kickoff meeting before assigning proof collection.
+- Owner evidence task board says `OWNER_EVIDENCE_TASK_BOARD_READY` so all 49 evidence items can be assigned by task ID before collection.
 - Pilot metrics runbook reviewed before filling PMF or pilot metric evidence.
 - Business decision gate says `BUSINESS_DECISION_READY`.
 - Technical deployment evidence gate says `TECHNICAL_DEPLOYMENT_EVIDENCE_READY`.

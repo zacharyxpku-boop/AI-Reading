@@ -184,6 +184,8 @@ const firstPilotResourceRequestExists = outputExists("zhongcheng-wenshang-first-
 const firstPilotResourceRequestGateStatus = outputConclusion("zhongcheng-wenshang-first-pilot-resource-request-gate.md");
 const ownerEvidenceWorkbenchExists = outputExists("zhongcheng-wenshang-owner-evidence-workbench.md");
 const ownerEvidenceWorkbenchGateStatus = outputConclusion("zhongcheng-wenshang-owner-evidence-workbench-gate.md");
+const ownerEvidenceTaskBoardExists = outputExists("zhongcheng-wenshang-owner-evidence-task-board.md");
+const ownerEvidenceTaskBoardGateStatus = outputConclusion("zhongcheng-wenshang-owner-evidence-task-board-gate.md");
 const fakeEvidenceSamplePackExists = outputExists("zhongcheng-wenshang-fake-evidence-sample-pack.md");
 const currentStatusDashboardExists = outputExists("zhongcheng-wenshang-current-status-dashboard.md");
 
@@ -781,6 +783,15 @@ const checks = [
     false,
   ),
   check(
+    "owner-evidence-task-board",
+    "Owner-facing 49-item evidence task board",
+    ownerEvidenceTaskBoardExists && ownerEvidenceTaskBoardGateStatus === "OWNER_EVIDENCE_TASK_BOARD_READY" ? "PASS" : "FAIL",
+    ownerEvidenceTaskBoardExists
+      ? `outputs/zhongcheng-wenshang-owner-evidence-task-board-gate.md says ${ownerEvidenceTaskBoardGateStatus}. The task board must stay structurally verified before assigning owner evidence tasks.`
+      : "Missing outputs/zhongcheng-wenshang-owner-evidence-task-board.md.",
+    false,
+  ),
+  check(
     "fake-evidence-sample-pack",
     "Fake filled evidence sample pack",
     fakeEvidenceSamplePackExists ? "PASS" : "FAIL",
@@ -928,6 +939,7 @@ const lines = [
   "- Real enterprise WeChat Mini Program AppID.",
   "- First pilot resource request packet reviewed by owners before filling evidence templates.",
   "- Owner evidence workbench reviewed in the evidence kickoff meeting before assigning proof collection.",
+  "- Owner evidence task board says `OWNER_EVIDENCE_TASK_BOARD_READY` so all 49 evidence items can be assigned by task ID before collection.",
   "- Pilot metrics runbook reviewed before filling PMF or pilot metric evidence.",
   "- Business decision gate says `BUSINESS_DECISION_READY`.",
   "- Technical deployment evidence gate says `TECHNICAL_DEPLOYMENT_EVIDENCE_READY`.",

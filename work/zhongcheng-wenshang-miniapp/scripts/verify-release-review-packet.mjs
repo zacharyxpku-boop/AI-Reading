@@ -30,6 +30,7 @@ const mustReferenceGates = [
   "zhongcheng-wenshang-remote-repository-evidence-gate.md",
   "zhongcheng-wenshang-ci-readiness-gate.md",
   "zhongcheng-wenshang-release-provenance-report.md",
+  "zhongcheng-wenshang-owner-evidence-task-board-gate.md",
   "zhongcheng-wenshang-evidence-intake-checklist-gate.md",
   "zhongcheng-wenshang-handoff-artifact-manifest-gate.md",
   "zhongcheng-wenshang-technical-go-live-handoff-gate.md",
@@ -67,6 +68,7 @@ const mustReferenceCommands = [
   "verify-business-decision-evidence.mjs",
   "verify-legal-privacy-signoff.mjs",
   "verify-operations-first-event.mjs",
+  "verify-owner-evidence-task-board.mjs",
   "verify-evidence-intake-checklist.mjs",
   "release-provenance-report.mjs",
 ];
@@ -118,6 +120,7 @@ const checks = [
       "LEGAL_PRIVACY_SIGNOFF_READY",
       "REMOTE_REPOSITORY_EVIDENCE_READY",
       "RELEASE_PROVENANCE_RECORDED",
+      "OWNER_EVIDENCE_TASK_BOARD_READY",
       "EVIDENCE_INTAKE_CHECKLIST_READY",
       "MIGRATION_ROLLBACK_RUNBOOK_READY",
       "BACKUP_RESTORE_EVIDENCE_PACK_READY",

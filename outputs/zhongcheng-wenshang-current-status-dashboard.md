@@ -1,6 +1,6 @@
 # Zhongcheng Wenshang Current Status Dashboard
 
-Generated at: 2026-06-24T06:30:38.614Z
+Generated at: 2026-06-24T06:39:21.060Z
 
 Current label: NOT_READY_FOR_REAL_PILOT
 
@@ -55,6 +55,7 @@ This dashboard is generated from existing gate reports and evidence-intake files
 | Accepted evidence template pack | ACCEPTED_EVIDENCE_TEMPLATE_PACK_READY | outputs/zhongcheng-wenshang-accepted-evidence-template-pack-gate.md |
 | First pilot resource request | FIRST_PILOT_RESOURCE_REQUEST_READY | outputs/zhongcheng-wenshang-first-pilot-resource-request-gate.md |
 | Owner evidence workbench | OWNER_EVIDENCE_WORKBENCH_READY | outputs/zhongcheng-wenshang-owner-evidence-workbench-gate.md |
+| Owner evidence task board | OWNER_EVIDENCE_TASK_BOARD_READY | outputs/zhongcheng-wenshang-owner-evidence-task-board-gate.md |
 | Evidence intake checklist | EVIDENCE_INTAKE_CHECKLIST_READY | outputs/zhongcheng-wenshang-evidence-intake-checklist-gate.md |
 | Trial config template | TRIAL_CONFIG_TEMPLATE_READY | outputs/zhongcheng-wenshang-trial-config-template-gate.md |
 | WeChat evidence | WECHAT_EVIDENCE_NOT_READY | outputs/zhongcheng-wenshang-wechat-evidence-gate.md |
@@ -70,7 +71,7 @@ This dashboard is generated from existing gate reports and evidence-intake files
 | Handoff artifact manifest | HANDOFF_MANIFEST_READY | outputs/zhongcheng-wenshang-handoff-artifact-manifest-gate.md |
 | Technical go-live handoff | GO_LIVE_HANDOFF_PACK_READY | outputs/zhongcheng-wenshang-technical-go-live-handoff-gate.md |
 | Release review packet | RELEASE_REVIEW_PACKET_READY | outputs/zhongcheng-wenshang-release-review-packet-gate.md |
-| Release provenance | RELEASE_PROVENANCE_RECORDED | outputs/zhongcheng-wenshang-release-provenance-report.md |
+| Release provenance | RELEASE_PROVENANCE_INCOMPLETE | outputs/zhongcheng-wenshang-release-provenance-report.md |
 
 ## Intake Status
 
@@ -161,6 +162,9 @@ This dashboard is generated from existing gate reports and evidence-intake files
 | First pilot resource request gate | YES | outputs/zhongcheng-wenshang-first-pilot-resource-request-gate.md |
 | Owner evidence workbench | YES | outputs/zhongcheng-wenshang-owner-evidence-workbench.md |
 | Owner evidence workbench gate | YES | outputs/zhongcheng-wenshang-owner-evidence-workbench-gate.md |
+| Owner evidence task board | YES | outputs/zhongcheng-wenshang-owner-evidence-task-board.md |
+| Owner evidence task board JSON | YES | outputs/zhongcheng-wenshang-owner-evidence-task-board.json |
+| Owner evidence task board gate | YES | outputs/zhongcheng-wenshang-owner-evidence-task-board-gate.md |
 | Fake evidence sample pack | YES | outputs/zhongcheng-wenshang-fake-evidence-sample-pack.md |
 | Trial deployment handoff closure | YES | outputs/zhongcheng-wenshang-trial-deployment-handoff-closure.md |
 
@@ -171,6 +175,7 @@ This dashboard is generated from existing gate reports and evidence-intake files
 | Business | Confirm first city, AppID ownership, no-payment decision, organizer boundary, and success criteria. |
 | Resource Request | Use the first pilot resource request packet as the owner-facing list before filling evidence templates. |
 | Evidence Workbench | Use the owner evidence workbench as the review-meeting board to assign owner packets and map each packet to evidence files and gates. |
+| Evidence Task Board | Use the owner evidence task board to track all 49 evidence tasks by ID, owner, missing status, priority score, blocking gates, and rerun command. |
 | Metrics | Fill the pilot metrics evidence file with first-city measurement window, targets, denominators, baselines, and exclusion rules after hard gates pass. |
 | Metrics Runbook | Use the pilot metrics runbook before filling metrics evidence so mock data, staff rehearsals, and prohibited benefit claims stay out of PMF review. |
 | Business Gate | Fill and approve the business decision evidence file, then rerun the business decision gate. |

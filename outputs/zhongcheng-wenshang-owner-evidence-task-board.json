@@ -1,0 +1,741 @@
+{
+  "status": "OWNER_EVIDENCE_TASK_BOARD_READY",
+  "currentLabel": "NOT_READY_FOR_REAL_PILOT",
+  "generatedFrom": "outputs/zhongcheng-wenshang-evidence-intake-checklist.md",
+  "totalTasks": 49,
+  "missingTasks": 49,
+  "ownerSummary": [
+    {
+      "owner": "Business Owner",
+      "total": 5,
+      "missing": 5,
+      "completed": 0
+    },
+    {
+      "owner": "Technical",
+      "total": 29,
+      "missing": 29,
+      "completed": 0
+    },
+    {
+      "owner": "Operations",
+      "total": 7,
+      "missing": 7,
+      "completed": 0
+    },
+    {
+      "owner": "Legal And Compliance",
+      "total": 8,
+      "missing": 8,
+      "completed": 0
+    }
+  ],
+  "tasks": [
+    {
+      "id": "BUS-02",
+      "owner": "Business Owner",
+      "item": "WeChat Mini Program AppID ownership",
+      "requiredInput": "Confirm enterprise AppID belongs to the correct business entity.",
+      "acceptableEvidence": "Redacted AppID screenshot or platform note.",
+      "gateToRun": "Review packet / owner sign-off",
+      "checklistStatus": "Missing",
+      "blockingGates": [
+        "BUSINESS_DECISION_READY",
+        "TRIAL_ENVIRONMENT_READY",
+        "TECHNICAL_DEPLOYMENT_EVIDENCE_READY",
+        "WECHAT_PLATFORM_EVIDENCE_READY"
+      ],
+      "priorityScore": 4,
+      "nextAction": "Collect redacted evidence and rerun mapped gate"
+    },
+    {
+      "id": "LEGAL-01",
+      "owner": "Legal And Compliance",
+      "item": "Privacy policy",
+      "requiredInput": "Approve personal-information collection and usage.",
+      "acceptableEvidence": "Signed or accountable approval note.",
+      "gateToRun": "Review packet / owner sign-off",
+      "checklistStatus": "Missing",
+      "blockingGates": [
+        "WECHAT_PLATFORM_EVIDENCE_READY",
+        "LEGAL_PRIVACY_SIGNOFF_READY",
+        "READY_FOR_CONTROLLED_WECHAT_TRIAL"
+      ],
+      "priorityScore": 3,
+      "nextAction": "Collect redacted evidence and rerun mapped gate"
+    },
+    {
+      "id": "LEGAL-02",
+      "owner": "Legal And Compliance",
+      "item": "User agreement",
+      "requiredInput": "Approve miniapp terms.",
+      "acceptableEvidence": "Signed or accountable approval note.",
+      "gateToRun": "Review packet / owner sign-off",
+      "checklistStatus": "Missing",
+      "blockingGates": [
+        "WECHAT_PLATFORM_EVIDENCE_READY",
+        "LEGAL_PRIVACY_SIGNOFF_READY",
+        "READY_FOR_CONTROLLED_WECHAT_TRIAL"
+      ],
+      "priorityScore": 3,
+      "nextAction": "Collect redacted evidence and rerun mapped gate"
+    },
+    {
+      "id": "TECH-01",
+      "owner": "Technical",
+      "item": "Production HTTPS API URL",
+      "requiredInput": "Deployed HTTPS API base URL.",
+      "acceptableEvidence": "Redacted URL note and smoke gate report.",
+      "gateToRun": "npm.cmd run verify:trial-smoke",
+      "checklistStatus": "Missing",
+      "blockingGates": [
+        "TRIAL_API_SMOKE_READY",
+        "TRIAL_ENVIRONMENT_READY",
+        "TECHNICAL_DEPLOYMENT_EVIDENCE_READY"
+      ],
+      "priorityScore": 3,
+      "nextAction": "Collect redacted evidence and rerun mapped gate"
+    },
+    {
+      "id": "TECH-07",
+      "owner": "Technical",
+      "item": "Miniapp production config",
+      "requiredInput": "Real AppID and production HTTPS API selected.",
+      "acceptableEvidence": "Environment gate report.",
+      "gateToRun": "node .\\scripts\\verify-trial-environment.mjs",
+      "checklistStatus": "Missing",
+      "blockingGates": [
+        "TRIAL_ENVIRONMENT_READY",
+        "TECHNICAL_DEPLOYMENT_EVIDENCE_READY",
+        "WECHAT_EVIDENCE_READY"
+      ],
+      "priorityScore": 3,
+      "nextAction": "Collect redacted evidence and rerun mapped gate"
+    },
+    {
+      "id": "BUS-01",
+      "owner": "Business Owner",
+      "item": "First trial city",
+      "requiredInput": "Confirm first city and scope.",
+      "acceptableEvidence": "Written decision note.",
+      "gateToRun": "Review packet / owner sign-off",
+      "checklistStatus": "Missing",
+      "blockingGates": [
+        "BUSINESS_DECISION_READY",
+        "READY_FOR_CONTROLLED_WECHAT_TRIAL"
+      ],
+      "priorityScore": 2,
+      "nextAction": "Collect redacted evidence and rerun mapped gate"
+    },
+    {
+      "id": "BUS-05",
+      "owner": "Business Owner",
+      "item": "Pilot success criteria",
+      "requiredInput": "Confirm target owner cohort, event count, registration target, attendance target, course-lead target, and follow-up SLA.",
+      "acceptableEvidence": "Written metric note.",
+      "gateToRun": "Review packet / owner sign-off",
+      "checklistStatus": "Missing",
+      "blockingGates": [
+        "BUSINESS_DECISION_READY",
+        "READY_FOR_CONTROLLED_WECHAT_TRIAL"
+      ],
+      "priorityScore": 2,
+      "nextAction": "Collect redacted evidence and rerun mapped gate"
+    },
+    {
+      "id": "LEGAL-05",
+      "owner": "Legal And Compliance",
+      "item": "Organizer agreement",
+      "requiredInput": "Approve organizer service/review role and exit mechanism.",
+      "acceptableEvidence": "Approval note.",
+      "gateToRun": "Review packet / owner sign-off",
+      "checklistStatus": "Missing",
+      "blockingGates": [
+        "LEGAL_PRIVACY_SIGNOFF_READY",
+        "READY_FOR_CONTROLLED_WECHAT_TRIAL"
+      ],
+      "priorityScore": 2,
+      "nextAction": "Collect redacted evidence and rerun mapped gate"
+    },
+    {
+      "id": "LEGAL-08",
+      "owner": "Legal And Compliance",
+      "item": "PII access process",
+      "requiredInput": "Approve full-phone access request, review, expiry, and revocation process.",
+      "acceptableEvidence": "Approval note.",
+      "gateToRun": "Review packet / owner sign-off",
+      "checklistStatus": "Missing",
+      "blockingGates": [
+        "LEGAL_PRIVACY_SIGNOFF_READY",
+        "READY_FOR_CONTROLLED_WECHAT_TRIAL"
+      ],
+      "priorityScore": 2,
+      "nextAction": "Collect redacted evidence and rerun mapped gate"
+    },
+    {
+      "id": "OPS-01",
+      "owner": "Operations",
+      "item": "First event topic",
+      "requiredInput": "Confirm event title and owner pain point.",
+      "acceptableEvidence": "Event brief.",
+      "gateToRun": "Review packet / owner sign-off",
+      "checklistStatus": "Missing",
+      "blockingGates": [
+        "WECHAT_EVIDENCE_READY",
+        "OPERATIONS_FIRST_EVENT_READY"
+      ],
+      "priorityScore": 2,
+      "nextAction": "Collect redacted evidence and rerun mapped gate"
+    },
+    {
+      "id": "OPS-02",
+      "owner": "Operations",
+      "item": "Venue and host",
+      "requiredInput": "Confirm venue, host, date, capacity, and city.",
+      "acceptableEvidence": "Event plan note.",
+      "gateToRun": "Review packet / owner sign-off",
+      "checklistStatus": "Missing",
+      "blockingGates": [
+        "WECHAT_EVIDENCE_READY",
+        "OPERATIONS_FIRST_EVENT_READY"
+      ],
+      "priorityScore": 2,
+      "nextAction": "Collect redacted evidence and rerun mapped gate"
+    },
+    {
+      "id": "OPS-05",
+      "owner": "Operations",
+      "item": "Check-in SOP",
+      "requiredInput": "Define check-in owner, method, and exception handling.",
+      "acceptableEvidence": "SOP note.",
+      "gateToRun": "Review packet / owner sign-off",
+      "checklistStatus": "Missing",
+      "blockingGates": [
+        "WECHAT_EVIDENCE_READY",
+        "OPERATIONS_FIRST_EVENT_READY"
+      ],
+      "priorityScore": 2,
+      "nextAction": "Collect redacted evidence and rerun mapped gate"
+    },
+    {
+      "id": "OPS-06",
+      "owner": "Operations",
+      "item": "Follow-up SOP",
+      "requiredInput": "Define 24-hour course-lead follow-up process.",
+      "acceptableEvidence": "SOP note.",
+      "gateToRun": "Review packet / owner sign-off",
+      "checklistStatus": "Missing",
+      "blockingGates": [
+        "WECHAT_EVIDENCE_READY",
+        "OPERATIONS_FIRST_EVENT_READY"
+      ],
+      "priorityScore": 2,
+      "nextAction": "Collect redacted evidence and rerun mapped gate"
+    },
+    {
+      "id": "TECH-02",
+      "owner": "Technical",
+      "item": "Approved CORS origin",
+      "requiredInput": "Approved HTTPS miniapp/web origin.",
+      "acceptableEvidence": "Environment summary with secrets redacted.",
+      "gateToRun": "npm.cmd run verify:trial-smoke",
+      "checklistStatus": "Missing",
+      "blockingGates": [
+        "TRIAL_API_SMOKE_READY",
+        "TECHNICAL_DEPLOYMENT_EVIDENCE_READY"
+      ],
+      "priorityScore": 2,
+      "nextAction": "Collect redacted evidence and rerun mapped gate"
+    },
+    {
+      "id": "TECH-03",
+      "owner": "Technical",
+      "item": "PostgreSQL database",
+      "requiredInput": "Non-local trial database.",
+      "acceptableEvidence": "Migration log and backend gate report.",
+      "gateToRun": "npm.cmd run verify:trial-backend",
+      "checklistStatus": "Missing",
+      "blockingGates": [
+        "TRIAL_BACKEND_READY",
+        "TECHNICAL_DEPLOYMENT_EVIDENCE_READY"
+      ],
+      "priorityScore": 2,
+      "nextAction": "Collect redacted evidence and rerun mapped gate"
+    },
+    {
+      "id": "TECH-04",
+      "owner": "Technical",
+      "item": "Production runtime config",
+      "requiredInput": "`NODE_ENV=production`, `DATA_STORE=postgres`, `DEV_LOGIN_ENABLED=false`.",
+      "acceptableEvidence": "Backend gate report.",
+      "gateToRun": "npm.cmd run verify:trial-backend",
+      "checklistStatus": "Missing",
+      "blockingGates": [
+        "TRIAL_BACKEND_READY",
+        "TECHNICAL_DEPLOYMENT_EVIDENCE_READY"
+      ],
+      "priorityScore": 2,
+      "nextAction": "Collect redacted evidence and rerun mapped gate"
+    },
+    {
+      "id": "TECH-05",
+      "owner": "Technical",
+      "item": "WeChat login credentials",
+      "requiredInput": "Real `WECHAT_APP_ID` and `WECHAT_APP_SECRET` configured in secret store.",
+      "acceptableEvidence": "Backend gate report and WeChat login evidence, values redacted.",
+      "gateToRun": "npm.cmd run verify:trial-backend",
+      "checklistStatus": "Missing",
+      "blockingGates": [
+        "TRIAL_BACKEND_READY",
+        "TECHNICAL_DEPLOYMENT_EVIDENCE_READY"
+      ],
+      "priorityScore": 2,
+      "nextAction": "Collect redacted evidence and rerun mapped gate"
+    },
+    {
+      "id": "TECH-06",
+      "owner": "Technical",
+      "item": "JWT secret",
+      "requiredInput": "Strong `JWT_SECRET` in secret store.",
+      "acceptableEvidence": "Backend gate report, value redacted.",
+      "gateToRun": "npm.cmd run verify:trial-backend",
+      "checklistStatus": "Missing",
+      "blockingGates": [
+        "TRIAL_BACKEND_READY",
+        "TECHNICAL_DEPLOYMENT_EVIDENCE_READY"
+      ],
+      "priorityScore": 2,
+      "nextAction": "Collect redacted evidence and rerun mapped gate"
+    },
+    {
+      "id": "BUS-03",
+      "owner": "Business Owner",
+      "item": "No-payment first release decision",
+      "requiredInput": "Confirm whether first release excludes WeChat Pay, paid membership, and online course payment.",
+      "acceptableEvidence": "Written decision note.",
+      "gateToRun": "Review packet / owner sign-off",
+      "checklistStatus": "Missing",
+      "blockingGates": [
+        "BUSINESS_DECISION_READY"
+      ],
+      "priorityScore": 1,
+      "nextAction": "Collect redacted evidence and rerun mapped gate"
+    },
+    {
+      "id": "BUS-04",
+      "owner": "Business Owner",
+      "item": "Organizer boundary",
+      "requiredInput": "Confirm organizer is service/review role, not automatic agent or regional income role.",
+      "acceptableEvidence": "Written decision note aligned with compliance review.",
+      "gateToRun": "Review packet / owner sign-off",
+      "checklistStatus": "Missing",
+      "blockingGates": [
+        "BUSINESS_DECISION_READY"
+      ],
+      "priorityScore": 1,
+      "nextAction": "Collect redacted evidence and rerun mapped gate"
+    },
+    {
+      "id": "LEGAL-04",
+      "owner": "Legal And Compliance",
+      "item": "Member benefit wording",
+      "requiredInput": "Approve discount and learning benefit wording.",
+      "acceptableEvidence": "Approval note.",
+      "gateToRun": "Review packet / owner sign-off",
+      "checklistStatus": "Missing",
+      "blockingGates": [
+        "LEGAL_PRIVACY_SIGNOFF_READY"
+      ],
+      "priorityScore": 1,
+      "nextAction": "Collect redacted evidence and rerun mapped gate"
+    },
+    {
+      "id": "LEGAL-06",
+      "owner": "Legal And Compliance",
+      "item": "Points/contribution wording",
+      "requiredInput": "Confirm points are not cash-equivalent and not rebate settlement.",
+      "acceptableEvidence": "Approval note.",
+      "gateToRun": "Review packet / owner sign-off",
+      "checklistStatus": "Missing",
+      "blockingGates": [
+        "LEGAL_PRIVACY_SIGNOFF_READY"
+      ],
+      "priorityScore": 1,
+      "nextAction": "Collect redacted evidence and rerun mapped gate"
+    },
+    {
+      "id": "OPS-03",
+      "owner": "Operations",
+      "item": "Seed owner list",
+      "requiredInput": "Prepare target restaurant/hotel owner list.",
+      "acceptableEvidence": "Redacted count and segmentation note, not raw phone list.",
+      "gateToRun": "Review packet / owner sign-off",
+      "checklistStatus": "Missing",
+      "blockingGates": [
+        "OPERATIONS_FIRST_EVENT_READY"
+      ],
+      "priorityScore": 1,
+      "nextAction": "Collect redacted evidence and rerun mapped gate"
+    },
+    {
+      "id": "OPS-04",
+      "owner": "Operations",
+      "item": "Invitation script",
+      "requiredInput": "Prepare invitation copy for owner outreach.",
+      "acceptableEvidence": "Script document.",
+      "gateToRun": "Review packet / owner sign-off",
+      "checklistStatus": "Missing",
+      "blockingGates": [
+        "OPERATIONS_FIRST_EVENT_READY"
+      ],
+      "priorityScore": 1,
+      "nextAction": "Collect redacted evidence and rerun mapped gate"
+    },
+    {
+      "id": "OPS-07",
+      "owner": "Operations",
+      "item": "Organizer candidate criteria",
+      "requiredInput": "Define service-based candidate criteria.",
+      "acceptableEvidence": "Criteria note aligned with compliance review.",
+      "gateToRun": "Review packet / owner sign-off",
+      "checklistStatus": "Missing",
+      "blockingGates": [
+        "OPERATIONS_FIRST_EVENT_READY"
+      ],
+      "priorityScore": 1,
+      "nextAction": "Collect redacted evidence and rerun mapped gate"
+    },
+    {
+      "id": "TECH-08",
+      "owner": "Technical",
+      "item": "Mini Program category",
+      "requiredInput": "Confirm WeChat service category fits the first release business model.",
+      "acceptableEvidence": "Redacted platform note or screenshot reference.",
+      "gateToRun": "node .\\scripts\\verify-wechat-platform-evidence.mjs",
+      "checklistStatus": "Missing",
+      "blockingGates": [
+        "WECHAT_PLATFORM_EVIDENCE_READY"
+      ],
+      "priorityScore": 1,
+      "nextAction": "Collect redacted evidence and rerun mapped gate"
+    },
+    {
+      "id": "TECH-09",
+      "owner": "Technical",
+      "item": "WeChat legal domain",
+      "requiredInput": "Configure production HTTPS API under request legal domain.",
+      "acceptableEvidence": "Redacted WeChat platform domain note.",
+      "gateToRun": "node .\\scripts\\verify-wechat-platform-evidence.mjs",
+      "checklistStatus": "Missing",
+      "blockingGates": [
+        "WECHAT_PLATFORM_EVIDENCE_READY"
+      ],
+      "priorityScore": 1,
+      "nextAction": "Collect redacted evidence and rerun mapped gate"
+    },
+    {
+      "id": "TECH-10",
+      "owner": "Technical",
+      "item": "ICP/domain/HTTPS evidence",
+      "requiredInput": "Confirm domain ownership, ICP requirement/status, and valid HTTPS certificate.",
+      "acceptableEvidence": "Redacted domain/ICP/certificate note.",
+      "gateToRun": "node .\\scripts\\verify-wechat-platform-evidence.mjs",
+      "checklistStatus": "Missing",
+      "blockingGates": [
+        "WECHAT_PLATFORM_EVIDENCE_READY"
+      ],
+      "priorityScore": 1,
+      "nextAction": "Collect redacted evidence and rerun mapped gate"
+    },
+    {
+      "id": "TECH-11",
+      "owner": "Technical",
+      "item": "WeChat privacy guide",
+      "requiredInput": "Configure WeChat privacy protection guide for collected personal data.",
+      "acceptableEvidence": "Redacted platform note or screenshot reference.",
+      "gateToRun": "node .\\scripts\\verify-wechat-platform-evidence.mjs",
+      "checklistStatus": "Missing",
+      "blockingGates": [
+        "WECHAT_PLATFORM_EVIDENCE_READY"
+      ],
+      "priorityScore": 1,
+      "nextAction": "Collect redacted evidence and rerun mapped gate"
+    },
+    {
+      "id": "TECH-12",
+      "owner": "Technical",
+      "item": "Developer/tester roles",
+      "requiredInput": "Add required developer and tester accounts for internal trial.",
+      "acceptableEvidence": "Redacted role list by role name only.",
+      "gateToRun": "node .\\scripts\\verify-wechat-platform-evidence.mjs",
+      "checklistStatus": "Missing",
+      "blockingGates": [
+        "WECHAT_PLATFORM_EVIDENCE_READY"
+      ],
+      "priorityScore": 1,
+      "nextAction": "Collect redacted evidence and rerun mapped gate"
+    },
+    {
+      "id": "TECH-13",
+      "owner": "Technical",
+      "item": "Upload version",
+      "requiredInput": "Record DevTools upload version for review and rollback reference.",
+      "acceptableEvidence": "Version note and redacted upload screenshot reference.",
+      "gateToRun": "node .\\scripts\\verify-wechat-platform-evidence.mjs",
+      "checklistStatus": "Missing",
+      "blockingGates": [
+        "WECHAT_PLATFORM_EVIDENCE_READY"
+      ],
+      "priorityScore": 1,
+      "nextAction": "Collect redacted evidence and rerun mapped gate"
+    },
+    {
+      "id": "TECH-14",
+      "owner": "Technical",
+      "item": "WeChat Pay boundary",
+      "requiredInput": "Confirm WeChat Pay is disabled for first release or separately approved.",
+      "acceptableEvidence": "Business/legal decision note and platform evidence.",
+      "gateToRun": "node .\\scripts\\verify-wechat-platform-evidence.mjs",
+      "checklistStatus": "Missing",
+      "blockingGates": [
+        "WECHAT_PLATFORM_EVIDENCE_READY"
+      ],
+      "priorityScore": 1,
+      "nextAction": "Collect redacted evidence and rerun mapped gate"
+    },
+    {
+      "id": "TECH-15",
+      "owner": "Technical",
+      "item": "Dev login disabled",
+      "requiredInput": "`/auth/dev-login` does not return usable token.",
+      "acceptableEvidence": "Smoke gate report.",
+      "gateToRun": "npm.cmd run verify:trial-smoke",
+      "checklistStatus": "Missing",
+      "blockingGates": [
+        "TRIAL_API_SMOKE_READY"
+      ],
+      "priorityScore": 1,
+      "nextAction": "Collect redacted evidence and rerun mapped gate"
+    },
+    {
+      "id": "TECH-16",
+      "owner": "Technical",
+      "item": "Repository mode",
+      "requiredInput": "`/health` reports `repositoryMode=postgres`.",
+      "acceptableEvidence": "Smoke gate report.",
+      "gateToRun": "npm.cmd run verify:trial-smoke",
+      "checklistStatus": "Missing",
+      "blockingGates": [
+        "TRIAL_API_SMOKE_READY"
+      ],
+      "priorityScore": 1,
+      "nextAction": "Collect redacted evidence and rerun mapped gate"
+    },
+    {
+      "id": "TECH-17",
+      "owner": "Technical",
+      "item": "Backup policy",
+      "requiredInput": "Trial database backup policy and owner.",
+      "acceptableEvidence": "Redacted backup policy note.",
+      "gateToRun": "node .\\scripts\\verify-data-protection-evidence.mjs",
+      "checklistStatus": "Missing",
+      "blockingGates": [
+        "DATA_PROTECTION_EVIDENCE_READY"
+      ],
+      "priorityScore": 1,
+      "nextAction": "Collect redacted evidence and rerun mapped gate"
+    },
+    {
+      "id": "TECH-18",
+      "owner": "Technical",
+      "item": "Backup retention",
+      "requiredInput": "Backup schedule and retention period.",
+      "acceptableEvidence": "Redacted platform or owner note.",
+      "gateToRun": "node .\\scripts\\verify-data-protection-evidence.mjs",
+      "checklistStatus": "Missing",
+      "blockingGates": [
+        "DATA_PROTECTION_EVIDENCE_READY"
+      ],
+      "priorityScore": 1,
+      "nextAction": "Collect redacted evidence and rerun mapped gate"
+    },
+    {
+      "id": "TECH-19",
+      "owner": "Technical",
+      "item": "Restore drill",
+      "requiredInput": "Restore drill completed on non-production database.",
+      "acceptableEvidence": "Redacted restore drill log.",
+      "gateToRun": "node .\\scripts\\verify-data-protection-evidence.mjs",
+      "checklistStatus": "Missing",
+      "blockingGates": [
+        "DATA_PROTECTION_EVIDENCE_READY"
+      ],
+      "priorityScore": 1,
+      "nextAction": "Collect redacted evidence and rerun mapped gate"
+    },
+    {
+      "id": "TECH-20",
+      "owner": "Technical",
+      "item": "RTO/RPO",
+      "requiredInput": "Business and technical owners accept recovery objectives.",
+      "acceptableEvidence": "Written decision note.",
+      "gateToRun": "node .\\scripts\\verify-data-protection-evidence.mjs",
+      "checklistStatus": "Missing",
+      "blockingGates": [
+        "DATA_PROTECTION_EVIDENCE_READY"
+      ],
+      "priorityScore": 1,
+      "nextAction": "Collect redacted evidence and rerun mapped gate"
+    },
+    {
+      "id": "TECH-21",
+      "owner": "Technical",
+      "item": "Monitoring owner",
+      "requiredInput": "Monitoring and alert owner assigned.",
+      "acceptableEvidence": "Owner note with private contact redacted.",
+      "gateToRun": "node .\\scripts\\verify-data-protection-evidence.mjs",
+      "checklistStatus": "Missing",
+      "blockingGates": [
+        "DATA_PROTECTION_EVIDENCE_READY"
+      ],
+      "priorityScore": 1,
+      "nextAction": "Collect redacted evidence and rerun mapped gate"
+    },
+    {
+      "id": "TECH-22",
+      "owner": "Technical",
+      "item": "API health/error monitoring",
+      "requiredInput": "API health and error monitoring configured.",
+      "acceptableEvidence": "Redacted monitoring note or dashboard reference.",
+      "gateToRun": "node .\\scripts\\verify-data-protection-evidence.mjs",
+      "checklistStatus": "Missing",
+      "blockingGates": [
+        "DATA_PROTECTION_EVIDENCE_READY"
+      ],
+      "priorityScore": 1,
+      "nextAction": "Collect redacted evidence and rerun mapped gate"
+    },
+    {
+      "id": "TECH-23",
+      "owner": "Technical",
+      "item": "Audit log retention",
+      "requiredInput": "Audit log retention period approved.",
+      "acceptableEvidence": "Legal/technical retention note.",
+      "gateToRun": "node .\\scripts\\verify-data-protection-evidence.mjs",
+      "checklistStatus": "Missing",
+      "blockingGates": [
+        "DATA_PROTECTION_EVIDENCE_READY"
+      ],
+      "priorityScore": 1,
+      "nextAction": "Collect redacted evidence and rerun mapped gate"
+    },
+    {
+      "id": "TECH-24",
+      "owner": "Technical",
+      "item": "PII export tracking",
+      "requiredInput": "PII export/download tracking process approved.",
+      "acceptableEvidence": "Process note aligned with PII access workflow.",
+      "gateToRun": "node .\\scripts\\verify-data-protection-evidence.mjs",
+      "checklistStatus": "Missing",
+      "blockingGates": [
+        "DATA_PROTECTION_EVIDENCE_READY"
+      ],
+      "priorityScore": 1,
+      "nextAction": "Collect redacted evidence and rerun mapped gate"
+    },
+    {
+      "id": "TECH-25",
+      "owner": "Technical",
+      "item": "PII expiry/revocation",
+      "requiredInput": "PII access expiry and role revocation process approved.",
+      "acceptableEvidence": "Approval note.",
+      "gateToRun": "node .\\scripts\\verify-data-protection-evidence.mjs",
+      "checklistStatus": "Missing",
+      "blockingGates": [
+        "DATA_PROTECTION_EVIDENCE_READY"
+      ],
+      "priorityScore": 1,
+      "nextAction": "Collect redacted evidence and rerun mapped gate"
+    },
+    {
+      "id": "TECH-26",
+      "owner": "Technical",
+      "item": "Data deletion/correction process",
+      "requiredInput": "Owner request handling for deletion or correction.",
+      "acceptableEvidence": "Process note and owner assignment.",
+      "gateToRun": "node .\\scripts\\verify-data-protection-evidence.mjs",
+      "checklistStatus": "Missing",
+      "blockingGates": [
+        "DATA_PROTECTION_EVIDENCE_READY"
+      ],
+      "priorityScore": 1,
+      "nextAction": "Collect redacted evidence and rerun mapped gate"
+    },
+    {
+      "id": "TECH-27",
+      "owner": "Technical",
+      "item": "Incident escalation",
+      "requiredInput": "Incident response contact and escalation path.",
+      "acceptableEvidence": "Redacted escalation note.",
+      "gateToRun": "node .\\scripts\\verify-data-protection-evidence.mjs",
+      "checklistStatus": "Missing",
+      "blockingGates": [
+        "DATA_PROTECTION_EVIDENCE_READY"
+      ],
+      "priorityScore": 1,
+      "nextAction": "Collect redacted evidence and rerun mapped gate"
+    },
+    {
+      "id": "TECH-28",
+      "owner": "Technical",
+      "item": "Redaction review",
+      "requiredInput": "Evidence package redaction review completed.",
+      "acceptableEvidence": "Review note.",
+      "gateToRun": "node .\\scripts\\verify-data-protection-evidence.mjs",
+      "checklistStatus": "Missing",
+      "blockingGates": [
+        "DATA_PROTECTION_EVIDENCE_READY"
+      ],
+      "priorityScore": 1,
+      "nextAction": "Collect redacted evidence and rerun mapped gate"
+    },
+    {
+      "id": "TECH-29",
+      "owner": "Technical",
+      "item": "WeChat evidence package",
+      "requiredInput": "Filled DevTools or phone evidence file.",
+      "acceptableEvidence": "`outputs/zhongcheng-wenshang-wechat-trial-evidence.md`.",
+      "gateToRun": "node .\\scripts\\verify-wechat-evidence.mjs",
+      "checklistStatus": "Missing",
+      "blockingGates": [
+        "WECHAT_EVIDENCE_READY"
+      ],
+      "priorityScore": 1,
+      "nextAction": "Collect redacted evidence and rerun mapped gate"
+    },
+    {
+      "id": "LEGAL-03",
+      "owner": "Legal And Compliance",
+      "item": "Personal-data scope",
+      "requiredInput": "Confirm fields collected for registration, course leads, and organizer applications.",
+      "acceptableEvidence": "Data scope approval note.",
+      "gateToRun": "Review packet / owner sign-off",
+      "checklistStatus": "Missing",
+      "blockingGates": [],
+      "priorityScore": 0,
+      "nextAction": "Collect redacted evidence and rerun mapped gate"
+    },
+    {
+      "id": "LEGAL-07",
+      "owner": "Legal And Compliance",
+      "item": "Course consultation wording",
+      "requiredInput": "Confirm no payment/refund promise is enabled in first release.",
+      "acceptableEvidence": "Approval note.",
+      "gateToRun": "Review packet / owner sign-off",
+      "checklistStatus": "Missing",
+      "blockingGates": [],
+      "priorityScore": 0,
+      "nextAction": "Collect redacted evidence and rerun mapped gate"
+    }
+  ]
+}
